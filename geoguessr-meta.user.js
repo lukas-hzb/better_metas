@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.5
+// @version      0.7.6
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -175,7 +175,7 @@
     function getNormalizedRoadNames(value) {
         const values = Array.isArray(value) ? value : [value];
         return values
-            .map(road => String(road || '').toLowerCase().trim())
+            .map(road => String(road || '').toLowerCase().trim().replace(/\b([a-z]{1,4})[ -](?=\d)/g, '$1'))
             .filter(Boolean);
     }
 
@@ -370,6 +370,8 @@
                 meta.title,
                 meta.description,
                 meta.section,
+                meta.crossing ? 'Zebrastreifen Fußgängerüberweg Fussgängerüberweg zebra crossing crosswalk pedestrian crossing' : '',
+                meta.region, meta.city, meta.road,
                 ...(Array.isArray(meta.learnable) ? meta.learnable.flatMap(example => [example?.title, example?.detail]) : []),
                 meta.note,
                 meta.scope,
@@ -384,7 +386,7 @@
         forEachCombinedLocationEntry((panoid, entry) => {
             const lat = normalizeCoordinate(entry.lat);
             const lng = normalizeCoordinate(entry.lng);
-            const country = normalizeCountry(entry.nominatimCountry || entry.country, lat, lng);
+            const country = normalizeCountry(entry.country || entry.nominatimCountry, lat, lng);
             indexedLocationEntries.push({
                 metaIds: getLocationMetaIds(entry),
                 lat,
@@ -650,6 +652,10 @@
         ['67f40851b354fabddc9bd593', 'Brazil Phone Codes · chrispunkt'],
         ['68056586d233d6f7c45170b2', 'South Africa Phone Codes · chrispunkt'],
         ['686fb32376045facea0117b5', 'United Kingdom · Mr_Mythic'],
+        ['67e33138703749d45b6faf2c', 'Identify Every Country · Lireax'],
+        ['6862e916086a384a0ac6c539', 'Ultimate Kazakhstan · Docia'],
+        ['68127993e427e1a4787f3f7d', 'Mongolia Advanced · Haldin'],
+        ['683a309d365e25bcef7e845c', 'African Spotlights · Lviv Geographer'],
         ['67655173ff4ef64687b7ac08', 'Crosswalk Signs · Swaggely'],
         ['686e95740a49da9bb6e00510', 'US Highway Markers · Saftii05'],
         ['69bfe1ca2a52f3e972cddea3', 'Spanish Road Codes · Zorbas05 & habmieselaune'],
@@ -5528,6 +5534,12 @@
             if (lat > 22 && lat < 22.3 && lng > 113.5 && lng < 113.6) return "Macau";
             return "China";
         },
+        "south georgia and the south sandwich islands": "South Georgia & Sandwich Islands",
+        "israel": "Israel & the West Bank",
+        "curacao": "Curaçao",
+        "bosnia & herzegovina": "Bosnia and Herzegovina",
+        "bosnia and herzegovina": "Bosnia and Herzegovina",
+        "åland islands": "Finland",
         "usa": "United States of America",
         "united states": "United States of America",
         "united states of america": "United States of America",
@@ -5555,50 +5567,37 @@
         return target;
     }
 
-    /**
-     * Fuzzy matching for location names.
-     * Ensures substrings align with word boundaries to avoid partial false positives
-     * (e.g. "C19" vs "AC190"). Ignores generic terms like "Road" or "Region".
-     */
-    function isFuzzyNameMatch(a, b) {
-        if (!a || !b) return false;
-        a = String(a).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-        b = String(b).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-        
-        // 1. Exact Match
-        if (a === b) return true;
-
-        // 2. Token Matching (Word Boundaries)
-        const tokensA = a.split(/[\s,\.\-]+/);
-        const tokensB = b.split(/[\s,\.\-]+/);
-        
-        const generics = ['region', 'province', 'district', 'county', 'state', 'prefecture', 'road', 'street', 'avenue', 'boulevard', 'way', 'dr', 'drive', 'ln', 'lane', 'hwy', 'highway', 'str', 'route'];
-        
-        const shortTokens = tokensA.length < tokensB.length ? tokensA : tokensB;
-        const longTokens = tokensA.length < tokensB.length ? tokensB : tokensA;
-
-        // Check if ALL tokens of the short string exist as EXACT tokens in the long string
-        const allShortTokensMatch = shortTokens.every(st => {
-            if (generics.includes(st)) return true; // Generics are ignored
-            return longTokens.includes(st);
-        });
-
-        // Ensure at least one NON-GENERIC token matched
-        const hasNonGenericMatch = shortTokens.some(st => !generics.includes(st) && longTokens.includes(st));
-
-        return allShortTokensMatch && hasNonGenericMatch;
+    function normalizedPlace(value, scope) {
+        const name = String(value || '').normalize('NFD').replace(/\p{M}/gu, '')
+            .toLowerCase().trim().replace(/[\s-]+/g, ' ');
+        // Keep directional words: West Virginia and Virginia are different states.
+        return scope === 'region'
+            ? name.replace(/ (?:province|prefecture|region|governorate|county|state)$/, '')
+            : name;
     }
 
-    /**
-     * Finds relevant metas for current location based on active scopes.
-     * Checks both exact distance matches and fuzzy name matches (Region/Road).
-     */
+    function placeMatches(names, current, scope) {
+        if (!names || !current) return false;
+        const key = normalizedPlace(current, scope);
+        return (Array.isArray(names) ? names : [names]).some(name => normalizedPlace(name, scope) === key);
+    }
+
+    function roadMatches(left, right) {
+        if (left === right) return true;
+        // Match a whole alphanumeric route code even with a local road name.
+        // Never infer a route from a shared prefix or number alone.
+        const code = /^(?:[a-z]{1,4}-?\d+[a-z]?(?:-[a-z])?)$/;
+        const includesCode = (road, ref) => code.test(ref) &&
+            road.split(/[^a-z0-9-]+/).includes(ref);
+        return includesCode(left, right) || includesCode(right, left);
+    }
+
     function evaluateProximityMetas() {
         const curLat = normalizeCoordinate(currentLocationData.lat);
         const curLng = normalizeCoordinate(currentLocationData.lng);
         const curCountry = normalizeCountry(currentLocationData.country, curLat, curLng);
         const curNomCountry = normalizeCountry(currentLocationData.nominatimCountry, curLat, curLng);
-        const curRegion = currentLocationData.region;
+        const curRegion = currentLocationData.country === 'Åland Islands' ? 'Åland' : currentLocationData.region;
         const curCity = currentLocationData.city;
         
         const curRoads = getNormalizedRoadNames(currentLocationData.road);
@@ -5620,71 +5619,59 @@
         ]);
         if (proximityCacheKey === lastProximityCacheKey) return lastProximityMatches;
 
-        // Helper: Check meta match against location
-        const checkMatch = (scope, entryLat, entryLng, entryCountry, entryRegion, entryCity, entryRoads) => {
-             scope = normalizeScope(scope);
-             
-             // 1. Distance Match
-             const distLimit = getDistanceForScope(scope);
-             if (distLimit > 0) {
-                 if (entryLat !== null && entryLng !== null) {
-                     const d = getHaversineDistance(curLat, curLng, entryLat, entryLng);
-                     if (d <= distLimit) return true;
-                 }
-                 return false; 
-             }
-
-             // 2. Name Match (Region/City/Road)
-             // Requires Country match to avoid ambiguity (except Countrywide)
-             
-             const countryMatch = (entryCountry === curCountry || entryCountry === curNomCountry);
-             if (!countryMatch) return false;
-
-             if (scope === 'countrywide') return true;
-             
-             if (scope === 'region') {
-                 return isFuzzyNameMatch(entryRegion, curRegion);
-             }
-             
-             if (scope === 'city') {
-                 return isFuzzyNameMatch(entryCity, curCity);
-             }
-             
-             if (scope === 'road') {
-                 // Check if ANY entry road matches ANY current road
-                 if (!entryRoads || entryRoads.length === 0) return false;
-                 if (curRoads.length === 0) return false;
-                 
-                 return curRoads.some(cr => entryRoads.some(er => isFuzzyNameMatch(cr, er)));
-             }
-
-             return false;
+        // Some guides cover a subdivision that geocoders report under its parent country.
+        const parents = {
+            Alaska: 'United States of America', Hawaii: 'United States of America',
+            'Puerto Rico': 'United States of America', Guam: 'United States of America',
+            'American Samoa': 'United States of America', 'US Virgin Islands': 'United States of America',
+            'Northern Mariana Islands': 'United States of America',
+            Madeira: 'Portugal', Azores: 'Portugal', Svalbard: 'Norway',
+            'Christmas Island': 'Australia', 'Cocos Islands': 'Australia'
+        };
+        const currentCountries = new Set([curCountry, curNomCountry]);
+        const matchesCountry = country => country !== 'Unknown' && (currentCountries.has(country) ||
+            (currentCountries.has(parents[country]) && placeMatches(country, curRegion, 'region')));
+        const matchesScope = (meta, entry) => {
+            const scope = normalizeScope(meta.scope, null);
+            if (!scope || scope === 'unique') return false;
+            const distance = getDistanceForScope(scope);
+            if (distance > 0) {
+                if (entry.lat === null || entry.lng === null) return false;
+                if (curCountry !== 'Unknown' || curNomCountry !== 'Unknown') {
+                    if (!matchesCountry(entry.country)) return false;
+                }
+                return getHaversineDistance(curLat, curLng, entry.lat, entry.lng) <= distance;
+            }
+            if (!matchesCountry(entry.country)) return false;
+            if (scope === 'countrywide') return true;
+            if (scope === 'region') return placeMatches(entry.region, curRegion, scope);
+            if (scope === 'city') return placeMatches(entry.city, curCity, scope);
+            if (scope === 'road') return curRoads.some(road => entry.roads.some(name => roadMatches(road, name)));
+            return false;
         };
 
-        // Location values are normalized once per data change, not on every HUD refresh.
+        // A curated name takes priority over an example panorama's address.
+        // Exact panorama links are handled independently in refreshDisplay.
         indexedLocationEntries.forEach(entry => {
             entry.metaIds.forEach(id => {
-                 if (matchedMetaIds.has(id)) return; // Already matched
-                 const meta = getMetaById(id);
-                 if (!meta) return;
-
-                 if (checkMatch(meta.scope, entry.lat, entry.lng, entry.country, entry.region, entry.city, entry.roads)) {
-                     matchedMetaIds.add(id);
-                     matches.push(meta);
-                 }
+                if (matchedMetaIds.has(id)) return;
+                const meta = getMetaById(id);
+                if (!meta || meta.scope === 'countrywide' || meta.scope === 'unique') return;
+                if (['region', 'city', 'road'].includes(meta.scope) && meta[meta.scope]) return;
+                if (meta.country && normalizeCountry(meta.country, entry.lat, entry.lng) !== entry.country) return;
+                if (matchesScope(meta, entry)) {
+                    matchedMetaIds.add(id);
+                    matches.push(meta);
+                }
             });
         });
 
         indexedStaticMetas.forEach(entry => {
-             const meta = entry.meta;
-             if (matchedMetaIds.has(meta.id)) return;
-             // Require a complete route code, including its prefix.
-             if (meta.scope === 'road' && meta.id.startsWith('meta_alm_') &&
-                 !curRoads.some(road => entry.roads.some(code => road.split(/[^a-z0-9-]+/).includes(code)))) return;
-             if (checkMatch(meta.scope, entry.lat, entry.lng, entry.country, entry.region, entry.city, entry.roads)) {
-                 matchedMetaIds.add(meta.id);
-                 matches.push(meta);
-             }
+            const meta = entry.meta;
+            if (!matchedMetaIds.has(meta.id) && matchesScope(meta, entry)) {
+                matchedMetaIds.add(meta.id);
+                matches.push(meta);
+            }
         });
 
         lastProximityCacheKey = proximityCacheKey;

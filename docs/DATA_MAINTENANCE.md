@@ -96,7 +96,7 @@ Review Nominatim's [usage policy](https://operations.osmfoundation.org/policies/
 
 ## Recompute Tags and Scopes
 
-These heuristic enrichment steps replace the corresponding fields in `data/plonkit_metas.json`. They are separate from the regular update pipeline and may overwrite curated values.
+Tag enrichment replaces existing tags in `data/plonkit_metas.json`. Scope enrichment fills only missing or invalid scopes. Both steps run separately from the regular update pipeline.
 
 ```sh
 npm run enrich:tags:dry-run
@@ -111,6 +111,14 @@ npm run enrich:scopes
 ```
 
 Both support `--country=slug-or-name`, passed after npm's `--` separator.
+
+## Audit Geographic Scopes
+
+Run `npm run audit:scopes` to check system and community cards, scope values, location references and missing geographic information. Add `-- --report=scope-report.json` for details. Missing anchors are warnings. Review the description and examples before widening coverage.
+
+Use `unique` for an exact panorama and a distance scope for a radius around verified coordinates. Explicit region, city and road names take precedence over example addresses. Use arrays for multiple names or aliases. A direct panorama link remains visible regardless of proximity matching.
+
+To fill missing regions on system locations, download the [Natural Earth 1:10m Admin 1 boundaries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) as GeoJSON with `iso_a2` and `name_en` or `name` properties. Preview with `npm run audit:scopes -- --boundaries=admin1.geojson`. Append `--write` to save matches. The lookup checks the country, polygon holes and a small neighborhood around each point. These boundaries are approximate. Review the diff before committing.
 
 ## Generate Missing Titles
 

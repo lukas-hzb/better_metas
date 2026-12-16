@@ -21,7 +21,7 @@ function loadHud() {
             rebuildMetaIndexes();
             return evaluateProximityMetas();
         };
-        Object.assign(window, { startObserver, addStyles, mountUiNode, installHooks, isRoundResult, renderMetaImage, renderLearnableExamples, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
+        Object.assign(window, { matchesMetaSearch, startObserver, addStyles, mountUiNode, installHooks, isRoundResult, renderMetaImage, renderLearnableExamples, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
     `), context);
     return context;
 }
@@ -245,4 +245,62 @@ test('a replaced Street View constructor is hooked once per replacement', () => 
         assert.equal(window.installHooks(), true);
         assert.equal(window.google.maps.StreetViewPanorama, hooked);
     }
+});
+
+test('Oman truck details stay at their panorama or within one kilometer', () => {
+    const { window } = loadHud();
+    const metas = require('../data/plonkit_metas.json').flatMap(c => c.metas)
+        .filter(m => m.id.startsWith('meta_oman_local_') && !['meta_oman_local_qszul', 'meta_oman_local_048vk'].includes(m.id));
+    const locations = Object.entries(require('../data/plonkit_locations.json'));
+    assert.equal(metas.filter(m => m.scope === 'unique').length, 9);
+    assert.equal(metas.filter(m => m.scope === '1km').length, 13);
+    for (const meta of metas) {
+        const links = locations.filter(([, row]) => row.metas?.includes(meta.id));
+        assert.equal(links.length, 1, meta.title);
+        const point = links[0][1];
+        const predict = (offset, country = 'Oman') => window.predict([meta], {
+            country, lat: point.lat + offset, lng: point.lng
+        }, Object.fromEntries(links)).length;
+        assert.equal(predict(0), meta.scope === 'unique' ? 0 : 1, meta.title);
+        assert.equal(predict(0.005), meta.scope === 'unique' ? 0 : 1, meta.title);
+        assert.equal(predict(0.011), 0, meta.title);
+        assert.equal(predict(0, 'Yemen'), 0, meta.title);
+    }
+});
+
+test('pedestrian signs are searchable and explicit city aliases override example addresses', () => {
+    const { window } = loadHud();
+    const cards = require('../data/plonkit_metas.json').flatMap(c => c.metas).filter(m => m.crossing);
+    assert.equal(cards.filter(m => m.learnable?.some(x => x.mapId === '67655173ff4ef64687b7ac08')).length, 30);
+    window.predict(cards, { lat: 0, lng: 0 });
+    for (const card of cards) assert.ok(window.matchesMetaSearch(card, ['zebrastreifen']), card.title);
+    const card = cards.find(m => m.id === 'meta_alm_171149');
+    const point = { lat: 51, lng: 71, country: 'Kazakhstan', city: 'Astana' };
+    const predict = city => window.predict([card], { ...point, city }, { example: { ...point, metas: [card.id] } });
+    assert.equal(predict('Rudny').length, 1);
+    assert.equal(predict('Костанай').length, 1);
+    assert.equal(predict('Astana').length, 0);
+});
+
+test('region names retain directional words and route codes retain the full number', () => {
+    const { window } = loadHud();
+    const point = { lat: 38, lng: -80, country: 'United States', region: 'West Virginia', road: 'Route BR 174' };
+    const cards = [
+        { id: 'east', scope: 'region', region: 'Virginia' },
+        { id: 'west', scope: 'region', region: 'West Virginia' },
+        { id: 'short', scope: 'road', road: 'BR-17' },
+        { id: 'full', scope: 'road', road: 'BR-174' }
+    ].map(m => ({ ...m, country: point.country }));
+    assert.deepEqual(Array.from(window.predict(cards, point), m => m.id), ['west', 'full']);
+});
+
+test('a Hawaii guide cannot leak into other US states through the geocoder country', () => {
+    const { window } = loadHud();
+    const cards = [{ id: 'a', scope: 'countrywide', country: 'Hawaii' },
+        { id: 'b', scope: 'road', country: 'Hawaii' }];
+    const point = { lat: 21, lng: -157, road: 'Main Street', country: 'United States' };
+    const locations = { island: { ...point, country: 'Hawaii', nominatimCountry: 'United States', metas: ['b'] } };
+    const predict = region => window.predict(cards, { ...point, region }, locations);
+    assert.equal(predict('Hawaii').length, 2);
+    assert.equal(predict('California').length, 0);
 });

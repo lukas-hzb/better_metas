@@ -12,6 +12,7 @@
     "locations:plonkit:dry-run": "node scripts/extract_guide_locations.js --dry-run",
     "enrich:tags": "node scripts/enrich_tags.js",
     "enrich:tags:dry-run": "node scripts/enrich_tags.js --dry-run",
+    "audit:scopes": "node scripts/audit_scopes.js",
     "enrich:scopes": "node scripts/enrich_scopes.js",
     "enrich:scopes:dry-run": "node scripts/enrich_scopes.js --dry-run",
     "enrich:titles": "node scripts/generate_titles_ai.js",

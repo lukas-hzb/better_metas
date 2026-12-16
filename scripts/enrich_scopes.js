@@ -19,9 +19,6 @@ function determineScope(title = '', description = '', note = '', section = '') {
     const t = String(title || '').toLowerCase();
 
     const uniquePatterns = [
-        /only found (at|in|near|around)\s+[A-Z]/i,
-        /unique to\s+[A-Z]/i,
-        /exclusively found/i,
         /the only\s+(place|location|spot)/i,
         /one of a kind/i,
         /single\s+(bridge|building|landmark)/i,
@@ -144,7 +141,6 @@ function determineScope(title = '', description = '', note = '', section = '') {
 
     if (['map', 'header', 'overview', 'notes'].some((word) => t.includes(word))) return fallbackScopeForSection(section);
     if (/(along|throughout)\s+the\s+road/i.test(d)) return fallbackScopeForSection(section);
-    if (d.includes('can be found') && d.length < 100) return 'countrywide';
     return fallbackScopeForSection(section);
 }
 
@@ -176,8 +172,8 @@ function main() {
         if (args.country && countryKey !== args.country && String(countryData.country || '').toLowerCase() !== args.country) continue;
 
         for (const meta of countryData.metas || []) {
-            // Keep the reviewed coverage of route-specific and multi-region examples.
-            const scope = meta.learnable?.length && meta.scope
+            // Never replace an existing valid scope with a text heuristic.
+            const scope = Object.hasOwn(stats, meta.scope)
                 ? meta.scope
                 : determineScope(meta.title, meta.description, meta.note, meta.section);
             meta.scope = scope;
