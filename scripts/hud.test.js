@@ -21,7 +21,7 @@ function loadHud() {
             rebuildMetaIndexes();
             return evaluateProximityMetas();
         };
-        Object.assign(window, { isRoundResult, renderMetaImage, renderLearnableExamples, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
+        Object.assign(window, { startObserver, addStyles, mountUiNode, installHooks, isRoundResult, renderMetaImage, renderLearnableExamples, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
     `), context);
     return context;
 }
@@ -168,4 +168,81 @@ test('regional ALM cards handle accented names and stay within their country', (
     assert.equal(predict('Canada', 'Québec')[0]?.region, 'Quebec');
     assert.equal(predict('Canada', 'Ontario').length, 0);
     assert.equal(predict('France', 'Quebec').length, 0);
+});
+
+test('in-tab game navigation restores detached UI and clears the previous dismissal', () => {
+    const context = loadHud();
+    const { document, window } = context;
+    const handlers = {};
+    const timers = new Map();
+    const nodes = [];
+    const appendChild = node => { nodes.push(node); node.isConnected = true; };
+    const subscribe = (name, fn) => { handlers[name] = fn; };
+    const hud = { id: 'gg-meta-hud', classList: {
+        toggle: (_, value) => { hud.visible = value; },
+        remove: () => { hud.visible = false; }
+    } };
+    Object.assign(context, {
+        setInterval: (fn, delay) => timers.set(delay, fn),
+        setTimeout: () => {}
+    });
+    Object.assign(document, {
+        head: { appendChild },
+        body: { appendChild, classList: { toggle() {} } },
+        createElement: tag => ({ tag }),
+        getElementById: id => nodes.find(node => node.id === id),
+        addEventListener: subscribe
+    });
+    window.addEventListener = subscribe;
+    window.location.pathname = '/maps/example';
+    window.addStyles();
+    window.mountUiNode(hud);
+    window.mountUiNode({ id: 'gg-settings-modal' });
+    window.startObserver();
+    const poll = timers.get(200);
+    poll();
+    assert.equal(hud.visible, false);
+
+    window.location.pathname = '/game/first';
+    const result = { getBoundingClientRect: () => ({ top: 0, left: 0, width: 100, height: 100, bottom: 100, right: 100 }) };
+    document.querySelectorAll = () => [result];
+    poll();
+    assert.equal(hud.visible, true);
+    handlers.keydown({ code: 'Space' });
+    poll();
+    assert.equal(hud.visible, false);
+
+    document.hidden = true;
+    const original = nodes.splice(0);
+    for (const node of original) node.isConnected = false;
+    window.location.pathname = '/game/second';
+    poll();
+    assert.equal(nodes.length, 0);
+    document.hidden = false;
+    handlers.visibilitychange();
+    assert.equal(hud.visible, true);
+    handlers.pageshow();
+    poll();
+    assert.deepEqual(nodes, original);
+    assert.equal(document.getElementById('gg-meta-hud'), hud);
+
+    document.querySelectorAll = () => [];
+    window.location.pathname = '/maps/another';
+    poll();
+    assert.equal(hud.visible, false);
+});
+
+test('a replaced Street View constructor is hooked once per replacement', () => {
+    const { window } = loadHud();
+    window.google = { maps: {} };
+    assert.equal(window.installHooks(), false);
+    for (const original of [class First {}, class Second {}]) {
+        window.google.maps.StreetViewPanorama = original;
+        assert.equal(window.installHooks(), true);
+        const hooked = window.google.maps.StreetViewPanorama;
+        assert.notEqual(hooked, original);
+        assert.equal(hooked.prototype, original.prototype);
+        assert.equal(window.installHooks(), true);
+        assert.equal(window.google.maps.StreetViewPanorama, hooked);
+    }
 });

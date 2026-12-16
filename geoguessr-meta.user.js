@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.4
+// @version      0.7.5
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -523,7 +523,7 @@
 
     // Active StreetView Instance
     let svInstance = null;
-    let hooksInstalled = false;
+    let resultPath = window.location.pathname;
     let googleWatcherInstalled = false;
     let watchedGoogleObject = null;
     let watchedMapsObject = null;
@@ -2508,8 +2508,33 @@
         }
     `;
 
+    // GeoGuessr can replace parts of the document during client-side navigation.
+    // Reattach the original nodes so their listeners and modal state survive.
+    const uiNodes = [];
+    let hudStyle = null;
+
+    function mountUiNode(node) {
+        uiNodes.push(node);
+        document.body.appendChild(node);
+    }
+
+    function restoreUiNodes() {
+        if (!document.body) return;
+        if (hudStyle && !hudStyle.isConnected) {
+            (document.head || document.documentElement).appendChild(hudStyle);
+        }
+        let restoredHud = false;
+        for (const node of uiNodes) {
+            if (node.isConnected) continue;
+            document.body.appendChild(node);
+            if (node.id === 'gg-meta-hud') restoredHud = true;
+        }
+        if (restoredHud) refreshDisplay();
+    }
+
     function addStyles() {
         const style = document.createElement('style');
+        hudStyle = style;
         style.innerText = STYLES;
         (document.head || document.documentElement).appendChild(style);
     }
@@ -3479,25 +3504,25 @@
             </div>
             <div id="gg-status" class="gg-status-msg" title="Click to retry finding location">Waiting for location...</div>
         `;
-        document.body.appendChild(hud);
+        mountUiNode(hud);
 
         hud.addEventListener('error', retryOriginalImage, true);
 
         // Backdrop
         const backdrop = document.createElement('div');
         backdrop.id = 'gg-modal-backdrop';
-        document.body.appendChild(backdrop);
+        mountUiNode(backdrop);
 
         // Preview Popup
         const previewPopup = document.createElement('div');
         previewPopup.id = 'gg-meta-preview-popup';
         previewPopup.addEventListener('error', retryOriginalImage, true);
-        document.body.appendChild(previewPopup);
+        mountUiNode(previewPopup);
 
         const dialogModal = document.createElement('div');
         dialogModal.id = 'gg-dialog-modal';
         dialogModal.className = 'gg-context-surface gg-context-neutral';
-        document.body.appendChild(dialogModal);
+        mountUiNode(dialogModal);
 
         // Close preview on outside click
         document.addEventListener('click', (e) => {
@@ -3555,7 +3580,7 @@
                 <button class="gg-btn-secondary" id="gg-close-settings">Cancel</button>
             </div>
         `;
-        document.body.appendChild(settingsModal);
+        mountUiNode(settingsModal);
 
         // Stop propagation for Settings inputs
         const settInputs = settingsModal.querySelectorAll('input');
@@ -3668,7 +3693,7 @@
                 <button class="gg-btn-secondary" id="gg-admin-transfer-cancel-btn">Cancel Reassignment</button>
             </div>
         `;
-        document.body.appendChild(adminModal);
+        mountUiNode(adminModal);
 
         adminModal.querySelectorAll('input, textarea').forEach(input => {
             input.addEventListener('keydown', (e) => e.stopPropagation());
@@ -3849,7 +3874,7 @@
             input.addEventListener('keyup', (e) => e.stopPropagation());
         });
 
-        document.body.appendChild(modal);
+        mountUiNode(modal);
 
         // Event Listeners
         updateAdminButtonVisibility();
@@ -5678,6 +5703,13 @@
     ].join(', ');
 
     function isRoundResult() {
+        // A background tab may navigate between games without a poll in between.
+        if (window.location.pathname !== resultPath) {
+            resultPath = window.location.pathname;
+            lastResultSeenTime = 0;
+            visibilityResultActive = false;
+            userDismissed = false;
+        }
         // Fixed overlays can have a null offsetParent even when visible.
         for (const element of document.querySelectorAll(ROUND_RESULT_SELECTOR)) {
             if (element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) continue;
@@ -5697,10 +5729,6 @@
 
         const resultBecameActive = resultActive && !visibilityResultActive;
         visibilityResultActive = resultActive;
-        if (resultBecameActive || (resultActive && !currentPanoid)) {
-            syncPanoidForUserAction('result visibility');
-        }
-
         // If we are completely out of the result window (including sticky), reset dismissal
         if (!resultActive) {
             userDismissed = false;
@@ -5709,6 +5737,9 @@
         const shouldShow = resultActive && !userDismissed;
         document.body.classList.toggle('gg-hud-active', shouldShow);
         hud.classList.toggle('gg-visible', shouldShow);
+        if (resultBecameActive || (resultActive && !currentPanoid)) {
+            syncPanoidForUserAction('result visibility');
+        }
     }
 
     function checkLocation(panoid, options = {}) {
@@ -6502,22 +6533,11 @@
     }
 
     function installHooks() {
-        if (hooksInstalled) return true;
+        // A new game may load a different Maps constructor in the same tab.
+        const OriginalStreetViewPanorama = win.google?.maps?.StreetViewPanorama;
+        if (typeof OriginalStreetViewPanorama !== 'function') return false;
+        if (OriginalStreetViewPanorama.__betterMetasHooked) return true;
 
-        // Check for Maps API
-        if (!win.google || !win.google.maps || !win.google.maps.StreetViewPanorama) {
-            return false;
-        }
-
-        console.log('[BetterMetas] Google Maps API found. Installing hooks...');
-        
-        // 1. Hook StreetViewPanorama Constructor
-        const OriginalStreetViewPanorama = win.google.maps.StreetViewPanorama;
-        if (OriginalStreetViewPanorama.__betterMetasHooked) {
-            hooksInstalled = true;
-            return true;
-        }
-        
         win.google.maps.StreetViewPanorama = function(node, opts) {
             const instance = new OriginalStreetViewPanorama(node, opts);
 
@@ -6563,7 +6583,6 @@
             win.google.maps.StreetViewPanorama.prototype.setPosition.__betterMetasHooked = true;
         }
         
-        hooksInstalled = true;
         console.log('[BetterMetas] Hooks installed successfully.');
         return true;
     }
@@ -6571,13 +6590,13 @@
 
 
     function startObserver() {
-         installGoogleHookWatcher();
-
          // UI Poller
          const runVisibilityPoll = () => {
-             if (document.hidden) return;
+             if (document.hidden || !document.body) return;
+             restoreUiNodes();
              const resultActive = isRoundResult();
              updateVisibility(resultActive);
+             installHooks();
              
              // Release immediately after an intentional dismissal. As a final
              // fallback, trust a stable StreetView pano even if GeoGuessr leaves
@@ -6595,6 +6614,8 @@
          document.addEventListener('visibilitychange', () => {
              if (!document.hidden) runVisibilityPoll();
          });
+
+         window.addEventListener('pageshow', runVisibilityPoll);
 
          // Hook Poller - wait for Google Maps
          const timer = setInterval(() => {
@@ -6631,6 +6652,7 @@
              hideAllModals();
          }, true);
 
+         installGoogleHookWatcher();
          console.log('[BetterMetas] Observer started.');
     }
 
@@ -6665,8 +6687,12 @@
 
     function init() {
         console.log('[Geoguessr Meta] Initializing...');
-        startObserver();
-        scheduleUIInit();
+        // The HUD is useful even if the page prevents a Google Maps hook.
+        try {
+            startObserver();
+        } finally {
+            scheduleUIInit();
+        }
     }
 
     init();
