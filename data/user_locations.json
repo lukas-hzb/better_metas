@@ -2763,5 +2763,17 @@
     "region": "Par\u00e1",
     "city": "Quatipuru",
     "road": "Travessa Sete de Setembro"
+  },
+  "9ySzcst6fNS6IAkJwSy-vQ": {
+    "metas": [
+      "meta_bolivia_Q7C9"
+    ],
+    "lat": -18.73046,
+    "lng": -65.15871,
+    "country": "Bolivia",
+    "nominatimCountry": "Bolivia",
+    "region": "Chuquisaca Department",
+    "city": "Bella Vista",
+    "road": "RN5: Puente Arce-Puente Sacramento"
   }
 }
