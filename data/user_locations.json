@@ -2739,5 +2739,17 @@
     "region": "Northern Cape",
     "city": "Kh\u00e2i-Ma Local Municipality",
     "road": "N14"
+  },
+  "hdAaZV4apfAVKsssMKqtTg": {
+    "metas": [
+      "meta_thailand_rOan"
+    ],
+    "lat": 9.10258,
+    "lng": 99.75858,
+    "country": "Thailand",
+    "nominatimCountry": "Thailand",
+    "region": "Surat Thani",
+    "city": "Pak Phraek",
+    "road": "401"
   }
 }
