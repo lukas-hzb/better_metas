@@ -69,7 +69,12 @@ function overlap(left, right) {
 
 function indexClue(clue) {
     const description = normalize(clue.description);
-    return { clue, description, title: tokens(clue.title), words: tokens(description + ' ' + clue.title) };
+    const images = new Set([
+        ...(clue.images || []),
+        ...(clue.learnable || []).flatMap(example => example.images || []),
+    ]);
+    if (clue.imageUrl) images.add(clue.imageUrl);
+    return { clue, description, images, title: tokens(clue.title), words: tokens(description + ' ' + clue.title) };
 }
 
 function shortlist(clues, existing) {
@@ -87,15 +92,17 @@ function shortlist(clues, existing) {
     return clues.map(clue => {
         const source = indexClue(clue);
         const group = groups.get(countryKey(clue.country)) || [];
+        const known = linked.get(clue.id);
         const ranked = group.map(item => ({
+            linked: item.clue === known,
+            sharedImage: (clue.images || []).some(url => item.images.has(url)),
             candidate: item.clue,
             sameText: source.description.length >= 60 && source.description === item.description,
             score: overlap(source.title, item.title) + overlap(source.words, item.words),
-        })).sort((a, b) => b.sameText - a.sameText || b.score - a.score);
-        const known = linked.get(clue.id);
-        if (known) {
-            const index = ranked.findIndex(item => item.candidate === known);
-            if (index >= 0) ranked.splice(index, 1);
+        })).sort((a, b) => b.linked - a.linked || b.sameText - a.sameText ||
+            b.sharedImage - a.sharedImage || b.score - a.score);
+        // Regional maps can omit country labels. Retain the known ID even then.
+        if (known && !ranked.some(item => item.linked)) {
             ranked.unshift({ candidate: known, linked: true, sameText: source.description === normalize(known.description) });
         }
         add(source); // Compare subsequent clues with earlier entries from this map too.

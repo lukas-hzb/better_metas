@@ -75,3 +75,27 @@ test('known source IDs take priority over a similar title after an edit', () => 
     assert.equal(candidates[0].linked, true);
     assert.equal(candidates.length, 2);
 });
+
+test('reused example images flag candidates without asserting an ID match', () => {
+    const [clue] = parseMap(page);
+    const card = { id: 'existing', country: clue.country, title: 'Different', description: 'Another feature',
+        learnable: [{ id: 'other', images: clue.images }] };
+    const [{ candidates }] = shortlist([clue], [card]);
+    assert.equal(candidates[0].sharedImage, true);
+    assert.equal(candidates[0].linked, false);
+    assert.equal(candidates[0].sameText, false);
+});
+
+test('public panorama sources have valid coordinates and point to cards in their country', () => {
+    const metas = require('../data/plonkit_metas.json').flatMap(group => group.metas);
+    const countries = new Map(metas.map(m => [m.id, m.country]));
+    for (const [pano, entry] of Object.entries(require('../data/plonkit_locations.json'))) {
+        if (!entry.sourceUrl) continue;
+        assert.match(pano, /^[\w-]{22}$/);
+        assert.ok(Number.isFinite(entry.lat) && Math.abs(entry.lat) <= 90);
+        assert.ok(Number.isFinite(entry.lng) && Math.abs(entry.lng) <= 180);
+        assert.ok(entry.metas.length > 0);
+        assert.equal(new Set(entry.metas).size, entry.metas.length);
+        for (const id of entry.metas) assert.equal(countries.get(id), entry.country, id);
+    }
+});

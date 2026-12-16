@@ -116,9 +116,12 @@ test('Learnable Meta examples use existing cards, trusted URLs and deferred imag
         }
         assert.equal((html.match(/data-gg-src=/g) || []).length, images.size - 1);
         assert.doesNotMatch(html, /<img src=/);
+        if (meta.learnable.length > 6) {
+            assert.equal((html.match(/<details><summary>/g) || []).length, meta.learnable.length);
+        }
         if (meta.id.startsWith('meta_alm_')) {
-            if (['road', 'city'].includes(meta.scope)) assert.ok(meta[meta.scope], meta.id);
-            else {
+            if (['road', 'city', 'region'].includes(meta.scope)) assert.ok(meta[meta.scope], meta.id);
+            else if (meta.scope !== 'countrywide') {
                 assert.match(meta.scope, /^(10|100)km$/);
                 assert.ok(linked.has(meta.id), meta.id);
             }
@@ -155,4 +158,14 @@ test('Japanese insulator comparison links trigger separate regional cards', () =
         const matches = window.predict(metas, { ...location, country: 'Japan' }, locations);
         assert.deepEqual(Array.from(matches, m => m.id), [ids[i]]);
     }
+});
+
+test('regional ALM cards handle accented names and stay within their country', () => {
+    const { window } = loadHud();
+    const metas = require('../data/plonkit_metas.json').flatMap(c => c.metas)
+        .filter(m => m.id.startsWith('meta_alm_') && m.scope === 'region');
+    const predict = (country, region) => window.predict(metas, { lat: 46, lng: -72, country, region });
+    assert.equal(predict('Canada', 'Québec')[0]?.region, 'Quebec');
+    assert.equal(predict('Canada', 'Ontario').length, 0);
+    assert.equal(predict('France', 'Quebec').length, 0);
 });

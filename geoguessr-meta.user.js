@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.3
+// @version      0.7.4
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -370,7 +370,7 @@
                 meta.title,
                 meta.description,
                 meta.section,
-                ...(Array.isArray(meta.learnable) ? meta.learnable.map(example => example?.title) : []),
+                ...(Array.isArray(meta.learnable) ? meta.learnable.flatMap(example => [example?.title, example?.detail]) : []),
                 meta.note,
                 meta.scope,
                 ...(meta.tags || [])
@@ -643,6 +643,32 @@
         ['675fe6bf117a221c9f194ec5', 'Japan – Plates · trausi'],
         ['6447040b0517cbd5807a5145', 'Russia · Illusion'],
         ['66ab2cd85d18e95700fa096c', 'Russia+ · bones'],
+        ['66c0d3feff4dbe492e06174e', 'World Beginner · trausi'],
+        ['671f7d0a62423ae866572ba6', 'Australia · trausi'],
+        ['67272d30e0770225ea846f20', 'India · trausi'],
+        ['676c62e2f11f44713bb8a065', 'US Plates · Vincent Skerved'],
+        ['67f40851b354fabddc9bd593', 'Brazil Phone Codes · chrispunkt'],
+        ['68056586d233d6f7c45170b2', 'South Africa Phone Codes · chrispunkt'],
+        ['686fb32376045facea0117b5', 'United Kingdom · Mr_Mythic'],
+        ['67655173ff4ef64687b7ac08', 'Crosswalk Signs · Swaggely'],
+        ['686e95740a49da9bb6e00510', 'US Highway Markers · Saftii05'],
+        ['69bfe1ca2a52f3e972cddea3', 'Spanish Road Codes · Zorbas05 & habmieselaune'],
+        ['67e9d357fe7b4d840ed563cf', 'Chevrons · Lireax & LordKeks'],
+        ['68b6043ada4329ea1845424d', 'Kyrgyzstan Roads · Salimen'],
+        ['6761a5127f52bb6df60112f6', 'Brazil Roads · Figsy_Games'],
+        ['6857bcf673045641271a96df', 'Turkey · RMRG'],
+        ['67f9426da33ebef907054fca', 'Germany · BennoGHG'],
+        ['6a92eb0eb37f17a9b59bd082', 'Bangladesh Rickshaws · RMRG'],
+        ['68c98b4e8c13a9527d9648b4', 'Bhutan · ygk'],
+        ['6a0863a9d929619c369f56eb', 'Greenland · Wolljamin'],
+        ['67d85ff8515a6aec219cd249', 'Bollards · SB387'],
+        ['6a882f2012018cf2cfad9396', 'Indonesia Architecture · RMRG'],
+        ['68b7ff05f53f81ad9c215845', 'Vietnam · trausi'],
+        ['6ad3764ba04fe602ce05cb61', 'Bulgaria · RMRG'],
+        ['6a8a8d9612231bd88f9111d5', 'Indonesia Gable Horns · RMRG'],
+        ['69ab5706ad6530a5797acc21', 'Nusa Tenggara · RMRG'],
+        ['6a85adf9b97b40e5013d280c', 'Sumatra · RMRG'],
+        ['6a8ea5ad831ad9a14d5ee259', 'Switzerland Architecture · RMRG'],
         ['66f455342063e93655dd047f', 'Chile · Palmerranian']
     ]);
 
@@ -664,9 +690,13 @@
                 examples.push(link);
                 continue;
             }
-            examples.push(`<div><strong>${escapeHtml(entry.title)}</strong>
-                ${entry.detail ? `<p>${escapeHtml(entry.detail)}</p>` : ''}
-                ${images.join('')}${link}</div>`);
+            const title = escapeHtml(entry.title);
+            const detail = entry.detail ? `<p>${escapeHtml(entry.detail)}</p>` : '';
+            const body = detail + images.join('') + link;
+            // Keep long reference lists navigable without loading every image.
+            examples.push(meta.learnable.length > 6
+                ? `<details><summary>${title}</summary>${body}</details>`
+                : `<div><strong>${title}</strong>${body}</div>`);
         }
         if (!examples.length) return '';
         return `<details class="gg-learnable"><summary>Learnable Meta · ${examples.length === 1 ? 'Source & images' : examples.length + ' examples'}</summary>${examples.join('')}</details>`;
@@ -1285,6 +1315,7 @@
         }
         #gg-meta-hud .gg-learnable summary { cursor: pointer; font-weight: 600; }
         #gg-meta-hud .gg-learnable a, #gg-meta-hud .gg-learnable summary { color: #b7caff; }
+        #gg-meta-hud .gg-learnable details { margin: 6px 0 0 10px; font-size: 1em; }
         #gg-meta-hud .gg-learnable div { margin-top: 10px; }
         #gg-meta-hud .gg-learnable p { margin: 4px 0; }
         #gg-meta-hud .gg-learnable img { margin-top: 6px; }
@@ -5506,8 +5537,8 @@
      */
     function isFuzzyNameMatch(a, b) {
         if (!a || !b) return false;
-        a = String(a).toLowerCase().trim();
-        b = String(b).toLowerCase().trim();
+        a = String(a).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+        b = String(b).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
         
         // 1. Exact Match
         if (a === b) return true;
@@ -5622,7 +5653,7 @@
         indexedStaticMetas.forEach(entry => {
              const meta = entry.meta;
              if (matchedMetaIds.has(meta.id)) return;
-             // A shared letter or number alone cannot identify a Chilean route.
+             // Require a complete route code, including its prefix.
              if (meta.scope === 'road' && meta.id.startsWith('meta_alm_') &&
                  !curRoads.some(road => entry.roads.some(code => road.split(/[^a-z0-9-]+/).includes(code)))) return;
              if (checkMatch(meta.scope, entry.lat, entry.lng, entry.country, entry.region, entry.city, entry.roads)) {

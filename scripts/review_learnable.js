@@ -73,6 +73,7 @@ async function main(argv) {
         linkedMetaId: candidates.find(item => item.linked)?.candidate.id ?? null,
         unreviewedMapLinks: clue.mapLinks,
         candidates: candidates.map(item => details(item.candidate)),
+        sharedImage: candidates.filter(c => c.sharedImage).map(c => c.candidate.id),
         sameText: candidates.filter(c => c.sameText).map(c => c.candidate.id),
     }));
     save(file, { maps: maps.map(m => m.url), rows });
