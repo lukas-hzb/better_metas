@@ -49176,7 +49176,7 @@
         "description": "Victoria Ave runs along the island\u2019s southern coast, immediately west of St Helier. It is the only divided road on Jersey and features a distinct maroon median.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/jersey/Victoria_Ave.png",
-        "scope": "10km",
+        "scope": "road",
         "tags": [
           "road"
         ]
