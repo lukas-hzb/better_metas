@@ -82416,7 +82416,7 @@
         "description": "The landscape in inland NSW is mostly flat, and the soil gets redder the more inland you go. Vegetation consists of mostly dry pale-green shrubs. Further east and on the Queensland and Victorian borders, the climate gets more temperate but is still quite dry and more eucalyptus trees can be seen, with the soil transitioning into a more sandy colour as well as more hills being visible.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/australia/inland_nsw.png",
-        "scope": "region",
+        "scope": "10km",
         "tags": [
           "plants",
           "soil"
