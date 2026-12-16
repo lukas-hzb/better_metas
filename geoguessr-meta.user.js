@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7
+// @version      0.7.1
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main_v4/geoguessr-meta.user.js
@@ -620,10 +620,28 @@
     function renderMetaImage(imageUrl, deferred = false) {
         const safeUrl = getSafeImageUrl(imageUrl);
         if (!safeUrl) return '';
-        const sourceAttribute = deferred
-            ? `data-gg-src="${escapeHtml(safeUrl)}"`
-            : `src="${escapeHtml(safeUrl)}"`;
-        return `<img ${sourceAttribute} class="gg-meta-image" loading="lazy" decoding="async" alt="">`;
+        // Use the same resized variant as Plonk It guides, keeping the original
+        // for images that are unavailable through the resize service.
+        const prefix = 'https://www.plonkit.net/images/';
+        let src = safeUrl;
+        let fallback = '';
+        if (safeUrl.startsWith(prefix)) {
+            const path = safeUrl.slice(prefix.length);
+            const originalPath = path.replace(/^resize\/\d+\/\d+\//, '');
+            if (path === originalPath) src = `${prefix}resize/800/80/${path}`;
+            fallback = ` data-gg-original="${escapeHtml(prefix + originalPath)}"`;
+        }
+        const sourceAttribute = deferred ? 'data-gg-src' : 'src';
+        return `<img ${sourceAttribute}="${escapeHtml(src)}"${fallback} class="gg-meta-image" referrerpolicy="no-referrer" decoding="async" alt="Clue image">`;
+    }
+
+    function retryOriginalImage(event) {
+        const image = event.target;
+        if (!image.matches?.('img.gg-meta-image[data-gg-original]')) return;
+        const original = image.dataset.ggOriginal;
+        delete image.dataset.ggOriginal;
+        event.stopPropagation();
+        image.src = original;
     }
 
     function resetHudImageLoading(container) {
@@ -655,7 +673,9 @@
             return;
         }
 
-        hudImageObserver = new IntersectionObserver(entries => {
+        hudImageObserver = new IntersectionObserver((entries, observer) => {
+            // A previous render may still have queued callbacks after disconnect().
+            if (observer !== hudImageObserver) return;
             entries.forEach(entry => {
                 if (entry.isIntersecting) loadImage(entry.target);
             });
@@ -1208,6 +1228,7 @@
             max-width: 100%;
             height: auto;
             max-height: 25vh;
+            object-fit: contain;
             border-radius: 8px;
             margin-bottom: 8px;
             display: block;
@@ -2342,7 +2363,7 @@
         #gg-meta-preview-popup .gg-meta-image {
             width: 100%;
             height: 140px; /* Fixed height */
-            object-fit: cover;
+            object-fit: contain;
             border-radius: 6px;
             margin-bottom: 8px;
             background: rgba(255,255,255,0.1); /* Placeholder bg */
@@ -2647,7 +2668,7 @@
         delete previewPopup.dataset.ggPreviewCleanupId;
         previewPopup.dataset.ggPreviewMode = 'image-url';
         previewPopup.classList.add('gg-image-url-preview');
-        previewPopup.innerHTML = `<img src="${escapeHtml(safeUrl)}" class="gg-meta-image" alt="">`;
+        previewPopup.innerHTML = renderMetaImage(safeUrl);
         previewPopup.querySelector('img')?.addEventListener('load', positionAdminImageUrlPreview, { once: true });
         previewPopup.querySelector('img')?.addEventListener('error', hideAdminImageUrlPreview, { once: true });
         positionAdminImageUrlPreview();
@@ -3378,6 +3399,8 @@
         `;
         document.body.appendChild(hud);
 
+        hud.addEventListener('error', retryOriginalImage, true);
+
         // Backdrop
         const backdrop = document.createElement('div');
         backdrop.id = 'gg-modal-backdrop';
@@ -3386,6 +3409,7 @@
         // Preview Popup
         const previewPopup = document.createElement('div');
         previewPopup.id = 'gg-meta-preview-popup';
+        previewPopup.addEventListener('error', retryOriginalImage, true);
         document.body.appendChild(previewPopup);
 
         const dialogModal = document.createElement('div');
@@ -5557,25 +5581,28 @@
         return matches;
     }
 
-    function isRanked() {
-        const url = window.location.href;
-        return url.includes('/duels') ||
-               url.includes('/battle-royale') ||
-               url.includes('/team-duels') ||
-               url.includes('/competitive');
-               // url.includes('/challenge'); // Removed to allow HUD in challenges
-    }
+    // Current duels and classic results expose stable markers. Keep the old
+    // CSS module names for pages still using the previous layout.
+    const ROUND_RESULT_SELECTOR = [
+        '[data-qa="round-result"]',
+        '[data-qa="standard-round-result"]',
+        '[data-qa="close-round-result"]',
+        'div[class*="result-layout_root__"]',
+        'div[class*="round-result_root__"]'
+    ].join(', ');
 
     function isRoundResult() {
-        // Check for common result screen elements
-        const selector = 'div[class*="result-layout_root__"], div[class*="round-result_root__"]';
-        const el = document.querySelector(selector);
-        const visible = !!(el && el.offsetParent);
-        
-        if (visible) lastResultSeenTime = Date.now();
-        
-        // Sticky True: Return true if we saw it recently during the grace period.
-        return visible || (Date.now() - lastResultSeenTime < RESULT_SCREEN_GRACE_MS);
+        // Fixed overlays can have a null offsetParent even when visible.
+        for (const element of document.querySelectorAll(ROUND_RESULT_SELECTOR)) {
+            if (element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) continue;
+            const rect = element.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0 &&
+                rect.top < window.innerHeight && rect.left < window.innerWidth) {
+                lastResultSeenTime = Date.now();
+                return true;
+            }
+        }
+        return Date.now() - lastResultSeenTime < RESULT_SCREEN_GRACE_MS;
     }
 
     function updateVisibility(resultActive = isRoundResult()) {
@@ -5593,28 +5620,9 @@
             userDismissed = false;
         }
 
-        // Wrapper to check both active state AND dismissal
         const shouldShow = resultActive && !userDismissed;
-
-        // Sync body class for element blocking
         document.body.classList.toggle('gg-hud-active', shouldShow);
-
-        // In Ranked/Duels, ONLY show on result screen (Evaluation)
-        if (isRanked()) {
-             if (shouldShow) {
-                 hud.classList.add('gg-visible');
-             } else {
-                 hud.classList.remove('gg-visible');
-             }
-             return;
-        }
-
-        // In Single Player / Challenge, show if result OR if mapped (optional, but requested to stick to result for now)
-        if (shouldShow) {
-             hud.classList.add('gg-visible');
-        } else {
-             hud.classList.remove('gg-visible');
-        }
+        hud.classList.toggle('gg-visible', shouldShow);
     }
 
     function checkLocation(panoid, options = {}) {
@@ -6528,36 +6536,14 @@
              }
          }, true);
 
-         // Next Button Click Capture (Heuristic)
-         document.addEventListener('click', (e) => {
-             // Look for buttons that might be "Next" or "Play Again"
-             // This is a best-effort heuristic based on common button texts or classes
-             const target = getEventElementTarget(e);
-             const button = target ? target.closest('button') : null;
-             if (!button) return;
-             
-             // Check if we are on result screen
-             if (isRoundResult()) {
-                  // If we click ANY button on result screen that isn't inside our HUD or modals, hide HUD
-                  // Exclude: HUD and BetterMetas modals/dialogs
-                  if (!button.closest('#gg-meta-hud') &&
-                      !button.closest('#gg-settings-modal') &&
-                      !button.closest('#gg-meta-modal') &&
-                      !button.closest('#gg-meta-admin-modal') &&
-                      !button.closest('#gg-dialog-modal')) {
-                       userDismissed = true;
-                       
-                       // Close HUD
-                       const hud = document.getElementById('gg-meta-hud');
-                       if (hud && hud.classList.contains('gg-visible')) {
-                           hud.classList.remove('gg-visible');
-                       }
-
-                       // Close Modals
-                       hideAllModals();
-                  }
-             }
-         }, true); // Capture phase to catch it early
+         // Map controls, save and trivia buttons leave the result open.
+         document.addEventListener('click', event => {
+             const target = getEventElementTarget(event);
+             if (!target?.closest('[data-qa="close-round-result"]')) return;
+             userDismissed = true;
+             updateVisibility();
+             hideAllModals();
+         }, true);
 
          console.log('[BetterMetas] Observer started.');
     }
