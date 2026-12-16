@@ -8,3 +8,7 @@ COLOR_SYSTEM.md
 sync.sh
 clear_db.sh
 node_modules/
+
+.env
+.env.*
+.bettermetas/

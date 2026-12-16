@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.2
+// @version      0.7.3
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -370,6 +370,7 @@
                 meta.title,
                 meta.description,
                 meta.section,
+                ...(Array.isArray(meta.learnable) ? meta.learnable.map(example => example?.title) : []),
                 meta.note,
                 meta.scope,
                 ...(meta.tags || [])
@@ -635,6 +636,42 @@
         return `<img ${sourceAttribute}="${escapeHtml(src)}"${fallback} class="gg-meta-image" referrerpolicy="no-referrer" decoding="async" alt="Clue image">`;
     }
 
+    const LEARNABLE_MAPS = new Map([
+        ['683b693d2f73cb18916106b7', 'All Plants · Donuts'],
+        ['66fda2e27e08dc03b5bb3d6e', 'World · trausi'],
+        ['67168e876b79c3cb4f964543', 'Japan · trausi'],
+        ['675fe6bf117a221c9f194ec5', 'Japan – Plates · trausi'],
+        ['6447040b0517cbd5807a5145', 'Russia · Illusion'],
+        ['66ab2cd85d18e95700fa096c', 'Russia+ · bones'],
+        ['66f455342063e93655dd047f', 'Chile · Palmerranian']
+    ]);
+
+    function renderLearnableExamples(meta) {
+        if (!Array.isArray(meta.learnable)) return '';
+        const seen = new Set([meta.imageUrl]);
+        const examples = [];
+        for (const entry of meta.learnable) {
+            const source = LEARNABLE_MAPS.get(entry?.mapId);
+            if (!source || !Array.isArray(entry.images)) continue;
+            const images = [];
+            for (const url of entry.images) {
+                if (typeof url !== 'string' || !url.startsWith('https://learnablemeta.com/images/') || seen.has(url)) continue;
+                seen.add(url);
+                images.push(renderMetaImage(url, true));
+            }
+            const link = `<a href="https://learnablemeta.com/maps/${entry.mapId}" target="_blank" rel="noopener noreferrer">${escapeHtml(source)} ↗</a>`;
+            if (!images.length && !entry.detail) {
+                examples.push(link);
+                continue;
+            }
+            examples.push(`<div><strong>${escapeHtml(entry.title)}</strong>
+                ${entry.detail ? `<p>${escapeHtml(entry.detail)}</p>` : ''}
+                ${images.join('')}${link}</div>`);
+        }
+        if (!examples.length) return '';
+        return `<details class="gg-learnable"><summary>Learnable Meta · ${examples.length === 1 ? 'Source & images' : examples.length + ' examples'}</summary>${examples.join('')}</details>`;
+    }
+
     function retryOriginalImage(event) {
         const image = event.target;
         if (!image.matches?.('img.gg-meta-image[data-gg-original]')) return;
@@ -669,7 +706,10 @@
         };
 
         if (typeof IntersectionObserver !== 'function') {
-            images.forEach(loadImage);
+            images.forEach(image => {
+                image.loading = 'lazy';
+                loadImage(image);
+            });
             return;
         }
 
@@ -1237,6 +1277,17 @@
             width: 100%;
             min-height: 1px;
         }
+        #gg-meta-hud .gg-learnable {
+            margin: 8px 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+        #gg-meta-hud .gg-learnable summary { cursor: pointer; font-weight: 600; }
+        #gg-meta-hud .gg-learnable a, #gg-meta-hud .gg-learnable summary { color: #b7caff; }
+        #gg-meta-hud .gg-learnable div { margin-top: 10px; }
+        #gg-meta-hud .gg-learnable p { margin: 4px 0; }
+        #gg-meta-hud .gg-learnable img { margin-top: 6px; }
         .gg-meta-row:last-child {
             border-bottom: none;
             margin-bottom: 0;
@@ -5146,6 +5197,7 @@
                 </div>
                 ${renderMetaImage(m.imageUrl, true)}
                 <div class="gg-meta-description">${escapeHtml(m.description)}</div>
+                ${renderLearnableExamples(m)}
                 <div class="gg-meta-tags">${renderStaticTags(m.tags)}</div>
             </div>
             `;
@@ -5570,6 +5622,9 @@
         indexedStaticMetas.forEach(entry => {
              const meta = entry.meta;
              if (matchedMetaIds.has(meta.id)) return;
+             // A shared letter or number alone cannot identify a Chilean route.
+             if (meta.scope === 'road' && meta.id.startsWith('meta_alm_') &&
+                 !curRoads.some(road => entry.roads.some(code => road.split(/[^a-z0-9-]+/).includes(code)))) return;
              if (checkMatch(meta.scope, entry.lat, entry.lng, entry.country, entry.region, entry.city, entry.roads)) {
                  matchedMetaIds.add(meta.id);
                  matches.push(meta);

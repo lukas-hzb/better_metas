@@ -14,7 +14,14 @@ function loadHud() {
         URL
     };
     vm.runInNewContext(source.replace('    init();', `
-        Object.assign(window, { isRoundResult, renderMetaImage, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
+        window.predict = (metas, location, locations = {}) => {
+            systemLocationMap = locations;
+            metasData = metas;
+            currentLocationData = location;
+            rebuildMetaIndexes();
+            return evaluateProximityMetas();
+        };
+        Object.assign(window, { isRoundResult, renderMetaImage, renderLearnableExamples, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
     `), context);
     return context;
 }
@@ -41,7 +48,7 @@ test('all Plonk It images have a single resize path and an original fallback', (
     const { window } = loadHud();
     for (const { metas } of require('../data/plonkit_metas.json')) {
         for (const { imageUrl } of metas) {
-            if (!imageUrl) continue;
+            if (!imageUrl?.startsWith('https://www.plonkit.net/images/')) continue;
             const original = imageUrl.replace(/\/resize\/\d+\/\d+\//, '/');
             for (const deferred of [false, true]) {
                 const html = window.renderMetaImage(imageUrl, deferred);
@@ -85,4 +92,67 @@ test('a stale image observer cannot disconnect the next round', () => {
     assert.ok(!observers[1].disconnected);
     observers[1].notify();
     assert.equal(observers[1].target.src, 'example.png');
+});
+
+test('Learnable Meta examples use existing cards, trusted URLs and deferred images', () => {
+    const { window } = loadHud();
+    const seen = new Set();
+    const linked = new Set(Object.values(require('../data/plonkit_locations.json')).flatMap(location => location.metas));
+    for (const meta of require('../data/plonkit_metas.json').flatMap(group => group.metas)) {
+        const html = window.renderLearnableExamples(meta);
+        if (!meta.learnable) {
+            assert.equal(html, '');
+            continue;
+        }
+        const images = new Set([meta.imageUrl]);
+        for (const example of meta.learnable) {
+            assert.ok(!seen.has(example.id), example.id);
+            seen.add(example.id);
+            assert.ok(html.includes('https://learnablemeta.com/maps/' + example.mapId));
+            for (const url of example.images) {
+                assert.match(url, /^https:\/\/learnablemeta\.com\/images\//);
+                images.add(url);
+            }
+        }
+        assert.equal((html.match(/data-gg-src=/g) || []).length, images.size - 1);
+        assert.doesNotMatch(html, /<img src=/);
+        if (meta.id.startsWith('meta_alm_')) {
+            if (['road', 'city'].includes(meta.scope)) assert.ok(meta[meta.scope], meta.id);
+            else {
+                assert.match(meta.scope, /^(10|100)km$/);
+                assert.ok(linked.has(meta.id), meta.id);
+            }
+        }
+    }
+    assert.ok(seen.size > 0);
+});
+
+test('Learnable Meta labels are escaped and unknown maps are omitted', () => {
+    const { window } = loadHud();
+    const item = { mapId: '683b693d2f73cb18916106b7', images: ['https://learnablemeta.com/images/test.avif', 'https://example.org/a'], title: '<script>', detail: '<b>' };
+    const html = window.renderLearnableExamples({ learnable: [item] });
+    assert.match(html, /&lt;script&gt;/);
+    assert.doesNotMatch(html, /example.org|<b>/);
+    assert.equal(window.renderLearnableExamples({ learnable: [{ ...item, mapId: 'unknown' }] }), '');
+});
+
+test('Chilean road examples require the complete route and the right country', () => {
+    const { window } = loadHud();
+    const roads = require('../data/plonkit_metas.json').flatMap(c => c.metas).filter(m => m.id.startsWith('meta_alm_') && m.scope === 'road');
+    const predict = (road, country = 'Chile') => window.predict(roads, { lat: -23, lng: -70, road, country });
+    assert.equal(predict('Ruta B-440')[0]?.road, 'B-440');
+    assert.equal(predict('440').length, 0);
+    assert.equal(predict('B-4400').length, 0);
+    assert.equal(predict('B-440', 'Argentina').length, 0);
+});
+
+test('Japanese insulator comparison links trigger separate regional cards', () => {
+    const { window } = loadHud();
+    const ids = ['meta_alm_360', 'meta_alm_613259'];
+    const metas = require('../data/plonkit_metas.json').flatMap(c => c.metas).filter(m => ids.includes(m.id));
+    const locations = require('../data/plonkit_locations.json');
+    for (const [i, location] of [{ lat: 36.068, lng: 140.179 }, { lat: 32.968, lng: 130.778 }].entries()) {
+        const matches = window.predict(metas, { ...location, country: 'Japan' }, locations);
+        assert.deepEqual(Array.from(matches, m => m.id), [ids[i]]);
+    }
 });

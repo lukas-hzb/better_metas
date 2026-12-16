@@ -176,7 +176,10 @@ function main() {
         if (args.country && countryKey !== args.country && String(countryData.country || '').toLowerCase() !== args.country) continue;
 
         for (const meta of countryData.metas || []) {
-            const scope = determineScope(meta.title, meta.description, meta.note, meta.section);
+            // Keep the reviewed coverage of route-specific and multi-region examples.
+            const scope = meta.learnable?.length && meta.scope
+                ? meta.scope
+                : determineScope(meta.title, meta.description, meta.note, meta.section);
             meta.scope = scope;
             stats[scope] += 1;
             count += 1;

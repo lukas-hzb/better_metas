@@ -12,7 +12,7 @@ Start with a clean working tree or separately saved work. Writing runs overwrite
 
 | File | Purpose |
 | :--- | :------ |
-| [`data/plonkit_metas.json`](../data/plonkit_metas.json) | Country groups containing Plonk It-derived metas |
+| [`data/plonkit_metas.json`](../data/plonkit_metas.json) | Country groups with Plonk It clues and curated Learnable Meta examples |
 | [`data/user_metas.json`](../data/user_metas.json) | Flat array of community metas |
 | [`data/plonkit_locations.json`](../data/plonkit_locations.json) | Panorama-to-meta links and location metadata extracted from guides |
 | [`data/user_locations.json`](../data/user_locations.json) | Community panorama-to-meta links and location metadata |
@@ -20,6 +20,26 @@ Start with a clean working tree or separately saved work. Writing runs overwrite
 Plonk It meta IDs use `meta_<country_slug>_<plonkitId>`. Locally retained entries use `meta_<country_slug>_local_<suffix>`; userscript-created entries use a timestamp and random suffix. Preserve existing IDs and check both location maps when a meta changes. Never regenerate IDs merely to reformat or retitle a clue.
 
 Location-map entries normally contain `metas`, coordinates, and address fields. The userscript also accepts legacy arrays of meta IDs. Treat numeric zero as a valid coordinate, not a missing value. Keep absent location information distinct from an actual coordinate or address.
+
+## Review Learnable Meta maps
+
+Run the public map comparison from the repository root. The first command combines World and Beginner. The second reviews All Plants. Use a country override for regional maps whose labels omit the country.
+
+```sh
+npm run learnable:review -- --beginner
+npm run learnable:review -- --map=683b693d2f73cb18916106b7
+npm run learnable:review -- --map=675fe6bf117a221c9f194ec5 --country=Japan
+```
+
+The command writes JSON to the ignored `.bettermetas/` directory. It does not call an AI provider or change live data. The comparison groups repeated Learnable Meta IDs, then lists up to five candidates per clue using country and text overlap. Check the image, distinguishing feature and geographic scope before accepting a match. Search the full database if a shortlist misses the intended clue. Matching text alone can describe several different examples.
+
+For a separate review, supply a JSON array with one record per source clue. Each record needs `id`, `decision` (one of `same`, `distinct`, `uncertain`), `match` (a listed candidate ID for `same`, otherwise null) and a nonempty `reason`. Use `npm run learnable:review -- --input=path/to/report.json --decisions=path/to/decisions.json` to validate the references and save a separate reviewed report.
+
+Curated entries in `plonkit_metas.json` use a `learnable` array with the source map ID, clue ID, label, image URLs, source location count and optional detail. Keep each Learnable Meta ID on one card. Register map credits in `LEARNABLE_MAPS` in the userscript. Independent clues use stable `meta_alm_<id>` IDs. Scope enrichment preserves the reviewed scope of these cards.
+
+The report puts the existing card for a known source ID first and records it in `linkedMetaId`. Check `unreviewedMapLinks` against the surrounding note and the destination. A comparison can point to a different region or feature. For verified public Street View examples, keep the original link in `sourceUrl` and deduplicate by panorama ID.
+
+A source location count does not identify panoramas. The [Learnable Meta API](https://learnablemeta.com/docs/api) requires a Learnable Meta token for map coordinate exports. Do not infer panorama links from a road name or from the number of examples.
 
 ## Refresh Plonk It Metas
 

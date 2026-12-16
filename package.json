@@ -15,6 +15,7 @@
     "enrich:scopes": "node scripts/enrich_scopes.js",
     "enrich:scopes:dry-run": "node scripts/enrich_scopes.js --dry-run",
     "enrich:titles": "node scripts/generate_titles_ai.js",
-    "update:plonkit": "node scraper.js && node scripts/extract_guide_locations.js && node scripts/generate_titles_ai.js"
+    "update:plonkit": "node scraper.js && node scripts/extract_guide_locations.js && node scripts/generate_titles_ai.js",
+    "learnable:review": "node scripts/review_learnable.js"
   }
 }
