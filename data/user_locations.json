@@ -2751,5 +2751,17 @@
     "region": "Surat Thani",
     "city": "Pak Phraek",
     "road": "401"
+  },
+  "P636w6G9O_fCnxorU1Wx4g": {
+    "metas": [
+      "meta_brazil_j038"
+    ],
+    "lat": -0.89474,
+    "lng": -47.00655,
+    "country": "Brazil",
+    "nominatimCountry": "Brazil",
+    "region": "Par\u00e1",
+    "city": "Quatipuru",
+    "road": "Travessa Sete de Setembro"
   }
 }
