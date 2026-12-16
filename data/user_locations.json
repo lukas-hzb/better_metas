@@ -2727,5 +2727,17 @@
     "region": "KwaZulu-Natal",
     "city": "Hopewell",
     "road": "R624"
+  },
+  "mruBudaCgr6MGrY6cm257A": {
+    "metas": [
+      "meta_south_africa_Q1UD"
+    ],
+    "lat": -29.05768,
+    "lng": 19.5697,
+    "country": "South Africa",
+    "nominatimCountry": "South Africa",
+    "region": "Northern Cape",
+    "city": "Kh\u00e2i-Ma Local Municipality",
+    "road": "N14"
   }
 }
