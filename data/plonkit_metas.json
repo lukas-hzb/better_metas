@@ -49149,7 +49149,7 @@
         "description": "The roads surrounding Jersey Airport can be recognized thanks to the visible boundary fence.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/jersey/Airport.png",
-        "scope": "10km",
+        "scope": "1km",
         "tags": [
           "architecture",
           "road"
