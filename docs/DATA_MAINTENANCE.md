@@ -17,6 +17,8 @@ Start with a clean working tree or separately saved work. Writing runs overwrite
 | [`data/plonkit_locations.json`](../data/plonkit_locations.json) | Panorama-to-meta links and location metadata extracted from guides |
 | [`data/user_locations.json`](../data/user_locations.json) | Community panorama-to-meta links and location metadata |
 
+The scraper skips reviewed locator maps and guide referrals listed in [excluded_guide_metas.json](../scripts/excluded_guide_metas.json). Check both location files before excluding an ID. Keep maps that demonstrate visible clues.
+
 Plonk It meta IDs use `meta_<country_slug>_<plonkitId>`. Locally retained entries use `meta_<country_slug>_local_<suffix>`; userscript-created entries use a timestamp and random suffix. Preserve existing IDs and check both location maps when a meta changes. Never regenerate IDs merely to reformat or retitle a clue.
 
 Location-map entries normally contain `metas`, coordinates, and address fields. The userscript also accepts legacy arrays of meta IDs. Treat numeric zero as a valid coordinate, not a missing value. Keep absent location information distinct from an actual coordinate or address.
@@ -117,6 +119,8 @@ Both support `--country=slug-or-name`, passed after npm's `--` separator.
 Run `npm run audit:scopes` to check system and community cards, scope values, location references and missing geographic information. Add `-- --report=scope-report.json` for details. Missing anchors are warnings. Review the description and examples before widening coverage.
 
 Use `unique` for an exact panorama and a distance scope for a radius around verified coordinates. Explicit region, city and road names take precedence over example addresses. Use arrays for multiple names or aliases. A direct panorama link remains visible regardless of proximity matching.
+
+The `road` tag describes the subject. Reserve the `road` scope for clues that depend on a particular route. For a limited section, specify `road` names and a positive `roadRadiusKm` in kilometers around each verified example. Predictions require both a name match and proximity. A radius approximates a section using straight-line distance. It cannot describe precise endpoints. The audit reports the scope distribution for road-tagged cards and rejects incomplete section definitions.
 
 To fill missing regions on system locations, download the [Natural Earth 1:10m Admin 1 boundaries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) as GeoJSON with `iso_a2` and `name_en` or `name` properties. Preview with `npm run audit:scopes -- --boundaries=admin1.geojson`. Append `--write` to save matches. The lookup checks the country, polygon holes and a small neighborhood around each point. These boundaries are approximate. Review the diff before committing.
 

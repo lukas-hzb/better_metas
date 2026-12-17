@@ -1,4 +1,6 @@
 const path = require('path');
+// Reviewed location maps and guide links without a visual identification clue.
+const excludedGuideMetas = new Set(require('./scripts/excluded_guide_metas.json'));
 const { isDeepStrictEqual } = require('node:util');
 const { getArg, getLowerCaseArg, parseIntArg } = require('./scripts/cli_utils');
 const { readJson, stringifyJsonAscii, writeJsonAscii } = require('./scripts/json_utils');
@@ -308,6 +310,7 @@ function mergeCountry(existingCountry, scrapedCountry, stats) {
     const fallbackCandidates = existingMetas.filter(meta => !upstreamIds.has(meta.plonkitId));
 
     for (const scrapedMeta of scrapedCountry.metas) {
+        if (excludedGuideMetas.has(scrapedMeta.id)) continue;
         const candidate = findExistingMeta(existingMetaLookup, scrapedMeta, fallbackCandidates, usedExisting);
         const existingMeta = candidate && !usedExisting.has(candidate) ? candidate : null;
         if (existingMeta) {

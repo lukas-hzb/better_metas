@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.6
+// @version      0.7.7
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -175,7 +175,8 @@
     function getNormalizedRoadNames(value) {
         const values = Array.isArray(value) ? value : [value];
         return values
-            .map(road => String(road || '').toLowerCase().trim().replace(/\b([a-z]{1,4})[ -](?=\d)/g, '$1'))
+            .flatMap(value => String(value || '').split(';'))
+            .map(road => road.toLowerCase().trim().replace(/[’‘]/g, "'").replace(/\b([a-z]{1,4})[ -](?=\d)/g, '$1'))
             .filter(Boolean);
     }
 
@@ -639,6 +640,29 @@
     }
 
     const LEARNABLE_MAPS = new Map([
+        ['6a8c238f956542f6201b307d', 'Georgia · RMRG'],
+        ['689f1afe032a68f96bee549b', 'An Extreme Patagonia (Learnable Argentina) · MasterDane28'],
+        ['68152397a639110808ea0082', 'DACH Region - RegionGHGuessing · BennoGHG'],
+        ['68a123af44444cf936398244', 'Guardrails · timbo'],
+        ['67b8db19c812bf41d49b730e', 'Learnable bus stop signs · SMN'],
+        ['685f8f7759482938d5b1549f', 'Namibia - Advanced · Haldin'],
+        ['69f3cf719557651a93eabcff', 'Mexico - License Plates · Grail'],
+        ['6ab400e38a3cb8e77dc5697a', 'USA Infrastructure · TCO'],
+        ['67f4fe2bbd314c647ebdf61b', 'Italy - RegionGHGuessing · BennoGHG'],
+        ['677210e735752b326ca2db55', 'Nordic Buses · bagaboiebailey'],
+        ['6824fa42157b398f0fc2fcc1', 'Czechia/Slovakia GHGuessing · BennoGHG'],
+        ['6a2eeeb43c6fdba04963022b', 'USA Bollards / Reflectors · aerly'],
+        ['67d4b7356d77cefed0f90e35', 'Learnable Landscapes · Stingray'],
+        ['67ed9f68c50a7f5c7f12fc47', 'A Major Bajor India · Major Bajor'],
+        ['6800370db17342310c1d87e3', 'World - Architecture · Lireax, Swaggi'],
+        ['690cd91ba70eb417e78d6f1d', 'Peru: Jungle · Herkules'],
+        ['690cd146a70eb417e78d4dcc', 'Peru: Coastal · Herkules'],
+        ['68187f815801f34add0d4128', 'Peru: Political Logos · Herkules'],
+        ['68cda19c6640bbd93f0db117', 'Netherlands · D-7.84'],
+        ['679bc3149a51a0b977a93e46', 'The Baltics · logoff'],
+        ['682f72974b4204c8b6a3cc6d', 'Brazil Poles · realBeelzebuub'],
+        ['6a5a8d412f7b0f0516e13653', 'Paraguay · turkey5kenjoyer'],
+        ['67c4a232522c482a8f7e9f3b', 'World - Stop Signs · Chrort'],
         ['683b693d2f73cb18916106b7', 'All Plants · Donuts'],
         ['66fda2e27e08dc03b5bb3d6e', 'World · trausi'],
         ['67168e876b79c3cb4f964543', 'Japan · trausi'],
@@ -5598,6 +5622,8 @@
         const curCountry = normalizeCountry(currentLocationData.country, curLat, curLng);
         const curNomCountry = normalizeCountry(currentLocationData.nominatimCountry, curLat, curLng);
         const curRegion = currentLocationData.country === 'Åland Islands' ? 'Åland' : currentLocationData.region;
+        // UK geocoders often return England as the region and the county separately.
+        const counties = [currentLocationData.googleCounty, currentLocationData.nominatimCounty].filter(Boolean);
         const curCity = currentLocationData.city;
         
         const curRoads = getNormalizedRoadNames(currentLocationData.road);
@@ -5614,6 +5640,7 @@
             curCountry,
             curNomCountry,
             curRegion || '',
+            counties,
             curCity || '',
             curRoads
         ]);
@@ -5644,9 +5671,22 @@
             }
             if (!matchesCountry(entry.country)) return false;
             if (scope === 'countrywide') return true;
-            if (scope === 'region') return placeMatches(entry.region, curRegion, scope);
+            if (scope === 'region') {
+                return placeMatches(entry.region, curRegion, scope) ||
+                    (entry.country === 'United Kingdom' && counties.some(name => placeMatches(entry.region, name, scope)));
+            }
             if (scope === 'city') return placeMatches(entry.city, curCity, scope);
-            if (scope === 'road') return curRoads.some(road => entry.roads.some(name => roadMatches(road, name)));
+            if (scope === 'road') {
+                // A section still requires a road match. Distance can only narrow it.
+                const bounded = meta.roadRadiusKm != null;
+                if (bounded) {
+                    if (!Number.isFinite(meta.roadRadiusKm) || meta.roadRadiusKm <= 0 ||
+                        entry.lat === null || entry.lng === null ||
+                        getHaversineDistance(curLat, curLng, entry.lat, entry.lng) > meta.roadRadiusKm) return false;
+                }
+                const names = bounded && meta.road ? getNormalizedRoadNames(meta.road) : entry.roads;
+                return curRoads.some(road => names.some(name => roadMatches(road, name)));
+            }
             return false;
         };
 
@@ -5657,7 +5697,8 @@
                 if (matchedMetaIds.has(id)) return;
                 const meta = getMetaById(id);
                 if (!meta || meta.scope === 'countrywide' || meta.scope === 'unique') return;
-                if (['region', 'city', 'road'].includes(meta.scope) && meta[meta.scope]) return;
+                if (['region', 'city', 'road'].includes(meta.scope) && meta[meta.scope] &&
+                    !(meta.scope === 'road' && meta.roadRadiusKm != null)) return;
                 if (meta.country && normalizeCountry(meta.country, entry.lat, entry.lng) !== entry.country) return;
                 if (matchesScope(meta, entry)) {
                     matchedMetaIds.add(id);
@@ -5883,6 +5924,8 @@
                             
                             if (currentLocationData.lat === newLatStr && currentLocationData.lng === newLngStr) {
                                 currentLocationData.googleCountry = gCountry;
+                                currentLocationData.googleCounty = addrComp.find(comp =>
+                                    comp.types.includes('administrative_area_level_2'))?.long_name;
                                 // Primary country selection (Google preferred)
                                 if (gCountry) {
                                     currentLocationData.country = normalizeCountry(gCountry, lat, lng);
@@ -5923,7 +5966,7 @@
                             
                             // Road Logic
                             let road = null;
-                            const roadName = a.road || a.pedestrian || a.highway || a.street || a.suburb || a.hamlet || a.village || null;
+                            const roadName = a.road || a.pedestrian || a.highway || a.street || null;
                             if (roadName) {
                                 if (roadName.includes(';')) {
                                     road = roadName.split(';').map(s => s.trim());
@@ -5932,16 +5975,10 @@
                                 }
                             }
 
-                            // Fallback: If still no road, use shortDescription if it looks like a road
-                            if (!road && loc.shortDescription && loc.shortDescription !== loc.description && loc.shortDescription !== realNomCountry) {
-                                if (loc.shortDescription !== region && loc.shortDescription !== city) {
-                                    road = loc.shortDescription;
-                                }
-                            }
-
                             // Update Location Data (if still relevant)
                             if (currentLocationData.lat === newLatStr && currentLocationData.lng === newLngStr) {
                                 currentLocationData.nominatimCountry = realNomCountry;
+                                currentLocationData.nominatimCounty = a.county;
                                 currentLocationData.address = address; // Prefer Nominatim address
                                 
                                 // Fallback for Country if Google failed

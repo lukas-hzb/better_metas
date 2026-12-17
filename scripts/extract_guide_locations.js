@@ -149,7 +149,7 @@ function formatLocation(task, parsed, nomData) {
 
     if (nomData?.address) {
         const a = nomData.address;
-        const roadName = a.road || a.pedestrian || a.highway || a.street || a.suburb || a.hamlet || a.village || null;
+        const roadName = a.road || a.pedestrian || a.highway || a.street || null;
         road = roadName && roadName.includes(';') ? roadName.split(';').map((s) => s.trim()) : roadName;
         region = a.state || a.region || a.province || a.county || a.district || null;
         city = a.city || a.town || a.village || a.hamlet || a.municipality || null;
@@ -299,6 +299,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+    formatLocation,
     extractMapsLocation,
     resolveUrl,
     mergeLocation,

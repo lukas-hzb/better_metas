@@ -32,3 +32,28 @@ test('region lookup excludes holes, other countries and uncertain borders', () =
     assert.equal(check(1.5), null);
     assert.equal(check(5.001), null);
 });
+
+test('road tags are independent of road scopes and bounded roads need anchors', () => {
+    const base = { country: 'Namibia', tags: ['road'] };
+    const cards = [
+        { ...base, id: 'markings', scope: 'countrywide' },
+        { ...base, id: 'section', scope: 'road', road: 'B1', roadRadiusKm: 10 }
+    ];
+    const result = audit(cards);
+    assert.deepEqual(result.roadTags, { countrywide: 1, road: 1 });
+    assert.match(result.errors[0], /section/);
+    const point = { lat: -28, lng: 18, metas: ['section'] };
+    assert.deepEqual(audit(cards, { point }).errors, []);
+    cards[1].roadRadiusKm = -1;
+    assert.equal(audit(cards, { point }).errors.length, 1);
+});
+
+test('village, hamlet and suburb names are not imported as road names', () => {
+    const { formatLocation } = require('./extract_guide_locations');
+    const address = { village: 'Town', hamlet: 'Hamlet', suburb: 'District' };
+    const read = () => formatLocation({ country: 'Test' }, { lat: 1, lng: 2 }, { address });
+    assert.equal(read().road, null);
+    assert.equal(read().city, 'Town');
+    address.road = 'B1; B2';
+    assert.deepEqual(read().road, ['B1', 'B2']);
+});

@@ -98,3 +98,12 @@ test('text examples are deduplicated and reported separately from location impor
     ] } };
     assert.deepEqual(textMapsLinks(item), ['https://goo.gl/maps/abc']);
 });
+
+test('guide refresh skips reviewed locator maps but keeps visual clues', () => {
+    const ids = require('./excluded_guide_metas.json');
+    assert.ok(ids.includes('meta_united_states_FNhx'));
+    const result = merge([], [...ids.map(id => meta(id)), meta('visual')]);
+    assert.deepEqual(result.data[0].metas.map(m => m.id), ['visual']);
+    const current = require('../data/plonkit_metas.json').flatMap(g => g.metas);
+    assert.ok(!current.some(m => ids.includes(m.id)));
+});

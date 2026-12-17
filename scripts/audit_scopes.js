@@ -20,17 +20,23 @@ function audit(metas, ...locationMaps) {
         }
     }
     const missing = [];
+    const roadTags = {};
     for (const meta of metas) {
         const { id, scope, country, title } = meta;
         const anchors = byId.get(id);
         if (!valid.has(scope) || !hasName(country)) errors.push(`${id}: invalid scope or country`);
+        if (meta.tags?.includes('road')) roadTags[scope] = (roadTags[scope] || 0) + 1;
+        if (meta.roadRadiusKm != null && (scope !== 'road' || !Number.isFinite(meta.roadRadiusKm) ||
+            meta.roadRadiusKm <= 0 || !hasName(meta.road) || ![meta, ...anchors].some(coordinates))) {
+            errors.push(`${id}: a road section needs a road scope, a positive radius, a name and coordinates`);
+        }
         if ((scope === 'unique' && !anchors.length) ||
             (distances.includes(scope) && ![meta, ...anchors].some(coordinates)) ||
             (named.includes(scope) && ![meta, ...anchors].some(row => hasName(row[scope])))) {
             missing.push({ id, country, title, scope, panoramas: anchors.length });
         }
     }
-    return { checked: metas.length, errors, missing };
+    return { checked: metas.length, roadTags, errors, missing };
 }
 
 // GeoJSON rings use longitude first. Holes exclude the point regardless of winding.

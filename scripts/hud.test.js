@@ -304,3 +304,63 @@ test('a Hawaii guide cannot leak into other US states through the geocoder count
     assert.equal(predict('Hawaii').length, 2);
     assert.equal(predict('California').length, 0);
 });
+
+test('road sections require a matching road near a linked point, even when names are explicit', () => {
+    const { window } = loadHud();
+    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas).filter(m => m.roadRadiusKm);
+    const locations = Object.entries(require('../data/plonkit_locations.json'));
+    assert.ok(cards.length > 0);
+    for (const card of cards) {
+        const links = locations.filter(([, loc]) => loc.metas?.includes(card.id));
+        assert.ok(links.length, card.title);
+        const point = links[0][1];
+        const predict = (road, lat = point.lat, country = card.country) =>
+            window.predict([card], { country, lat, lng: point.lng, road }, Object.fromEntries(links)).length;
+        for (const name of [card.road].flat()) {
+            assert.equal(predict('Other Street; ' + name), 1, card.title);
+            assert.equal(predict(name, point.lat + 10), 0, card.title);
+            assert.equal(predict(name, point.lat, 'Poland'), 0, card.title);
+        }
+        assert.equal(predict('Other Street'), 0, card.title);
+        assert.equal(predict(null), 0, card.title);
+    }
+});
+
+test('different portions of the Namibian B1 do not trigger together', () => {
+    const { window } = loadHud();
+    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas)
+        .filter(m => m.country === 'Namibia' && m.road === 'B1');
+    const locations = require('../data/plonkit_locations.json');
+    assert.ok(cards.length > 1);
+    for (const card of cards) {
+        const point = Object.values(locations).find(loc => loc.metas?.includes(card.id));
+        const hits = window.predict(cards, { ...point, road: 'B 1' }, locations);
+        assert.deepEqual(Array.from(hits, m => m.id), [card.id]);
+    }
+});
+
+test('county-level UK bus signs match either geocoder without matching all of England', () => {
+    const { window } = loadHud();
+    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas)
+        .filter(m => m.country === 'United Kingdom' && m.title === 'Cornwall Bus Stops');
+    assert.equal(cards.length, 1);
+    const predict = extra => window.predict(cards, {
+        country: 'United Kingdom', region: 'England', lat: 50.3, lng: -5, ...extra
+    }).length;
+    assert.equal(predict({ googleCounty: 'Cornwall' }), 1);
+    assert.equal(predict({ nominatimCounty: 'Cornwall' }), 1);
+    assert.equal(predict({ googleCounty: 'Devon' }), 0);
+    assert.equal(predict({ country: 'Canada', googleCounty: 'Cornwall' }), 0);
+});
+
+test('the Santa Cruz RN3 clue stays near its examples and on the correct highway', () => {
+    const { window } = loadHud();
+    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas).filter(m => m.id === 'meta_alm_528084');
+    const locations = require('../data/plonkit_locations.json');
+    const points = Object.values(locations).filter(row => row.metas?.includes('meta_alm_528084'));
+    assert.equal(points.length, 5);
+    for (const point of points) {
+        assert.equal(window.predict(cards, { ...point, road: 'RN-3' }, locations).length, 1);
+        assert.equal(window.predict(cards, { ...point, road: 'RN-30' }, locations).length, 0);
+    }
+});
