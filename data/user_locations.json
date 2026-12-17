@@ -2775,5 +2775,17 @@
     "region": "Chuquisaca Department",
     "city": "Bella Vista",
     "road": "RN5: Puente Arce-Puente Sacramento"
+  },
+  "VQoLO4lttmiejBJfa5Ln2g": {
+    "metas": [
+      "meta_oman_HDvc"
+    ],
+    "lat": 24.35268,
+    "lng": 56.73712,
+    "country": "Oman",
+    "nominatimCountry": "Oman",
+    "region": "Al Batinah North Governorate",
+    "city": "Sohar",
+    "road": "\u0634\u0627\u0631\u0639 \u0627\u0644\u0647\u0645\u0628\u0627\u0631"
   }
 }
