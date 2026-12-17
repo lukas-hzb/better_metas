@@ -46,7 +46,7 @@ The userscript's update metadata points to the official `main` branch. Use your 
 ## Usage
 
 1. Complete a GeoGuessr round and open its result screen; the HUD appears when BetterMetas recognizes that screen.
-2. Review predicted metas, expand details, and filter scopes from the settings panel.
+2. Review predicted metas, use the arrows below an image to browse additional examples, and filter scopes from the settings panel.
 3. Use **Add** to search existing metas or describe a new clue. Without a maintainer token, a contribution opens a pre-filled GitHub issue. Check the proposed content before submitting it; see [CONTRIBUTING.md](CONTRIBUTING.md) for the current process.
 
 BetterMetas is intended for learning from completed rounds. Follow [GeoGuessr's Community Rules](https://www.geoguessr.com/community-rules); result-screen visibility is not a guarantee of permission to use it in every game mode or competition.
@@ -66,13 +66,14 @@ BetterMetas is intended for learning from completed rounds. Follow [GeoGuessr's 
 | **Data tooling** | Node.js; only needed for development and data maintenance |
 | **Data storage** | JSON files in the repository and browser-side caches |
 | **Services** | GitHub API, Google Maps, and Nominatim |
-| **Knowledge base** | Plonk It guides and community contributions |
+| **Knowledge base** | Plonk It guides, Learnable Meta, and community contributions |
 
 ## Credits
 
 BetterMetas is built using the following projects and resources:
 
 - **[Plonk It](https://www.plonkit.net)**: For the incredibly detailed GeoGuessr guides that serve as the basis for much of the data.
+- **[Learnable Meta (ALM)](https://learnablemeta.com/maps)** and its map creators — For the regional clues, example images, and Street View locations.
 - **[Nominatim / OpenStreetMap](https://nominatim.org/)**: For providing high-precision geodata and reverse geocoding.
 - **[Google Maps Platform](https://mapsplatform.google.com/)**: For additional location data.
 

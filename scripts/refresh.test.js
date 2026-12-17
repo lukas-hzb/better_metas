@@ -107,3 +107,11 @@ test('guide refresh skips reviewed locator maps but keeps visual clues', () => {
     const current = require('../data/plonkit_metas.json').flatMap(g => g.metas);
     assert.ok(!current.some(m => ids.includes(m.id)));
 });
+
+test('changing a guide image clears stale duplicate matches but preserves the example', () => {
+    const example = { images: ['https://learnablemeta.com/images/example.avif'] };
+    const prior = meta('photo', { learnable: [{ ...example, primaryMatch: 0, preferMatch: true }] });
+    const updated = merge([prior], [meta('photo', { imageUrl: 'https://www.plonkit.net/images/test/new.png' })]);
+    assert.deepEqual(updated.data[0].metas[0].learnable, [example]);
+    assert.equal(prior.learnable[0].primaryMatch, 0);
+});

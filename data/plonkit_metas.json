@@ -236,7 +236,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750585844191-DdI.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -2023,7 +2024,9 @@
             "images": [
               "https://learnablemeta.com/images/914/deJpCgPASmnPHRw3QDIUo8g2h9g7PXOd5Ngd.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -5741,7 +5744,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749228932164-qe0.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -5766,7 +5770,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749229156475-PPO.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -5815,7 +5820,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749229413550-ozA.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -6137,7 +6143,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749289960597-nep.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -6162,7 +6169,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749290185517-uuZ.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -6534,7 +6542,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750347848440-YBH.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -6997,7 +7006,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750348240235-1f1.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ],
         "road": [
@@ -7290,7 +7300,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750348619017-Xls.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -8810,7 +8821,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752075426169-6vf.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -8836,7 +8848,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752075620192-sso.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -8863,7 +8876,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752075880762-iET.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -9428,7 +9442,9 @@
             "images": [
               "https://learnablemeta.com/images/739/9gySU2t160hDpRbi6DG0GvGbRYLdrzVAuVmz.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -10134,7 +10150,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752932866954-2JX.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -10256,7 +10273,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752933110419-mD7.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ],
         "road": [
@@ -11280,7 +11298,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752934621732-n72.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -11317,7 +11336,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752935580720-08m.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -11342,7 +11362,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752936263933-5Ve.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -11367,7 +11388,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752936640904-YmY.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -11468,7 +11490,8 @@
             "images": [
               "https://learnablemeta.com/images/1601/Xu882s9AOgm1isufZtrLyFfqbA11IuHTASe2dNyAH6889dSj.avif"
             ],
-            "locationCount": 1
+            "locationCount": 1,
+            "primaryMatch": 0
           }
         ],
         "crossing": true
@@ -13350,7 +13373,9 @@
             "images": [
               "https://learnablemeta.com/images/739/zAd010QLKU7W2WP3Z7h3c6ByNyPTeSzPbH4v.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -13567,7 +13592,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/iQgfgGW5wNZne4YyQrPQ8NMb7IUv80FXUGGN1PfFfUXvA7KA.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13594,7 +13620,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/IVOxh3uO1TwWcZaslCKHG9UyCvrYQqT8RflrYROhHXUMCB13.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13619,7 +13646,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/9UbILlFleRZ88g1Xsw0ap7IkSBnsrLfmBd7wnV8HwCDpBPEr.avif"
             ],
-            "locationCount": 2
+            "locationCount": 2,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13642,7 +13670,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/wbXbFBrdFUXHQ0U0hQvapHMRfskzRl44G4Ji6fe5Q5J8F2S0.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13667,7 +13696,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/ALJkhtK9iifuVUFpP6H7LpqUV0ovp98ZfYBA9hPPB3XmKDIf.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13692,7 +13722,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/4MsAUfavKHE7hOk3V7ZROuWHrF8Ln58X3ipraFGQwOpxEuDQ.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13717,7 +13748,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/pmJnwKXTtohGCvPgNx72FdIfWHJDScrtF8K797dxe0ZNMstW.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13742,7 +13774,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/qRLMZWTBfzZ6AHv58IcfhcvCAhQwuldx39wkFZrbgdJ8aGf6.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -13768,7 +13801,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/JUf3Dw1MyTrxclSqzz0waSsXrDlGUnITv11vvOWSBAKWcE4n.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -14956,7 +14990,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749145011933-ojE.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -14983,7 +15018,9 @@
             "images": [
               "https://learnablemeta.com/images/739/B6J6pO0dZUZ7UIn03M0h3L8uQV68jFatICpI.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "road": "Road 48"
@@ -15057,7 +15094,9 @@
             "images": [
               "https://learnablemeta.com/images/739/C0DjmvmrruoYoq3PbveD2Ylboc7nNcD4OQXF.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -15099,7 +15138,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749145703835-Ur6.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -15229,7 +15269,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749145928756-Chu.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -18290,7 +18331,9 @@
             "images": [
               "https://learnablemeta.com/images/739/SdLAAurdFH8oDM5G8g7fuAysPozrsGxSvrbj.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -18369,7 +18412,9 @@
             "images": [
               "https://learnablemeta.com/images/310/gtwamaqu0pehLvmoKKZdGa1wShfD1xMqwJAv.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -18732,7 +18777,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749292755963-jAG.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -18755,7 +18801,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749293184811-Jg0.avif"
             ],
-            "locationCount": 12
+            "locationCount": 12,
+            "primaryMatch": 0
           }
         ]
       },
@@ -20993,7 +21040,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750266495234-oVX.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -21304,7 +21352,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750265996431-YnZ.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -22945,7 +22994,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750273340397-TDm.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -22972,7 +23022,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750273575683-5Pp.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -22997,7 +23048,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750274243616-qZu.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -23023,7 +23075,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750274586461-qSW.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -23048,7 +23101,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750326957368-ChB.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -23074,7 +23128,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750328125108-E6m.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -23097,7 +23152,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750347229516-jOb.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -23895,7 +23951,9 @@
             "images": [
               "https://learnablemeta.com/images/665/JHcR3BerOrXz9BslXp6Ae7I4AW38hnTpoDyI.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "crossing": true
@@ -23965,7 +24023,9 @@
             "images": [
               "https://learnablemeta.com/images/914/03Zybl1Pdkb6nV8yy1i0jIEbrpbMqKO2gXqw.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -24945,7 +25005,9 @@
             "images": [
               "https://learnablemeta.com/images/739/NQhpFa03AmI6e9ssiDlRspyepGS0d13zI7uM.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -25297,7 +25359,8 @@
               "https://learnablemeta.com/images/3967/1756908746677-2y7.avif",
               "https://learnablemeta.com/images/3967/1756908758878-wuU.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25323,7 +25386,8 @@
               "https://learnablemeta.com/images/3967/1756908841409-gPa.avif",
               "https://learnablemeta.com/images/3967/1756908860088-lH5.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25350,7 +25414,8 @@
               "https://learnablemeta.com/images/3967/1756906666911-eGC.avif",
               "https://learnablemeta.com/images/3967/1756906672574-z89.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25376,7 +25441,8 @@
               "https://learnablemeta.com/images/3967/1757250991359-VXC.avif",
               "https://learnablemeta.com/images/3967/1757250997599-Yzw.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25403,7 +25469,8 @@
               "https://learnablemeta.com/images/3967/1756907188951-3N4.avif",
               "https://learnablemeta.com/images/3967/1756907414433-6uS.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25431,7 +25498,8 @@
               "https://learnablemeta.com/images/3967/1756909206159-CUD.avif",
               "https://learnablemeta.com/images/3967/1756909211681-g4p.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25458,7 +25526,8 @@
               "https://learnablemeta.com/images/3967/1757250816829-eHf.avif",
               "https://learnablemeta.com/images/3967/1757250829976-BPc.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25485,7 +25554,8 @@
               "https://learnablemeta.com/images/3967/1756906969028-AC2.avif",
               "https://learnablemeta.com/images/3967/1756907017345-Obk.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25513,7 +25583,8 @@
               "https://learnablemeta.com/images/3967/1756906375742-CWv.avif",
               "https://learnablemeta.com/images/3967/1756906383539-R7Q.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25539,7 +25610,8 @@
               "https://learnablemeta.com/images/3967/1756906486282-yIH.avif",
               "https://learnablemeta.com/images/3967/1756906491184-6Yk.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 1
           }
         ]
       },
@@ -25584,7 +25656,8 @@
               "https://learnablemeta.com/images/3967/1756940834445-Ktf.avif",
               "https://learnablemeta.com/images/3967/1756940844162-sQf.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25610,7 +25683,8 @@
               "https://learnablemeta.com/images/3967/1756940950667-fnr.avif",
               "https://learnablemeta.com/images/3967/1756940959953-bV8.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25636,7 +25710,8 @@
               "https://learnablemeta.com/images/3967/1756941088733-lk2.avif",
               "https://learnablemeta.com/images/3967/1756941095266-JUB.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25662,7 +25737,8 @@
               "https://learnablemeta.com/images/3967/1756941289978-AzF.avif",
               "https://learnablemeta.com/images/3967/1756941296414-mNe.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25689,7 +25765,8 @@
               "https://learnablemeta.com/images/3967/1756941997878-Z0r.avif",
               "https://learnablemeta.com/images/3967/1756942008206-A1e.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25717,7 +25794,8 @@
               "https://learnablemeta.com/images/3967/1756942723803-ybZ.avif",
               "https://learnablemeta.com/images/3967/1756942733847-uWW.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25745,7 +25823,8 @@
               "https://learnablemeta.com/images/3967/1756948093499-jvn.avif",
               "https://learnablemeta.com/images/3967/1756948102257-MDX.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25773,7 +25852,8 @@
               "https://learnablemeta.com/images/3967/1756950409968-7Ih.avif",
               "https://learnablemeta.com/images/3967/1756950417181-cqj.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25799,7 +25879,8 @@
               "https://learnablemeta.com/images/3967/1756950471417-mWT.avif",
               "https://learnablemeta.com/images/3967/1756950477581-x8M.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25826,7 +25907,8 @@
               "https://learnablemeta.com/images/3967/1756950505829-Rki.avif",
               "https://learnablemeta.com/images/3967/1756950516472-kdF.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25870,7 +25952,8 @@
               "https://learnablemeta.com/images/3967/1756935544567-Vk0.avif",
               "https://learnablemeta.com/images/3967/1756935621362-z7P.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25897,7 +25980,8 @@
               "https://learnablemeta.com/images/3967/1756934760655-sHl.avif",
               "https://learnablemeta.com/images/3967/1756934768343-q33.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25924,7 +26008,8 @@
               "https://learnablemeta.com/images/3967/1756935651596-y9a.avif",
               "https://learnablemeta.com/images/3967/1756935657789-LGp.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25969,7 +26054,8 @@
               "https://learnablemeta.com/images/3967/1756939828400-oMJ.avif",
               "https://learnablemeta.com/images/3967/1756939834747-erd.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -25995,7 +26081,8 @@
               "https://learnablemeta.com/images/3967/1756938657785-IKR.avif",
               "https://learnablemeta.com/images/3967/1756938855542-M4t.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26019,7 +26106,8 @@
               "https://learnablemeta.com/images/3967/1756939793136-6Cd.avif",
               "https://learnablemeta.com/images/3967/1756939798868-GR4.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26046,7 +26134,8 @@
               "https://learnablemeta.com/images/3967/1756939731483-TIV.avif",
               "https://learnablemeta.com/images/3967/1756939738302-BZz.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26072,7 +26161,8 @@
               "https://learnablemeta.com/images/3967/1756939681278-87r.avif",
               "https://learnablemeta.com/images/3967/1756939692306-Iq1.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26111,7 +26201,8 @@
               "https://learnablemeta.com/images/3967/1756981586418-i8X.avif",
               "https://learnablemeta.com/images/3967/1756981612404-Jy7.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26137,7 +26228,8 @@
               "https://learnablemeta.com/images/3967/1756981817194-gzw.avif",
               "https://learnablemeta.com/images/3967/1756981824602-2qp.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26179,7 +26271,8 @@
               "https://learnablemeta.com/images/3967/1756980910642-URt.avif",
               "https://learnablemeta.com/images/3967/1756980917152-yJk.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26207,7 +26300,8 @@
               "https://learnablemeta.com/images/3967/1756981203634-Mg7.avif",
               "https://learnablemeta.com/images/3967/1756981217199-FT6.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26233,7 +26327,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756984546436-jZi.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ],
         "road": "M-072"
@@ -26259,7 +26354,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756984392896-Xak.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ],
         "road": [
@@ -26304,7 +26400,8 @@
               "https://learnablemeta.com/images/3967/1756984935828-lvC.avif",
               "https://learnablemeta.com/images/3967/1756984942790-EQL.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26331,7 +26428,8 @@
               "https://learnablemeta.com/images/3967/1756985014727-Ccv.avif",
               "https://learnablemeta.com/images/3967/1756985021066-qPb.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26372,7 +26470,8 @@
               "https://learnablemeta.com/images/3967/1756983811393-lWj.avif",
               "https://learnablemeta.com/images/3967/1756983849158-EK9.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26399,7 +26498,8 @@
               "https://learnablemeta.com/images/3967/1756984020590-akK.avif",
               "https://learnablemeta.com/images/3967/1756984027765-EBj.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26438,7 +26538,8 @@
               "https://learnablemeta.com/images/3967/1756982321782-eD3.avif",
               "https://learnablemeta.com/images/3967/1756982330183-NCZ.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26466,7 +26567,8 @@
               "https://learnablemeta.com/images/3967/1756982457697-fAV.avif",
               "https://learnablemeta.com/images/3967/1756982463786-j4y.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26512,7 +26614,8 @@
               "https://learnablemeta.com/images/3967/1756992598392-1qT.avif",
               "https://learnablemeta.com/images/3967/1756992608540-oh7.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26538,7 +26641,8 @@
               "https://learnablemeta.com/images/3967/1757250147164-o9G.avif",
               "https://learnablemeta.com/images/3967/1757250155783-5SF.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26564,7 +26668,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756987109180-T57.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26591,7 +26696,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756987292581-rTs.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26617,7 +26723,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756987426326-LKu.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26658,7 +26765,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756987023707-3e9.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26683,7 +26791,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756987892976-BNy.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26710,7 +26819,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756988128526-YP9.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26736,7 +26846,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756988280333-0nW.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26762,7 +26873,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756990959236-kkd.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -26788,7 +26900,8 @@
             "images": [
               "https://learnablemeta.com/images/3967/1756990568585-aBS.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -27877,7 +27990,9 @@
             "images": [
               "https://learnablemeta.com/images/310/dmkC8NZD6RlanDlxfgpA2YjBnR83k6G5KbHj.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -27950,7 +28065,9 @@
             "images": [
               "https://learnablemeta.com/images/739/mER17I0czlZqQc01h5Yb9IbGIPZgcCxdQ9GQ.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -27976,7 +28093,9 @@
             "images": [
               "https://learnablemeta.com/images/310/4n9sa1BniftUI06DBQLhygHtwNCLp9C9NihB.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -28526,7 +28645,9 @@
             "images": [
               "https://learnablemeta.com/images/739/D13J2U8sxaOquPbTlgj43Jm1eFPKg1CsvVZu.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -31316,7 +31437,9 @@
             "images": [
               "https://learnablemeta.com/images/1/nP4R16gJ6UCSlYJXBOBX616tzSdr4iOrnNPm.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -31581,7 +31704,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752857330146-AnD.avif"
             ],
-            "locationCount": 12
+            "locationCount": 12,
+            "primaryMatch": 0
           }
         ]
       },
@@ -31606,7 +31730,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752916082715-SjM.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -31629,7 +31754,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752916878630-hi5.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -31652,7 +31778,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752917131385-UrI.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -31677,7 +31804,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752917569991-sZk.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -31702,7 +31830,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752918199095-c4V.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -32580,7 +32709,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752933784964-7hq.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -32606,7 +32736,9 @@
             "images": [
               "https://learnablemeta.com/images/311/paCSB0cbF9MGeRRj0fawltaPBSxv8ihWVOEu.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -33044,7 +33176,9 @@
             "images": [
               "https://learnablemeta.com/images/739/AEzfd3lhbk95oF9zkFum4mdL0T8b7VTR6qjO.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -33337,7 +33471,8 @@
               "https://learnablemeta.com/images/1/1754395658076-Zeq.avif",
               "https://learnablemeta.com/images/1/1754395663183-O11.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0
           }
         ]
       },
@@ -33626,7 +33761,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752937174377-FzI.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -33807,7 +33943,9 @@
             "images": [
               "https://learnablemeta.com/images/739/aFPVUd23dexJJ53fH4zcmp0bPXwQnqAu9rR5.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -34583,7 +34721,9 @@
             "images": [
               "https://learnablemeta.com/images/739/BlZN96XpgGGRyoJQifgG0zdLF4Lfagl6uS16.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -34606,7 +34746,9 @@
             "images": [
               "https://learnablemeta.com/images/310/Z14ncbU5sftRxV8fBGuJczWvTZN679e9HRAK.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -37001,7 +37143,7 @@
               "https://learnablemeta.com/images/1/OjkNdFimedIHF5z9pLAKWe72MvJ8xTuB0wjP.avif"
             ],
             "locationCount": 20,
-            "detail": "The same generation is described as silver on Learnable Meta and white in the guide. Check the black roof bars as well as the body colour."
+            "detail": "The body can look silver depending on the light."
           }
         ]
       },
@@ -37421,7 +37563,9 @@
             "images": [
               "https://learnablemeta.com/images/914/Oi6S6CYU7cQjd0NJyPjCaDDtBHMsumWz8mjx.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -38122,7 +38266,8 @@
               "https://learnablemeta.com/images/3660/1755385147500-6Y0.avif",
               "https://learnablemeta.com/images/3660/1755386415898-FuT.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -38148,7 +38293,9 @@
             "images": [
               "https://learnablemeta.com/images/739/fL9cjrXDkS1vtSItFzKvH4vPY5fmUCIBEikx.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -38731,7 +38878,9 @@
             "images": [
               "https://learnablemeta.com/images/1271/kS4Xi0B9QBpw14TXhVGpMzQDhUtkzQJaz5KK.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -38770,7 +38919,9 @@
             "images": [
               "https://learnablemeta.com/images/1271/fevETurmTOCq1jGiWsh7bDj6EHyQfLMKW6Lz.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -38810,7 +38961,9 @@
             "images": [
               "https://learnablemeta.com/images/1271/nhL8KMC9M5w4oYiU4I51jyWhQur0bmGqVJr8.avif"
             ],
-            "locationCount": 1
+            "locationCount": 1,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -38861,7 +39014,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/cZSsOGawAqToepkJ7fGoLosJoF62J0ksqQ6wh1navVuqzuqS.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -38917,7 +39071,9 @@
             "images": [
               "https://learnablemeta.com/images/1271/R2U9vIj4hpp0J8TYNHRU2Vd2t0YbCWbs3Xik.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -38997,7 +39153,9 @@
             "images": [
               "https://learnablemeta.com/images/1271/KIUMdpoWyfOnGgEtXxpUV52wDqBHyRj5QpkR.avif"
             ],
-            "locationCount": 16
+            "locationCount": 16,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -39442,7 +39600,9 @@
             "images": [
               "https://learnablemeta.com/images/739/Ja9uQGnDCumSyUNeRpd9Ec9upRxX5ZBpZPC6.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -39577,7 +39737,9 @@
             "images": [
               "https://learnablemeta.com/images/914/GNGmamyjPhqnXkaRB8tCdSD1TRykqDGBNgj4.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -40309,7 +40471,9 @@
             "images": [
               "https://learnablemeta.com/images/739/4WNJLDrpgFAQdjObHMc1M9eczKFrO3vN8dQ1.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41289,7 +41453,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749226748170-5gt.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -41358,7 +41523,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749226865956-XMX.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       }
@@ -41662,7 +41828,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/6ZXG2bc0S1ZToKHlvjRv9SyqqHfjdHItv4ar.avif"
             ],
-            "locationCount": 1
+            "locationCount": 1,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41697,7 +41865,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/ZJbKZK8D5dPIs0d31m4QHDsGq8ihQCo8gKPL.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41757,7 +41927,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/gV8MGyspPThGihwCg7s3k3dGUGCa8fDVmpa7.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41784,7 +41956,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/XnG6nQousT2eGgw2ONRzbS49l75ixlPsHVIQ.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41811,7 +41985,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/LSEisr79g9O31YfOBEW0IKHKV2vznrPJT6Nz.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41838,7 +42014,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/jm8JE3nEz97uveBh7lOV4b6ZTTwfdzBgfcxB.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41863,7 +42041,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/t2ErGnv4nyp8e7pqwJ9cO9tH8cH11WO4s5RP.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41927,7 +42107,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/TTJbDERiF1UG5ihuoFByud2XHGuKBVYYan96.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -41977,7 +42159,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/CVDlSnTH8bQDxzeJjCeup9z3xECnBoxiuFOC.avif"
             ],
-            "locationCount": 1
+            "locationCount": 1,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -42002,7 +42186,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/bapbLkOGdmmk0HeVcJ93swSrRV0uRrejaLnF.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -42041,7 +42227,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/QvWoQfhS6NjPnJEDLoqJ5mRUsnEQ0hDdNKPH.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -42066,7 +42254,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/AHDCfmkktCABVHSGp9iu8X66UzH8d8anug8C.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -42127,7 +42317,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749227207563-7Jo.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -43194,7 +43385,9 @@
             "images": [
               "https://learnablemeta.com/images/186/t008Yfaw2c9TsyZRVws9sIegLus95TOGR13Q.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -43251,7 +43444,9 @@
             "images": [
               "https://learnablemeta.com/images/186/TBKGTC8kHhfWlCBnBMMDgBkzeBf37GkVVS0U.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -43276,7 +43471,9 @@
             "images": [
               "https://learnablemeta.com/images/186/rsxoSWPc0ryDSR0yeSEUqSitget56MuMEC0P.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -43394,7 +43591,9 @@
             "images": [
               "https://learnablemeta.com/images/186/vVjZoNqiAXLD0iBpzUnHNvqoAvcnYzQQXVxc.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -44431,7 +44630,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749229767859-HE0.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -45240,7 +45440,9 @@
             "images": [
               "https://learnablemeta.com/images/310/xTTvW5Ahy6oaRclyLtQefAXJMdFvfhpoMSAo.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -45830,7 +46032,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749230106625-fNf.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -45876,7 +46079,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749275407367-AAj.avif"
             ],
-            "locationCount": 11
+            "locationCount": 11,
+            "primaryMatch": 0
           }
         ]
       },
@@ -45899,7 +46103,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749287757192-KdQ.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -46253,7 +46458,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749287769097-804.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -46938,7 +47144,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749288446824-5mi.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -46989,7 +47196,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749288845578-XN1.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -47014,7 +47222,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749289449240-5wm.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -47127,7 +47336,9 @@
             "images": [
               "https://learnablemeta.com/images/1014/r8XXBJQCPUCbVTsII0dzW3wLXEkrN1xNWmWL.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -48487,7 +48698,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749290951478-eZB.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -48510,7 +48722,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749291185454-KTj.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -48617,7 +48830,9 @@
             "images": [
               "https://learnablemeta.com/images/311/x8Rqu2dKZxrbhV86kkcUhKfmID2phBWuaVFc.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -48742,7 +48957,9 @@
             "images": [
               "https://learnablemeta.com/images/914/G2WAW7pRdYrqSzdvqqtSERkQqUvK8gnbd5mR.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -49839,7 +50056,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750265562989-z6F.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -50889,7 +51107,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750270827120-i3P.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -50928,7 +51147,9 @@
               "https://learnablemeta.com/images/989/b4to3Pw5RbLmHxc1vTHuvf1CQewzEkID6x6j.avif",
               "https://learnablemeta.com/images/989/1752390492170-XkN.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -50953,7 +51174,9 @@
             "images": [
               "https://learnablemeta.com/images/989/E0ZnIUlAqw7GyPCYTaQccDCXmkWokmnMcRXy.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -50978,7 +51201,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750271029345-vBw.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -51001,7 +51225,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750271790604-ULE.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -51024,7 +51249,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750272200558-Ty0.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -51252,7 +51478,9 @@
             "images": [
               "https://learnablemeta.com/images/989/wkhDzKe3E04C3hmhdBxTIw2oxK0D5RaKVlGm.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51278,7 +51506,9 @@
             "images": [
               "https://learnablemeta.com/images/989/ikWHpJOPKW1xXxoYRWPH3fPlWlfzOZXJ9h2b.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51301,7 +51531,9 @@
             "images": [
               "https://learnablemeta.com/images/989/rtocurVON49FwKE6Scoxb2TWd5aSVPPSLhq5.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51324,7 +51556,9 @@
             "images": [
               "https://learnablemeta.com/images/989/iEThhY2h1sTmzDCBiAwwOPZjzyk8YjtpMpA2.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51347,7 +51581,9 @@
             "images": [
               "https://learnablemeta.com/images/989/jejxyYonNtr6LIiEk0kGX9YhbSyS4S2gcei6.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51373,7 +51609,9 @@
             "images": [
               "https://learnablemeta.com/images/989/tDU3yRRy5ndFyc79N11fYmBtSMrBGhdTiCzE.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51434,7 +51672,9 @@
             "images": [
               "https://learnablemeta.com/images/989/F1qdI5brF53BrzJDStlUTyBkIzvLPlYR1y0U.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51457,7 +51697,9 @@
             "images": [
               "https://learnablemeta.com/images/989/JSErfr2Z2nj4Gk3gQ9vtCSHfA6mro5Pco6q1.avif"
             ],
-            "locationCount": 2
+            "locationCount": 2,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51482,7 +51724,9 @@
             "images": [
               "https://learnablemeta.com/images/989/XhFFjAo4txjhHWaKXxhwkKog1R16tcefue4c.avif"
             ],
-            "locationCount": 2
+            "locationCount": 2,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -51508,7 +51752,9 @@
             "images": [
               "https://learnablemeta.com/images/989/88uYzyieB7QU5bqY05qwPZukBw05xgDNhVHO.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -52060,7 +52306,9 @@
             "images": [
               "https://learnablemeta.com/images/914/LjkhNxNXQfIIYHkUrSF8pr8OVYxo8LVwyynt.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -52085,7 +52333,9 @@
             "images": [
               "https://learnablemeta.com/images/186/6N5q2g4hYNsFpDTcE99ltXkoC2M3n3gtu51l.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -52110,7 +52360,9 @@
             "images": [
               "https://learnablemeta.com/images/186/dYkMVc5ZhfjIhRfLTXujhF4TblouKqzmt5lI.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -52958,7 +53210,9 @@
             "images": [
               "https://learnablemeta.com/images/186/Lc46dueBu1tFKHOYDBppMG6wytmZFvqJSfM8.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -52981,7 +53235,9 @@
             "images": [
               "https://learnablemeta.com/images/914/CdJI0FtlVcEvlpgoPzu3l6uw72nKugCxUPBR.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -53007,7 +53263,9 @@
             "images": [
               "https://learnablemeta.com/images/186/nxCjm3bhdiD6r1iY6aZg2RWbTB6m3CbqCCz7.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -53032,7 +53290,9 @@
             "images": [
               "https://learnablemeta.com/images/186/xzgKkf0oDmkhcpmZDRjgf6anrVxf6jUzjZFn.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -53752,7 +54012,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750350093857-fRU.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -54011,7 +54272,9 @@
             "images": [
               "https://learnablemeta.com/images/739/9yFMImyAtaW7sFk4oaMgZl5dujN5W5mc7NfG.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -54750,7 +55013,8 @@
               "https://learnablemeta.com/images/3660/1755389445389-ado.avif",
               "https://learnablemeta.com/images/3660/1755389449396-NfD.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 1
           }
         ]
       },
@@ -54874,7 +55138,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750585420867-QSU.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -55109,7 +55374,9 @@
               "https://learnablemeta.com/images/739/V000TcJ0j9PCyvbpxKsI4lEUfXWrSCKMGUVB.avif",
               "https://learnablemeta.com/images/739/Xmb3pAVKMS0p4GDcfEmgcnOE6NDTLv2smm9X.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -56560,7 +56827,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752076618206-B4A.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "road": "E-65"
@@ -56823,7 +57092,8 @@
             "images": [
               "https://learnablemeta.com/images/3660/1755389749151-ABt.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -57170,7 +57440,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752078105049-7pG.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -57193,7 +57464,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752078275688-5hQ.avif"
             ],
-            "locationCount": 12
+            "locationCount": 12,
+            "primaryMatch": 0
           }
         ]
       },
@@ -57216,7 +57488,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752078671691-fcV.avif"
             ],
-            "locationCount": 1
+            "locationCount": 1,
+            "primaryMatch": 0
           }
         ]
       },
@@ -57239,7 +57512,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752422674949-rIc.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -57262,7 +57536,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752430143739-XkC.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -57371,7 +57646,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752430718587-Gdq.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -57598,7 +57874,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752077693959-DnJ.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "region": [
@@ -58664,7 +58942,9 @@
             "images": [
               "https://learnablemeta.com/images/311/eG0xnSfEYNhld9QzwcKdOoWIRm7Q2qNsql2H.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -58897,7 +59177,8 @@
               "https://learnablemeta.com/images/3660/1755389917771-tY3.avif",
               "https://learnablemeta.com/images/3660/1755389922697-vbZ.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59071,7 +59352,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752919199619-AFr.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59096,7 +59378,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752919374935-zlF.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59121,7 +59404,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752919774839-H1g.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59146,7 +59430,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752919968420-zBF.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59169,7 +59454,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752920390326-ocp.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59192,7 +59478,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752920562837-5uR.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59519,7 +59806,9 @@
             "images": [
               "https://learnablemeta.com/images/739/xA97z6eGLLxXdr6pyrXUtnzP7FR5MLCOdhRK.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -59720,7 +60009,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752921827076-2BW.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -59941,7 +60231,9 @@
             "images": [
               "https://learnablemeta.com/images/739/L4T8Pwb3Pa1iio1MB56uYaMOdqjTGbqdGepR.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -60212,7 +60504,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752922739286-ALA.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60237,7 +60530,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752926591588-6Mj.avif"
             ],
-            "locationCount": 11
+            "locationCount": 11,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60262,7 +60556,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752926946037-6bK.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60299,7 +60594,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752927190939-iG2.avif"
             ],
-            "locationCount": 9
+            "locationCount": 9,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60324,7 +60620,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752927638003-Enq.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60349,7 +60646,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752928541306-GDd.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60372,7 +60670,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752929352108-4Gj.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60395,7 +60694,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752929840416-mWd.avif"
             ],
-            "locationCount": 2
+            "locationCount": 2,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60418,7 +60718,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752930344382-5zW.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60443,7 +60744,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752930934775-0rY.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -60504,7 +60806,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752931762721-yT5.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -61701,7 +62004,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752932336465-aBz.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -64005,7 +64309,9 @@
             "images": [
               "https://learnablemeta.com/images/914/vo5ulJdIbUj0HEbyNlpgCjnoOP15qm2WwXKS.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64146,7 +64452,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/WJiVrUBMPFqqiIgaP5mUH2IDO4xgSB3A6JJJ.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64171,7 +64479,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/MWCRJp6gQ5XKHSsjibozmWxpS0pxmlPZbTcs.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64231,7 +64541,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/iQeuS3YYimwXTAykgGzM7l5exAf8MHVGkaf1.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64258,7 +64570,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/WLsvzQote0zydUt9NgE9DYoLsSAfQ8X1nSou.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64284,7 +64598,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/FRyISYjMvc7uK5W1SZ4eQXwSl9fcTGhFKavn.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64311,7 +64627,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/kxkUDMdzkv21XkKKyBmjZFj22yfVWsEGfNfz.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64336,7 +64654,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/zvDA4l5DQKq4IRv2cImTrnXmpn4r9SdzWVpO.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64402,7 +64722,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/E8xZHGMn3dVQ52x9aeWRlnumvL3bbz1O1pYF.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64469,7 +64791,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/hJ41PWgeuBRr0WflDjbzjbBZWrCreMxsacbh.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64508,7 +64832,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/cWlr8H29jMTurahl0GfiXeuFFJUnD6ra31YS.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64533,7 +64859,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/hCbEhCLLZiH5Y3R2zRAou8xdiit1UYq75VWC.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64559,7 +64887,9 @@
             "images": [
               "https://learnablemeta.com/images/1395/rTgu52bNhI9PwqDpFCfqulNSrE7EKt9WMLW7.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -64720,7 +65050,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752934095902-mCA.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -64983,7 +65314,9 @@
             "images": [
               "https://learnablemeta.com/images/914/486Rf5aJLvjnjj37eLCbnFVGNQEioRuHyDlI.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -66641,7 +66974,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752937471882-Ba8.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -66680,7 +67014,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752938202005-1tL.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -66748,7 +67083,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752938259849-Zgy.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -66831,7 +67167,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752938590515-FHu.avif"
             ],
-            "locationCount": 11
+            "locationCount": 11,
+            "primaryMatch": 0
           }
         ]
       },
@@ -66901,7 +67238,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752938885793-3tC.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -66926,7 +67264,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752939193333-vJE.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -66952,7 +67291,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1753200324765-h5G.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -66977,7 +67317,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1753200907773-BGv.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -67002,7 +67343,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1753201303338-aJS.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -67025,7 +67367,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1753202022092-2Mm.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -67050,7 +67393,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1753202561945-qpN.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -70328,7 +70672,9 @@
             "images": [
               "https://learnablemeta.com/images/739/3LUnvg3J19PIZ6JvHfVAE3QlIk33tVY6jEhH.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -70819,7 +71165,9 @@
             "images": [
               "https://learnablemeta.com/images/1262/IUHIAGG8oi8cswjemCDVa7sUR5MBHeklDRdE.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "region": [
@@ -70944,7 +71292,9 @@
             "images": [
               "https://learnablemeta.com/images/1262/gCS6oYWWjVWlYHaslQGzRyt7NVfpeTNEMwOa.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -70969,7 +71319,9 @@
             "images": [
               "https://learnablemeta.com/images/1262/ppvMDclKQUfSrUoBsAlN360yle6X8HRX7xQ1.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -72173,7 +72525,9 @@
             "images": [
               "https://learnablemeta.com/images/739/cYpBby87bhXjy6aJKHCyG5D2ZEk0kfdYCc0W.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -72737,7 +73091,9 @@
             "images": [
               "https://learnablemeta.com/images/739/uUAqMDRn3w2k6wxw9OTJwlc8zeyhy9JNdiFV.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -72966,7 +73322,8 @@
             "images": [
               "https://learnablemeta.com/images/2527/1781979146784-ZkC.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -74773,7 +75130,9 @@
             "images": [
               "https://learnablemeta.com/images/55/k1SkK6KLNOZ6uduhUFV9dFN0BEwynlNlk9RJ.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -74799,7 +75158,9 @@
             "images": [
               "https://learnablemeta.com/images/55/5DpYzxKCFITtyIQVy71emqbXjk57A0W2yXUY.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -75286,7 +75647,9 @@
             "images": [
               "https://learnablemeta.com/images/55/szYChNBz3gDXi8xxYwANbbtkodBO1nfVgdBo.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "region": "Newfoundland and Labrador"
@@ -75377,7 +75740,9 @@
             "images": [
               "https://learnablemeta.com/images/55/LNx3r3lsYwK3n0QAikp3rFL7rSg2x1KCoANS.avif"
             ],
-            "locationCount": 9
+            "locationCount": 9,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "region": [
@@ -75446,7 +75811,9 @@
             "images": [
               "https://learnablemeta.com/images/55/Ju6FwtTlLPuEsRHOImou22fPbviNqjylYFzF.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -75527,7 +75894,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749146211486-pPS.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -75634,7 +76002,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749147231455-XbZ.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ],
         "region": "Newfoundland and Labrador"
@@ -76102,7 +76471,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749146875463-miy.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "region": "Manitoba"
@@ -77725,7 +78096,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937464701-o5G.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77748,7 +78120,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937993997-QNY.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77774,7 +78147,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936666767-bOm.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77797,7 +78171,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937605346-Tzi.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77823,7 +78198,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778935602304-Dfb.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77848,7 +78224,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938113474-ejI.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77874,7 +78251,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938294417-E4G.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77900,7 +78278,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937284185-FRc.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77923,7 +78302,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937259429-n7A.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77949,7 +78329,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937316094-OhV.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -77975,7 +78356,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937349091-MkR.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78001,7 +78383,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937640477-biX.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78026,7 +78409,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936748074-dlb.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78051,7 +78435,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936571053-F7u.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78076,7 +78461,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937509239-EnW.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78103,7 +78489,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936913979-ZR0.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78128,7 +78515,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936888684-UwE.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78153,7 +78541,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938041122-opo.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78180,7 +78569,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937883375-A69.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78205,7 +78595,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937163229-1DA.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78230,7 +78621,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936786563-6Oo.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78255,7 +78647,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936611401-ExA.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78278,7 +78671,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938184704-TGV.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78304,7 +78698,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937219649-7GN.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78330,7 +78725,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938150353-AHW.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78367,7 +78763,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937955218-NQh.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78390,7 +78787,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937565884-E7j.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78413,7 +78811,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937114628-Ddx.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78436,7 +78835,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936816789-Pj6.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78461,7 +78861,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936496274-pj1.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78498,7 +78899,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938260594-dod.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78524,7 +78926,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937800247-QkO.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78549,7 +78952,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937768811-Lr0.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78574,7 +78978,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936323576-9Pm.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78597,7 +79002,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937731143-ejK.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78622,7 +79028,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936262588-mX7.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78645,7 +79052,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936385559-mjZ.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78668,7 +79076,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937843595-5CL.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78691,7 +79100,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778937689600-OOE.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78714,7 +79124,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938330575-Iu6.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78737,7 +79148,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778938078508-6Vp.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78760,7 +79172,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778935868945-AAb.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78783,7 +79196,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936527605-fg3.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -78806,7 +79220,8 @@
             "images": [
               "https://learnablemeta.com/images/8280/1778936424654-Zl9.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       }
@@ -79021,7 +79436,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749291726412-AmU.avif"
             ],
-            "locationCount": 13
+            "locationCount": 13,
+            "primaryMatch": 0
           }
         ]
       },
@@ -79172,7 +79588,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749292063280-deW.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80636,7 +81053,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750350622049-8gX.avif"
             ],
-            "locationCount": 11
+            "locationCount": 11,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80728,7 +81146,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750352693316-a79.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80753,7 +81172,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750352752581-SMD.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80813,7 +81233,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750356200748-bRy.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80870,7 +81291,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750398977993-Ca5.avif"
             ],
-            "locationCount": 12
+            "locationCount": 12,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80893,7 +81315,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750402783640-4jc.avif"
             ],
-            "locationCount": 12
+            "locationCount": 12,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80918,7 +81341,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750403252693-Mem.avif"
             ],
-            "locationCount": 12
+            "locationCount": 12,
+            "primaryMatch": 0
           }
         ]
       },
@@ -80943,7 +81367,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750404445850-Vdz.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -81068,7 +81493,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1755493365379-OIm.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -81094,7 +81520,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750571792801-uO9.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -81119,7 +81546,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750572208037-0Av.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -81144,7 +81572,9 @@
             "images": [
               "https://learnablemeta.com/images/40/SqubhKUq6aF1fCZ4JB664zTBdEMyuPpoIDd2.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81195,7 +81625,9 @@
             "images": [
               "https://learnablemeta.com/images/40/OuWRQnGGgHoi9mCCGs7ousyxmTEUQBQcfhxU.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81233,7 +81665,9 @@
             "images": [
               "https://learnablemeta.com/images/40/H6kHAoKFqMkH8i6mRKSccdXj6Kf4i1uYxPeH.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81344,7 +81778,9 @@
             "images": [
               "https://learnablemeta.com/images/40/8Bq89NvV7JmIKmQ4lhORFauYhGT2LO2F09e6.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81369,7 +81805,9 @@
             "images": [
               "https://learnablemeta.com/images/40/HLF8s9Tz4L68rZmZ8mULmNkUqyhovv03afbK.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81431,7 +81869,9 @@
             "images": [
               "https://learnablemeta.com/images/739/wRgoDUrrgbjaWC2Q56r3d1KYfol2rXsgknv9.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81503,7 +81943,9 @@
             "images": [
               "https://learnablemeta.com/images/40/UFUUy9ZGVC9ez4XCS6X1TWIDpEviE3HFSmhm.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81528,7 +81970,9 @@
             "images": [
               "https://learnablemeta.com/images/40/s29hWCUzLHdbxbuqxfG0gocN1QSe2gNDEf7T.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81636,7 +82080,9 @@
             "images": [
               "https://learnablemeta.com/images/40/ZmXNRDgsm1zGTGGQYZYmtbheWEe7QIsfjv14.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81661,7 +82107,9 @@
             "images": [
               "https://learnablemeta.com/images/40/H6OohwtkgPghCv5JOZS6jZpPyqNdh2iqdcHU.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81686,7 +82134,9 @@
             "images": [
               "https://learnablemeta.com/images/40/GivAiSxhUZQPKarr0XqvwkGXKSZEvIHEPU1E.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -81738,7 +82188,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750584760666-zbk.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -82150,7 +82601,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752431254670-TUi.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -82315,7 +82767,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752431553773-n69.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -82536,7 +82989,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752431811861-PDq.avif"
             ],
-            "locationCount": 8
+            "locationCount": 8,
+            "primaryMatch": 0
           }
         ]
       },
@@ -82576,7 +83030,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752432038365-TJf.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -87932,7 +88387,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/zRsPbUNPKXQaGtjiyZXZEQmWqvxq2VDEgnGGeXXoIIiPHdNs.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -88344,7 +88800,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/SVb602BJ5TDxx4LQyo81XbYnGSD9yBGRAjpx7RAC77jegAW0.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -88367,7 +88824,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/eltH5fz0GZBjYigUGbmkdIlm9FFIGMOpac5igfiTB6mlQREo.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -90254,7 +90712,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750586507705-IRc.avif"
             ],
-            "locationCount": 9
+            "locationCount": 9,
+            "primaryMatch": 0
           }
         ]
       },
@@ -90504,7 +90963,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1750587146739-hUU.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -90527,7 +90987,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752071273545-CuV.avif"
             ],
-            "locationCount": 11
+            "locationCount": 11,
+            "primaryMatch": 0
           }
         ]
       },
@@ -90573,7 +91034,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752073246705-wwP.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -91114,7 +91576,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752073870435-kJB.avif"
             ],
-            "locationCount": 1
+            "locationCount": 1,
+            "primaryMatch": 0
           }
         ]
       },
@@ -91168,7 +91631,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752074625315-dXF.avif"
             ],
-            "locationCount": 2
+            "locationCount": 2,
+            "primaryMatch": 0
           }
         ]
       },
@@ -91210,7 +91674,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752075048256-1tv.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -91439,7 +91904,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752077297367-H4D.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92166,7 +92632,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/FQug2VG1EQT4Gg5HH11T4EuA8UDTl87UnWIXivHm4VwoN3Sq.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92192,7 +92659,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/GMSySrmmMY0DJ6nEL6JlU2l7pImxAkNWGCT5S03LqLJ3eLe3.avif"
             ],
-            "locationCount": 2
+            "locationCount": 2,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92217,7 +92685,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/7KFRgHtZiz6w6yH3yuRJh3jVQAJRwsZvoB7B5ToirMJdGhAr.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92255,7 +92724,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/ju5wGzl3fQr0ZiqloVrAJyZJDTtgbCLEyKs3PjV7ZWVbax7j.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92280,7 +92750,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/BaMP52BSQ4sLtOO3LSRjg5K9sAk36pdiNkDfU9sndCwEHiam.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92317,7 +92788,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/mqGHuVM2HgLiAVw34OL3BUqWGHyZYiOgH3omNaJe19inBuBr.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92342,7 +92814,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/DZDiutVIbO0cplxAFJ0OmvtiP40AwoMrOdmP6D1zVFpFH20U.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92365,7 +92838,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/EGxlXjRWBOAPrluawHyLFMqJ3sTBn94h4C36tB2ymFAUroPj.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92390,7 +92864,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/WYW3V4JnrqHun7QzqWGcNz3Jsq4QrOSvhuRTjS9JYFhYFOLM.avif"
             ],
-            "locationCount": 1
+            "locationCount": 1,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92427,7 +92902,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/ModSWSYZ4hagMGXHLSs1x3m2AGzPpVLUSZ0eN9T3UVsSXKaI.avif"
             ],
-            "locationCount": 2
+            "locationCount": 2,
+            "primaryMatch": 0
           }
         ]
       },
@@ -92918,7 +93394,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/wPzSDBlCdUrnYjlf0ET28B7iNojHSQBO4Iw6OQ2FIq6A9Gci.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -92942,7 +93420,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/vPxv2ZgRCkgXzvgEPCN5oQwpRkT0wu8BmVSZAuyocZ0yAP3o.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -92966,7 +93446,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/IpSI6TvugPH608TUEzsuKp7EHutPFWElRGKdmwgTK1rBRonW.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -93293,7 +93775,8 @@
             "images": [
               "https://learnablemeta.com/images/3660/1755385283282-XQE.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -93956,7 +94439,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/jSwFrD1DRXDbiXlcQRTQeGZD0XGbSkWdigEQIJThRnkQ2FrG.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -94221,7 +94705,9 @@
             "images": [
               "https://learnablemeta.com/images/914/TzF7Lvu6u8xfBzQl9BWlB4BNLEBIVPE556OP.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -94274,7 +94760,9 @@
             "images": [
               "https://learnablemeta.com/images/1072/Pbk3IChp0oQhURjPqjLMHnAyZS5BtHghA6qQ.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -95073,7 +95561,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749228209626-KrY.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95186,7 +95675,9 @@
             "images": [
               "https://learnablemeta.com/images/40/Ougk7RU259MmqsLAnUMkw5DM1omsOrgS7ZQs.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -95211,7 +95702,9 @@
             "images": [
               "https://learnablemeta.com/images/40/fbxvvAHLqYk64QiffQWu8IiA38XSOs4tcusp.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -95270,7 +95763,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/Ec9RrsBCZ0s2soxuy4XKVqwqm5XU7q7L1WumMHEpoo7Sph3F.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95293,7 +95787,8 @@
             "images": [
               "https://learnablemeta.com/images/1/1785966988811-1eD.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95316,7 +95811,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/Cwgo6MARCg1XhbHNkfdxAOGTvhsr6QtNEtspRnCVqVsRZwcf.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95339,7 +95835,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/CBBJSjtENUzcBETHCKcrAoNV9Eq39wqIQRGvWHAAoeTxRuMT.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95399,7 +95896,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/nJQoX1rK2e0MEH6S7AIksuO32fYDTPv5BZb7ZkCACR04uIM1.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95458,7 +95956,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/9QBjY4kgHMXvVQpauzLEqyngRuythAAamAJuQSJwlwt3uqcv.avif"
             ],
-            "locationCount": 9
+            "locationCount": 9,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95516,7 +96015,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749140602405-cEd.avif"
             ],
-            "locationCount": 11
+            "locationCount": 11,
+            "primaryMatch": 0
           }
         ]
       },
@@ -95581,7 +96081,9 @@
               "https://learnablemeta.com/images/1449/AAILHTcNqqu8aapsaffsQ2sTsLBtrkfp30ad.avif",
               "https://learnablemeta.com/images/1449/JqB63RyHO3DdbP8nYgAT6pALYplfXf3R5NHi.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -95613,7 +96115,9 @@
               "https://learnablemeta.com/images/1449/WNJWCuZ5gI3L0Bujwm4RLCw9oqS8vacAajjs.avif",
               "https://learnablemeta.com/images/1449/tsLpYX9cXaIuye9OcJkKexuHGteSiE9vcKur.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -95667,7 +96171,9 @@
             "images": [
               "https://learnablemeta.com/images/40/o03wEkSWdo5cp0W4luiIxtYSg9pwh7FcNLku.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -95693,7 +96199,9 @@
             "images": [
               "https://learnablemeta.com/images/40/ZMZGrfycwmWei3XmDpC0RCwzXc4mrnV9vzWv.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -95906,7 +96414,9 @@
             "images": [
               "https://learnablemeta.com/images/40/s2cdGhH9of2VhFY4vneNfqCDnJG7sJvHLoyW.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -96107,7 +96617,9 @@
             "images": [
               "https://learnablemeta.com/images/40/qZ4kVIcbWQ74vw7184BRgKVtIgrAhr7NsgfH.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -96182,7 +96694,9 @@
             "images": [
               "https://learnablemeta.com/images/40/RwfK8q52DKVXqSQW1Hn8hYqUTxiDXHiIIRIM.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -96261,7 +96775,9 @@
             "images": [
               "https://learnablemeta.com/images/40/Pag8eoawjlXIlctZZsUGCYFv54nc427EqMld.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ],
         "region": "Cear\u00e1"
@@ -96799,7 +97315,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/CdoeZDpTqFSCtaAdCFaybyxXjLyu0QxsDZeF2070kRCgXEE5.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -96821,7 +97339,9 @@
             "images": [
               "https://learnablemeta.com/images/1328/fu466jtknj0DhKwLGHlzwL9qLz2AHYAKtM2KTDp1hxgntSBg.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -96846,7 +97366,9 @@
             "images": [
               "https://learnablemeta.com/images/40/8c3dlVPKlRYeAXVtitxlOPU4oZ8vPmNJVAz9.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -97148,7 +97670,8 @@
             "images": [
               "https://learnablemeta.com/images/1/1764577198025-mPE.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0
           }
         ]
       },
@@ -97190,7 +97713,9 @@
               "https://learnablemeta.com/images/739/OfibAGNqSm0SoJW4ikiRrwo4uxOnJtzGYEOE.avif",
               "https://learnablemeta.com/images/739/jk6ZxqiCaYTS8BS8Mz1aNWQMWipotL6yAaio.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 1,
+            "preferMatch": true
           }
         ]
       },
@@ -97379,7 +97904,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749223404285-qfB.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -97417,7 +97943,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749224865888-FOZ.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -97454,7 +97981,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749225189710-LDv.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -97643,7 +98171,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1753208382792-cuf.avif"
             ],
-            "locationCount": 7
+            "locationCount": 7,
+            "primaryMatch": 0
           }
         ]
       },
@@ -99397,7 +99926,8 @@
             "images": [
               "https://learnablemeta.com/images/3660/1755386853141-Xnj.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -99424,7 +99954,9 @@
             "images": [
               "https://learnablemeta.com/images/914/5b8BEQv74dQ9XhdknuOgmfe4UrszTo4GFTau.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -99594,7 +100126,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749227660374-plz.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -99646,7 +100179,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749228015105-4AH.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -99669,7 +100203,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749228458810-hq5.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -99709,7 +100244,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1749228645107-ZsF.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -100054,7 +100590,9 @@
               "https://learnablemeta.com/images/739/yac1bZ0TV4kg9Dbtfy1frEv6SVqDy5Z55S0V.avif",
               "https://learnablemeta.com/images/739/G0X2xniKWWHq5cZvhMkh6ClL58LiBq0gQwys.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -100620,7 +101158,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752432340620-uAv.avif"
             ],
-            "locationCount": 3
+            "locationCount": 3,
+            "primaryMatch": 0
           }
         ]
       },
@@ -100679,7 +101218,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752853988509-cXc.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -100704,7 +101244,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752854402522-vPU.avif"
             ],
-            "locationCount": 4
+            "locationCount": 4,
+            "primaryMatch": 0
           }
         ]
       },
@@ -100773,7 +101314,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752855176350-o9c.avif"
             ],
-            "locationCount": 6
+            "locationCount": 6,
+            "primaryMatch": 0
           }
         ]
       },
@@ -100839,7 +101381,8 @@
             "images": [
               "https://learnablemeta.com/images/1328/1752856204266-TmH.avif"
             ],
-            "locationCount": 5
+            "locationCount": 5,
+            "primaryMatch": 0
           }
         ]
       },
@@ -100972,7 +101515,8 @@
             "images": [
               "https://learnablemeta.com/images/739/KeItB5BLq2SFOyfJzoErbFemgKbzgPCyHfavEVVrHO63VU1g.avif"
             ],
-            "locationCount": 10
+            "locationCount": 10,
+            "primaryMatch": 0
           }
         ]
       },
@@ -101659,7 +102203,9 @@
             "images": [
               "https://learnablemeta.com/images/311/6BMjzntlaIcOVgYXZeT6dTewLtVk0c2fkzN8.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },
@@ -101733,7 +102279,9 @@
             "images": [
               "https://learnablemeta.com/images/311/SzvKKXP3BRxwLrTfPWujeiWG2Zbl4qwK4PyR.avif"
             ],
-            "locationCount": 20
+            "locationCount": 20,
+            "primaryMatch": 0,
+            "preferMatch": true
           }
         ]
       },

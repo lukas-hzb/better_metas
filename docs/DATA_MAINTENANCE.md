@@ -39,6 +39,8 @@ For a separate review, supply a JSON array with one record per source clue. Each
 
 Curated entries in `plonkit_metas.json` use a `learnable` array with the source map ID, clue ID, label, image URLs, source location count and optional detail. Keep each Learnable Meta ID on one card. Register map credits in `LEARNABLE_MAPS` in the userscript. Independent clues use stable `meta_alm_<id>` IDs. Scope enrichment preserves the reviewed scope of these cards.
 
+When an example shows the same image as the guide, set `primaryMatch` to its zero-based index in that example's `images` array. Use `preferMatch: true` if the matching image is better. The HUD uses the other copy as a fallback. Recheck these fields after reordering or replacing images. A guide image URL change clears both fields. Keep variant-specific details with the corresponding image.
+
 The report puts the existing card for a known source ID first and records it in `linkedMetaId`. The `sharedImage` field lists candidates that reuse an image URL, including images from previous reviews. Check the actual feature before merging. Several separate clues can share one regional map image. Check `unreviewedMapLinks` against the surrounding note and the destination. A comparison can point to a different region or feature. For verified public Street View examples, keep the original link in `sourceUrl` and deduplicate by panorama ID.
 
 A source location count does not identify panoramas. The [Learnable Meta API](https://learnablemeta.com/docs/api) requires a Learnable Meta token for map coordinate exports. Do not infer panorama links from a road name or from the number of examples.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.7
+// @version      0.7.8
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -621,20 +621,25 @@
         }
     }
 
-    function renderMetaImage(imageUrl, deferred = false) {
-        const safeUrl = getSafeImageUrl(imageUrl);
-        if (!safeUrl) return '';
-        // Use the same resized variant as Plonk It guides, keeping the original
-        // for images that are unavailable through the resize service.
+    function imageSources(imageUrl) {
+        const url = getSafeImageUrl(imageUrl);
         const prefix = 'https://www.plonkit.net/images/';
-        let src = safeUrl;
+        if (!url.startsWith(prefix)) return { src: url };
+        const path = url.slice(prefix.length);
+        const originalPath = path.replace(/^resize\/\d+\/\d+\//, '');
+        return {
+            src: path === originalPath ? prefix + 'resize/800/80/' + path : url,
+            original: prefix + originalPath
+        };
+    }
+
+    function renderMetaImage(imageUrl, deferred = false, alternate = null) {
+        const { src, original } = imageSources(imageUrl);
+        if (!src) return '';
+        const backup = imageSources(alternate);
         let fallback = '';
-        if (safeUrl.startsWith(prefix)) {
-            const path = safeUrl.slice(prefix.length);
-            const originalPath = path.replace(/^resize\/\d+\/\d+\//, '');
-            if (path === originalPath) src = `${prefix}resize/800/80/${path}`;
-            fallback = ` data-gg-original="${escapeHtml(prefix + originalPath)}"`;
-        }
+        if (backup.src && backup.src !== src) fallback += ` data-gg-alternate="${escapeHtml(backup.src)}"`;
+        if (original || backup.original) fallback += ` data-gg-original="${escapeHtml(original || backup.original)}"`;
         const sourceAttribute = deferred ? 'data-gg-src' : 'src';
         return `<img ${sourceAttribute}="${escapeHtml(src)}"${fallback} class="gg-meta-image" referrerpolicy="no-referrer" decoding="async" alt="Clue image">`;
     }
@@ -702,43 +707,82 @@
         ['66f455342063e93655dd047f', 'Chile · Palmerranian']
     ]);
 
-    function renderLearnableExamples(meta) {
-        if (!Array.isArray(meta.learnable)) return '';
-        const seen = new Set([meta.imageUrl]);
-        const examples = [];
+    function clueImages(meta) {
+        const main = { url: getSafeImageUrl(meta.imageUrl) };
+        const images = main.url ? [main] : [];
+        const seen = new Set([main.url]);
+        if (!Array.isArray(meta.learnable)) return images;
         for (const entry of meta.learnable) {
-            const source = LEARNABLE_MAPS.get(entry?.mapId);
-            if (!source || !Array.isArray(entry.images)) continue;
-            const images = [];
-            for (const url of entry.images) {
-                if (typeof url !== 'string' || !url.startsWith('https://learnablemeta.com/images/') || seen.has(url)) continue;
+            if (!LEARNABLE_MAPS.has(entry?.mapId) || !Array.isArray(entry.images)) continue;
+            entry.images.forEach((url, index) => {
+                if (typeof url !== 'string' || !url.startsWith('https://learnablemeta.com/images/')) return;
+                if (index === entry.primaryMatch && main.url && main.url !== url) {
+                    if (entry.preferMatch) {
+                        main.alternate = main.url;
+                        main.url = url;
+                    } else {
+                        main.alternate = url;
+                    }
+                    seen.add(url);
+                    return;
+                }
+                if (seen.has(url)) return;
                 seen.add(url);
-                images.push(renderMetaImage(url, true));
-            }
-            const link = `<a href="https://learnablemeta.com/maps/${entry.mapId}" target="_blank" rel="noopener noreferrer">${escapeHtml(source)} ↗</a>`;
-            if (!images.length && !entry.detail) {
-                examples.push(link);
-                continue;
-            }
-            const title = escapeHtml(entry.title);
-            const detail = entry.detail ? `<p>${escapeHtml(entry.detail)}</p>` : '';
-            const body = detail + images.join('') + link;
-            // Keep long reference lists navigable without loading every image.
-            examples.push(meta.learnable.length > 6
-                ? `<details><summary>${title}</summary>${body}</details>`
-                : `<div><strong>${title}</strong>${body}</div>`);
+                images.push({ url, label: entry.title, detail: entry.detail });
+            });
         }
-        if (!examples.length) return '';
-        return `<details class="gg-learnable"><summary>Learnable Meta · ${examples.length === 1 ? 'Source & images' : examples.length + ' examples'}</summary>${examples.join('')}</details>`;
+        return images;
+    }
+
+    function clueDescription(meta) {
+        const text = meta.description || '';
+        const single = meta.learnable?.length === 1 && meta.learnable[0];
+        const detail = single && LEARNABLE_MAPS.has(single.mapId) && single.detail?.trim();
+        return detail && !text.includes(detail) ? [text, detail].filter(Boolean).join(' ') : text;
+    }
+
+    function renderClueMedia(meta, index = 0, deferred = true) {
+        const images = clueImages(meta);
+        if (!images.length) return '';
+        const position = ((index % images.length) + images.length) % images.length;
+        const current = images[position];
+        const image = renderMetaImage(current.url, deferred, current.alternate);
+        if (images.length === 1) return image;
+        const label = current.label && current.label !== meta.title ? current.label : '';
+        const detail = meta.learnable.length > 1 ? current.detail : '';
+        const caption = [label, detail].filter(Boolean).join(' — ');
+        return `<div class="gg-clue-gallery" data-meta-id="${escapeHtml(meta.id)}" data-index="${position}">
+            ${image}
+            <div class="gg-clue-nav">
+                <button type="button" data-step="-1" aria-label="Previous image">‹</button>
+                <span aria-live="polite">${position + 1} / ${images.length}${caption ? ' · ' + escapeHtml(caption) : ''}</span>
+                <button type="button" data-step="1" aria-label="Next image">›</button>
+            </div>
+        </div>`;
+    }
+
+    function stepClueImage(event) {
+        const button = event.target.closest?.('.gg-clue-nav button[data-step]');
+        if (!button) return;
+        const gallery = button.closest('.gg-clue-gallery');
+        const meta = getMetaById(gallery.dataset.metaId);
+        if (!meta) return;
+        const step = Number(button.dataset.step);
+        const row = gallery.parentElement;
+        hudImageObserver?.unobserve(gallery.querySelector('img'));
+        gallery.outerHTML = renderClueMedia(meta, Number(gallery.dataset.index) + step, false);
+        row.querySelector(`.gg-clue-nav button[data-step="${step}"]`)?.focus({ preventScroll: true });
     }
 
     function retryOriginalImage(event) {
         const image = event.target;
-        if (!image.matches?.('img.gg-meta-image[data-gg-original]')) return;
-        const original = image.dataset.ggOriginal;
-        delete image.dataset.ggOriginal;
+        if (!image.matches?.('img.gg-meta-image')) return;
+        const key = image.dataset.ggAlternate ? 'ggAlternate' : 'ggOriginal';
+        const backup = image.dataset[key];
+        if (!backup) return;
+        delete image.dataset[key];
         event.stopPropagation();
-        image.src = original;
+        image.src = backup;
     }
 
     function resetHudImageLoading(container) {
@@ -1337,18 +1381,27 @@
             width: 100%;
             min-height: 1px;
         }
-        #gg-meta-hud .gg-learnable {
-            margin: 8px 0;
-            font-size: 0.85rem;
-            line-height: 1.4;
-            font-weight: 400;
+        #gg-meta-hud .gg-clue-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            line-height: 1.35;
+            color: #c9cde0;
+            margin: -4px 0 6px;
         }
-        #gg-meta-hud .gg-learnable summary { cursor: pointer; font-weight: 600; }
-        #gg-meta-hud .gg-learnable a, #gg-meta-hud .gg-learnable summary { color: #b7caff; }
-        #gg-meta-hud .gg-learnable details { margin: 6px 0 0 10px; font-size: 1em; }
-        #gg-meta-hud .gg-learnable div { margin-top: 10px; }
-        #gg-meta-hud .gg-learnable p { margin: 4px 0; }
-        #gg-meta-hud .gg-learnable img { margin-top: 6px; }
+        #gg-meta-hud .gg-clue-nav span { flex: 1; text-align: center; }
+        #gg-meta-hud .gg-clue-nav button {
+            cursor: pointer;
+            color: inherit;
+            background: rgba(255,255,255,.07);
+            border: 0;
+            border-radius: 6px;
+            width: 30px;
+            height: 26px;
+            font: 20px/1 sans-serif;
+        }
+        #gg-meta-hud .gg-clue-nav button:hover { background: rgba(255,255,255,.16); }
         .gg-meta-row:last-child {
             border-bottom: none;
             margin-bottom: 0;
@@ -3016,6 +3069,9 @@
             tags: normalizeTags(readValue('gg-admin-meta-tags'))
         };
 
+        if (updatedMeta.imageUrl !== getSafeImageUrl(existingMeta.imageUrl) && Array.isArray(existingMeta.learnable)) {
+            updatedMeta.learnable = existingMeta.learnable.map(({ primaryMatch, preferMatch, ...entry }) => entry);
+        }
         return updatedMeta;
     }
 
@@ -3537,6 +3593,7 @@
         mountUiNode(hud);
 
         hud.addEventListener('error', retryOriginalImage, true);
+        hud.addEventListener('click', stepClueImage);
 
         // Backdrop
         const backdrop = document.createElement('div');
@@ -4437,10 +4494,11 @@
                 current.previewPopup.dataset.ggPreviewMode = 'meta';
                 current.previewPopup.classList.remove('gg-image-url-preview');
                 const previewTags = renderStaticTags(meta.tags);
+                const previewImage = clueImages(meta)[0];
                 current.previewPopup.innerHTML = `
                     <div class="gg-meta-item-title">${escapeHtml(current.options.titleFallback ? meta.title || meta.id : meta.title)}</div>
-                    ${renderMetaImage(meta.imageUrl)}
-                    <div class="gg-meta-description">${escapeHtml(current.options.descriptionFallback ? meta.description || '' : meta.description)}</div>
+                    ${renderMetaImage(previewImage?.url, false, previewImage?.alternate)}
+                    <div class="gg-meta-description">${escapeHtml(clueDescription(meta))}</div>
                     ${previewTags ? `<div class="gg-meta-tags">${previewTags}</div>` : ''}
                 `;
 
@@ -5281,9 +5339,8 @@
                     <span ${titleAttr}>${escapeHtml(titleText)}</span>
                     ${badge}
                 </div>
-                ${renderMetaImage(m.imageUrl, true)}
-                <div class="gg-meta-description">${escapeHtml(m.description)}</div>
-                ${renderLearnableExamples(m)}
+                ${renderClueMedia(m)}
+                <div class="gg-meta-description">${escapeHtml(clueDescription(m))}</div>
                 <div class="gg-meta-tags">${renderStaticTags(m.tags)}</div>
             </div>
             `;

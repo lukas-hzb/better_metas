@@ -291,6 +291,10 @@ function mergeMeta(existingMeta, scrapedMeta) {
         plonkitId: scrapedMeta.plonkitId || existingMeta.plonkitId,
         addedAt: existingMeta.addedAt || scrapedMeta.addedAt || TODAY_ISO_DATE,
     };
+    // A replacement guide photo invalidates the previous visual comparison.
+    if (merged.imageUrl !== existingMeta.imageUrl && merged.learnable) {
+        merged.learnable = merged.learnable.map(({ primaryMatch, preferMatch, ...entry }) => entry);
+    }
     delete merged.imageLink;
     if (!Object.prototype.hasOwnProperty.call(existingMeta, 'addedAt')) delete merged.addedAt;
 
