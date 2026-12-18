@@ -280,6 +280,8 @@ function findExistingMeta(lookup, scrapedMeta, existingMetas, usedExisting) {
 function mergeMeta(existingMeta, scrapedMeta) {
     if (!existingMeta) return scrapedMeta;
 
+    const selectedImage = existingMeta.imageUrl;
+    const curatedImage = selectedImage?.startsWith('https://learnablemeta.com/images/');
     const merged = {
         ...existingMeta,
         id: existingMeta.id,
@@ -287,14 +289,10 @@ function mergeMeta(existingMeta, scrapedMeta) {
         section: scrapedMeta.section,
         description: scrapedMeta.description,
         note: scrapedMeta.note,
-        imageUrl: scrapedMeta.imageUrl || existingMeta.imageUrl || null,
+        imageUrl: curatedImage ? selectedImage : scrapedMeta.imageUrl || selectedImage || null,
         plonkitId: scrapedMeta.plonkitId || existingMeta.plonkitId,
         addedAt: existingMeta.addedAt || scrapedMeta.addedAt || TODAY_ISO_DATE,
     };
-    // A replacement guide photo invalidates the previous visual comparison.
-    if (merged.imageUrl !== existingMeta.imageUrl && merged.learnable) {
-        merged.learnable = merged.learnable.map(({ primaryMatch, preferMatch, ...entry }) => entry);
-    }
     delete merged.imageLink;
     if (!Object.prototype.hasOwnProperty.call(existingMeta, 'addedAt')) delete merged.addedAt;
 

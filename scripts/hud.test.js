@@ -21,7 +21,7 @@ function loadHud() {
             rebuildMetaIndexes();
             return evaluateProximityMetas();
         };
-        Object.assign(window, { matchesMetaSearch, startObserver, addStyles, mountUiNode, installHooks, isRoundResult, renderMetaImage, clueImages, clueDescription, renderClueMedia, stepClueImage, LEARNABLE_MAPS, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
+        Object.assign(window, { matchesMetaSearch, startObserver, addStyles, mountUiNode, installHooks, isRoundResult, renderMetaImage, clueDescription, LEARNABLE_MAPS, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
     `), context);
     return context;
 }
@@ -94,32 +94,25 @@ test('a stale image observer cannot disconnect the next round', () => {
     assert.equal(observers[1].target.src, 'example.png');
 });
 
-test('clue galleries defer a single image and retain every distinct example', () => {
+test('published metas render one deferred image and keep Learnable Meta source links', () => {
     const { window } = loadHud();
     const seen = new Set();
     const linked = new Set(Object.values(require('../data/plonkit_locations.json')).flatMap(location => location.metas));
-    for (const meta of require('../data/plonkit_metas.json').flatMap(group => group.metas)) {
-        if (!meta.learnable) continue;
-        const html = window.renderClueMedia(meta);
-        const slides = window.clueImages(meta);
-        assert.doesNotMatch(html, /<details|<summary|Source & images|learnablemeta.com\/maps/);
-        assert.equal((html.match(/<img /g) || []).length, 1, meta.id);
-        assert.equal(html.includes('gg-clue-nav'), slides.length > 1, meta.id);
-        const images = new Set([meta.imageUrl]);
-        for (const example of meta.learnable) {
+    const metas = [
+        ...require('../data/plonkit_metas.json').flatMap(group => group.metas),
+        ...require('../data/user_metas.json')
+    ];
+    for (const meta of metas) {
+        assert.match(meta.imageUrl, /^https?:\/\//, meta.id);
+        const html = window.renderMetaImage(meta.imageUrl, true);
+        assert.match(html, /^<img data-gg-src="[^"]+"[^>]+>$/, meta.id);
+        assert.doesNotMatch(html, /data-gg-alternate/);
+        for (const example of meta.learnable || []) {
             assert.ok(!seen.has(example.id), example.id);
             seen.add(example.id);
             assert.ok(window.LEARNABLE_MAPS.has(example.mapId));
-            if (example.primaryMatch != null) assert.ok(example.images[example.primaryMatch]);
-            for (const url of example.images) {
-                assert.match(url, /^https:\/\/learnablemeta\.com\/images\//);
-                images.add(url);
-            }
+            assert.ok(!('images' in example || 'primaryMatch' in example || 'preferMatch' in example), meta.id);
         }
-        assert.equal((html.match(/data-gg-src=/g) || []).length, 1);
-        assert.doesNotMatch(html, /<img src=/);
-        const available = new Set(slides.flatMap(s => [s.url, s.alternate]).filter(Boolean));
-        for (const url of images) if (url) assert.ok(available.has(new URL(url).href) || available.has(url), meta.id);
         if (meta.id.startsWith('meta_alm_')) {
             if (['road', 'city', 'region'].includes(meta.scope)) assert.ok(meta[meta.scope], meta.id);
             else if (meta.scope !== 'countrywide') {
@@ -129,15 +122,6 @@ test('clue galleries defer a single image and retain every distinct example', ()
         }
     }
     assert.ok(seen.size > 0);
-});
-
-test('Learnable Meta labels are escaped and unknown maps are omitted', () => {
-    const { window } = loadHud();
-    const item = { mapId: '683b693d2f73cb18916106b7', images: ['https://learnablemeta.com/images/test.avif', 'https://example.org/a'], title: '<script>', detail: '<b>' };
-    const html = window.renderClueMedia({ id: 'example', imageUrl: 'https://test.com/a', learnable: [item] }, 1);
-    assert.match(html, /&lt;script&gt;/);
-    assert.doesNotMatch(html, /example.org|<b>/);
-    assert.equal(window.renderClueMedia({ learnable: [{ ...item, mapId: 'unknown' }] }), '');
 });
 
 test('Chilean road examples require the complete route and the right country', () => {
@@ -366,40 +350,11 @@ test('the Santa Cruz RN3 clue stays near its examples and on the correct highway
     }
 });
 
-test('Oaxaca uses the larger matching photo and falls back without a second slide', () => {
+test('Oaxaca retains the larger matching photo as its sole image', () => {
     const { window } = loadHud();
     const meta = require('../data/plonkit_metas.json').flatMap(g => g.metas).find(m => m.id === 'meta_mexico_RbcF');
-    const html = window.renderClueMedia(meta);
-    assert.ok(html.includes('data-gg-src="' + meta.learnable[0].images[0] + '"'));
-    assert.match(html, /data-gg-alternate="https:\/\/www.plonkit.net\/images\/resize\/800\/80\//);
-    assert.doesNotMatch(html, /button|summary|details/);
+    assert.match(meta.imageUrl, /^https:\/\/learnablemeta\.com\/images\//);
     assert.equal(window.clueDescription(meta), meta.description);
-});
-
-test('image navigation wraps and keeps variant captions with the right photo', () => {
-    const { window } = loadHud();
-    const meta = require('../data/plonkit_metas.json').flatMap(g => g.metas).find(m => m.title === 'Pole Plates' && m.country === 'Japan' && m.learnable);
-    const images = window.clueImages(meta);
-    assert.ok(images.length > 1);
-    assert.equal(window.renderClueMedia(meta, -1), window.renderClueMedia(meta, images.length - 1));
-    assert.equal(window.renderClueMedia(meta, images.length), window.renderClueMedia(meta));
-    assert.ok(window.renderClueMedia(meta, 1).includes(meta.learnable[0].detail));
-    assert.ok(!window.renderClueMedia(meta).includes(meta.learnable[0].detail));
-});
-
-test('gallery buttons switch only the active image and restore keyboard focus', () => {
-    const { window } = loadHud();
-    const meta = { id: 'gallery', imageUrl: 'https://test.com/a', scope: 'countrywide', country: 'Japan',
-        learnable: [{ mapId: '683b693d2f73cb18916106b7', images: ['https://learnablemeta.com/images/b.avif'] }] };
-    window.predict([meta], { country: 'Japan', lat: 35, lng: 140 });
-    let focused = false;
-    const gallery = { dataset: { metaId: meta.id, index: '0' },
-        parentElement: { querySelector: () => ({ focus: () => { focused = true; } }) } };
-    const button = { dataset: { step: '1' }, closest: () => gallery };
-    window.stepClueImage({ target: { closest: () => button } });
-    assert.match(gallery.outerHTML, /<img src="https:\/\/learnablemeta.com\/images\/b.avif"/);
-    assert.doesNotMatch(gallery.outerHTML, /test.com\/a/);
-    assert.equal(focused, true);
 });
 
 test('a single relevant detail appears once in the main description', () => {
