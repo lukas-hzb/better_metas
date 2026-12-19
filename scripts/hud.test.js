@@ -28,6 +28,7 @@ function loadHud() {
 
 test('fixed result after a hidden match is detected until the grace period expires', () => {
     const { document, window, Date } = loadHud();
+    window.location.pathname = '/game/example';
     const overlay = {
         offsetParent: null,
         getBoundingClientRect: () => ({ top: 0, left: 0, width: 1200, height: 800, bottom: 800, right: 1200 })
@@ -211,10 +212,20 @@ test('in-tab game navigation restores detached UI and clears the previous dismis
     assert.deepEqual(nodes, original);
     assert.equal(document.getElementById('gg-meta-hud'), hud);
 
+    // Other modes can keep the same result element mounted across navigation.
+    for (const path of ['/duels/abc', '/ranked/abc', '/battle-royale/abc', '/challenge/abc', '/maps/another']) {
+        window.location.pathname = path;
+        poll();
+        assert.equal(hud.visible, false, path);
+    }
+
+    window.location.pathname = '/game/second';
     document.querySelectorAll = () => [];
-    window.location.pathname = '/maps/another';
     poll();
     assert.equal(hud.visible, false);
+    document.querySelectorAll = () => [result];
+    poll();
+    assert.equal(hud.visible, true);
 });
 
 test('a replaced Street View constructor is hooked once per replacement', () => {

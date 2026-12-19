@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.9
+// @version      0.7.10
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -5685,8 +5685,7 @@
         return matches;
     }
 
-    // Current duels and classic results expose stable markers. Keep the old
-    // CSS module names for pages still using the previous layout.
+    // Keep the CSS module names for older result layouts.
     const ROUND_RESULT_SELECTOR = [
         '[data-qa="round-result"]',
         '[data-qa="standard-round-result"]',
@@ -5703,6 +5702,9 @@
             visibilityResultActive = false;
             userDismissed = false;
         }
+        // Duels and other modes share result markers with classic map games.
+        if (!/^\/game\/[^/]+\/?$/.test(resultPath)) return false;
+
         // Fixed overlays can have a null offsetParent even when visible.
         for (const element of document.querySelectorAll(ROUND_RESULT_SELECTOR)) {
             if (element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) continue;
