@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.2
+// @version      0.8.3
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -1404,7 +1404,7 @@
             --modal-control-radius: 8px;
             --gg-primary-green: #97e851;
             --gg-primary-border: #479440;
-            --gg-primary-gradient: linear-gradient(#97e851, #479440);
+            --gg-primary-gradient: linear-gradient(var(--ds-color-green-50, #97e851), var(--ds-color-green-80, #479440));
             --gg-edit-yellow: #f4c542;
             --gg-edit-yellow-dark: #a97912;
             --gg-edit-gradient: linear-gradient(180deg, #f4c542 0%, #d9a91f 100%);
@@ -1717,6 +1717,11 @@
         }
 
         /* Buttons - GeoGuessr Green Style */
+        .gg-btn-primary,
+        .gg-btn-link-meta:not(.gg-btn-transfer-meta) {
+            font-family: var(--default-font, inherit);
+        }
+
         .gg-btn-primary {
             --gg-button-hover-scale: 1.02;
             --gg-button-active-scale: 0.99;
@@ -1902,21 +1907,6 @@
         .gg-mode-option input:focus-visible + .gg-tag-pill {
             outline: 2px solid var(--gg-context-accent);
             outline-offset: 2px;
-        }
-
-        .gg-mode-option .gg-tag-pill::before {
-            content: '';
-            visibility: hidden;
-            width: 8px;
-            height: 4px;
-            margin: -3px 6px 0 0;
-            border: solid currentColor;
-            border-width: 0 0 2px 2px;
-            transform: rotate(-45deg);
-        }
-
-        .gg-mode-option input:checked + .gg-tag-pill::before {
-            visibility: visible;
         }
 
         .gg-layout-buttons {
