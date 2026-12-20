@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.3
+// @version      0.8.4
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -2598,7 +2598,10 @@
 
     function getHudMode(path) {
         if (/^\/game\/[^/]+\/?$/.test(path)) return 'maps';
-        if (/^\/duels\/[^/]+\/?$/.test(path)) return 'duels';
+        // Duels can run on a match URL or inside the matchmaking page.
+        if (/^\/(?:team-)?duels\/[^/]+\/?$/.test(path)) return 'duels';
+        if (/^\/multiplayer\/(?:duels|teams|unranked-teams)\/?$/.test(path)) return 'duels';
+        if (/^\/(?:steam\/)?quickplay\/(?:team-)?duels\/?$/.test(path)) return 'duels';
         return null;
     }
 

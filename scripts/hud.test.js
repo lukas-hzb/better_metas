@@ -156,6 +156,28 @@ test('regional ALM cards handle accented names and stay within their country', (
     assert.equal(predict('France', 'Quebec').length, 0);
 });
 
+test('solo and team Duels require opt-in and a visible result on each game route', () => {
+    for (const enabled of [false, true]) {
+        const { document, window } = loadHud({ gg_duels_hud_enabled: String(enabled) });
+        const hud = { style: {} };
+        for (const path of [
+            '/multiplayer/duels', '/multiplayer/duels/', '/multiplayer/teams',
+            '/multiplayer/unranked-teams', '/duels/example', '/team-duels/example/',
+            '/quickplay/duels', '/quickplay/team-duels', '/steam/quickplay/duels',
+            '/steam/quickplay/team-duels'
+        ]) {
+            window.location.pathname = path;
+            document.querySelectorAll = () => [];
+            assert.equal(window.isRoundResult(), false, path);
+            document.querySelectorAll = () => [{ getBoundingClientRect: () =>
+                ({ top: 0, left: 0, width: 100, height: 100, bottom: 100, right: 100 }) }];
+            assert.equal(window.isRoundResult(), enabled, path);
+            window.syncHudLayout(hud);
+            assert.equal(hud.style.width, '300px', path);
+        }
+    }
+});
+
 test('Duels opt-in only shows round results and switches layouts independently', () => {
     const { document, window } = loadHud({
         gg_duels_hud_enabled: 'true',
@@ -173,7 +195,8 @@ test('Duels opt-in only shows round results and switches layouts independently',
     assert.equal(hud.style.height, '330px');
     assert.match(hud.style.left, /90px/);
     assert.match(hud.style.top, /120px/);
-    for (const path of ['/battle-royale/example', '/duels/example/summary', '/challenge/example']) {
+    for (const path of ['/battle-royale/example', '/multiplayer/battle-royale-distance',
+        '/duels/example/summary', '/team-duels/example/replay', '/challenge/example']) {
         window.location.pathname = path;
         assert.equal(window.isRoundResult(), false, path);
     }
