@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.0
+// @version      0.8.1
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -1152,12 +1152,14 @@
             transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
         }
 
+        .gg-mode-option:hover .gg-tag-pill,
         .gg-tag-pill:hover {
             background: rgba(255, 255, 255, 0.1);
             border-color: rgba(255, 255, 255, 0.24);
             color: rgba(255, 255, 255, 0.82);
         }
 
+        .gg-mode-option input:checked + .gg-tag-pill,
         .gg-tag-pill.gg-tag-selected {
             background: var(--gg-tag-grey-active);
             color: #fff;
@@ -1878,14 +1880,57 @@
             box-shadow: inset 0 0 0 2px var(--gg-danger-red);
         }
 
+        .gg-mode-option {
+            position: relative;
+        }
+
+        .gg-mode-option input {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .gg-mode-option .gg-tag-pill {
+            padding: 5px 12px;
+        }
+
+        .gg-mode-option input:focus-visible + .gg-tag-pill {
+            outline: 2px solid var(--gg-context-accent);
+            outline-offset: 2px;
+        }
+
+        .gg-mode-option input:checked + .gg-tag-pill::before {
+            content: '';
+            width: 8px;
+            height: 4px;
+            margin: -3px 6px 0 0;
+            border: solid currentColor;
+            border-width: 0 0 2px 2px;
+            transform: rotate(-45deg);
+        }
+
         .gg-layout-buttons {
             display: flex;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: var(--modal-related-gap);
         }
 
         .gg-layout-buttons button {
-            flex: 1;
+            flex: 1 1 180px;
             margin-top: 0;
+        }
+
+        #gg-resize-duels:disabled {
+            opacity: 0.4;
+            filter: grayscale(1);
+            cursor: not-allowed;
+            pointer-events: auto;
+            background: var(--modal-control-bg);
+            color: rgba(255, 255, 255, 0.7);
         }
 
         #gg-save-settings {
@@ -3571,25 +3616,37 @@
                     </div>
                 </div>
                 <hr class="gg-modal-divider">
-                
+
                 <div class="gg-form-group gg-settings-pat-group">
-                    <label class="gg-form-label">GitHub Personal Access Token</label>
+                    <label class="gg-form-label" for="gg-gh-token">GitHub Personal Access Token</label>
                     <input type="password" id="gg-gh-token" class="gg-form-input" placeholder="ghp_...">
                     <div class="gg-form-hint">Required to save new metas directly.</div>
                 </div>
 
                 <hr class="gg-modal-divider">
 
-                <div class="gg-form-group">
-                    <label class="gg-form-label" for="gg-enable-duels">
-                        <input type="checkbox" id="gg-enable-duels"> Show HUD on Duels round results
-                    </label>
-                    <div class="gg-layout-buttons">
-                        <button class="gg-btn-secondary" id="gg-resize-window">Edit Maps layout</button>
-                        <button class="gg-btn-secondary" id="gg-resize-duels">Edit Duels layout</button>
+                <div class="gg-form-group" role="radiogroup" aria-labelledby="gg-modes-label">
+                    <div class="gg-form-label" id="gg-modes-label">Show HUD after each round</div>
+                    <div class="gg-pill-grid">
+                        <label class="gg-mode-option">
+                            <input type="radio" name="gg-hud-modes" id="gg-maps-only">
+                            <span class="gg-tag-pill">Maps only</span>
+                        </label>
+                        <label class="gg-mode-option">
+                            <input type="radio" name="gg-hud-modes" id="gg-enable-duels">
+                            <span class="gg-tag-pill">Maps &amp; Duels</span>
+                        </label>
                     </div>
                 </div>
+                <hr class="gg-modal-divider">
 
+                <div class="gg-form-group">
+                    <div class="gg-form-label" id="gg-layout-label">HUD Position &amp; Size</div>
+                    <div class="gg-layout-buttons" role="group" aria-labelledby="gg-layout-label">
+                        <button class="gg-btn-secondary" id="gg-resize-window">Edit Maps layout</button>
+                        <button class="gg-btn-secondary" id="gg-resize-duels" disabled>Edit Duels layout</button>
+                    </div>
+                </div>
                 <hr class="gg-modal-divider">
 
                 <div class="gg-form-group gg-settings-danger-group" id="gg-delete-user-data-section">
@@ -3950,8 +4007,16 @@
             requestAnimationFrame(() => searchInput.focus());
         });
 
+        const duelsOption = settingsModal.querySelector('#gg-enable-duels');
+        const duelsLayoutButton = settingsModal.querySelector('#gg-resize-duels');
+        function updateLayoutButtons() {
+            duelsLayoutButton.disabled = !duelsOption.checked;
+        }
+        settingsModal.querySelector('[role="radiogroup"]').addEventListener('change', updateLayoutButtons);
+
         document.getElementById('gg-settings-btn').addEventListener('click', () => {
-            document.getElementById('gg-enable-duels').checked = duelsEnabled;
+            settingsModal.querySelector(duelsEnabled ? '#gg-enable-duels' : '#gg-maps-only').checked = true;
+            updateLayoutButtons();
             const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '';
             document.getElementById('gg-gh-token').value = token;
             updateDeleteUserDataSectionVisibility();
@@ -3977,7 +4042,7 @@
         document.getElementById('gg-save-settings').addEventListener('click', () => {
              const token = document.getElementById('gg-gh-token').value.trim();
              
-             duelsEnabled = document.getElementById('gg-enable-duels').checked;
+             duelsEnabled = duelsOption.checked;
              localStorage.setItem(DUELS_ENABLED_KEY, String(duelsEnabled));
              updateVisibility();
 
@@ -4104,7 +4169,7 @@
         }
 
         document.getElementById('gg-resize-window').addEventListener('click', () => enterHudResizeMode('maps'));
-        document.getElementById('gg-resize-duels').addEventListener('click', () => enterHudResizeMode('duels'));
+        duelsLayoutButton.addEventListener('click', () => enterHudResizeMode('duels'));
         layoutTitle.addEventListener('pointerdown', e => startHudDrag(e, true));
         document.getElementById('gg-resize-hitbox').addEventListener('pointerdown', e => startHudDrag(e, false));
         document.getElementById('gg-resize-save').addEventListener('click', () => {
