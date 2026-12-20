@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.7.10
+// @version      0.8.0
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -47,7 +47,8 @@
     }
     
     const win = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
-    const HUD_SIZE_STORAGE_KEY = 'gg_hud_size';
+    const HUD_LAYOUT_KEYS = { maps: 'gg_hud_size', duels: 'gg_duels_hud_layout' };
+    const DUELS_ENABLED_KEY = 'gg_duels_hud_enabled';
     const PENDING_LOCAL_CHANGES_STORAGE_KEY = 'gg_pending_local_changes';
     const DATA_CACHE_STORAGE_KEY = 'gg_data_cache';
     const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:6`;
@@ -515,7 +516,9 @@
     const LINKED_META_SCOPE_RANK = new Map(LINKED_META_SCOPE_ORDER.map((scope, index) => [scope, index]));
     const TAG_PRESETS = ['plants', 'landscape', 'bollards', 'poles', 'signs', 'plates', 'cars', 'soil', 'structures', 'road', 'camera', 'language', 'architecture'];
     let activeScopes = loadActiveScopes();
-    let resizeModePreviousSize = null;
+    let editingLayout = null;
+    let displayedLayout = null;
+    let duelsEnabled = localStorage.getItem(DUELS_ENABLED_KEY) === 'true';
     
     // Locking & Visibility State
     let lastResultSeenTime = 0;
@@ -802,6 +805,7 @@
             --gg-meta-divider-gap: 12px;
             --gg-meta-content-status-gap: 8px;
 
+            box-sizing: border-box;
             position: fixed;
             top: 0.5rem; /* Below the top bar */
             left: 0.5rem; /* Aligned to left */
@@ -858,8 +862,8 @@
             pointer-events: auto;
             transform: translateY(0);
             overflow: hidden;
-            min-width: ${HUD_MIN_WIDTH}px;
-            min-height: ${HUD_MIN_HEIGHT}px;
+            min-width: min(${HUD_MIN_WIDTH}px, 100vw - 16px);
+            min-height: min(${HUD_MIN_HEIGHT}px, 100vh - 16px);
             max-width: calc(100vw - 1rem);
             max-height: calc(100vh - 1rem);
             box-sizing: border-box;
@@ -955,7 +959,15 @@
             background: transparent;
         }
 
+        .gg-resize-hitbox, .gg-resize-mode-title {
+            touch-action: none;
+            user-select: none;
+        }
+
         .gg-resize-mode-title {
+            cursor: move;
+            flex: 1;
+            padding: 6px 0;
             display: none;
             align-items: center;
             color: #fff;
@@ -997,7 +1009,7 @@
         }
 
         #gg-meta-hud.gg-resize-mode .gg-normal-controls {
-            visibility: hidden;
+            display: none;
         }
 
         #gg-meta-hud.gg-resize-mode .gg-meta-title {
@@ -1866,7 +1878,13 @@
             box-shadow: inset 0 0 0 2px var(--gg-danger-red);
         }
 
-        #gg-resize-window {
+        .gg-layout-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .gg-layout-buttons button {
+            flex: 1;
             margin-top: 0;
         }
 
@@ -2537,9 +2555,15 @@
         (document.head || document.documentElement).appendChild(style);
     }
 
-    function getSavedHudSize() {
+    function getHudMode(path) {
+        if (/^\/game\/[^/]+\/?$/.test(path)) return 'maps';
+        if (/^\/duels\/[^/]+\/?$/.test(path)) return 'duels';
+        return null;
+    }
+
+    function getHudLayout(mode) {
         try {
-            const savedSize = JSON.parse(localStorage.getItem(HUD_SIZE_STORAGE_KEY) || 'null');
+            const savedSize = JSON.parse(localStorage.getItem(HUD_LAYOUT_KEYS[mode]) || 'null');
             if (
                 savedSize &&
                 Number.isFinite(savedSize.width) &&
@@ -2553,35 +2577,35 @@
             console.warn('[Geoguessr Meta] Invalid saved HUD size:', err);
         }
 
-        return null;
+        return mode === 'duels' ? { width: 300, height: 360, left: 16, top: 112 } : null;
     }
 
-    function applyHudSize(hud, size) {
-        if (size) {
-            hud.style.width = `${size.width}px`;
-            hud.style.height = `${size.height}px`;
-            hud.style.maxWidth = 'calc(100vw - 1rem)';
-            hud.style.maxHeight = 'calc(100vh - 1rem)';
-        } else {
-            hud.style.width = '';
-            hud.style.height = '';
-            hud.style.maxWidth = '';
-            hud.style.maxHeight = '';
-        }
+    function applyHudLayout(hud, layout) {
+        const { width, height, left, top } = layout || {};
+        hud.style.width = width ? `${width}px` : '';
+        hud.style.height = height ? `${height}px` : '';
+        hud.style.maxWidth = 'calc(100vw - 16px)';
+        hud.style.maxHeight = height ? 'calc(100vh - 16px)' : '';
+        // Keep the entire HUD reachable when the viewport shrinks.
+        hud.style.left = Number.isFinite(left) ? `clamp(8px, ${left}px, 100vw - ${width + 8}px)` : '';
+        hud.style.top = Number.isFinite(top) ? `clamp(8px, ${top}px, 100vh - ${height + 8}px)` : '';
     }
 
-    function getCurrentHudSize(hud) {
-        const rect = hud.getBoundingClientRect();
-        const computed = window.getComputedStyle(hud);
+    function getCurrentHudLayout(hud) {
+        const { width, height, left, top } = hud.getBoundingClientRect();
         return {
-            width: Math.round(parseFloat(computed.width) || rect.width),
-            height: Math.round(parseFloat(computed.height) || rect.height)
+            width: Math.max(HUD_MIN_WIDTH, Math.round(width)),
+            height: Math.max(HUD_MIN_HEIGHT, Math.round(height)),
+            left: Math.round(left),
+            top: Math.round(top)
         };
     }
 
-    function resetHudSize(hud) {
-        localStorage.removeItem(HUD_SIZE_STORAGE_KEY);
-        applyHudSize(hud, null);
+    function syncHudLayout(hud) {
+        const mode = editingLayout || getHudMode(window.location.pathname) || 'maps';
+        if (mode === displayedLayout) return;
+        applyHudLayout(hud, getHudLayout(mode));
+        displayedLayout = mode;
     }
 
     function getSettingsTokenValue() {
@@ -3466,11 +3490,11 @@
         // HUD
         const hud = document.createElement('div');
         hud.id = 'gg-meta-hud';
-        applyHudSize(hud, getSavedHudSize());
+        syncHudLayout(hud);
         hud.innerHTML = `
             <div class="gg-meta-title">
                 <span class="gg-normal-title">BetterMetas</span>
-                <span class="gg-resize-mode-title">Resizing Window...</span>
+                <span class="gg-resize-mode-title">Move HUD</span>
                 <div class="gg-normal-controls">
                     <button id="gg-meta-admin-btn" title="Manage Metas" aria-label="Manage Metas">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"></path></svg>
@@ -3482,7 +3506,7 @@
                     <button id="gg-meta-add-btn" title="Add or Link Metas" aria-label="Add or Link Metas">+ Add</button>
                 </div>
                 <div class="gg-resize-controls">
-                    <div class="gg-resize-help-text">Drag the bottom-right corner to resize this window.</div>
+                    <div class="gg-resize-help-text">Drag the title to move or the bottom-right corner to resize.</div>
                     <div class="gg-resize-button-row">
                         <button class="gg-resize-control-btn" id="gg-resize-close">Cancel</button>
                         <button class="gg-resize-control-btn" id="gg-resize-reset">Reset</button>
@@ -3557,8 +3581,13 @@
                 <hr class="gg-modal-divider">
 
                 <div class="gg-form-group">
-                    <label class="gg-form-label">Additional Settings</label>
-                    <button class="gg-btn-secondary" id="gg-resize-window">Resize HUD</button>
+                    <label class="gg-form-label" for="gg-enable-duels">
+                        <input type="checkbox" id="gg-enable-duels"> Show HUD on Duels round results
+                    </label>
+                    <div class="gg-layout-buttons">
+                        <button class="gg-btn-secondary" id="gg-resize-window">Edit Maps layout</button>
+                        <button class="gg-btn-secondary" id="gg-resize-duels">Edit Duels layout</button>
+                    </div>
                 </div>
 
                 <hr class="gg-modal-divider">
@@ -3922,6 +3951,7 @@
         });
 
         document.getElementById('gg-settings-btn').addEventListener('click', () => {
+            document.getElementById('gg-enable-duels').checked = duelsEnabled;
             const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '';
             document.getElementById('gg-gh-token').value = token;
             updateDeleteUserDataSectionVisibility();
@@ -3947,6 +3977,10 @@
         document.getElementById('gg-save-settings').addEventListener('click', () => {
              const token = document.getElementById('gg-gh-token').value.trim();
              
+             duelsEnabled = document.getElementById('gg-enable-duels').checked;
+             localStorage.setItem(DUELS_ENABLED_KEY, String(duelsEnabled));
+             updateVisibility();
+
              // Save Token
              if (token) {
                  localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token);
@@ -4024,104 +4058,64 @@
 
         document.getElementById('gg-admin-delete-btn').addEventListener('click', () => deleteAdminMeta());
 
-        function enterHudResizeMode() {
-            const hud = document.getElementById('gg-meta-hud');
-            if (!hud) return;
-
-            resizeModePreviousSize = {
-                width: hud.style.width,
-                height: hud.style.height,
-                maxWidth: hud.style.maxWidth,
-                maxHeight: hud.style.maxHeight,
-                wasVisible: hud.classList.contains('gg-visible')
-            };
-
+        const layoutTitle = hud.querySelector('.gg-resize-mode-title');
+        function enterHudResizeMode(mode) {
+            editingLayout = mode;
             hideAllModals();
-
             hidePreviewPopup();
-
+            layoutTitle.textContent = mode === 'duels' ? 'Move Duels HUD' : 'Move Maps HUD';
+            syncHudLayout(hud);
             hud.classList.add('gg-visible', 'gg-resize-mode');
         }
 
-        function exitHudResizeMode(restorePrevious = false) {
-            const hud = document.getElementById('gg-meta-hud');
-            if (!hud) return;
-
+        function exitHudResizeMode() {
+            editingLayout = null;
+            displayedLayout = null;
             hud.classList.remove('gg-resize-mode');
-
-            if (restorePrevious && resizeModePreviousSize) {
-                hud.style.width = resizeModePreviousSize.width;
-                hud.style.height = resizeModePreviousSize.height;
-                hud.style.maxWidth = resizeModePreviousSize.maxWidth;
-                hud.style.maxHeight = resizeModePreviousSize.maxHeight;
-            }
-
-            if (resizeModePreviousSize && !resizeModePreviousSize.wasVisible) {
-                hud.classList.remove('gg-visible');
-            }
-
-            resizeModePreviousSize = null;
+            updateVisibility();
+            showSettingsModal();
         }
 
-        function startHudCornerResize(e) {
-            const hud = document.getElementById('gg-meta-hud');
-            if (!hud || !hud.classList.contains('gg-resize-mode')) return;
-
+        function startHudDrag(e, move) {
+            if (!editingLayout || e.button !== 0) return;
             e.preventDefault();
             e.stopPropagation();
-
-            const startX = e.clientX;
-            const startY = e.clientY;
-            const startSize = getCurrentHudSize(hud);
-            const previousUserSelect = document.body.style.userSelect;
-            document.body.style.userSelect = 'none';
-
-            const onPointerMove = (moveEvent) => {
-                const maxWidth = window.innerWidth - 16;
-                const maxHeight = window.innerHeight - 16;
-                const width = Math.min(maxWidth, Math.max(HUD_MIN_WIDTH, startSize.width + moveEvent.clientX - startX));
-                const height = Math.min(maxHeight, Math.max(HUD_MIN_HEIGHT, startSize.height + moveEvent.clientY - startY));
-
-                hud.style.width = `${Math.round(width)}px`;
-                hud.style.height = `${Math.round(height)}px`;
-                hud.style.maxWidth = 'calc(100vw - 1rem)';
-                hud.style.maxHeight = 'calc(100vh - 1rem)';
+            const start = getCurrentHudLayout(hud);
+            const handle = e.currentTarget;
+            handle.setPointerCapture(e.pointerId);
+            const onPointerMove = event => {
+                if (event.pointerId !== e.pointerId || !editingLayout) return;
+                const dx = event.clientX - e.clientX;
+                const dy = event.clientY - e.clientY;
+                const layout = { ...start };
+                if (move) {
+                    layout.left += dx;
+                    layout.top += dy;
+                } else {
+                    layout.width = Math.max(HUD_MIN_WIDTH, Math.min(window.innerWidth - start.left - 8, start.width + dx));
+                    layout.height = Math.max(HUD_MIN_HEIGHT, Math.min(window.innerHeight - start.top - 8, start.height + dy));
+                }
+                applyHudLayout(hud, layout);
             };
-
-            const onPointerUp = () => {
-                document.removeEventListener('pointermove', onPointerMove);
-                document.removeEventListener('pointerup', onPointerUp);
-                document.body.style.userSelect = previousUserSelect;
-            };
-
-            document.addEventListener('pointermove', onPointerMove);
-            document.addEventListener('pointerup', onPointerUp);
+            handle.addEventListener('pointermove', onPointerMove);
+            handle.addEventListener('lostpointercapture', () => {
+                handle.removeEventListener('pointermove', onPointerMove);
+            }, { once: true });
         }
 
-        document.getElementById('gg-resize-window').addEventListener('click', enterHudResizeMode);
-        document.getElementById('gg-resize-hitbox').addEventListener('pointerdown', startHudCornerResize);
-
+        document.getElementById('gg-resize-window').addEventListener('click', () => enterHudResizeMode('maps'));
+        document.getElementById('gg-resize-duels').addEventListener('click', () => enterHudResizeMode('duels'));
+        layoutTitle.addEventListener('pointerdown', e => startHudDrag(e, true));
+        document.getElementById('gg-resize-hitbox').addEventListener('pointerdown', e => startHudDrag(e, false));
         document.getElementById('gg-resize-save').addEventListener('click', () => {
-            const hud = document.getElementById('gg-meta-hud');
-            if (!hud) return;
-
-            const size = getCurrentHudSize(hud);
-            localStorage.setItem(HUD_SIZE_STORAGE_KEY, JSON.stringify(size));
-            applyHudSize(hud, size);
-            exitHudResizeMode(false);
+            localStorage.setItem(HUD_LAYOUT_KEYS[editingLayout], JSON.stringify(getCurrentHudLayout(hud)));
+            exitHudResizeMode();
         });
-
         document.getElementById('gg-resize-reset').addEventListener('click', () => {
-            const hud = document.getElementById('gg-meta-hud');
-            if (!hud) return;
-
-            resetHudSize(hud);
-            exitHudResizeMode(false);
+            localStorage.removeItem(HUD_LAYOUT_KEYS[editingLayout]);
+            exitHudResizeMode();
         });
-
-        document.getElementById('gg-resize-close').addEventListener('click', () => {
-            exitHudResizeMode(true);
-        });
+        document.getElementById('gg-resize-close').addEventListener('click', exitHudResizeMode);
 
         document.getElementById('gg-delete-user-data').addEventListener('click', async () => {
             const confirmed = await showToolConfirm(
@@ -5698,12 +5692,18 @@
         // A background tab may navigate between games without a poll in between.
         if (window.location.pathname !== resultPath) {
             resultPath = window.location.pathname;
+            if (editingLayout) {
+                editingLayout = null;
+                displayedLayout = null;
+                document.getElementById('gg-meta-hud')?.classList.remove('gg-resize-mode');
+            }
             lastResultSeenTime = 0;
             visibilityResultActive = false;
             userDismissed = false;
         }
         // Duels and other modes share result markers with classic map games.
-        if (!/^\/game\/[^/]+\/?$/.test(resultPath)) return false;
+        const mode = getHudMode(resultPath);
+        if (!mode || (mode === 'duels' && !duelsEnabled)) return false;
 
         // Fixed overlays can have a null offsetParent even when visible.
         for (const element of document.querySelectorAll(ROUND_RESULT_SELECTOR)) {
@@ -5722,6 +5722,7 @@
         const hud = document.getElementById('gg-meta-hud');
         if (!hud) return;
 
+        syncHudLayout(hud);
         const resultBecameActive = resultActive && !visibilityResultActive;
         visibilityResultActive = resultActive;
         // If we are completely out of the result window (including sticky), reset dismissal
@@ -5729,7 +5730,7 @@
             userDismissed = false;
         }
 
-        const shouldShow = resultActive && !userDismissed;
+        const shouldShow = Boolean(editingLayout) || (resultActive && !userDismissed);
         document.body.classList.toggle('gg-hud-active', shouldShow);
         hud.classList.toggle('gg-visible', shouldShow);
         if (resultBecameActive || (resultActive && !currentPanoid)) {
@@ -6623,7 +6624,7 @@
                  const activeTag = document.activeElement?.tagName?.toLowerCase() || '';
                  if (activeTag === 'input' || activeTag === 'textarea') return;
 
-                 if (isRoundResult()) {
+                 if (!editingLayout && isRoundResult()) {
                      userDismissed = true;
                      const hud = document.getElementById('gg-meta-hud');
                      if (hud) {

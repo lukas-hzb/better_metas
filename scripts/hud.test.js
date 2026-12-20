@@ -5,11 +5,11 @@ const vm = require('node:vm');
 
 // Exercise the userscript without starting Google Maps hooks or network requests.
 const source = fs.readFileSync(require.resolve('../geoguessr-meta.user.js'), 'utf8');
-function loadHud() {
+function loadHud(storage = {}) {
     const context = {
         document: { querySelectorAll: () => [] },
         window: { innerWidth: 1200, innerHeight: 800, location: { href: 'https://www.geoguessr.com/' } },
-        localStorage: { getItem: () => null },
+        localStorage: { getItem: key => storage[key] ?? null },
         Date: { now: () => 10000 },
         URL
     };
@@ -21,7 +21,7 @@ function loadHud() {
             rebuildMetaIndexes();
             return evaluateProximityMetas();
         };
-        Object.assign(window, { matchesMetaSearch, startObserver, addStyles, mountUiNode, installHooks, isRoundResult, renderMetaImage, clueDescription, LEARNABLE_MAPS, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
+        Object.assign(window, { matchesMetaSearch, startObserver, addStyles, mountUiNode, installHooks, isRoundResult, syncHudLayout, renderMetaImage, clueDescription, LEARNABLE_MAPS, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
     `), context);
     return context;
 }
@@ -156,6 +156,36 @@ test('regional ALM cards handle accented names and stay within their country', (
     assert.equal(predict('France', 'Quebec').length, 0);
 });
 
+test('Duels opt-in only shows round results and switches layouts independently', () => {
+    const { document, window } = loadHud({
+        gg_duels_hud_enabled: 'true',
+        gg_hud_size: JSON.stringify({ width: 410, height: 500 }),
+        gg_duels_hud_layout: JSON.stringify({ width: 280, height: 330, left: 90, top: 120 })
+    });
+    const hud = { style: {} };
+    window.location.pathname = '/duels/example';
+    assert.equal(window.isRoundResult(), false);
+    document.querySelectorAll = () => [{ getBoundingClientRect: () =>
+        ({ top: 0, left: 0, width: 100, height: 100, bottom: 100, right: 100 }) }];
+    assert.equal(window.isRoundResult(), true);
+    window.syncHudLayout(hud);
+    assert.equal(hud.style.width, '280px');
+    assert.equal(hud.style.height, '330px');
+    assert.match(hud.style.left, /90px/);
+    assert.match(hud.style.top, /120px/);
+    for (const path of ['/battle-royale/example', '/duels/example/summary', '/challenge/example']) {
+        window.location.pathname = path;
+        assert.equal(window.isRoundResult(), false, path);
+    }
+    window.location.pathname = '/game/example';
+    assert.equal(window.isRoundResult(), true);
+    window.syncHudLayout(hud);
+    assert.equal(hud.style.width, '410px');
+    assert.equal(hud.style.height, '500px');
+    assert.equal(hud.style.left, '');
+    assert.equal(hud.style.top, '');
+});
+
 test('in-tab game navigation restores detached UI and clears the previous dismissal', () => {
     const context = loadHud();
     const { document, window } = context;
@@ -164,7 +194,7 @@ test('in-tab game navigation restores detached UI and clears the previous dismis
     const nodes = [];
     const appendChild = node => { nodes.push(node); node.isConnected = true; };
     const subscribe = (name, fn) => { handlers[name] = fn; };
-    const hud = { id: 'gg-meta-hud', classList: {
+    const hud = { id: 'gg-meta-hud', style: {}, classList: {
         toggle: (_, value) => { hud.visible = value; },
         remove: () => { hud.visible = false; }
     } };
