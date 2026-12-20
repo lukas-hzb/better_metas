@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.1
+// @version      0.8.2
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -1882,6 +1882,7 @@
 
         .gg-mode-option {
             position: relative;
+            display: flex;
         }
 
         .gg-mode-option input {
@@ -1903,14 +1904,19 @@
             outline-offset: 2px;
         }
 
-        .gg-mode-option input:checked + .gg-tag-pill::before {
+        .gg-mode-option .gg-tag-pill::before {
             content: '';
+            visibility: hidden;
             width: 8px;
             height: 4px;
             margin: -3px 6px 0 0;
             border: solid currentColor;
             border-width: 0 0 2px 2px;
             transform: rotate(-45deg);
+        }
+
+        .gg-mode-option input:checked + .gg-tag-pill::before {
+            visibility: visible;
         }
 
         .gg-layout-buttons {
