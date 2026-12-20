@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.4
+// @version      0.8.5
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -12,6 +12,9 @@
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_getResourceText
+// @resource     plonkitMetas https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/plonkit_metas.json
+// @resource     plonkitLocations https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/plonkit_locations.json
 // @grant        unsafeWindow
 // @connect      github.com
 // @connect      raw.githubusercontent.com
@@ -77,8 +80,6 @@
     const GITHUB_WRITE_LOCK_OWNER = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
     const DATA_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1000;
     const STREETVIEW_RETRY_DELAY_MS = 500;
-    const RESULT_SCREEN_GRACE_MS = 500;
-    const QUEUED_PANO_FORCE_MS = 2000;
     const VISIBILITY_POLL_INTERVAL_MS = 200;
     const MISSING_PANOID_PLACEHOLDER = "YOUR_PANOID_HERE";
     const META_SAVE_BUTTON_LABEL = 'Save Meta';
@@ -488,17 +489,30 @@
         }
     }
 
-    function applyCachedDataSnapshot() {
-        const cached = loadCachedDataSnapshot();
-        if (!cached) return false;
+    function loadBundledDataSnapshot() {
+        if (typeof GM_getResourceText !== 'function') return null;
+        try {
+            return normalizeDataSnapshot({
+                systemMetas: JSON.parse(GM_getResourceText('plonkitMetas')),
+                systemLocationMap: JSON.parse(GM_getResourceText('plonkitLocations'))
+            });
+        } catch (err) {
+            console.warn('[BetterMetas] Bundled data unavailable:', err);
+            return null;
+        }
+    }
 
-        applyDataSnapshot(cached, { alreadyNormalized: true });
-        console.log(`[BetterMetas] Loaded cached DB: ${getCombinedLocationCount()} locs, ${metasData.length} metas.`);
+    function applyInitialDataSnapshot() {
+        const cached = loadCachedDataSnapshot();
+        const initial = cached?.systemMetas.length ? cached : loadBundledDataSnapshot();
+        if (!initial?.systemMetas.length) return false;
+
+        applyDataSnapshot(initial, { alreadyNormalized: true });
         if (currentPanoid) {
             updateStatus(`ID: ${currentPanoid.substring(0,12)}...`);
             refreshDisplay();
         } else {
-            updateStatus(`Cached DB (${metasData.length} metas)`);
+            updateStatus(`DB Ready (${metasData.length} metas)`);
         }
         return true;
     }
@@ -521,9 +535,11 @@
     let duelsEnabled = localStorage.getItem(DUELS_ENABLED_KEY) === 'true';
     
     // Locking & Visibility State
-    let lastResultSeenTime = 0;
+    let resultElement = null;
+    let resultObserver = null;
+    let observedResult = null;
+    const finishedDuelsResults = new WeakSet();
     let nextPanoid = null;
-    let nextPanoidQueuedAt = 0;
     let userDismissed = false;
     let visibilityResultActive = false;
 
@@ -841,7 +857,7 @@
             opacity: 0;
             pointer-events: none;
             transform: translateY(10px); /* Slide up effect */
-            transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+            visibility: hidden;
             
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 24px rgba(0,0,0,0.2);
             text-shadow: 0 1px 4px rgba(0,0,0,0.9);
@@ -852,6 +868,8 @@
         }
 
         #gg-meta-hud.gg-visible {
+            visibility: visible;
+            transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1);
             opacity: 1;
             pointer-events: auto;
             transform: translateY(0);
@@ -5761,25 +5779,58 @@
                 displayedLayout = null;
                 document.getElementById('gg-meta-hud')?.classList.remove('gg-resize-mode');
             }
-            lastResultSeenTime = 0;
+            resultElement = null;
             visibilityResultActive = false;
             userDismissed = false;
         }
-        // Duels and other modes share result markers with classic map games.
         const mode = getHudMode(resultPath);
         if (!mode || (mode === 'duels' && !duelsEnabled)) return false;
 
-        // Fixed overlays can have a null offsetParent even when visible.
         for (const element of document.querySelectorAll(ROUND_RESULT_SELECTOR)) {
-            if (element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) continue;
-            const rect = element.getBoundingClientRect();
-            if (rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0 &&
-                rect.top < window.innerHeight && rect.left < window.innerWidth) {
-                lastResultSeenTime = Date.now();
-                return true;
+            if (!isVisibleResult(element)) continue;
+            resultElement = element;
+            return true;
+        }
+        return false;
+    }
+
+    function isVisibleResult(element) {
+        if (element.isConnected === false) return false;
+        // Duels keeps the result mounted while the next round counts down.
+        const root = element.closest?.('[data-qa="round-result"]');
+        if (root && getHudMode(resultPath) === 'duels') {
+            if (finishedDuelsResults.has(root)) return false;
+            if (root.querySelector('[class*="_countdownContainer_"]')) {
+                // The countdown can disappear before its outgoing result does.
+                finishedDuelsResults.add(root);
+                return false;
             }
         }
-        return Date.now() - lastResultSeenTime < RESULT_SCREEN_GRACE_MS;
+        if (element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return false;
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0 &&
+            rect.top < window.innerHeight && rect.left < window.innerWidth;
+    }
+
+    // Observe the countdown and removal of the result or any of its parents.
+    // Avoid watching unrelated DOM updates across the entire game.
+    function watchResultEnd(element) {
+        if (element === observedResult) return;
+        observedResult = element;
+        resultObserver?.disconnect();
+        if (!element || !window.MutationObserver) return;
+        resultObserver ??= new window.MutationObserver(() => {
+            if (!resultElement || window.location.pathname !== resultPath || !isVisibleResult(resultElement)) {
+                updateVisibility(false);
+            }
+        });
+        for (let node = element; node; node = node.parentElement) {
+            resultObserver.observe(node, {
+                childList: true,
+                subtree: node === element,
+                attributeFilter: ['class', 'style', 'hidden']
+            });
+        }
     }
 
     function updateVisibility(resultActive = isRoundResult()) {
@@ -5789,8 +5840,9 @@
         syncHudLayout(hud);
         const resultBecameActive = resultActive && !visibilityResultActive;
         visibilityResultActive = resultActive;
-        // If we are completely out of the result window (including sticky), reset dismissal
+        watchResultEnd(resultActive ? resultElement : null);
         if (!resultActive) {
+            resultElement = null;
             userDismissed = false;
         }
 
@@ -5811,7 +5863,11 @@
         const onResultScreen = isRoundResult();
         const shouldHoldForResult = onResultScreen && !userDismissed && !options.bypassResultLock;
         if (currentPanoid && currentPanoid !== panoid && shouldHoldForResult) {
-            if (nextPanoid !== panoid) nextPanoidQueuedAt = Date.now();
+            // Never show hints for the incoming panorama over a stale result.
+            if (visibilityResultActive) {
+                userDismissed = true;
+                updateVisibility(true);
+            }
             nextPanoid = panoid;
             return;
         }
@@ -5819,7 +5875,6 @@
         const changed = (panoid !== currentPanoid);
         currentPanoid = panoid;
         nextPanoid = null;
-        nextPanoidQueuedAt = 0;
         
         if (changed) {
             debugLog('[BetterMetas] New Location detected:', panoid);
@@ -6458,7 +6513,7 @@
     // --- Data Fetching ---
     async function fetchLocationData() {
         console.log('[BetterMetas] Fetching data...');
-        updateStatus(metasData.length > 0 ? 'Refreshing DB...' : 'Loading DB...');
+        if (!metasData.length) updateStatus('Loading DB...');
         const token = getSettingsTokenValue();
         const loadId = ++dataLoadSequence;
 
@@ -6654,14 +6709,7 @@
              updateVisibility(resultActive);
              installHooks();
              
-             // Release immediately after an intentional dismissal. As a final
-             // fallback, trust a stable StreetView pano even if GeoGuessr leaves
-             // a stale result element mounted in the DOM.
-             const visiblePanoid = getStreetViewPanoid();
-             const queuedPanoidConfirmed = visiblePanoid === nextPanoid;
-             const queueExpired = nextPanoidQueuedAt > 0
-                 && Date.now() - nextPanoidQueuedAt >= QUEUED_PANO_FORCE_MS;
-             if (nextPanoid && (!resultActive || userDismissed || (queuedPanoidConfirmed && queueExpired))) {
+             if (nextPanoid && (!resultActive || userDismissed)) {
                  console.log('[BetterMetas] Applying queued panoid:', nextPanoid);
                  checkLocation(nextPanoid, { bypassResultLock: true });
              }
@@ -6690,11 +6738,7 @@
 
                  if (!editingLayout && isRoundResult()) {
                      userDismissed = true;
-                     const hud = document.getElementById('gg-meta-hud');
-                     if (hud) {
-                         // Instant hide via class removal (transitions out)
-                         hud.classList.remove('gg-visible');
-                     }
+                     updateVisibility(true);
                  }
              }
          }, true);
@@ -6721,7 +6765,7 @@
         console.log('[Geoguessr Meta] Initializing UI...');
         addStyles();
         createHUD();
-        applyCachedDataSnapshot();
+        applyInitialDataSnapshot();
         fetchLocationData();
         return true;
     }

@@ -21,13 +21,15 @@ function loadHud(storage = {}) {
             rebuildMetaIndexes();
             return evaluateProximityMetas();
         };
+        Object.assign(window, { updateVisibility, checkLocation, applyInitialDataSnapshot, saveDataSnapshotCache, getMetaById });
+        window.setCurrentPano = id => { currentPanoid = id; };
         Object.assign(window, { matchesMetaSearch, startObserver, addStyles, mountUiNode, installHooks, isRoundResult, syncHudLayout, renderMetaImage, clueDescription, LEARNABLE_MAPS, retryOriginalImage, startHudImageLoading, resetHudImageLoading });
     `), context);
     return context;
 }
 
-test('fixed result after a hidden match is detected until the grace period expires', () => {
-    const { document, window, Date } = loadHud();
+test('fixed result stops counting as soon as it disappears', () => {
+    const { document, window } = loadHud();
     window.location.pathname = '/game/example';
     const overlay = {
         offsetParent: null,
@@ -40,9 +42,70 @@ test('fixed result after a hidden match is detected until the grace period expir
     };
     assert.equal(window.isRoundResult(), true);
     document.querySelectorAll = () => [];
-    assert.equal(window.isRoundResult(), true);
-    Date.now = () => 10501;
     assert.equal(window.isRoundResult(), false);
+});
+
+test('Duels hides the HUD before the next paint and rejects stale results on panorama change', () => {
+    const { document, window } = loadHud({ gg_duels_hud_enabled: 'true' });
+    window.location.pathname = '/multiplayer/duels';
+    let notifyChange, countdown = false;
+    window.MutationObserver = class {
+        constructor(callback) { notifyChange = callback; }
+        observe() {}
+        disconnect() {}
+    };
+    const hud = { style: {}, classList: { toggle: (_, value) => { hud.visible = value; } } };
+    document.body = { classList: { toggle() {} } };
+    document.getElementById = () => hud;
+    let result = {
+        closest() { return this; },
+        querySelector: selector => countdown && selector.includes('countdownContainer'),
+        getBoundingClientRect: () => ({ top: 0, left: 0, width: 100, height: 100, bottom: 100, right: 100 })
+    };
+    document.querySelectorAll = () => result.isConnected === false ? [] : [result];
+    window.updateVisibility();
+    assert.equal(hud.visible, true);
+    countdown = true;
+    notifyChange();
+    assert.equal(hud.visible, false);
+    window.updateVisibility();
+    assert.equal(hud.visible, false);
+    countdown = false;
+    window.updateVisibility();
+    assert.equal(hud.visible, false);
+    result = { ...result };
+    window.updateVisibility();
+    assert.equal(hud.visible, true);
+    result.isConnected = false;
+    notifyChange();
+    assert.equal(hud.visible, false);
+    result.isConnected = true;
+    window.setCurrentPano('old-pano');
+    window.updateVisibility();
+    assert.equal(hud.visible, true);
+    window.checkLocation('new-pano');
+    assert.equal(hud.visible, false);
+    window.updateVisibility();
+    assert.equal(hud.visible, false);
+});
+
+test('initial data is available synchronously and a fresh cache wins over bundled resources', () => {
+    const ctx = loadHud();
+    const { window } = ctx;
+    ctx.document.getElementById = () => null;
+    const storage = new Map();
+    ctx.GM_getValue = key => storage.get(key);
+    ctx.GM_setValue = (key, value) => storage.set(key, value);
+    assert.equal(window.applyInitialDataSnapshot(), false);
+    ctx.GM_getResourceText = key => ({
+        plonkitMetas: '[{"metas":[{"id":"bundled"}]}]',
+        plonkitLocations: '{}'
+    })[key];
+    assert.equal(window.applyInitialDataSnapshot(), true);
+    assert.equal(window.getMetaById('bundled').id, 'bundled');
+    window.saveDataSnapshotCache({ systemMetas: [{ id: 'fresh' }] });
+    assert.equal(window.applyInitialDataSnapshot(), true);
+    assert.equal(window.getMetaById('fresh').id, 'fresh');
 });
 
 test('all Plonk It images have a single resize path and an original fallback', () => {
