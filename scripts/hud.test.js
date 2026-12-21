@@ -493,8 +493,8 @@ test('a single relevant detail appears once in the main description', () => {
     assert.equal(window.clueDescription(meta), meta.description);
 });
 
-function loadMutationHud() {
-    const storage = {
+function loadMutationHud(previous = {}) {
+    const storage = previous.storage || {
         gg_gh_token: 'test',
         gg_pending_local_changes: JSON.stringify({ metas: [{ id: 'old' }], locations: { panorama: ['old'] } })
     };
@@ -506,7 +506,14 @@ function loadMutationHud() {
         userLocationMap = { panorama: ['old'] };
         systemLocationMap = { another: ['old', 'target'] };
         selectedAdminMetaId = 'old';
-        updateGitHubJsonFileWithOptions = (url, token, normalize, update, message) => window.write(message, update);
+        const writeFile = updateGitHubJsonFileIfChanged;
+        window.useRemoteFiles = files => {
+            updateGitHubJsonFileIfChanged = writeFile;
+            withGitHubWriteLock = (label, run) => run();
+            getGitHubJsonFile = async url => ({ content: files[url.split('/').pop()] });
+            putGitHubJsonFile = async (url, token, sha, content, message) => window.write(message, content);
+        };
+        updateGitHubJsonFileIfChanged = (url, token, normalize, update, message) => window.write(message, update);
         window.select = id => { selectedAdminMetaId = id; };
         window.setRound = (id, country) => {
             currentPanoid = id;
@@ -515,7 +522,7 @@ function loadMutationHud() {
         window.firstId = () => metasData[0].id;
         Object.assign(window, { linkMultipleMetas, unlinkMultipleMetas, generateJSON, saveAdminMeta });
         refreshDisplay = () => { window.renderedPano = currentPanoid; };
-        Object.assign(window, { deleteAdminMeta, deleteSavedUserData, showToolConfirm });
+        Object.assign(window, { deleteAdminMeta, deleteSavedUserData, showToolConfirm, restoreMutationQueue, processMutationQueue });
         window.links = () => [userLocationMap.panorama, systemLocationMap.another].map(getLocationMetaIds);
     `);
     const { document, window, localStorage } = context;
@@ -525,6 +532,15 @@ function loadMutationHud() {
     context.clearTimeout = () => {};
     context.setTimeout = () => { window.refreshScheduled = true; };
     window.getComputedStyle = node => node.style;
+    const session = previous.session || {};
+    const gm = previous.gm || {};
+    context.sessionStorage = {
+        getItem: key => session[key] ?? null,
+        setItem: (key, value) => { session[key] = value; }
+    };
+    context.crypto = require('node:crypto');
+    context.GM_getValue = (key, fallback) => gm[key] ?? fallback;
+    context.GM_setValue = (key, value) => { gm[key] = value; };
     context.Date = Date;
     const elements = {};
     for (const id of ['meta-title', 'meta-desc', 'meta-tags', 'meta-image', 'meta-scope',
@@ -552,7 +568,7 @@ function loadMutationHud() {
     const write = Promise.withResolvers();
     window.write = () => write.promise;
     return {
-        window, write, dialog, storage,
+        window, write, dialog, storage, gm, session,
         confirm: () => elements['#gg-dialog-confirm'](),
         cancel: () => elements['#gg-dialog-cancel'](),
         assertGameFree() {
@@ -748,4 +764,92 @@ test('a failed creation skips dependent links while independent writes continue'
     assert.match(dialog.innerHTML, /Unknown meta IDs/);
     confirm();
     await Promise.all([dependent, independent]);
+});
+
+test('reload resumes the interrupted file and later actions in order without storing credentials', async () => {
+    const original = loadMutationHud();
+    original.storage.gg_gh_token = 'private-test-token';
+    let count = 0;
+    original.window.write = () => ++count === 1 ? undefined : original.write.promise;
+    original.window.deleteAdminMeta('target');
+    original.confirm();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(count, 2);
+    original.window.setRound('next-round', 'Austria');
+    original.window.linkMultipleMetas(['target']);
+    assert.doesNotMatch(JSON.stringify([original.gm, original.session]), /private-test-token/);
+
+    const resumed = loadMutationHud(original);
+    const writes = [];
+    resumed.window.write = (message, update) => {
+        writes.push(message);
+        if (message.startsWith('Link ')) assert.equal(update({})['next-round'].country, 'Austria');
+    };
+    resumed.window.restoreMutationQueue();
+    assert.equal(resumed.window.getMetaById('old'), undefined);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(writes.map(message => message.split(' via')[0]), [
+        'Transfer Plonkit locations for old', 'Delete meta old', 'Link 1 metas to next-round'
+    ]);
+    const again = loadMutationHud(resumed);
+    again.window.write = message => writes.push(message);
+    again.window.restoreMutationQueue();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(writes.length, 3);
+});
+
+test('reload after a lost response skips already applied changes without duplicate writes', async () => {
+    const original = loadMutationHud();
+    original.window.deleteAdminMeta();
+    original.confirm();
+    await Promise.resolve();
+    const resumed = loadMutationHud(original);
+    resumed.window.useRemoteFiles({
+        'user_locations.json': {}, 'plonkit_locations.json': {}, 'user_metas.json': []
+    });
+    const puts = [];
+    resumed.window.write = message => puts.push(message);
+    resumed.window.restoreMutationQueue();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(puts, []);
+    assert.ok(resumed.window.refreshScheduled);
+    assert.doesNotMatch(resumed.dialog.innerHTML || '', /Failed/);
+});
+
+test('a saved creation and its edit survive reload and wait for a missing token', async () => {
+    const original = loadMutationHud();
+    original.window.setRound('first-round', 'France');
+    original.window.generateJSON();
+    const id = original.window.firstId();
+    original.window.select(id);
+    original.window.saveAdminMeta();
+    delete original.storage.gg_gh_token;
+    const resumed = loadMutationHud(original);
+    const writes = [];
+    resumed.window.write = message => writes.push(message);
+    resumed.window.restoreMutationQueue();
+    assert.equal(resumed.window.getMetaById(id).title, 'gg-admin-meta-title');
+    assert.match(resumed.dialog.innerHTML, /Sync Paused/);
+    assert.equal(writes.length, 0);
+    resumed.confirm();
+    resumed.storage.gg_gh_token = 'replacement';
+    await resumed.window.processMutationQueue();
+    assert.deepEqual(writes.map(message => message.split(' ')[0]), ['Add', 'Link', 'Edit']);
+    assert.ok(writes.every(message => message.includes(id)));
+});
+
+test('a reload during clear skips the completed file and preserves later queued work', async () => {
+    const original = loadMutationHud();
+    let count = 0;
+    original.window.write = () => ++count === 1 ? undefined : original.write.promise;
+    original.window.deleteSavedUserData();
+    await new Promise(resolve => setImmediate(resolve));
+    original.window.setRound('next-round', 'Italy');
+    original.window.linkMultipleMetas(['target']);
+    const resumed = loadMutationHud(original);
+    const writes = [];
+    resumed.window.write = message => writes.push(message);
+    resumed.window.restoreMutationQueue();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(writes, ['Delete saved BetterMetas user location links', 'Link 1 metas to next-round via BetterMetas']);
 });
