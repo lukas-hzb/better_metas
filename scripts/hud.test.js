@@ -506,7 +506,14 @@ function loadMutationHud() {
         userLocationMap = { panorama: ['old'] };
         systemLocationMap = { another: ['old', 'target'] };
         selectedAdminMetaId = 'old';
-        updateGitHubJsonFileWithOptions = () => window.write();
+        updateGitHubJsonFileWithOptions = (url, token, normalize, update, message) => window.write(message, update);
+        window.select = id => { selectedAdminMetaId = id; };
+        window.setRound = (id, country) => {
+            currentPanoid = id;
+            currentLocationData = { country };
+        };
+        window.firstId = () => metasData[0].id;
+        Object.assign(window, { linkMultipleMetas, unlinkMultipleMetas, generateJSON, saveAdminMeta });
         refreshDisplay = () => { window.renderedPano = currentPanoid; };
         Object.assign(window, { deleteAdminMeta, deleteSavedUserData, showToolConfirm });
         window.links = () => [userLocationMap.panorama, systemLocationMap.another].map(getLocationMetaIds);
@@ -518,7 +525,12 @@ function loadMutationHud() {
     context.clearTimeout = () => {};
     context.setTimeout = () => { window.refreshScheduled = true; };
     window.getComputedStyle = node => node.style;
+    context.Date = Date;
     const elements = {};
+    for (const id of ['meta-title', 'meta-desc', 'meta-tags', 'meta-image', 'meta-scope',
+        'gg-admin-meta-title', 'gg-admin-meta-desc']) {
+        elements[id] = { value: id };
+    }
     for (const id of ['gg-meta-admin-modal', 'gg-settings-modal', 'gg-dialog-modal', 'gg-modal-backdrop']) {
         const classes = new Set(['gg-visible']);
         elements[id] = {
@@ -613,4 +625,127 @@ test('cancelling deletion preserves the meta and never starts a write', async ()
     assert.equal(writes, 0);
     assert.equal(window.getMetaById('old').id, 'old');
     assert.equal(window.refreshScheduled, undefined);
+});
+
+test('consecutive deletes disappear immediately and write whole operations in order', async () => {
+    const { window, confirm, write, assertGameFree } = loadMutationHud();
+    const messages = [];
+    window.write = message => {
+        messages.push(message);
+        return write.promise;
+    };
+    const first = window.deleteAdminMeta('target');
+    confirm();
+    await Promise.resolve();
+    window.select('target');
+    const second = window.deleteAdminMeta();
+    confirm();
+    await Promise.resolve();
+    assertGameFree();
+    assert.equal(window.getMetaById('old'), undefined);
+    assert.equal(window.getMetaById('target'), undefined);
+    assert.equal(messages.length, 1);
+    assert.equal(window.refreshScheduled, undefined);
+    write.resolve();
+    await Promise.all([first, second]);
+    assert.deepEqual(messages.map(message => message.split(' via')[0]), [
+        'Transfer user locations for old', 'Transfer Plonkit locations for old', 'Delete meta old',
+        'Remove user locations for target', 'Remove Plonkit locations for target', 'Delete Plonkit meta target'
+    ]);
+    assert.ok(window.refreshScheduled);
+    assertGameFree();
+});
+
+test('queued add, edit, link, unlink and clear use the submitted round and order', async () => {
+    const { window, write, assertGameFree } = loadMutationHud();
+    const messages = [];
+    const locations = {};
+    window.write = (message, update) => {
+        messages.push(message);
+        if (message.startsWith('Link ')) update(locations);
+        return write.promise;
+    };
+    window.setRound('first-round', 'France');
+    const add = window.generateJSON();
+    const id = window.firstId();
+    assert.match(id, /^meta_/);
+    window.select(id);
+    const edit = window.saveAdminMeta();
+    assert.equal(window.getMetaById(id).title, 'gg-admin-meta-title');
+    window.setRound('second-round', 'Germany');
+    const link = window.linkMultipleMetas([id]);
+    const unlink = window.unlinkMultipleMetas([id]);
+    const clear = window.deleteSavedUserData();
+    window.setRound('third-round', 'Spain');
+    assert.equal(window.getMetaById(id), undefined);
+    assert.equal(messages.length, 1);
+    assertGameFree();
+    write.resolve();
+    await Promise.all([add, edit, link, unlink, clear]);
+    assert.deepEqual(messages.map(message => message.split(' ')[0]), [
+        'Add', 'Link', 'Edit', 'Link', 'Unlink', 'Delete', 'Delete'
+    ]);
+    assert.equal(locations['first-round'].country, 'France');
+    assert.equal(locations['second-round'].country, 'Germany');
+    assertGameFree();
+});
+
+test('failed jobs leave subsequent changes intact and popups do not stall the queue', async () => {
+    const { window, write, confirm, dialog, assertGameFree } = loadMutationHud();
+    const messages = [];
+    window.write = message => {
+        messages.push(message);
+        if (messages.length === 1) return write.promise;
+        if (messages.length === 2) throw new Error('Second failed');
+    };
+    const first = window.deleteAdminMeta();
+    confirm();
+    await Promise.resolve();
+    window.setRound('panorama', 'Italy');
+    const second = window.linkMultipleMetas(['target']);
+    window.select('target');
+    const third = window.deleteAdminMeta();
+    confirm();
+    await Promise.resolve();
+    window.setRound('next-round', 'Austria');
+    write.reject(new Error('First failed'));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(messages.length, 5);
+    assert.equal(window.renderedPano, 'next-round');
+    assert.equal(window.getMetaById('old').id, 'old');
+    assert.equal(window.getMetaById('target'), undefined);
+    assert.equal(window.links().join('|'), 'old|old');
+    assert.match(dialog.innerHTML, /First failed/);
+    confirm();
+    await first;
+    assert.match(dialog.innerHTML, /Second failed/);
+    confirm();
+    await Promise.all([second, third]);
+    assertGameFree();
+});
+
+test('a failed creation skips dependent links while independent writes continue', async () => {
+    const { window, write, confirm, dialog } = loadMutationHud();
+    const messages = [];
+    window.write = message => {
+        messages.push(message);
+        if (messages.length === 1) return write.promise;
+    };
+    window.setRound('first-round', 'France');
+    const add = window.generateJSON();
+    const id = window.firstId();
+    window.setRound('second-round', 'Germany');
+    const dependent = window.linkMultipleMetas([id]);
+    const independent = window.linkMultipleMetas(['target']);
+    write.reject(new Error('Creation failed'));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(window.getMetaById(id), undefined);
+    assert.equal(messages.length, 2);
+    assert.match(messages[1], /Link 1 metas to second-round/);
+    assert.match(dialog.innerHTML, /Creation failed/);
+    confirm();
+    await add;
+    assert.match(dialog.innerHTML, /Unknown meta IDs/);
+    confirm();
+    await Promise.all([dependent, independent]);
 });

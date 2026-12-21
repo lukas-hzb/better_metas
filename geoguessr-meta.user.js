@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.7
+// @version      0.8.8
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -222,31 +222,9 @@
         return count;
     }
 
-    function ensureLocationEntry(locations, panoid) {
-        if (!locations[panoid]) {
-            const locationSnapshot = getCurrentLocationSnapshot();
-            locations[panoid] = {
-                metas: [],
-                ...locationSnapshot
-            };
-        } else if (Array.isArray(locations[panoid])) {
-            const locationSnapshot = getCurrentLocationSnapshot();
-            locations[panoid] = {
-                metas: getLocationMetaIds(locations[panoid]),
-                ...locationSnapshot
-            };
-        } else {
-            locations[panoid] = normalizeLocationEntry(locations[panoid]) || {
-                metas: [],
-                ...getCurrentLocationSnapshot()
-            };
-        }
-
-        return locations[panoid];
-    }
-
-    function addMetaIdsToLocationMap(locations, panoid, metaIds) {
-        const entry = ensureLocationEntry(locations, panoid);
+    function addMetaIdsToLocationMap(locations, panoid, metaIds, locationSnapshot) {
+        const entry = normalizeLocationEntry(locations[panoid]) || { ...locationSnapshot, metas: [] };
+        locations[panoid] = entry;
         metaIds.forEach(id => {
             if (!entry.metas.includes(id)) {
                 entry.metas.push(id);
@@ -258,7 +236,9 @@
         if (!locations || !locations[panoid]) return;
 
         const idsToRemove = new Set(metaIds);
-        const entry = ensureLocationEntry(locations, panoid);
+        const entry = normalizeLocationEntry(locations[panoid]);
+        if (!entry) return;
+        locations[panoid] = entry;
         entry.metas = entry.metas.filter(id => !idsToRemove.has(id));
 
         if (entry.metas.length === 0) {
@@ -521,7 +501,7 @@
     let selectedAdminMetaId = null;
     let selectedAdminTransferTargetId = null;
     let adminSortMode = 'country';
-    let mutationInProgress = false;
+    const mutationQueue = [];
     let activeDialog = null;
     let backgroundRefreshTimer = null;
     
@@ -2977,21 +2957,18 @@
 
     function applyAdminMetaLocally(meta) {
         const normalizedMeta = normalizeMetaList([meta])[0];
-        if (!normalizedMeta) return false;
-
-        let found = false;
-        metasData = metasData.map(existingMeta => {
-            if (existingMeta.id !== normalizedMeta.id) return existingMeta;
-            found = true;
-            return { ...existingMeta, ...normalizedMeta };
-        });
-
-        if (!found) metasData.unshift(normalizedMeta);
+        if (!normalizedMeta || !getMetaById(meta.id)) throw new Error(`Meta no longer available: ${meta.id}`);
+        metasData = metasData.map(existingMeta => existingMeta.id === normalizedMeta.id
+            ? { ...existingMeta, ...normalizedMeta }
+            : existingMeta);
         rebuildMetaIndexes();
-        return true;
     }
 
     function applyAdminDeleteLocally(metaId, transferTargetId = null) {
+        if (!getMetaById(metaId)) throw new Error(`Meta no longer available: ${metaId}`);
+        if (transferTargetId && !getMetaById(transferTargetId)) {
+            throw new Error(`Transfer target no longer available: ${transferTargetId}`);
+        }
         const normalizedTransferTargetId = (transferTargetId || '').trim();
         const updateLocations = normalizedTransferTargetId
             ? locations => replaceMetaIdInLocationEntries(locations, metaId, normalizedTransferTargetId)
@@ -3009,20 +2986,6 @@
         rebuildMetaIndexes();
         userMetaIds.delete(metaId);
         systemMetaIds.delete(metaId);
-        selectedAdminMetaId = null;
-        selectedAdminTransferTargetId = null;
-        proximityIndexDirty = true;
-        if (currentPanoid) refreshDisplay();
-    }
-
-    function cloneJson(value) {
-        return JSON.parse(JSON.stringify(value));
-    }
-
-    function copyLocationMapForPanoid(locations, panoid) {
-        const copy = { ...(locations || {}) };
-        if (copy[panoid]) copy[panoid] = normalizeLocationEntry(copy[panoid]);
-        return copy;
     }
 
     function createLocalDataSnapshot() {
@@ -3032,7 +2995,7 @@
             metasData,
             userMetaIds: new Set(userMetaIds),
             systemMetaIds: new Set(systemMetaIds),
-            pendingLocalChanges: cloneJson(loadPendingLocalChanges())
+            pendingLocalChanges: loadPendingLocalChanges()
         };
     }
 
@@ -3046,8 +3009,10 @@
         rebuildMetaIndexes();
         userMetaIds = snapshot.userMetaIds;
         systemMetaIds = snapshot.systemMetaIds;
-        savePendingLocalChanges(snapshot.pendingLocalChanges || getEmptyPendingLocalChanges());
+        savePendingLocalChanges(snapshot.pendingLocalChanges);
+    }
 
+    function refreshMutationViews() {
         if (document.getElementById('gg-meta-admin-modal')?.style.display === 'block') {
             renderAdminMetas(document.getElementById('gg-admin-search')?.value || '');
         }
@@ -3141,106 +3106,87 @@
         savePendingLocalChanges(pruned);
     }
 
-    function rememberLocalLocationLinks(panoid, metaIds) {
+    function applyLocalLocationLinks(panoid, metaIds, locationSnapshot, newMeta = null) {
         const pending = loadPendingLocalChanges();
-        addMetaIdsToLocationMap(pending.locations, panoid, metaIds);
-        savePendingLocalChanges(pending);
-    }
-
-    function forgetLocalLocationLinks(panoid, metaIds) {
-        const pending = loadPendingLocalChanges();
-        removeMetaIdsFromLocationMap(pending.locations, panoid, metaIds);
-        savePendingLocalChanges(pending);
-    }
-
-    function rememberLocalMeta(meta, panoid) {
-        const pending = loadPendingLocalChanges();
-        if (!pending.metas.some(existing => existing.id === meta.id)) {
-            pending.metas.push(meta);
+        if (newMeta) {
+            metasData = [newMeta, ...metasData];
+            userMetaIds.add(newMeta.id);
+            rebuildMetaIndexes();
+            pending.metas.push(newMeta);
         }
-        addMetaIdsToLocationMap(pending.locations, panoid, [meta.id]);
-        savePendingLocalChanges(pending);
-    }
+        const missing = metaIds.filter(id => !getMetaById(id));
+        if (missing.length) throw new Error(`Unknown meta IDs: ${missing.join(', ')}`);
 
-    function applyLocalLocationLinks(panoid, metaIds) {
-        currentPanoid = panoid;
-        nextPanoid = null;
-        updateStatus(`ID: ${panoid.substring(0,12)}...`);
-        userLocationMap = copyLocationMapForPanoid(userLocationMap, panoid);
-        addMetaIdsToLocationMap(userLocationMap, panoid, metaIds);
+        userLocationMap = { ...userLocationMap };
+        addMetaIdsToLocationMap(userLocationMap, panoid, metaIds, locationSnapshot);
+        addMetaIdsToLocationMap(pending.locations, panoid, metaIds, locationSnapshot);
+        savePendingLocalChanges(pending);
         proximityIndexDirty = true;
-        rememberLocalLocationLinks(panoid, metaIds);
-        console.log('[BetterMetas] Applied local location links:', {
-            panoid,
-            metaIds,
-            linkedMetaIds: getLocationMetaIds(userLocationMap[panoid])
-        });
-        refreshDisplay();
     }
 
     function applyLocalLocationUnlinks(panoid, metaIds) {
-        currentPanoid = panoid;
-        nextPanoid = null;
-        updateStatus(`ID: ${panoid.substring(0,12)}...`);
-        userLocationMap = copyLocationMapForPanoid(userLocationMap, panoid);
+        userLocationMap = { ...userLocationMap };
         removeMetaIdsFromLocationMap(userLocationMap, panoid, metaIds);
+        const pending = loadPendingLocalChanges();
+        removeMetaIdsFromLocationMap(pending.locations, panoid, metaIds);
+        savePendingLocalChanges(pending);
         proximityIndexDirty = true;
-        forgetLocalLocationLinks(panoid, metaIds);
-        console.log('[BetterMetas] Applied local location unlinks:', {
-            panoid,
-            metaIds,
-            linkedMetaIds: getLocationMetaIds(userLocationMap[panoid])
-        });
-        refreshDisplay();
     }
 
-    function applyLocalSavedMeta(meta, panoid) {
-        currentPanoid = panoid;
-        nextPanoid = null;
-        updateStatus(`ID: ${panoid.substring(0,12)}...`);
-
-        if (!getMetaById(meta.id)) {
-            metasData = [meta, ...metasData];
-            rebuildMetaIndexes();
-        }
-
-        userMetaIds.add(meta.id);
-        userLocationMap = copyLocationMapForPanoid(userLocationMap, panoid);
-        addMetaIdsToLocationMap(userLocationMap, panoid, [meta.id]);
-        proximityIndexDirty = true;
-        rememberLocalMeta(meta, panoid);
-        console.log('[BetterMetas] Applied local saved meta:', {
-            panoid,
-            metaId: meta.id,
-            linkedMetaIds: getLocationMetaIds(userLocationMap[panoid])
-        });
-        refreshDisplay();
-    }
-
-    async function runBackgroundMutation(errorTitle, mutate, backup = null) {
-        // Only serialize writes. The game and the HUD stay interactive during sync.
-        if (mutationInProgress) {
-            return showToolAlert('Sync in Progress', 'Please retry this change when the previous sync finishes.');
-        }
-
-        const snapshot = createLocalDataSnapshot();
-        mutationInProgress = true;
-        dataLoadSequence++; // Ignore reads started before this change.
+    // Local changes run immediately and must be replayable without touching the
+    // current round or an editor that the player opened after submitting.
+    function applyQueuedMutation(job) {
+        job.snapshot = createLocalDataSnapshot();
         try {
+            job.applyLocal();
+            return true;
+        } catch (error) {
+            restoreLocalDataSnapshot(job.snapshot);
+            job.resolve(showMutationError(job.errorTitle, error, job.backup));
+            return false;
+        }
+    }
+
+    function enqueueMutation(errorTitle, applyLocal, sync, backup = null) {
+        return new Promise(resolve => {
+            const job = { errorTitle, applyLocal, sync, backup, resolve };
+            if (!applyQueuedMutation(job)) return;
+            mutationQueue.push(job);
+            dataLoadSequence++; // Ignore reads started before this change.
+            if (mutationQueue.length === 1) void processMutationQueue();
             hideAllModals();
             hidePreviewPopup();
-            await mutate();
-        } catch (err) {
-            console.error('[BetterMetas]', errorTitle, err);
-            restoreLocalDataSnapshot(snapshot);
-            updateStatus(errorTitle);
-            return showMutationError(errorTitle, err, backup);
-        } finally {
-            mutationInProgress = false;
-            // A multi-file write can also fail after a partial commit.
-            clearStoredValue(DATA_CACHE_STORAGE_KEY);
-            scheduleBackgroundDataRefresh();
+            if (currentPanoid) refreshDisplay();
+            updateStatus(`Syncing changes (${mutationQueue.length})...`);
+        });
+    }
+
+    async function processMutationQueue() {
+        while (mutationQueue.length) {
+            const job = mutationQueue[0];
+            try {
+                await job.sync();
+                mutationQueue.shift();
+                job.resolve();
+            } catch (error) {
+                console.error('[BetterMetas]', job.errorTitle, error);
+                mutationQueue.shift();
+                // Roll back only this job. Rebuild later snapshots so a second
+                // failure cannot bring back a change that already failed.
+                restoreLocalDataSnapshot(job.snapshot);
+                job.resolve(showMutationError(job.errorTitle, error, job.backup));
+                for (let i = 0; i < mutationQueue.length;) {
+                    if (applyQueuedMutation(mutationQueue[i])) i++;
+                    else mutationQueue.splice(i, 1);
+                }
+                refreshMutationViews();
+                updateStatus(job.errorTitle);
+            }
+            if (mutationQueue.length) updateStatus(`Syncing changes (${mutationQueue.length})...`);
         }
+        // A multi-file write can also fail after a partial commit.
+        clearStoredValue(DATA_CACHE_STORAGE_KEY);
+        scheduleBackgroundDataRefresh();
     }
 
     function scheduleBackgroundDataRefresh(delay = DATA_REFRESH_AFTER_SAVE_MS) {
@@ -4793,24 +4739,18 @@
         }
 
         // Mode: Admin (Token) - Direct API commit
-        return runBackgroundMutation('Link Failed', async () => {
-            const unknownMetaIds = metaIds.filter(id => !systemMetaIds.has(id) && !userMetaIds.has(id));
-
-            if (unknownMetaIds.length > 0) {
-                throw new Error(`Unknown meta IDs: ${unknownMetaIds.join(', ')}`);
-            }
-
-            applyLocalLocationLinks(panoid, metaIds);
-            selectedMetaIds.clear();
-            updateLinkSelectedBtn();
-            updateStatus('Linked. Syncing...');
-
+        const locationSnapshot = getCurrentLocationSnapshot();
+        selectedMetaIds.clear();
+        updateLinkSelectedBtn();
+        return enqueueMutation('Link Failed', () => {
+            applyLocalLocationLinks(panoid, metaIds, locationSnapshot);
+        }, async () => {
             await updateGitHubJsonFile(
                 API_USER_LOCATIONS_URL,
                 token,
                 normalizeLocationMap,
                 locations => {
-                    addMetaIdsToLocationMap(locations, panoid, metaIds);
+                    addMetaIdsToLocationMap(locations, panoid, metaIds, locationSnapshot);
                     return locations;
                 },
                 `Link ${metaIds.length} metas to ${panoid} via BetterMetas`
@@ -4855,10 +4795,9 @@
             return;
         }
 
-        return runBackgroundMutation('Unlink Failed', async () => {
+        return enqueueMutation('Unlink Failed', () => {
             applyLocalLocationUnlinks(panoid, removableMetaIds);
-            updateStatus('Unlinked. Syncing...');
-
+        }, async () => {
             await updateGitHubJsonFile(
                 API_USER_LOCATIONS_URL,
                 token,
@@ -4957,10 +4896,9 @@
         }
 
         // Mode: Admin (Token)
-        return runBackgroundMutation('Save Failed', async () => {
-            applyLocalSavedMeta(newMeta, panoid);
-
-            updateStatus('Saving user_metas.json...');
+        return enqueueMutation('Save Failed', () => {
+            applyLocalLocationLinks(panoid, [newMeta.id], locationSnapshot, newMeta);
+        }, async () => {
             await updateGitHubJsonFile(
                 API_USER_METAS_URL,
                 token,
@@ -4974,13 +4912,12 @@
                 `Add meta ${newMeta.id} via BetterMetas`
             );
 
-            updateStatus('Saving user_locations.json...');
             await updateGitHubJsonFile(
                 API_USER_LOCATIONS_URL,
                 token,
                 normalizeLocationMap,
                 locations => {
-                    addMetaIdsToLocationMap(locations, panoid, [newMeta.id]);
+                    addMetaIdsToLocationMap(locations, panoid, [newMeta.id], locationSnapshot);
                     return locations;
                 },
                 `Link ${panoid} to ${newMeta.id} via BetterMetas`
@@ -5011,11 +4948,9 @@
         }
 
         const source = getAdminMetaSource(existingMeta.id);
-        return runBackgroundMutation('Save Failed', async () => {
+        return enqueueMutation(`Save Failed: ${updatedMeta.title}`, () => {
             applyAdminMetaLocally(updatedMeta);
-            if (currentPanoid) refreshDisplay();
-            updateStatus('Meta saved. Syncing...');
-
+        }, async () => {
             if (source === 'user' || source === 'both') {
                 await updateGitHubJsonFileIfChanged(
                     API_USER_METAS_URL,
@@ -5098,11 +5033,12 @@
         if (!confirmed) return;
 
         const source = getAdminMetaSource(existingMeta.id);
-        return runBackgroundMutation('Delete Failed', async () => {
-            const deletedMetaId = existingMeta.id;
+        const deletedMetaId = existingMeta.id;
+        selectedAdminMetaId = null;
+        selectedAdminTransferTargetId = null;
+        return enqueueMutation(`Delete Failed: ${existingMeta.title || deletedMetaId}`, () => {
             applyAdminDeleteLocally(deletedMetaId, normalizedTransferTargetId);
-            updateStatus(normalizedTransferTargetId ? 'Reassigned. Syncing...' : 'Deleted. Syncing...');
-
+        }, async () => {
             const updateLocations = normalizedTransferTargetId
                 ? locations => {
                     replaceMetaIdInLocationEntries(locations, deletedMetaId, normalizedTransferTargetId);
@@ -5169,7 +5105,13 @@
             return;
         }
 
-        return runBackgroundMutation('Clear Failed', async () => {
+        return enqueueMutation('Clear Failed', () => {
+            savePendingLocalChanges(getEmptyPendingLocalChanges());
+            userLocationMap = {};
+            userMetaIds.clear();
+            metasData = metasData.filter(meta => systemMetaIds.has(meta.id));
+            rebuildMetaIndexes();
+        }, async () => {
             updateStatus('Deleting saved user data...');
             await updateGitHubJsonFile(
                 API_USER_METAS_URL,
@@ -5186,13 +5128,6 @@
                 "Delete saved BetterMetas user location links"
             );
 
-            savePendingLocalChanges(getEmptyPendingLocalChanges());
-            userLocationMap = {};
-            userMetaIds.clear();
-            metasData = metasData.filter(meta => systemMetaIds.has(meta.id));
-            rebuildMetaIndexes();
-            proximityIndexDirty = true;
-            if (currentPanoid) refreshDisplay();
             updateStatus('User data deleted!');
         });
     }
@@ -6439,7 +6374,7 @@
 
     // --- Data Fetching ---
     async function fetchLocationData() {
-        if (mutationInProgress) return;
+        if (mutationQueue.length) return;
         console.log('[BetterMetas] Fetching data...');
         if (!metasData.length) updateStatus('Loading DB...');
         const token = getSettingsTokenValue();
