@@ -2799,5 +2799,18 @@
     "region": "Set\u00fabal",
     "city": "Santiago do Cac\u00e9m",
     "road": "Pra\u00e7a do Mercado"
+  },
+  "FizbALVD90lkA-x2xI_lNw": {
+    "metas": [
+      "meta_estonia_local_0gf80",
+      "meta_estonia_bdr3"
+    ],
+    "lat": 65.43801,
+    "lng": 16.08122,
+    "country": "Sweden",
+    "nominatimCountry": "Sweden",
+    "region": "V\u00e4sterbottens l\u00e4n",
+    "city": "Umn\u00e4s",
+    "road": "Umn\u00e4s"
   }
 }
