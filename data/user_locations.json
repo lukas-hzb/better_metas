@@ -2823,5 +2823,17 @@
     "metas": [
       "meta_australia_LyHG"
     ]
+  },
+  "gvvls00-azl8ZjSxehWEFg": {
+    "lat": 49.21937,
+    "lng": -65.03681,
+    "country": "Canada",
+    "nominatimCountry": "Canada",
+    "region": "Qu\u00e9bec",
+    "city": "Petite-Vall\u00e9e",
+    "road": "Qu\u00e9bec 132",
+    "metas": [
+      "meta_alm_179"
+    ]
   }
 }
