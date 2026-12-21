@@ -515,6 +515,12 @@ function loadMutationHud(previous = {}) {
         };
         updateGitHubJsonFileIfChanged = (url, token, normalize, update, message) => window.write(message, update);
         window.select = id => { selectedAdminMetaId = id; };
+        window.seedUserMetas = metas => {
+            metasData = metas;
+            userMetaIds = new Set(metas.map(meta => meta.id));
+            systemMetaIds.clear();
+            rebuildMetaIndexes();
+        };
         window.setRound = (id, country) => {
             currentPanoid = id;
             currentLocationData = { country };
@@ -529,8 +535,14 @@ function loadMutationHud(previous = {}) {
     localStorage.removeItem = key => { delete storage[key]; };
     localStorage.setItem = (key, value) => { storage[key] = value; };
     context.requestAnimationFrame = callback => callback();
-    context.clearTimeout = () => {};
-    context.setTimeout = () => { window.refreshScheduled = true; };
+    context.clearTimeout = handle => { if (handle) clearImmediate(handle); };
+    context.setTimeout = (callback, delay) => {
+        if (callback.name === 'processMutationQueue') {
+            window.batchDelay = delay;
+            return setImmediate(callback);
+        }
+        window.refreshScheduled = true;
+    };
     window.getComputedStyle = node => node.style;
     const session = previous.session || {};
     const gm = previous.gm || {};
@@ -603,6 +615,7 @@ test('failed deletion restores links in the current round and respects another o
     assertGameFree();
     window.setCurrentPano('new-round');
     const other = window.showToolConfirm('Other action', 'Continue?');
+    window.processMutationQueue();
     write.reject(new Error('GitHub <offline>'));
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(window.renderedPano, 'new-round');
@@ -643,7 +656,7 @@ test('cancelling deletion preserves the meta and never starts a write', async ()
     assert.equal(window.refreshScheduled, undefined);
 });
 
-test('consecutive deletes disappear immediately and write whole operations in order', async () => {
+test('consecutive deletes disappear immediately and batch their location files', async () => {
     const { window, confirm, write, assertGameFree } = loadMutationHud();
     const messages = [];
     window.write = message => {
@@ -660,13 +673,16 @@ test('consecutive deletes disappear immediately and write whole operations in or
     assertGameFree();
     assert.equal(window.getMetaById('old'), undefined);
     assert.equal(window.getMetaById('target'), undefined);
-    assert.equal(messages.length, 1);
+    assert.equal(messages.length, 0);
+    assert.equal(window.batchDelay, 2500);
     assert.equal(window.refreshScheduled, undefined);
+    window.processMutationQueue();
+    assert.equal(messages.length, 1);
     write.resolve();
     await Promise.all([first, second]);
     assert.deepEqual(messages.map(message => message.split(' via')[0]), [
-        'Transfer user locations for old', 'Transfer Plonkit locations for old', 'Delete meta old',
-        'Remove user locations for target', 'Remove Plonkit locations for target', 'Delete Plonkit meta target'
+        'Apply 2 changes to user_locations.json', 'Apply 2 changes to plonkit_locations.json',
+        'Delete meta old', 'Delete Plonkit meta target'
     ]);
     assert.ok(window.refreshScheduled);
     assertGameFree();
@@ -678,7 +694,7 @@ test('queued add, edit, link, unlink and clear use the submitted round and order
     const locations = {};
     window.write = (message, update) => {
         messages.push(message);
-        if (message.startsWith('Link ')) update(locations);
+        if (message.includes('user_locations.json')) update(locations);
         return write.promise;
     };
     window.setRound('first-round', 'France');
@@ -694,15 +710,15 @@ test('queued add, edit, link, unlink and clear use the submitted round and order
     const clear = window.deleteSavedUserData();
     window.setRound('third-round', 'Spain');
     assert.equal(window.getMetaById(id), undefined);
-    assert.equal(messages.length, 1);
+    assert.equal(messages.length, 0);
     assertGameFree();
     write.resolve();
     await Promise.all([add, edit, link, unlink, clear]);
     assert.deepEqual(messages.map(message => message.split(' ')[0]), [
-        'Add', 'Link', 'Edit', 'Link', 'Unlink', 'Delete', 'Delete'
+        'Apply', 'Apply', 'Delete', 'Delete'
     ]);
     assert.equal(locations['first-round'].country, 'France');
-    assert.equal(locations['second-round'].country, 'Germany');
+    assert.equal(locations['second-round'], undefined);
     assertGameFree();
 });
 
@@ -712,11 +728,12 @@ test('failed jobs leave subsequent changes intact and popups do not stall the qu
     window.write = message => {
         messages.push(message);
         if (messages.length === 1) return write.promise;
-        if (messages.length === 2) throw new Error('Second failed');
+        if (message.startsWith('Apply ') || message.startsWith('Link ')) throw new Error('Second failed');
     };
     const first = window.deleteAdminMeta();
     confirm();
     await Promise.resolve();
+    window.processMutationQueue();
     window.setRound('panorama', 'Italy');
     const second = window.linkMultipleMetas(['target']);
     window.select('target');
@@ -726,7 +743,7 @@ test('failed jobs leave subsequent changes intact and popups do not stall the qu
     window.setRound('next-round', 'Austria');
     write.reject(new Error('First failed'));
     await new Promise(resolve => setImmediate(resolve));
-    assert.equal(messages.length, 5);
+    assert.equal(messages.length, 6);
     assert.equal(window.renderedPano, 'next-round');
     assert.equal(window.getMetaById('old').id, 'old');
     assert.equal(window.getMetaById('target'), undefined);
@@ -751,6 +768,7 @@ test('a failed creation skips dependent links while independent writes continue'
     const add = window.generateJSON();
     const id = window.firstId();
     window.setRound('second-round', 'Germany');
+    window.processMutationQueue();
     const dependent = window.linkMultipleMetas([id]);
     const independent = window.linkMultipleMetas(['target']);
     write.reject(new Error('Creation failed'));
@@ -773,6 +791,8 @@ test('reload resumes the interrupted file and later actions in order without sto
     original.window.write = () => ++count === 1 ? undefined : original.write.promise;
     original.window.deleteAdminMeta('target');
     original.confirm();
+    await Promise.resolve();
+    original.window.processMutationQueue();
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(count, 2);
     original.window.setRound('next-round', 'Austria');
@@ -834,8 +854,8 @@ test('a saved creation and its edit survive reload and wait for a missing token'
     resumed.confirm();
     resumed.storage.gg_gh_token = 'replacement';
     await resumed.window.processMutationQueue();
-    assert.deepEqual(writes.map(message => message.split(' ')[0]), ['Add', 'Link', 'Edit']);
-    assert.ok(writes.every(message => message.includes(id)));
+    assert.deepEqual(writes.map(message => message.split(' ')[0]), ['Apply', 'Link']);
+    assert.ok(writes[1].includes(id));
 });
 
 test('a reload during clear skips the completed file and preserves later queued work', async () => {
@@ -852,4 +872,194 @@ test('a reload during clear skips the completed file and preserves later queued 
     resumed.window.restoreMutationQueue();
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(writes, ['Delete saved BetterMetas user location links', 'Link 1 metas to next-round via BetterMetas']);
+});
+
+test('opposing links cancel without any GitHub PUT', async () => {
+    const { window } = loadMutationHud();
+    window.useRemoteFiles({ 'user_locations.json': {} });
+    const puts = [];
+    window.write = message => puts.push(message);
+    window.setRound('next-round', 'Italy');
+    await Promise.all([window.linkMultipleMetas(['target']), window.unlinkMultipleMetas(['target'])]);
+    assert.deepEqual(puts, []);
+});
+
+test('one file write includes every submitted round and preserves other remote changes', async () => {
+    const { window } = loadMutationHud();
+    window.useRemoteFiles({ 'user_locations.json': { existing: ['other'] } });
+    const puts = [];
+    window.write = (_, value) => puts.push(value);
+    window.setRound('first-round', 'France');
+    const first = window.linkMultipleMetas(['old']);
+    window.setRound('second-round', 'Germany');
+    const second = window.linkMultipleMetas(['target']);
+    await Promise.all([first, second]);
+    assert.equal(puts.length, 1);
+    assert.equal(puts[0].existing.metas[0], 'other');
+    assert.equal(puts[0]['first-round'].country, 'France');
+    assert.equal(puts[0]['second-round'].country, 'Germany');
+});
+
+test('a shared checkpoint covers both deletes and survives reload mid-batch', async () => {
+    const original = loadMutationHud();
+    let count = 0;
+    original.window.write = () => ++count === 1 ? undefined : original.write.promise;
+    original.window.deleteAdminMeta('target');
+    original.confirm();
+    await Promise.resolve();
+    original.window.select('target');
+    original.window.deleteAdminMeta();
+    original.confirm();
+    await Promise.resolve();
+    original.window.processMutationQueue();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(count, 2);
+    const resumed = loadMutationHud(original);
+    const messages = [];
+    let locations;
+    resumed.window.write = (message, update) => {
+        messages.push(message);
+        if (message.includes('plonkit_locations.json')) {
+            locations = update({ panorama: ['old', 'target', 'other'] });
+        }
+    };
+    resumed.window.restoreMutationQueue();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(locations.panorama.metas.join(','), 'other');
+    assert.deepEqual(messages.map(message => message.split(' via')[0]), [
+        'Apply 2 changes to plonkit_locations.json', 'Delete meta old', 'Delete Plonkit meta target'
+    ]);
+});
+
+test('a token change separates batches even for the same file', async () => {
+    const { window, storage } = loadMutationHud();
+    const writes = [];
+    window.write = message => writes.push(message);
+    window.setRound('first-round', 'France');
+    const first = window.linkMultipleMetas(['old']);
+    storage.gg_gh_token = 'different';
+    window.setRound('second-round', 'Germany');
+    await Promise.all([first, window.linkMultipleMetas(['target'])]);
+    assert.equal(writes.length, 2);
+});
+
+test('ten reassignments write each changed file once and keep only the target content', async () => {
+    const { window, confirm } = loadMutationHud();
+    const target = {
+        id: 'target', title: 'Keep', description: 'Original clue', note: 'Original note',
+        imageUrl: 'https://example.com/keep.jpg', scope: 'countrywide', tags: ['road']
+    };
+    const sources = Array.from({ length: 10 }, (_, i) => ({
+        id: 'source' + i, title: 'Discard ' + i, description: 'Discard clue', note: 'Discard note',
+        imageUrl: 'https://example.com/discard.jpg', scope: 'city', tags: ['city']
+    }));
+    const metas = [...sources, target];
+    window.seedUserMetas(metas);
+    window.useRemoteFiles({
+        'user_metas.json': metas,
+        'user_locations.json': { panorama: metas.map(meta => meta.id) },
+        'plonkit_locations.json': { another: sources.map(meta => meta.id) }
+    });
+    const puts = [];
+    window.write = (message, content) => puts.push({ message, content });
+    const operations = [];
+    for (const meta of sources) {
+        window.select(meta.id);
+        operations.push(window.deleteAdminMeta(target.id));
+        confirm();
+        await Promise.resolve();
+    }
+    await Promise.all(operations);
+    assert.deepEqual(puts.map(put => put.message.split(' ')[4]), [
+        'user_locations.json', 'plonkit_locations.json', 'user_metas.json'
+    ]);
+    assert.equal(puts[0].content.panorama.metas.join(','), 'target');
+    assert.equal(puts[1].content.another.metas.join(','), 'target');
+    assert.deepEqual(JSON.parse(JSON.stringify(puts[2].content)), [target]);
+    assert.deepEqual(window.getMetaById(target.id), target);
+});
+
+test('duplicate detection compares original image paths and counts distinct panorama links', () => {
+    const { window } = loadHud({}, `
+        systemLocationMap = { shared: ['a', 'b'], first: ['a'] };
+        userLocationMap = { shared: ['b', 'a'], second: ['b'] };
+        Object.assign(window, { findDuplicatePairs, duplicateCard });
+    `);
+    const pairs = window.findDuplicatePairs([
+        { id: 'a', title: '<sign>', country: 'Peru', imageUrl: 'https://www.plonkit.net/images/resize/600/80/peru/a.png' },
+        { id: 'b', title: 'Sign', country: 'Peru', imageUrl: 'https://www.plonkit.net/images/peru/a.png' },
+        { id: 'c', title: 'Sign', country: 'Peru', imageUrl: 'https://example.com/images/peru/a.png' }
+    ]);
+    assert.equal(pairs.length, 1);
+    assert.deepEqual(Array.from(pairs[0].counts), [2, 2]);
+    assert.equal(pairs[0].shared, 1);
+    const card = window.duplicateCard(pairs[0], 0);
+    assert.match(card, /&lt;sign&gt;/);
+    assert.match(card, /data-keep="a" data-remove="b"/);
+    assert.match(card, /\+1 links/);
+});
+
+test('duplicate text suggestions require evidence beyond a repeated title or shared location', () => {
+    const { window } = loadHud({}, `
+        systemLocationMap = { shared: ['first', 'unrelated'] };
+        window.findDuplicatePairs = findDuplicatePairs;
+    `);
+    const first = { id: 'first', title: 'Mountain Terrain', country: 'Nepal',
+        description: 'The left side of this pass has three tall white poles with narrow blue bands near the top.' };
+    const pairs = window.findDuplicatePairs([
+        first,
+        { ...first, id: 'similar', title: 'Blue bands', description: first.description.replace('tall ', '') },
+        { ...first, id: 'unrelated', description: 'Two peaks are visible in the distance.' },
+        { ...first, id: 'elsewhere', country: 'India' }
+    ]);
+    assert.equal(pairs.length, 1);
+    assert.equal(pairs[0].reasons[0], 'Similar descriptions');
+    assert.equal(pairs[0].metas[1].id, 'similar');
+});
+
+test('keep both is local, reversible and expires when the reviewed content changes', () => {
+    const storage = {};
+    const ctx = loadHud(storage, `
+        window.review = (metas, container) => {
+            metasData = metas;
+            rebuildMetaIndexes();
+            renderDuplicateReview(container, []);
+        };
+    `);
+    ctx.localStorage.setItem = (key, value) => { storage[key] = value; };
+    ctx.localStorage.removeItem = key => { delete storage[key]; };
+    let click;
+    const container = { addEventListener: (_, listener) => { click = listener; } };
+    const press = dataset => click({ target: { closest: () => ({ dataset }) } });
+    const metas = ['a', 'b'].map(id => ({ id, imageUrl: 'https://example.com/road.png', title: id }));
+    ctx.window.review(metas, container);
+    assert.match(container.innerHTML, /Pair 1 of 1/);
+    assert.deepEqual(storage, {});
+    press({ both: 'true' });
+    const saved = JSON.parse(storage.gg_kept_meta_pairs);
+    assert.equal(saved.length, 1);
+    assert.match(saved[0], /^[a-f0-9]{16}$/);
+    ctx.window.review([...metas].reverse(), container);
+    assert.match(container.innerHTML, /Kept \(1\)/);
+    assert.doesNotMatch(container.innerHTML, /data-remove/);
+    press({ switch: 'true' });
+    assert.match(container.innerHTML, /Return to review/);
+    press({ both: 'true' });
+    press({ switch: 'true' });
+    assert.match(container.innerHTML, /Pair 1 of 1/);
+    assert.deepEqual(storage, {});
+    press({ both: 'true' });
+    ctx.window.review([{ ...metas[0], description: 'New evidence' }, metas[1]], container);
+    assert.match(container.innerHTML, /Pair 1 of 1/);
+    assert.deepEqual(storage, {});
+});
+
+test('older keep-both decisions are compacted without retaining the card contents', () => {
+    const rows = [['first', 'Old title', 'Detailed text'], ['second', 'Other title', 'Private note']];
+    const storage = { gg_kept_meta_pairs: JSON.stringify([JSON.stringify(rows)]) };
+    const ctx = loadHud(storage, 'Object.assign(window, { pairVersion, loadKeptPairs });');
+    ctx.localStorage.setItem = (key, value) => { storage[key] = value; };
+    const version = ctx.window.pairVersion(rows);
+    assert.ok(ctx.window.loadKeptPairs([{ version }]).has(version));
+    assert.match(storage.gg_kept_meta_pairs, /^\["[a-f0-9]{16}"\]$/);
 });

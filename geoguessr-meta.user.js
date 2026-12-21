@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.9
+// @version      0.9.1
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -62,6 +62,8 @@
     const DEFAULT_HUD_HEIGHT = '75.6vh';
     const HUD_MIN_WIDTH = 260;
     const HUD_MIN_HEIGHT = 220;
+    const BATCH_WINDOW_MS = 2500;
+    const MAX_BATCH_SIZE = 25;
     const DATA_REFRESH_AFTER_SAVE_MS = 2500;
     const COMMUNITY_SYNC_POLL_INTERVAL_MS = 15000;
     const COMMUNITY_SYNC_POLL_DURATION_MS = 2 * 60 * 1000;
@@ -499,10 +501,12 @@
     
     let currentPanoid = null;
     let selectedMetaIds = new Set();
+    let duplicateReview = null;
     let selectedAdminMetaId = null;
     let selectedAdminTransferTargetId = null;
     let adminSortMode = 'country';
     const mutationQueue = [];
+    let batchTimer = null;
     let queueRunning = false;
     let pageLeaving = false;
     let queueStorageKey = null;
@@ -2101,6 +2105,36 @@
             margin-top: var(--modal-related-gap);
         }
 
+        #gg-admin-duplicates { margin-right: 10px; }
+        #gg-meta-admin-modal.gg-reviewing-duplicates { width: min(760px, calc(100vw - 32px)); }
+        .gg-reviewing-duplicates .gg-admin-sort-control > :not(button) { display: none; }
+        .gg-reviewing-duplicates #gg-admin-meta-list { height: min(54vh, 550px); padding: 12px; }
+        .gg-duplicate-nav, .gg-duplicate-pair {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.82rem;
+        }
+        .gg-duplicate-nav { margin-bottom: 10px; flex-wrap: wrap; }
+        .gg-duplicate-nav button:disabled { opacity: 0.4; }
+        .gg-duplicate-pair { align-items: stretch; margin: 12px 0; flex-wrap: wrap; }
+        .gg-duplicate-pair section {
+            flex: 1 1 245px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: var(--modal-control-bg);
+            border-radius: var(--modal-control-radius);
+            padding: 12px;
+            overflow-wrap: anywhere;
+        }
+        .gg-duplicate-pair small, .gg-duplicate-note { color: rgba(255,255,255,0.72); }
+        .gg-duplicate-pair p { margin: 0; white-space: pre-line; line-height: 1.45; }
+        .gg-duplicate-pair .gg-meta-image { width: 100%; height: 150px; }
+        .gg-duplicate-pair button { margin: auto auto 0; padding: 9px 14px; }
+
         .gg-admin-meta-item {
             cursor: default;
             gap: var(--modal-related-gap);
@@ -2718,7 +2752,7 @@
 
     function updateMetaInSystemTree(tree, metaId, updateMeta) {
         let found = false;
-        const updatedTree = normalizeSystemMetaTree(tree).map(country => {
+        const updatedTree = tree.map(country => {
             const metas = (country.metas || []).map(meta => {
                 if (meta.id !== metaId) return meta;
                 found = true;
@@ -2732,7 +2766,7 @@
     }
 
     function removeMetaFromSystemTree(tree, metaId) {
-        return normalizeSystemMetaTree(tree).map(country => ({
+        return tree.map(country => ({
             ...country,
             metas: (country.metas || []).filter(meta => meta.id !== metaId)
         }));
@@ -3243,11 +3277,35 @@
             hidePreviewPopup();
             if (currentPanoid) refreshDisplay();
             updateStatus(`Syncing changes (${mutationQueue.length})...`);
-            if (!queueRunning) void processMutationQueue();
+            if (queueRunning || batchTimer !== null) return;
+            // Fixed window from the first action. Later clicks cannot postpone it.
+            batchTimer = setTimeout(processMutationQueue, BATCH_WINDOW_MS);
         });
     }
 
+    function nextMutationBatch(token) {
+        const batch = [];
+        let hasAdd = false;
+        let hasDelete = false;
+        for (const job of mutationQueue) {
+            const { type } = job.command;
+            // New metas must exist before linking. Deletions require the reverse
+            // file order. A full reset is a boundary on both sides.
+            if (batch.length && (job.isolated || type === 'clear' ||
+                Boolean(job.command.completed?.length) !== Boolean(batch[0].command.completed?.length) ||
+                (type === 'add' && hasDelete) || (type === 'delete' && hasAdd) ||
+                (job.token || localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY)) !== token)) break;
+            batch.push(job);
+            hasAdd ||= type === 'add';
+            hasDelete ||= type === 'delete';
+            if (job.isolated || type === 'clear' || batch.length >= MAX_BATCH_SIZE) break;
+        }
+        return batch;
+    }
+
     async function processMutationQueue() {
+        clearTimeout(batchTimer);
+        batchTimer = null;
         if (queueRunning || pageLeaving) return;
         queueRunning = true;
         try {
@@ -3259,15 +3317,22 @@
                     void showToolAlert('Sync Paused', 'Save a GitHub token in Settings to resume your queued changes.');
                     return;
                 }
+                const batch = nextMutationBatch(token);
                 try {
-                    await syncMutation(job.command, token);
+                    await syncMutationBatch(batch, token);
                     if (pageLeaving) return;
-                    mutationQueue.shift();
-                    job.resolve();
+                    mutationQueue.splice(0, batch.length);
+                    batch.forEach(item => item.resolve());
                 } catch (error) {
                     if (pageLeaving) return;
                     // A checkpoint failure does not undo a successful GitHub write.
                     if (error instanceof QueueStorageError) throw error;
+                    if (batch.length > 1) {
+                        // Isolate failures without repeating successful files or
+                        // discarding unrelated edits in the same batch.
+                        batch.forEach(item => { item.isolated = true; });
+                        continue;
+                    }
                     mutationQueue.shift();
                     restoreLocalDataSnapshot(job.snapshot);
                     mutationError(job, error);
@@ -3297,37 +3362,56 @@
         }
     }
 
-    async function syncMutation(command, token) {
+    async function syncMutationBatch(batch, token) {
+        const files = new Map();
+        for (const { command } of batch) {
+            planMutation(command, (url, normalize, update, message) => {
+                if (command.completed?.includes(url)) return;
+                if (!files.has(url)) files.set(url, { normalize, steps: [] });
+                files.get(url).steps.push({ command, update, message });
+            });
+        }
+
+        const locations = [API_USER_LOCATIONS_URL, API_SYSTEM_LOCATIONS_URL];
+        const metas = [API_USER_METAS_URL, API_SYSTEM_METAS_URL];
+        const urls = batch.some(job => job.command.type === 'delete')
+            ? [...locations, ...metas] : [...metas, ...locations];
+        for (const url of urls) {
+            if (pageLeaving) return;
+            if (!files.has(url)) continue;
+            const { normalize, steps } = files.get(url);
+            const message = steps.length === 1 ? steps[0].message
+                : `Apply ${steps.length} changes to ${url.split('/').pop()} via BetterMetas`;
+            // Reapply all operations in submission order on every conflict retry.
+            await updateGitHubJsonFileIfChanged(url, token, normalize, content =>
+                steps.reduce((value, step) => step.update(value), content), message);
+            if (pageLeaving) return;
+            for (const { command } of steps) (command.completed ??= []).push(url);
+            persistMutationQueue();
+        }
+        updateStatus('Synced!');
+    }
+
+    function planMutation(command, write) {
         const { type, meta, panoid, locationSnapshot, source, transferTargetId } = command;
         const id = meta?.id || command.metaId;
         const ids = type === 'add' ? [id] : command.metaIds;
-        // Each action touches each file at most once. If a reload interrupts
-        // the response, comparing the latest contents avoids a duplicate PUT.
-        async function write(url, normalize, update, message) {
-            if (command.completed?.includes(url)) return;
-            if (pageLeaving) throw new Error('Page closing');
-            await updateGitHubJsonFileIfChanged(url, token, normalize, update, message);
-            if (pageLeaving) return;
-            (command.completed ??= []).push(url);
-            persistMutationQueue();
-        }
-
         if (type === 'add') {
-            await write(API_USER_METAS_URL, normalizeMetaList,
+            write(API_USER_METAS_URL, normalizeMetaList,
                 metas => metas.some(item => item.id === id) ? metas : [...metas, meta],
                 `Add meta ${id} via BetterMetas`);
         }
         if (type === 'add' || type === 'link' || type === 'unlink') {
             const action = type === 'unlink' ? 'Unlink' : 'Link';
-            await write(API_USER_LOCATIONS_URL, normalizeLocationMap, locations => {
+            write(API_USER_LOCATIONS_URL, normalizeLocationMap, locations => {
                 if (type === 'unlink') removeMetaIdsFromLocationMap(locations, panoid, ids);
                 else addMetaIdsToLocationMap(locations, panoid, ids, locationSnapshot);
                 return locations;
             }, type === 'add' ? `Link ${panoid} to ${id} via BetterMetas`
                 : `${action} ${ids.length} metas ${type === 'unlink' ? 'from' : 'to'} ${panoid} via BetterMetas`);
         } else if (type === 'clear') {
-            await write(API_USER_METAS_URL, normalizeMetaList, () => [], 'Delete saved BetterMetas user metas');
-            await write(API_USER_LOCATIONS_URL, normalizeLocationMap, () => ({}), 'Delete saved BetterMetas user location links');
+            write(API_USER_METAS_URL, normalizeMetaList, () => [], 'Delete saved BetterMetas user metas');
+            write(API_USER_LOCATIONS_URL, normalizeLocationMap, () => ({}), 'Delete saved BetterMetas user location links');
         } else if (type === 'delete' || type === 'edit') {
             if (!['user', 'system', 'both'].includes(source)) throw new Error(`Unknown meta source for ${id}`);
             const deleting = type === 'delete';
@@ -3339,25 +3423,24 @@
                     return locations;
                 };
                 const verb = transferTargetId ? 'Transfer' : 'Remove';
-                await write(API_USER_LOCATIONS_URL, normalizeLocationMap, changeLinks,
+                write(API_USER_LOCATIONS_URL, normalizeLocationMap, changeLinks,
                     `${verb} user locations for ${id} via BetterMetas`);
-                await write(API_SYSTEM_LOCATIONS_URL, normalizeLocationMap, changeLinks,
+                write(API_SYSTEM_LOCATIONS_URL, normalizeLocationMap, changeLinks,
                     `${verb} Plonkit locations for ${id} via BetterMetas`);
             }
             if (source !== 'system') {
-                await write(API_USER_METAS_URL, normalizeMetaList, metas => {
+                write(API_USER_METAS_URL, normalizeMetaList, metas => {
                     if (deleting) return metas.filter(item => item.id !== id);
                     if (!metas.some(item => item.id === id)) throw new Error(`Meta not found in ${USER_METAS_FILE}: ${id}`);
                     return metas.map(item => item.id === id ? meta : item);
                 }, `${action} meta ${id} via BetterMetas`);
             }
             if (source !== 'user') {
-                await write(API_SYSTEM_METAS_URL, normalizeSystemMetaTree,
+                write(API_SYSTEM_METAS_URL, normalizeSystemMetaTree,
                     tree => deleting ? removeMetaFromSystemTree(tree, id) : updateMetaInSystemTree(tree, id, () => meta),
                     `${action} Plonkit meta ${id} via BetterMetas`);
             }
         }
-        updateStatus('Synced!');
     }
 
     function scheduleBackgroundDataRefresh(delay = DATA_REFRESH_AFTER_SAVE_MS) {
@@ -3536,6 +3619,17 @@
     }
 
     function hideAdminModal() {
+        if (duplicateReview) {
+            const list = document.getElementById('gg-admin-meta-list');
+            if (list) setMetaListClickHandler(list, null);
+            duplicateReview = null;
+        }
+        const duplicateButton = document.getElementById('gg-admin-duplicates');
+        if (duplicateButton) {
+            duplicateButton.setAttribute('aria-pressed', 'false');
+            duplicateButton.textContent = 'Duplicates';
+            document.getElementById('gg-meta-admin-modal').classList.remove('gg-reviewing-duplicates');
+        }
         setElementDisplay('gg-meta-admin-modal', 'none');
         ['gg-admin-meta-list', 'gg-admin-transfer-metas'].forEach(id => {
             const list = document.getElementById(id);
@@ -3877,6 +3971,7 @@
                 <div class="gg-form-group gg-admin-controls">
                     <input type="text" id="gg-admin-search" class="gg-form-input" placeholder="Filter by country, title or tags (e.g. Kenya; snorkel)">
                     <div class="gg-admin-sort-control">
+                        <button type="button" id="gg-admin-duplicates" class="gg-btn-link-meta" aria-pressed="false">Duplicates</button>
                         <label class="gg-form-label" for="gg-admin-sort-options">Sort by</label>
                         <span class="gg-admin-sort-select-wrap">
                             <select id="gg-admin-sort-options" class="gg-form-input gg-admin-sort-select">
@@ -4276,7 +4371,20 @@
             hideBackdrop();
         });
 
+        const duplicateButton = document.getElementById('gg-admin-duplicates');
+        adminModal.addEventListener('error', retryOriginalImage, true);
+        duplicateButton.addEventListener('click', () => {
+            const enabled = duplicateButton.getAttribute('aria-pressed') !== 'true';
+            duplicateButton.setAttribute('aria-pressed', String(enabled));
+            duplicateButton.textContent = enabled ? 'All metas' : 'Duplicates';
+            adminModal.classList.toggle('gg-reviewing-duplicates', enabled);
+            duplicateReview = null;
+            hidePreviewPopup();
+            renderAdminMetas(document.getElementById('gg-admin-search').value);
+        });
+
         document.getElementById('gg-admin-search').addEventListener('input', debounce((e) => {
+            if (duplicateReview) duplicateReview.index = 0;
             renderAdminMetas(e.target.value);
         }));
 
@@ -4679,11 +4787,203 @@
         }
     }
 
+    // Build candidate buckets only when the review opens. A common title or
+    // panorama alone is never enough to suggest merging two clues.
+    function findDuplicatePairs(metas) {
+        const links = new Map(metas.map(meta => [meta.id, new Set()]));
+        forEachCombinedLocationEntry((panoid, entry) => {
+            for (const id of getLocationMetaIds(entry)) links.get(id)?.add(panoid);
+        });
+        const buckets = new Map();
+        const pairs = [];
+        const normalize = text => (text || '').toLowerCase().trim().replace(/\s+/g, ' ');
+        for (const meta of metas) {
+            const { original, src } = imageSources(meta.imageUrl);
+            const image = original || src;
+            const text = normalize(meta.description);
+            const words = text.match(/[\p{L}\p{N}]+/gu) || [];
+            const title = normalize(meta.title);
+            const country = normalize(meta.country);
+            const locations = links.get(meta.id);
+            const item = { meta, image, text, locations };
+            const keys = new Set();
+            if (image) keys.add('image:' + image);
+            if (country && text) {
+                if (title) keys.add(country + ':title:' + title);
+                if (text.length >= 32) keys.add(country + ':text:' + text);
+                if (words.length >= 8) {
+                    keys.add(country + ':start:' + words.slice(0, 4).join(' '));
+                    keys.add(country + ':end:' + words.slice(-4).join(' '));
+                    item.phrases = new Set(words.slice(1).map((word, i) => words[i] + ' ' + word));
+                }
+                for (const pano of locations) keys.add(country + ':pano:' + pano);
+            }
+            const candidates = new Set();
+            for (const key of keys) {
+                if (!buckets.has(key)) buckets.set(key, []);
+                const bucket = buckets.get(key);
+                for (const other of bucket) candidates.add(other);
+                bucket.push(item);
+            }
+            for (const other of candidates) {
+                const sameImage = image && image === other.image;
+                const sameText = text && text === other.text;
+                let similar = false;
+                if (!sameText && item.phrases && other.phrases) {
+                    let common = 0;
+                    for (const phrase of item.phrases) if (other.phrases.has(phrase)) common++;
+                    similar = 2 * common >= 0.8 * (item.phrases.size + other.phrases.size);
+                }
+                if (!sameImage && !(sameText && text.length >= 32) && !similar) continue;
+                let shared = 0;
+                for (const pano of locations) if (other.locations.has(pano)) shared++;
+                const reasons = [];
+                if (sameImage) reasons.push('Same original image URL');
+                if (sameText) reasons.push('Same description');
+                else if (similar) reasons.push('Similar descriptions');
+                if (shared) reasons.push(`${shared} shared location${shared === 1 ? '' : 's'}`);
+                pairs.push({
+                    metas: [other.meta, meta], counts: [other.locations.size, locations.size], shared, reasons,
+                    score: (sameImage ? 4 : 0) + (sameText ? 3 : similar ? 2 : 0) + (shared ? 1 : 0)
+                });
+            }
+        }
+        return pairs.sort((a, b) => b.score - a.score || compareAdminCountry(a.metas[0], b.metas[0]));
+    }
+
+    function duplicateCard(pair, index) {
+        const meta = pair.metas[index];
+        const from = pair.metas[1 - index];
+        const added = pair.counts[1 - index] - pair.shared;
+        return `<section>
+            <strong>${escapeHtml(meta.title || meta.id)}</strong>
+            <small>${escapeHtml(meta.country)} · ${escapeHtml(getScopeLabel(meta.scope))} · ${pair.counts[index]} locations</small>
+            <small>${escapeHtml(meta.id)}</small>
+            ${renderMetaImage(meta.imageUrl)}
+            <p>${escapeHtml(clueDescription(meta))}</p>
+            ${meta.note ? `<p class="gg-duplicate-note">${escapeHtml(meta.note)}</p>` : ''}
+            <div class="gg-meta-tags">${renderStaticTags(meta.tags)}</div>
+            <button type="button" class="gg-btn-link-meta" data-keep="${escapeHtml(meta.id)}" data-remove="${escapeHtml(from.id)}">Keep this · +${added} links</button>
+        </section>`;
+    }
+
+    const KEPT_PAIRS_KEY = 'gg_kept_meta_pairs';
+
+    // Two short checksums identify the pair and the reviewed content. A review
+    // decision never needs a second stored copy of either card.
+    function reviewChecksum(value) {
+        let hash = 2166136261;
+        for (let i = 0; i < value.length; i++) {
+            hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
+        }
+        return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function pairVersion(rows) {
+        const sorted = rows.slice().sort(([a], [b]) => a.localeCompare(b));
+        return reviewChecksum(JSON.stringify(sorted.map(row => row[0]))) + reviewChecksum(JSON.stringify(sorted));
+    }
+
+    function saveKeptPairs(kept) {
+        if (kept.size) writeStoredValue(KEPT_PAIRS_KEY, JSON.stringify([...kept]));
+        else clearStoredValue(KEPT_PAIRS_KEY);
+    }
+
+    function loadKeptPairs(pairs) {
+        const kept = new Set();
+        try {
+            const saved = JSON.parse(readStoredValue(KEPT_PAIRS_KEY, '[]')) || [];
+            const current = new Map(pairs.map(pair => [pair.version.slice(0, 8), pair.version]));
+            let changed = false;
+            for (const entry of saved) {
+                const version = entry.startsWith('[[') ? pairVersion(JSON.parse(entry)) : entry;
+                const latest = current.get(version.slice(0, 8));
+                if (!latest || latest === version) kept.add(version);
+                if (version !== entry || (latest && latest !== version)) changed = true;
+            }
+            if (changed) saveKeptPairs(kept);
+        } catch (error) {
+            console.warn('[BetterMetas] Could not read duplicate decisions', error);
+        }
+        return kept;
+    }
+
+    function renderDuplicateReview(container, terms) {
+        if (!duplicateReview || duplicateReview.metas !== metasData ||
+            duplicateReview.user !== userLocationMap || duplicateReview.system !== systemLocationMap) {
+            const pairs = findDuplicatePairs(metasData);
+            for (const pair of pairs) {
+                pair.version = pairVersion(pair.metas.map(meta => [
+                    meta.id, meta.title, meta.description, meta.note, meta.imageUrl, meta.scope, meta.tags
+                ]));
+            }
+            duplicateReview = {
+                metas: metasData, user: userLocationMap, system: systemLocationMap,
+                pairs, kept: loadKeptPairs(pairs), showKept: false, index: 0
+            };
+        }
+        const review = duplicateReview;
+        const matching = review.pairs.filter(pair => pair.metas.some(meta => matchesMetaSearch(meta, terms)));
+        const pairs = matching.filter(pair => review.kept.has(pair.version) === review.showKept);
+        const index = Math.min(review.index, pairs.length - 1);
+        const pair = pairs[index];
+        const switchList = `<button class="gg-btn-link-meta" data-switch="true">${review.showKept ? 'Pending' : 'Kept'} (${matching.length - pairs.length})</button>`;
+        const content = pair ? `
+            <div class="gg-duplicate-nav">
+                <button class="gg-btn-link-meta" data-step="-1" ${index === 0 ? 'disabled' : ''}>Previous</button>
+                <span>Pair ${index + 1} of ${pairs.length}</span>
+                <button class="gg-btn-link-meta" data-step="1" ${index === pairs.length - 1 ? 'disabled' : ''}>Next</button>
+            </div>
+            <div class="gg-form-hint">${pair.reasons.join(' · ')}</div>
+            <div class="gg-duplicate-pair">${duplicateCard(pair, 0)}${duplicateCard(pair, 1)}</div>
+            <div class="gg-form-hint">Keeping one meta deletes the other after confirmation. Only location links are transferred.</div>
+        ` : '<div class="gg-form-hint gg-list-empty-state">No matching pairs in this list.</div>';
+        resetIncrementalList(container, `<div class="gg-duplicate-nav">
+            ${switchList}
+            ${pair ? `<button class="gg-btn-link-meta" data-both="true">${review.showKept ? 'Return to review' : 'Keep both'}</button>` : ''}
+        </div>${content}`);
+        container.scrollTop = 0;
+        setMetaListClickHandler(container, event => {
+            const button = event.target.closest('button');
+            if (!button || button.disabled || review !== duplicateReview) return;
+            if (review.metas !== metasData || review.user !== userLocationMap || review.system !== systemLocationMap) {
+                renderDuplicateReview(container, terms);
+                return;
+            }
+            if (button.dataset.switch) {
+                review.showKept = !review.showKept;
+                review.index = 0;
+            } else if (button.dataset.both) {
+                const kept = loadKeptPairs(review.pairs);
+                if (review.showKept) kept.delete(pair.version);
+                else kept.add(pair.version);
+                try {
+                    saveKeptPairs(kept);
+                    review.kept = kept;
+                } catch (error) {
+                    void showMutationError('Review Save Failed', error);
+                    return;
+                }
+            } else if (button.dataset.step) {
+                review.index = index + Number(button.dataset.step);
+            } else if (button.dataset.keep) {
+                selectedAdminMetaId = button.dataset.remove;
+                void deleteAdminMeta(button.dataset.keep);
+                return;
+            }
+            renderDuplicateReview(container, terms);
+        });
+    }
+
     function renderAdminMetas(searchTerm = '') {
         const container = document.getElementById('gg-admin-meta-list');
         if (!container) return;
 
         const terms = getMetaSearchTerms(searchTerm);
+
+        if (document.getElementById('gg-admin-duplicates')?.getAttribute('aria-pressed') === 'true') {
+            return renderDuplicateReview(container, terms);
+        }
 
         const filtered = metasData.map((meta, index) => ({ meta, index })).filter(entry => {
             const meta = entry.meta;
@@ -5097,7 +5397,7 @@
 
         const counts = getAdminMetaLocationCounts(existingMeta.id);
         const actionLabel = normalizedTransferTargetId
-            ? `delete "${existingMeta.title || existingMeta.id}" and transfer ${counts.total} locations to "${transferTarget.title || transferTarget.id}"?`
+            ? `delete "${existingMeta.title || existingMeta.id}" (${existingMeta.id}) and transfer ${counts.total} locations to "${transferTarget.title || transferTarget.id}" (${transferTarget.id})? Only the target's text and image will remain.`
             : `delete "${existingMeta.title || existingMeta.id}" and unlink it from ${counts.total} locations?`;
         const confirmed = await showToolConfirm(
             'Delete Meta',
