@@ -74,18 +74,6 @@
         ]
       },
       {
-        "id": "meta_namibia_7cMz",
-        "plonkitId": "7cMz",
-        "country": "Namibia",
-        "section": "Step 1",
-        "title": "Namibia Uses Green",
-        "description": "Namibia uses green directional signs with the road number in yellow.\n- Namibia uses A, B, C, D, M, and sometimes F-roads.\n- South Africa uses N and R-roads.",
-        "note": "Green directional signs with yellow road numbers are also used in South Africa and the other Southern African countries.",
-        "imageUrl": "https://www.plonkit.net/images/namibia/5.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_namibia_nVdM",
         "plonkitId": "nVdM",
         "country": "Namibia",
@@ -1659,6 +1647,7 @@
       },
       {
         "id": "meta_namibia_local_qo5w6",
+        "plonkitId": "7cMz",
         "country": "Namibia",
         "section": "Step 1",
         "title": "Green Directional Signs",
@@ -2997,20 +2986,6 @@
           "cars",
           "camera"
         ]
-      },
-      {
-        "id": "meta_oman_local_qszul",
-        "country": "Oman",
-        "section": "Step 3",
-        "title": "Musandam (Coastal Cliffs)",
-        "description": "Most of the coverage in the Musandam Governorate exclave is coastal, with rocky cliffs usually hugging the road. A majority, but not all, of this coverage will have the coast to the west, excluding any other roads in the country with a similar look.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/oman/44.png",
-        "scope": "region",
-        "tags": [
-          "road"
-        ],
-        "region": "Musandam"
       }
     ]
   },
@@ -3048,18 +3023,6 @@
         "description": "Only the southern half of the Island, namely the Republic of Cyprus and the British overseas territories of Akrotiri and Dhekelia are covered.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/cyprus/Cyprus%20Coverage%20Map.jpg",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_cyprus_LzpI",
-        "plonkitId": "LzpI",
-        "country": "Cyprus",
-        "section": "Step 1",
-        "title": "Dual Script Alphabet",
-        "description": "Cyprus uses the Greek and English languages. Greek has a unique alphabet not used in any other language. It shares similarities with both the Latin and Cyrillic alphabets, however the lower case letters generally have softer shapes than the Cyrillic letters.",
-        "note": "It goes without saying, but Greece also uses the Greek alphabet.",
-        "imageUrl": "https://www.plonkit.net/images/cyprus/gr_language.webp",
         "scope": "countrywide",
         "tags": []
       },
@@ -3498,6 +3461,7 @@
       },
       {
         "id": "meta_cyprus_local_tl8rl",
+        "plonkitId": "LzpI",
         "country": "Cyprus",
         "section": "Step 1",
         "title": "Greek Alphabet",
@@ -4504,28 +4468,6 @@
           "signs",
           "language"
         ]
-      },
-      {
-        "id": "meta_vietnam_local_2grpt",
-        "country": "Vietnam",
-        "section": "Step 2",
-        "title": "Province Names Map",
-        "description": "The provinces are the most useful part of an address. They are easy to scan for on the map, but it is recommended to learn them by heart to find them even quicker on the map.\u00a0\n\nOften, the names of provinces are abbreviated. For example, Tien Giang is abbreviated TG. These can be especially useful to learn by heart to get an edge over your opponent.\n\nIt is important to note that Vietnam is currently undergoing an administrative reform, combining most provinces into larger provinces, reducing the number of provinces significantly. Google hasn\u2019t updated its map to reflect this change yet, but it is expected to happen soon. This makes learning the provinces by heart even more important: the overwhelming majority of coverage will be from before the administrative reform, meaning that in the near future, you cannot simply scan the map for some of the provinces\u2019 names.\n\nThere are lots of resources available to learn the province names and abbreviations. We recommend https://helloquiz.app/.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/vietnam/vn_provincemap_darkmode.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_vietnam_local_7ia25",
-        "country": "Vietnam",
-        "section": "Step 2",
-        "title": "Wind Turbines Map",
-        "description": "Wind turbines can be found in a few clusters mainly in the southern half of the country.\n\nHere are the clusters from most to least common:\n\nSoutheast of Dalat, near the coast\n\nNorth of Buon Ma Thuot, Dak lak\n\nSouth of Pleiku, Gia Lai\n\nSoutheast of Dong Hoi, Quang Binh\n\nEast of Quy Nhon, Binh Dinh\n\nSouth of Ho Chi Minh City, near the coast.\n\nWestern Quang Tri province.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/vietnam/ViN%20turbines.png",
-        "scope": "region",
-        "tags": []
       },
       {
         "id": "meta_alm_535801",
@@ -5657,18 +5599,6 @@
     "updatedAt": "2026-06-22T00:00:00.000Z",
     "metas": [
       {
-        "id": "meta_ghana_3ug2",
-        "plonkitId": "3ug2",
-        "country": "Ghana",
-        "section": "Step 1",
-        "title": "Gen 3 Coverage",
-        "description": "All regular road generation 3 coverage in Ghana was made with a unique Google car. It has a visible roof rack with a piece of black tape on the right end of the front bar. In addition, the hood of the car is usually visible, showing a street view car wrapping that features a red rectangle and some other recognizable elements. Normally, this unique car is all you need to identify Ghana.",
-        "note": "Several natural reserves were covered with different unique cars.",
-        "imageUrl": "https://www.plonkit.net/images/ghana/Ghana_car.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_ghana_bJXr",
         "plonkitId": "bJXr",
         "country": "Ghana",
@@ -6085,6 +6015,7 @@
       },
       {
         "id": "meta_ghana_local_duhs1",
+        "plonkitId": "3ug2",
         "country": "Ghana",
         "section": "Step 1",
         "title": "Roof Rack Car",
@@ -6891,18 +6822,6 @@
     "updatedAt": "2026-07-04T00:00:00.000Z",
     "metas": [
       {
-        "id": "meta_lesotho_TZam",
-        "plonkitId": "TZam",
-        "country": "Lesotho",
-        "section": "Step 1",
-        "title": "Gen 2 Coverage",
-        "description": "All coverage in Lesotho is Generation 3. In almost all locations, the back of a white Google car without an antenna is visible.\nWhile Botswana and Eswatini only have Generation 3 coverage, South Africa also has Generation 2 and Generation 4 coverage. In addition, Generation 3 coverage is somewhat rare in South Africa.",
-        "note": "Among southern African countries, Eswatini, Botswana and South Africa also have the same white car in Generation 3 coverage.",
-        "imageUrl": "https://www.plonkit.net/images/lesotho/Car_meta.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_lesotho_kxM2",
         "plonkitId": "kxM2",
         "country": "Lesotho",
@@ -7208,6 +7127,7 @@
       },
       {
         "id": "meta_lesotho_local_ake0a",
+        "plonkitId": "TZam",
         "country": "Lesotho",
         "section": "Step 1",
         "title": "Generation 3 White Car",
@@ -7219,17 +7139,6 @@
           "cars",
           "camera"
         ]
-      },
-      {
-        "id": "meta_lesotho_local_kv6ux",
-        "country": "Lesotho",
-        "section": "Step 1",
-        "title": "Left Hand Traffic",
-        "description": "Like the three other Southern African countries, Lesotho drives on the left.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/lesotho/Driving_side.png",
-        "scope": "countrywide",
-        "tags": []
       }
     ]
   },
@@ -8488,18 +8397,6 @@
         ]
       },
       {
-        "id": "meta_nigeria_3nIu",
-        "plonkitId": "3nIu",
-        "country": "Nigeria",
-        "section": "Step 2",
-        "title": "Map Shows States",
-        "description": "This map shows states with unique vehicle and tuk tuk colours. If a vehicle is shown, the state will have yellow tuk tuks.\nYou can click on the image to enlarge it.",
-        "note": "There may be some rare exceptions to what is shown in the image. Paint jobs in-game may also differ slightly to those shown in the image.",
-        "imageUrl": "https://www.plonkit.net/images/nigeria/wb24TAW.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_nigeria_ZihY",
         "plonkitId": "ZihY",
         "country": "Nigeria",
@@ -8756,6 +8653,7 @@
       },
       {
         "id": "meta_nigeria_local_dkg7s",
+        "plonkitId": "3nIu",
         "country": "Nigeria",
         "section": "Step 2",
         "title": "Vehicle Tuktuk Colours",
@@ -9469,30 +9367,6 @@
         ]
       },
       {
-        "id": "meta_rwanda_local_z3fs9",
-        "country": "Rwanda",
-        "section": "Step 1",
-        "title": "Car Blur",
-        "description": "Occasionally, the Google car will be covered entirely by a big blur.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/rwanda/Big_blur.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars"
-        ]
-      },
-      {
-        "id": "meta_rwanda_local_5uewe",
-        "country": "Rwanda",
-        "section": "Step 2",
-        "title": "Coverage Map",
-        "description": "Rwanda has quite limited coverage: street view is limited to Kigali, and a couple of other patches elsewhere in Rwanda.",
-        "note": "Coverage is being sporadically released, so click the link below to view an up-to-date map.\n\nYou can check out the coverage in detail on this site.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/rwanda/Rwanda_Coverge_map.jpg",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_rwanda_local_bnigy",
         "country": "Rwanda",
         "section": "Step 2",
@@ -10170,18 +10044,6 @@
         "tags": []
       },
       {
-        "id": "meta_south_africa_Btnv",
-        "plonkitId": "Btnv",
-        "country": "South Africa",
-        "section": "Step 1",
-        "title": "Most Roads South",
-        "description": "On most roads, South Africa utilizes single yellow outer lines and white centre lines.\nAustralia practically never uses yellow outer lines.",
-        "note": "The other southern African countries of Botswana, Eswatini, Lesotho and Namibia also use single yellow outer lines.",
-        "imageUrl": "https://www.plonkit.net/images/south-africa/Road_lines.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_south_africa_2WI6",
         "plonkitId": "2WI6",
         "country": "South Africa",
@@ -10247,30 +10109,6 @@
             "locationCount": 20
           }
         ]
-      },
-      {
-        "id": "meta_south_africa_x5Nk",
-        "plonkitId": "x5Nk",
-        "country": "South Africa",
-        "section": "Step 1",
-        "title": "South Africa Uses",
-        "description": "South Africa uses green directional signs with the road number in yellow.\n- !!N and R-roads are exclusive to South Africa.\n- !!A and B-roads are exclusive to Botswana, Lesotho and Namibia. In addition to this, Namibia uses C, D, M and F roads.\n- !!MR-roads are exclusive to Eswatini.",
-        "note": "Green directional signs with yellow road numbers are also used in Lesotho, Eswatini, Botswana and Namibia. Here, the format of road numbers is useful:",
-        "imageUrl": "https://www.plonkit.net/images/south-africa/Untitled_design21.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_south_africa_Hx3k",
-        "plonkitId": "Hx3k",
-        "country": "South Africa",
-        "section": "Step 1",
-        "title": "South Africa Utilizes",
-        "description": "South Africa utilizes triangular warning signs with a red border and a white background.\nAustralia and New Zealand use yellow diamond-shaped warning signs.",
-        "note": "The four other southern African countries use similar warning signs.",
-        "imageUrl": "https://www.plonkit.net/images/south-africa/Road_signs2.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_south_africa_Ud2I",
@@ -11093,6 +10931,7 @@
       },
       {
         "id": "meta_south_africa_local_9dby7",
+        "plonkitId": "Btnv",
         "country": "South Africa",
         "section": "Step 1",
         "title": "Road Lines",
@@ -11114,6 +10953,7 @@
       },
       {
         "id": "meta_south_africa_local_3ew1g",
+        "plonkitId": "x5Nk",
         "country": "South Africa",
         "section": "Step 1",
         "title": "Green Directional Signs",
@@ -11129,6 +10969,7 @@
       },
       {
         "id": "meta_south_africa_local_66gco",
+        "plonkitId": "Hx3k",
         "country": "South Africa",
         "section": "Step 1",
         "title": "Warning Signs",
@@ -11139,17 +10980,6 @@
         "tags": [
           "signs"
         ]
-      },
-      {
-        "id": "meta_south_africa_local_qhs8i",
-        "country": "South Africa",
-        "section": "Step 2",
-        "title": "Area Codes Map",
-        "description": "Telephone numbers are 10 digits long. The first three digits of landline numbers are the area code. The first digit is always a zero; the second and third digits give you the area. The area codes are geographically grouped, so even learning just the first digit is useful.",
-        "note": "Mobile phone numbers start with 06\u201308. These numbers are not specific to an area.\n\nYou can click on the image to enlarge it.\n\nImage provided by dbldk.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/south-africa/ZA_Phone_Code_Map.png",
-        "scope": "countrywide",
-        "tags": []
       }
     ]
   },
@@ -12327,17 +12157,6 @@
         "tags": [
           "architecture"
         ]
-      },
-      {
-        "id": "meta_uganda_local_a28a8",
-        "country": "Uganda",
-        "section": "Step 1",
-        "title": "Limited Coverage Map",
-        "description": "Uganda has very limited coverage, with most of the coverage in the capital city of Kampala and the nearby city of Entebbe. The rest of the coverage is located in the various national parks that will be covered below.\n\nNote: Because the coverage in Uganda is limited, this guide is structured differently than most of the other country guides, with two separate sections for Kampala and the National Parks. These sections also include most of the tips needed to identify the country.\n\nYou can click on the image to enlarge it.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/uganda/world_map_because_i_dont_recognize_any_other_country.png",
-        "scope": "countrywide",
-        "tags": []
       }
     ]
   },
@@ -13707,18 +13526,6 @@
         ]
       },
       {
-        "id": "meta_bhutan_fJM0",
-        "plonkitId": "fJM0",
-        "country": "Bhutan",
-        "section": "Step 1",
-        "title": "Bhutanese Road Markers",
-        "description": "These are the Bhutanese road markers, notice the yellow top and the white bottom.\nOn national highways, the road number is found on the top of the marker, but is not labelled on the map. However, it can still be used to identify the road using this table.",
-        "note": "If you are on rural roads and would like to find out where you are, these markers are the best clue to narrow down the exact location.",
-        "imageUrl": "https://www.plonkit.net/images/bhutan/waystone.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_bhutan_3qFe",
         "plonkitId": "3qFe",
         "country": "Bhutan",
@@ -13884,6 +13691,7 @@
       },
       {
         "id": "meta_bhutan_local_xgevi",
+        "plonkitId": "fJM0",
         "country": "Bhutan",
         "section": "Step 1",
         "title": "Road Markers (Yellow Top/White Bottom)",
@@ -14057,18 +13865,6 @@
           "plates",
           "camera"
         ]
-      },
-      {
-        "id": "meta_cambodia_MWhC",
-        "plonkitId": "MWhC",
-        "country": "Cambodia",
-        "section": "Step 1",
-        "title": "Gen 3 Coverage",
-        "description": "On the Generation 3 coverage you can find two different Google cars:\n- A car with a short, stubby antenna. The antenna has three ridges. It can sometimes be hard to tell if the antenna has ridges.\n- A white car with stripes and no antenna. There is a white stripe on the left, and a yellow stripe on the right. The stripes are sometimes poorly visible.\nThe car is not always as visible as shown in the example images.\nThe Latin American countries of Mexico, Colombia, Ecuador and Brazil also have cars with similar short antennas. However, these have a diagonally coiled ridge, instead of Cambodia\u2019s three ridges.",
-        "note": "This specific striped white car is unique to Cambodia. Make sure not to mix it up with the Bangladeshi striped car, which looks slightly different.",
-        "imageUrl": "https://www.plonkit.net/images/cambodia/Cambodia_cars_large.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_cambodia_5Ed2",
@@ -14706,6 +14502,7 @@
       },
       {
         "id": "meta_cambodia_local_v0krd",
+        "plonkitId": "MWhC",
         "country": "Cambodia",
         "section": "Step 1",
         "title": "Gen 3 Cars (Stubby Antenna/Striped)",
@@ -14725,20 +14522,6 @@
             "title": "Unique car",
             "locationCount": 20
           }
-        ]
-      },
-      {
-        "id": "meta_cambodia_local_dnw10",
-        "country": "Cambodia",
-        "section": "Step 1",
-        "title": "Poles (Ladder/Round with Holes)",
-        "description": "Two types of poles are common:\n\nConcrete ladder poles (so named because the indents and ridges resemble a ladder).\n\nRound concrete poles with small holes.\n\nRarely, you might see simple wooden poles.",
-        "note": "The same type of round concrete pole is also common in Vietnam.\n\nYou can easily distinguish between Thailand and Cambodia based on the poles. Thailand uses square concrete poles with rows of small pinholes on the sides. Such poles are very uncommon in Cambodia (but not completely absent).",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/cambodia/Cambodia_poles.png",
-        "scope": "countrywide",
-        "tags": [
-          "poles",
-          "cars"
         ]
       },
       {
@@ -14774,18 +14557,6 @@
     "url": "https://www.plonkit.net/china",
     "updatedAt": "2024-02-07T00:00:00.000Z",
     "metas": [
-      {
-        "id": "meta_china_0D6J",
-        "plonkitId": "0D6J",
-        "country": "China",
-        "section": "Step 1",
-        "title": "All Official Coverage",
-        "description": "All official coverage in mainland China is taken with a tripod. Objects in the image will usually have motion blur, and slightly saturated colours.\nA separate Plonk It guide to Hong Kong can be found here. The Macau guide can be found here.",
-        "note": "Hong Kong and Macau both have full Google Car coverage.",
-        "imageUrl": "https://www.plonkit.net/images/china/cn_tripod.png",
-        "scope": "countrywide",
-        "tags": []
-      },
       {
         "id": "meta_china_7ABL",
         "plonkitId": "7ABL",
@@ -14989,6 +14760,7 @@
       },
       {
         "id": "meta_china_local_ncj96",
+        "plonkitId": "0D6J",
         "country": "China",
         "section": "Step 1",
         "title": "Mainland Tripods (Motion Blur)",
@@ -15285,18 +15057,6 @@
         ]
       },
       {
-        "id": "meta_hong_kong_0VXM",
-        "plonkitId": "0VXM",
-        "country": "Hong Kong",
-        "section": "Step 1",
-        "title": "Regional Buses",
-        "description": "Buses in Hong Kong are mostly double-decker, with various colour schemes and adverts on the side. Single-decker versions do exist, but are less common. Smaller minibuses can also be seen, with a green or red roof.\nDouble-decker buses are also somewhat common in Singapore, but these will often have a recognizable light green colour scheme.",
-        "note": "Place names are sometimes visible on the front of the buses, which can be useful for region guessing.",
-        "imageUrl": "https://www.plonkit.net/images/hong-kong/buses.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_hong_kong_9Br0",
         "plonkitId": "9Br0",
         "country": "Hong Kong",
@@ -15471,20 +15231,6 @@
         "tags": []
       },
       {
-        "id": "meta_hong_kong_My9n",
-        "plonkitId": "My9n",
-        "country": "Hong Kong",
-        "section": "Step 3",
-        "title": "Ting Kau Bridge",
-        "description": "While similar to the Ting Kau Bridge, the cable-stayed Stonecutters Bridge can be identified by the lack of yellow paint, and its box beam guardrail design, as opposed to the cable design seen on the other two bridges.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/hong-kong/hk_stonecutters_bridge.png",
-        "scope": "10km",
-        "tags": [
-          "road"
-        ]
-      },
-      {
         "id": "meta_hong_kong_nmVf",
         "plonkitId": "nmVf",
         "country": "Hong Kong",
@@ -15621,6 +15367,7 @@
       },
       {
         "id": "meta_hong_kong_local_9xehk",
+        "plonkitId": "0VXM",
         "country": "Hong Kong",
         "section": "Step 1",
         "title": "Double-Decker Buses",
@@ -15647,37 +15394,8 @@
         ]
       },
       {
-        "id": "meta_hong_kong_local_usli8",
-        "country": "Hong Kong",
-        "section": "Step 3",
-        "title": "Tsing Ma Bridge (Suspension)",
-        "description": "The Tsing Ma Bridge can be recognized by being one of three suspension bridges in Hong Kong. The bridge has two ladder-like support towers, and yellow and red guardrails.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/hong-kong/hk_tsing_ma_bridge.png",
-        "scope": "1km",
-        "tags": [
-          "cars",
-          "architecture",
-          "road"
-        ]
-      },
-      {
-        "id": "meta_hong_kong_local_tr3ny",
-        "country": "Hong Kong",
-        "section": "Step 3",
-        "title": "Ting Kau Bridge (Yellow)",
-        "description": "Ting Kau Bridge, another suspension bridge connecting Ting Kau and Tsing Yi, can be identified by the generally clean asphalt and newer condition, three cylindrical support towers, hangers coming directly from the towers themselves, and yellow paint seen in the median and on the outsides.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/hong-kong/hk_ting_kau_bridge.png",
-        "scope": "road",
-        "tags": [
-          "architecture",
-          "road"
-        ],
-        "road": "Ting Kau Bridge"
-      },
-      {
         "id": "meta_hong_kong_local_v3qu3",
+        "plonkitId": "My9n",
         "country": "Hong Kong",
         "section": "Step 3",
         "title": "Stonecutters Bridge",
@@ -17931,20 +17649,6 @@
         ]
       },
       {
-        "id": "meta_indonesia_rHW9",
-        "plonkitId": "rHW9",
-        "country": "Indonesia",
-        "section": "Step 2",
-        "title": "Utility Poles",
-        "description": "You can find this rectangle attachment on the pole tops which is mostly unique to Bali. This appears with the Lesser Sunda Island support beam as well.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/indonesia/Copy_of_Copy_of_Copy_of_Copy_of_Pakse.png",
-        "scope": "region",
-        "tags": [
-          "poles"
-        ]
-      },
-      {
         "id": "meta_indonesia_5XRu",
         "plonkitId": "5XRu",
         "country": "Indonesia",
@@ -18440,20 +18144,8 @@
         ]
       },
       {
-        "id": "meta_indonesia_local_ncdtm",
-        "country": "Indonesia",
-        "section": "Step 2",
-        "title": "Cardinal Directions",
-        "description": "You can find the cardinal directions written on many addresses. They are as follows:\n\nNorth = Utara\n\nEast = Timur\n\nSouth = Selatan\n\nWest = Barat\n\nCentral = Tengah",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/indonesia/Cardinal_Directions_1.png",
-        "scope": "region",
-        "tags": [
-          "language"
-        ]
-      },
-      {
         "id": "meta_indonesia_local_0g38l",
+        "plonkitId": "rHW9",
         "country": "Indonesia",
         "section": "Step 2",
         "title": "Bali Rectangle Poles",
@@ -18464,28 +18156,6 @@
         "tags": [
           "poles"
         ]
-      },
-      {
-        "id": "meta_indonesia_local_d6b1j",
-        "country": "Indonesia",
-        "section": "Step 2",
-        "title": "Satellite Dishes",
-        "description": "Satellite dishes can help you determine whether you are north or south of the equator. For example, if the satellite dish points north, you are most likely south of it, and vice versa. The angle of the satellite dish can also tell you how far away from the equator you are. The more levelled it is, the closer you are.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/indonesia/alien_detectors.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_indonesia_local_f662g",
-        "country": "Indonesia",
-        "section": "Step 2",
-        "title": "Rice Paddies (Java)",
-        "description": "The majority of rice production is concentrated in Java, but can sometimes be found in other provinces, namely South Sulawesi and South Sumatra. They can rarely be found in other provinces as well. For a full overview, see this map.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/indonesia/Copy_of_Indonesia_oil_palms.png",
-        "scope": "region",
-        "tags": []
       },
       {
         "id": "meta_indonesia_local_a8kjc",
@@ -20835,20 +20505,6 @@
         ]
       },
       {
-        "id": "meta_japan_zkIK",
-        "plonkitId": "zkIK",
-        "country": "Japan",
-        "section": "Step 1",
-        "title": "Utility Poles",
-        "description": "You can find a variety of pole reflectors in Japan. They are typically short and do not touch the ground. Common patterns found all across Japan include:\n- Yellow vertical stripes.\n- Yellow diagonal stripes.\n- Vertical or diagonal white stripes.\nYou can learn more about the different regional reflectors in the region guessing section.",
-        "note": "The Taiwanese variant has diagonal stripes that reach the ground. The South Korean ones have diagonal, thicker stripes.",
-        "imageUrl": "https://www.plonkit.net/images/japan/10.png",
-        "scope": "countrywide",
-        "tags": [
-          "poles"
-        ]
-      },
-      {
         "id": "meta_japan_c2hu",
         "plonkitId": "c2hu",
         "country": "Japan",
@@ -21531,18 +21187,6 @@
         ]
       },
       {
-        "id": "meta_japan_RRYf",
-        "plonkitId": "RRYf",
-        "country": "Japan",
-        "section": "Step 2",
-        "title": "Infrastructural Arrow Informs",
-        "description": "This infrastructural arrow informs drivers of where the shoulder line is when under snow, and is located almost exclusively in Hokkaido.\n- This arrow, found in the Aomori prefecture (or more rarely Hokkaido), has distinct silver bolts around the border.\n- This variation, found in the Gifu prefecture, is long and thin.\n- This alternate yellow and black design can often be found on the northern part of National Highway 275 in Hokkaido.\n- This yellow and green arrow is found southwest of Sapporo.\n- This yellow and black arrow can be found on Hokkaido.",
-        "note": "While much more rare, other variations can be found here:",
-        "imageUrl": "https://www.plonkit.net/images/japan/46.png",
-        "scope": "region",
-        "tags": []
-      },
-      {
         "id": "meta_japan_cwwN",
         "plonkitId": "cwwN",
         "country": "Japan",
@@ -22208,6 +21852,7 @@
       },
       {
         "id": "meta_japan_local_4e183",
+        "plonkitId": "zkIK",
         "country": "Japan",
         "section": "Step 1",
         "title": "Pole Reflectors (Vertical/Diagonal)",
@@ -22262,6 +21907,7 @@
       },
       {
         "id": "meta_japan_local_lcz3z",
+        "plonkitId": "RRYf",
         "country": "Japan",
         "section": "Step 2",
         "title": "Hokkaido Snow Arrows",
@@ -22357,18 +22003,6 @@
             "locationCount": 20
           }
         ]
-      },
-      {
-        "id": "meta_jordan_xs0t",
-        "plonkitId": "xs0t",
-        "country": "Jordan",
-        "section": "Step 1",
-        "title": "Yellow Plates",
-        "description": "Jordanian licence plates are white and can be long or short. Commercial transport vehicles, such as taxis, have a distinctive green strip on the left.\nThe UAE also uses long white plates. Israel however only uses yellow licence plates. In Palestine, both white domestic and yellow Israeli plates are common.",
-        "note": "In the Middle East, the green strip is only found in Jordan.",
-        "imageUrl": "https://www.plonkit.net/images/jordan/Jordan_License_Plate.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_jordan_pOx9",
@@ -22716,6 +22350,7 @@
       },
       {
         "id": "meta_jordan_local_xmr2w",
+        "plonkitId": "xs0t",
         "country": "Jordan",
         "section": "Step 1",
         "title": "License Plates (White/Commercial Green)",
@@ -23575,22 +23210,6 @@
           "soil"
         ],
         "region": "Akmola"
-      },
-      {
-        "id": "meta_kazakhstan_local_nijfk",
-        "country": "Kazakhstan",
-        "section": "Step 2",
-        "title": "Green Steppes",
-        "description": "The A17 going to Ulytau Region can be recognised by the bad pavement quality, where the edges of the road are almost crumbling away, along with the single white middle road line, which can be dashed or solid. The landscape itself is a grassy steppe, with some fall coloured trees occasionally lining the roads.\n\nWest of Atasu, the sun is distinctly low on the horizon.",
-        "note": "A small section east of Atasu has pristine new pavement, which has a slight red tint to it.\n\nDriving direction: Towards Atasu from both directions",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/kazakhstan/32.png",
-        "scope": "road",
-        "tags": [
-          "plants",
-          "road",
-          "camera"
-        ],
-        "road": "A17"
       },
       {
         "id": "meta_kazakhstan_local_zgokz",
@@ -25527,69 +25146,6 @@
             "title": "Smaller Road \u2013 remote gravel road southwest of Naryn",
             "locationCount": 4
           }
-        ]
-      },
-      {
-        "id": "meta_kyrgyzstan_local_qm6z8",
-        "country": "Kyrgyzstan",
-        "section": "Step 2",
-        "title": "Southern Dirty Mirror",
-        "description": "Within this southern region, west of the roundabout that takes you up to Jalal-Abad, the mirror will have a varying degree of dirt on it.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/kyrgyzstan/Keep_looking_at_the_mirror_V2.png",
-        "scope": "region",
-        "tags": [
-          "soil",
-          "road"
-        ],
-        "region": [
-          "Osh",
-          "Jalal-Abad"
-        ]
-      },
-      {
-        "id": "meta_kyrgyzstan_local_ts34c",
-        "country": "Kyrgyzstan",
-        "section": "Step 3",
-        "title": "Snow Coverage",
-        "description": "Jalal-Abad is the third-biggest city in Kyrgyzstan. Like Osh, its coverage has the southern mirror.\n\nYou can recognise it from the extremely overcast coverage, with no gaps in the clouds. This allows you to easily distinguish it from Osh, which has better weather.\n\nTo the east, you can see this slightly snowy hill.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/kyrgyzstan/Jalal-Abad.png",
-        "scope": "city",
-        "tags": [],
-        "city": [
-          "Jalal-Abad",
-          "Manas"
-        ]
-      },
-      {
-        "id": "meta_kyrgyzstan_local_dm7gm",
-        "country": "Kyrgyzstan",
-        "section": "Step 3",
-        "title": "Snow-Capped Mountains",
-        "description": "Arslanbob is a snowy town north of Jalal-Abad, with hills and mountains all around. As the town is located in the mountains, you can see a lot of elevation change inside the town.",
-        "note": "The town also features the southern mirror.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/kyrgyzstan/Arslanbob_v2.png",
-        "scope": "city",
-        "tags": [],
-        "city": [
-          "Arslanbob",
-          "Arstanbap"
-        ]
-      },
-      {
-        "id": "meta_kyrgyzstan_local_es6wa",
-        "country": "Kyrgyzstan",
-        "section": "Step 3",
-        "title": "Snow Coverage",
-        "description": "Uzgen is a slightly snowy town between Osh and Jalal-Abad, which features overcast coverage.",
-        "note": "The town also features the southern mirror.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/kyrgyzstan/Uzgen_V2.png",
-        "scope": "city",
-        "tags": [],
-        "city": [
-          "Uzgen",
-          "\u00d6zg\u00f6n"
         ]
       }
     ]
@@ -28338,38 +27894,6 @@
         "tags": [
           "road",
           "camera"
-        ]
-      },
-      {
-        "id": "meta_mongolia_local_x6hcr",
-        "country": "Mongolia",
-        "section": "Step 2",
-        "title": "Coverage Map",
-        "description": "Mongolia has very limited coverage, mainly along highways and in large towns. Learning which roads and towns have coverage can be very useful. The highest coverage density can be found around the capital of Ulaanbaatar.",
-        "note": "Mongolia has lots of hidden coverage that will generally not be discussed in the guide.\n\nYou can click on the map to enlarge it.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/mongolia/Mongolia_Coverage_Map.png",
-        "scope": "countrywide",
-        "tags": [
-          "road"
-        ]
-      },
-      {
-        "id": "meta_mongolia_local_d6ot2",
-        "country": "Mongolia",
-        "section": "Step 2",
-        "title": "Roof Rack Straps",
-        "description": "The eastern region can be further divided into several smaller areas based on the layout of the orange roof rack straps. These straps can be seen by looking straight down.",
-        "note": "Orange straps can be found in the west as well, this tip is only useful for the eastern car with a blue tent from the previous tip.\n\nYou can click on the map to enlarge it.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/mongolia/2._careasternroofrackstraps.png",
-        "scope": "region",
-        "tags": [
-          "cars",
-          "architecture"
-        ],
-        "region": [
-          "Dornod",
-          "S\u00fckhbaatar",
-          "Khentii"
         ]
       }
     ]
@@ -32560,18 +32084,6 @@
         ]
       },
       {
-        "id": "meta_taiwan_tuU2",
-        "plonkitId": "tuU2",
-        "country": "Taiwan",
-        "section": "Step 2",
-        "title": "Mountain Terrain",
-        "description": "The Hualien-Taitung Valley is a thin and long valley located on the east coast of the island passing from Hualien City at the north to Taitung City at the south. It is very recognizable as it consists of flat gentle plains surrounded by densely-forested mountains to the east and west.\nThere are also other valleys in central Taiwan that can look similar.",
-        "note": "Most of the coverage on the east coast lies within this valley.",
-        "imageUrl": "https://www.plonkit.net/images/taiwan/valley.png",
-        "scope": "region",
-        "tags": []
-      },
-      {
         "id": "meta_taiwan_mxtA",
         "plonkitId": "mxtA",
         "country": "Taiwan",
@@ -33054,21 +32566,6 @@
         ]
       },
       {
-        "id": "meta_taiwan_local_6en87",
-        "country": "Taiwan",
-        "section": "Step 1",
-        "title": "Traditional Chinese",
-        "description": "Taiwan uses Traditional Chinese. It is one of the most complex scripts visible on street view, with intricate characters that consist of many strokes.",
-        "note": "Hong Kong also uses traditional Chinese characters on signage.\n\nJapanese uses some Chinese characters (kanji), meaning the script can look somewhat similar. However, Japanese will also have a considerable amount of more simplified looking characters (katakana and hiragana).",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/taiwan/Traditional_Chinese.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs",
-          "language",
-          "architecture"
-        ]
-      },
-      {
         "id": "meta_taiwan_local_vk3z2",
         "country": "Taiwan",
         "section": "Step 2",
@@ -33083,6 +32580,7 @@
       },
       {
         "id": "meta_taiwan_local_y4tcl",
+        "plonkitId": "tuU2",
         "country": "Taiwan",
         "section": "Step 2",
         "title": "Hualien-Taitung Valley",
@@ -34286,19 +33784,6 @@
           "road",
           "camera"
         ]
-      },
-      {
-        "id": "meta_thailand_local_c4cb9",
-        "country": "Thailand",
-        "section": "Step 1",
-        "title": "Road Markers",
-        "description": "These two road markers are generally found in Thailand. They will either have a white or a black Garuda on them.",
-        "note": "White Garudas are found on country roads and appear white on the map, while black ones are found on province roads and appear dark blue on the map.\n\nOn the map, national roads are white-and-black, while provincial roads are blue-and-yellow.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/thailand/Untitled_design8.png",
-        "scope": "countrywide",
-        "tags": [
-          "road"
-        ]
       }
     ]
   },
@@ -35264,31 +34749,6 @@
         "road": "E99"
       },
       {
-        "id": "meta_turkey_local_1smwv",
-        "country": "Turkey",
-        "section": "Step 1",
-        "title": "Road Bollards",
-        "description": "Turkish bollards have a simple design: rectangular, plain white, and with a red reflector on the front. They are thin when seen from the side.",
-        "note": "Romania has similar bollards. However, bollards are relatively rare in Romania.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/turkey/tr_bollard.png",
-        "scope": "countrywide",
-        "tags": [
-          "bollards",
-          "road"
-        ]
-      },
-      {
-        "id": "meta_turkey_local_8713y",
-        "country": "Turkey",
-        "section": "Step 1",
-        "title": "Turkey Features",
-        "description": "Turkey is a muslim country, and as such mosques can be found in most towns. In particular, tall minarets are extremely common and a good clue for the country.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/turkey/tr_mosque.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_alm_499881",
         "country": "Turkey",
         "section": "Learnable Meta",
@@ -36052,20 +35512,6 @@
         ]
       },
       {
-        "id": "meta_albania_2MxO",
-        "plonkitId": "2MxO",
-        "country": "Albania",
-        "section": "Step 1",
-        "title": "See Lot",
-        "description": "You will see a lot of cylinder-shaped water tanks on the roofs of buildings.\nSome parts of Turkey also have a lot of similar-looking water tanks.",
-        "note": "This is less common in Montenegro.",
-        "imageUrl": "https://www.plonkit.net/images/albania/Water_tanks.png",
-        "scope": "countrywide",
-        "tags": [
-          "architecture"
-        ]
-      },
-      {
         "id": "meta_albania_NGnJ",
         "plonkitId": "NGnJ",
         "country": "Albania",
@@ -36346,17 +35792,6 @@
         "city": "Gjirokast\u00ebr"
       },
       {
-        "id": "meta_albania_local_cg68m",
-        "country": "Albania",
-        "section": "Step 1",
-        "title": "Rifts",
-        "description": "\u2018Rifts\u2019 can commonly be seen in Albanian coverage, due to poor stitching.",
-        "note": "Rifts are also equally common in Montenegro, and can rarely be seen in various other countries.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/albania/Rifts.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_albania_local_xanc6",
         "country": "Albania",
         "section": "Step 1",
@@ -36371,6 +35806,7 @@
       },
       {
         "id": "meta_albania_local_m328v",
+        "plonkitId": "2MxO",
         "country": "Albania",
         "section": "Step 1",
         "title": "Water Tanks",
@@ -36393,20 +35829,6 @@
         "scope": "countrywide",
         "tags": [
           "road"
-        ]
-      },
-      {
-        "id": "meta_albania_local_zvbct",
-        "country": "Albania",
-        "section": "Step 2",
-        "title": "Camera Metas",
-        "description": "There are two types of car and camera meta in Albania:\n\nCoverage where the Google car has a long antenna and you can see rifts in the sky.\n\nCoverage where the Google car has a short antenna and there are no rifts visible.\n\nYou can click on the image to enlarge it. You can also use this Maps layer to look at the coverage in more detail (credits to icraig1205).",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/albania/Rift_coverage.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars",
-          "camera"
         ]
       },
       {
@@ -36750,20 +36172,6 @@
     "url": "https://www.plonkit.net/austria",
     "updatedAt": "2026-07-10T00:00:00.000Z",
     "metas": [
-      {
-        "id": "meta_austria_NQvW",
-        "plonkitId": "NQvW",
-        "country": "Austria",
-        "section": "Step 1",
-        "title": "White-Blue Plates",
-        "description": "Austria has long, white licence plates with the standard blue EU strip on the left.\nSwiss plates are long and white, but lack the blue strip.",
-        "note": "Italian plates have two blue strips, on both sides of the plate. Italian plates also tend to be noticeably shorter.",
-        "imageUrl": "https://www.plonkit.net/images/austria/Plates.png",
-        "scope": "countrywide",
-        "tags": [
-          "plates"
-        ]
-      },
       {
         "id": "meta_austria_Z6SF",
         "plonkitId": "Z6SF",
@@ -37456,6 +36864,7 @@
       },
       {
         "id": "meta_austria_local_ianha",
+        "plonkitId": "NQvW",
         "country": "Austria",
         "section": "Step 1",
         "title": "License Plates",
@@ -37465,19 +36874,6 @@
         "scope": "countrywide",
         "tags": [
           "plates"
-        ]
-      },
-      {
-        "id": "meta_austria_local_nljnj",
-        "country": "Austria",
-        "section": "Step 1",
-        "title": "Dead-End Signs",
-        "description": "These simple dead-end signs with a white upside down T are unique to Austria.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/austria/at_deadendsign.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs"
         ]
       }
     ]
@@ -38348,30 +37744,6 @@
         ]
       },
       {
-        "id": "meta_belgium_EGhx",
-        "plonkitId": "EGhx",
-        "country": "Belgium",
-        "section": "Step 2",
-        "title": "Area Code Map",
-        "description": "Phone codes in Belgium are very useful to determine the region you are in. They are 9 digits long. The 1 or 2 number(s) after the leading 0 indicate the area code.\n0X XXX XX XX (Brussels, Antwerp, Liege, Ghent.)\n0XX XX XX XX (Other cities.)\nYou can click on the image to enlarge it.",
-        "note": "Mobile numbers start with 04 and are 10 digits long.",
-        "imageUrl": "https://www.plonkit.net/images/belgium/phonecodes.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_belgium_VtiH",
-        "plonkitId": "VtiH",
-        "country": "Belgium",
-        "section": "Step 2",
-        "title": "Street Signs",
-        "description": "As mentioned before, municipality names are often mentioned on street signs, usually in smaller font than the street name. The map shows a selection of recognizable street signs in the bigger cities.\nYou can click on the image to enlarge it.",
-        "note": "Of the big cities, Bruges (Brugge) is an exception to the rule of signs usually mentioning the municipality name.",
-        "imageUrl": "https://www.plonkit.net/images/belgium/straatbordenbelgie-resized.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_belgium_Iq0Z",
         "plonkitId": "Iq0Z",
         "country": "Belgium",
@@ -38429,6 +37801,7 @@
       },
       {
         "id": "meta_belgium_local_wysdd",
+        "plonkitId": "EGhx",
         "country": "Belgium",
         "section": "Step 2",
         "title": "Phone Codes",
@@ -38440,6 +37813,7 @@
       },
       {
         "id": "meta_belgium_local_mz0jc",
+        "plonkitId": "VtiH",
         "country": "Belgium",
         "section": "Step 2",
         "title": "Street Signs Map",
@@ -38491,18 +37865,6 @@
           "signs",
           "language"
         ]
-      },
-      {
-        "id": "meta_bulgaria_D7we",
-        "plonkitId": "D7we",
-        "country": "Bulgaria",
-        "section": "Step 1",
-        "title": "Bulgarian Word Street",
-        "description": "The Bulgarian word for street is \u0443\u043b\u0438\u0446\u0430 (ulitsa), sometimes abbreviated \u0443\u043b. (ul.).\nRussia also uses \u0443\u043b\u0438\u0446\u0430/ulitsa.",
-        "note": "In older street signs seeing only Cyrillic is more common.",
-        "imageUrl": "https://www.plonkit.net/images/bulgaria/Street_sign.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_bulgaria_vKm1",
@@ -38967,6 +38329,7 @@
       },
       {
         "id": "meta_bulgaria_local_bov6v",
+        "plonkitId": "D7we",
         "country": "Bulgaria",
         "section": "Step 1",
         "title": "Ulitsa",
@@ -40731,23 +40094,6 @@
           "language"
         ],
         "city": "\u0160umperk"
-      },
-      {
-        "id": "meta_czechia_local_r66mu",
-        "country": "Czechia",
-        "section": "Step 3",
-        "title": "Streets Downtown Prague",
-        "description": "Streets in downtown Prague are commonly paved with grey and white marble stones, which is also typical for Portugal. They\u2019re often arranged in intricate square mosaics, but some sections are far more plain.",
-        "note": "Similar pavement can be found in much lower volume in other towns too. Consider the apparent size of the city before guessing Prague.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/czechia/cz_praguepavement.png",
-        "scope": "city",
-        "tags": [
-          "road"
-        ],
-        "city": [
-          "Prague",
-          "Praha"
-        ]
       }
     ]
   },
@@ -40887,18 +40233,6 @@
             "locationCount": 10
           }
         ]
-      },
-      {
-        "id": "meta_denmark_mA1R",
-        "plonkitId": "mA1R",
-        "country": "Denmark",
-        "section": "Step 1",
-        "title": "Language Features",
-        "description": "Danish is a North Germanic language that is closely related to Swedish and Norwegian. The Danish alphabet contains these special letters: \u00c6, \u00d8, and \u00c5.\n- Norwegian uses \u00c6, \u00d8, and \u00c5.\n- Faroese uses \u00c6 and \u00d8 but not \u00c5.\n- Icelandic only uses \u00c6.\n- Swedish only uses \u00c5. In addition, Swedish uses \u00c4 and \u00d6, which are not found in Danish.",
-        "note": "The special letters found in Danish can also be found in some of the other Northern Germanic languages:",
-        "imageUrl": "https://www.plonkit.net/images/denmark/dk_language.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_denmark_PUXX",
@@ -41283,6 +40617,7 @@
       },
       {
         "id": "meta_denmark_local_woys4",
+        "plonkitId": "mA1R",
         "country": "Denmark",
         "section": "Step 1",
         "title": "Danish Language Chars",
@@ -41671,18 +41006,6 @@
         ]
       },
       {
-        "id": "meta_estonia_SRyp",
-        "plonkitId": "SRyp",
-        "country": "Estonia",
-        "section": "Step 1",
-        "title": "Gen 3 Coverage",
-        "description": "Generation 3 coverage in Estonia often has a slight green tint to part of the panorama, which is referred to as \u201cgreen blur\u201d by the community.\nFor many players, this green blur can be hard to identify at first. The location shown in this tip\u2019s image is a fairly extreme example. To familiarise you with how it might look in-game, here are some more examples where it is fairly visible: 1, 2, 3, 4.\nIt can however also be found in Sweden, often on the island of Gotland.",
-        "note": "This discoloration usually does not occur in Latvia and Lithuania.",
-        "imageUrl": "https://www.plonkit.net/images/estonia/Green_blur.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_estonia_xf22",
         "plonkitId": "xf22",
         "country": "Estonia",
@@ -41757,20 +41080,6 @@
         ]
       },
       {
-        "id": "meta_estonia_local_kirue",
-        "country": "Estonia",
-        "section": "Step 1",
-        "title": "Estonian Bollards",
-        "description": "Estonian bollards have a round, baton-like shape.\n\nThey have a rectangular reflector on the front and two circular reflectors on the back. The reflectors can be white or orange.",
-        "note": "Latvian and Lithuanian bollards look different.\n\nThis infographic shows the main similarities and differences between the bollards of the Baltic and Nordic countries.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/estonia/Estonian_bollards.png",
-        "scope": "countrywide",
-        "tags": [
-          "bollards",
-          "road"
-        ]
-      },
-      {
         "id": "meta_estonia_local_0gf80",
         "country": "Estonia",
         "section": "Step 1",
@@ -41784,20 +41093,8 @@
         ]
       },
       {
-        "id": "meta_estonia_local_bykye",
-        "country": "Estonia",
-        "section": "Step 1",
-        "title": "Chevron Color Scheme",
-        "description": "Estonia uses red chevrons with white arrows.",
-        "note": "Russia and Ukraine use the same chevrons.\n\nHowever, Latvian and Lithuanian chevrons have the opposite colour scheme: they are white with red arrows.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/estonia/Chevron.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs"
-        ]
-      },
-      {
         "id": "meta_estonia_local_xpno5",
+        "plonkitId": "SRyp",
         "country": "Estonia",
         "section": "Step 1",
         "title": "Gen 3 Green Tint",
@@ -42995,34 +42292,6 @@
         "tags": [
           "signs",
           "language"
-        ]
-      },
-      {
-        "id": "meta_finland_local_giodp",
-        "country": "Finland",
-        "section": "Step 1",
-        "title": "Fall Colors (Gen 3)",
-        "description": "A lot of Generation 3 coverage was taken in autumn, meaning that trees in this coverage often have distinct fall colours.",
-        "note": "This is significantly less common in Generation 3 coverage in the other Nordics. This means that when you are faced with a tough decision between countries, a fall vibe can be a good clue for Finland.\n\nTake note that this season meta is not present in Generation 2 and Generation 4 coverage.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/finland/Autumn_vibe.png",
-        "scope": "countrywide",
-        "tags": [
-          "plants",
-          "camera"
-        ]
-      },
-      {
-        "id": "meta_finland_local_02vhj",
-        "country": "Finland",
-        "section": "Step 3",
-        "title": "Tampere Metallic Plates",
-        "description": "You can find these unique metallic plates on houses, lamp posts, and signposts in Tampere.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/finland/Tampere_Plates_meta.png",
-        "scope": "10km",
-        "tags": [
-          "plates",
-          "architecture"
         ]
       },
       {
@@ -44660,18 +43929,6 @@
         ]
       },
       {
-        "id": "meta_germany_iiZK",
-        "plonkitId": "iiZK",
-        "country": "Germany",
-        "section": "Step 1",
-        "title": "German Town Entry",
-        "description": "German town entry signs are yellow with black text and have a metallic frame.\n- !!The town and/or city name on the top.\n- !!The Municipality in the middle.\n- !!And the county on the bottom.",
-        "note": "These signs can include a lot of useful information too:",
-        "imageUrl": "https://www.plonkit.net/images/germany/German_town_entry_signs.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_germany_pJU0",
         "plonkitId": "pJU0",
         "country": "Germany",
@@ -44757,18 +44014,6 @@
         "description": "Wind turbines are far more common throughout Germany than in any other European country.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/germany/Windmills_Hint.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_germany_KfVL",
-        "plonkitId": "KfVL",
-        "country": "Germany",
-        "section": "Step 2",
-        "title": "Mountain Terrain",
-        "description": "Using the surrounding elevation can be crucial for getting good guesses in Germany. Here are some general rules:\n- The north and especially northwest is very flat.\n- Central Germany is hilly.\n- Very southern Germany has big mountains.\nAlso note that despite having a higher elevation, many parts of southern Germany can still be flat.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/germany/Improved_Terrain_Map_of_Germany.png",
         "scope": "countrywide",
         "tags": []
       },
@@ -45387,20 +44632,6 @@
         ]
       },
       {
-        "id": "meta_germany_2hc8",
-        "plonkitId": "2hc8",
-        "country": "Germany",
-        "section": "Step 2",
-        "title": "Concrete Poles",
-        "description": "These round concrete poles are almost unique to former East Germany.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/germany/East_german_Pole.png",
-        "scope": "region",
-        "tags": [
-          "poles"
-        ]
-      },
-      {
         "id": "meta_germany_ygrs",
         "plonkitId": "ygrs",
         "country": "Germany",
@@ -45741,6 +44972,7 @@
       },
       {
         "id": "meta_germany_local_qxhre",
+        "plonkitId": "iiZK",
         "country": "Germany",
         "section": "Step 1",
         "title": "Yellow Town Entry Signs",
@@ -45766,6 +44998,7 @@
       },
       {
         "id": "meta_germany_local_5706a",
+        "plonkitId": "KfVL",
         "country": "Germany",
         "section": "Step 2",
         "title": "Terrain & Elevation",
@@ -45779,6 +45012,7 @@
       },
       {
         "id": "meta_germany_local_uel2k",
+        "plonkitId": "2hc8",
         "country": "Germany",
         "section": "Step 2",
         "title": "East German Concrete Poles",
@@ -45965,19 +45199,6 @@
         "scope": "10km",
         "tags": [
           "architecture"
-        ]
-      },
-      {
-        "id": "meta_gibraltar_local_23xix",
-        "country": "Gibraltar",
-        "section": "Step 1",
-        "title": "Yellow Rear Plates",
-        "description": "Like the UK, Gibraltar uses yellow back plates on vehicles.\n\nHowever, note that unlike the UK, Gibraltar drives on the right.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/gibraltar/Back_plates.png",
-        "scope": "countrywide",
-        "tags": [
-          "plates"
         ]
       }
     ]
@@ -46218,18 +45439,6 @@
         "tags": [
           "signs"
         ]
-      },
-      {
-        "id": "meta_greece_2vBM",
-        "plonkitId": "2vBM",
-        "country": "Greece",
-        "section": "Step 1",
-        "title": "Language Features",
-        "description": "Greek kilometre markers are blue, having \u201ckm\u201d written on the left in both the Latin and Greek alphabets.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/greece/gr_kmmarker.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_greece_9dRJ",
@@ -46568,6 +45777,7 @@
       },
       {
         "id": "meta_greece_local_6g5qc",
+        "plonkitId": "2vBM",
         "country": "Greece",
         "section": "Step 1",
         "title": "Blue KM Markers",
@@ -47508,19 +46718,6 @@
         "scope": "10km",
         "tags": [
           "camera"
-        ]
-      },
-      {
-        "id": "meta_iceland_local_omamk",
-        "country": "Iceland",
-        "section": "Step 3",
-        "title": "There Only Handful",
-        "description": "There are only a handful of highways in Iceland which are either divided or have more than two lanes. The divided highways are shown in dark red, while the highways with three or more lanes are shown in bright red.",
-        "note": "There are two exceptions to this:\n\nDivided roads can be found inside cities other than Reykjav\u00edk.\n\nRoads may temporarily be divided close to intersections.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/iceland/iceland_Divided_Roads.png",
-        "scope": "region",
-        "tags": [
-          "road"
         ]
       }
     ]
@@ -50064,19 +49261,6 @@
         ]
       },
       {
-        "id": "meta_latvia_local_ud4ps",
-        "country": "Latvia",
-        "section": "Step 1",
-        "title": "Curved Road Bollards",
-        "description": "Latvian bollards have a thin, slightly curved shape.\n\nThey have a rectangular reflector on the front, and two circular reflectors on the back. The reflectors can be white or orange. The black strip is slightly angled. Bollards often have numbers below the front reflector.",
-        "note": "Estonian and Lithuanian bollards look different.\n\nThis infographic shows the main similarities and differences between the bollards of the Baltic and Nordic countries.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/latvia/Bollard.png",
-        "scope": "countrywide",
-        "tags": [
-          "bollards"
-        ]
-      },
-      {
         "id": "meta_latvia_local_vz14c",
         "country": "Latvia",
         "section": "Step 1",
@@ -51006,20 +50190,6 @@
         ]
       },
       {
-        "id": "meta_lithuania_local_heoop",
-        "country": "Lithuania",
-        "section": "Step 1",
-        "title": "Wedge-Shaped Bollards",
-        "description": "Lithuanian bollards are wedge-shaped.\n\nThey have an orange reflector on the front, and a white reflector on the back. Both reflectors are rectangular. You may find this thin version as well.",
-        "note": "Estonian and Latvian bollards look different.\n\nThis infographic shows the main similarities and differences between the bollards of the Baltic and Nordic countries.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/lithuania/Bollard.png",
-        "scope": "countrywide",
-        "tags": [
-          "bollards",
-          "road"
-        ]
-      },
-      {
         "id": "meta_lithuania_local_pouo8",
         "country": "Lithuania",
         "section": "Step 1",
@@ -51030,22 +50200,6 @@
         "scope": "countrywide",
         "tags": [
           "signs"
-        ]
-      },
-      {
-        "id": "meta_lithuania_local_c0o96",
-        "country": "Lithuania",
-        "section": "Step 1",
-        "title": "License Plates",
-        "description": "In Generation 3 coverage, you will often see random small blurs. These blurs look similar to the ones that are used to blur out licence plates or faces, but instead they cover seemingly random parts of the image \u2013 often on direction signs.",
-        "note": "This is also common in the Russian oblast of Kaliningrad, just to the southwest of Lithuania.\n\nThese random blurs are not typically found in Estonia or Latvia.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/lithuania/Random_blurs_Lithuania.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs",
-          "language",
-          "plates",
-          "camera"
         ]
       }
     ]
@@ -51396,60 +50550,6 @@
         "tags": [
           "cars",
           "camera"
-        ]
-      },
-      {
-        "id": "meta_luxembourg_local_qlblp",
-        "country": "Luxembourg",
-        "section": "Step 1",
-        "title": "License Plates",
-        "description": "Luxembourg uses long yellow plates with a blue strip on the left.\n\nSince Luxembourg is a small country, foreign cars with white plates are somewhat common.",
-        "note": "There are only a few other European countries that use yellow plates for private vehicles:\n\nThe Netherlands has yellow plates front and rear.\n\nThe UK has yellow rear plates.\n\nSome pre-2009 French cars have yellow rear plates.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/luxembourg/Luxembourg_License_Plate.png",
-        "scope": "countrywide",
-        "tags": [
-          "language",
-          "plates"
-        ]
-      },
-      {
-        "id": "meta_luxembourg_local_nqepz",
-        "country": "Luxembourg",
-        "section": "Step 1",
-        "title": "Striped Bollards",
-        "description": "Bollards are black and white. They are wedge-shaped and have grey reflectors. Some have a distinctive indent in the lower half.",
-        "note": "They look more or less identical to German bollards. The most notable difference is that the reflectors on German bollards have two bolts, while in Luxembourg they have three.\n\nThe bollards of Belgium, the Netherlands and France look very different.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/luxembourg/Bollards.png",
-        "scope": "countrywide",
-        "tags": [
-          "bollards",
-          "language"
-        ]
-      },
-      {
-        "id": "meta_luxembourg_local_qifmv",
-        "country": "Luxembourg",
-        "section": "Step 1",
-        "title": "Yellow-Black Chevrons",
-        "description": "Chevrons are black with yellow arrows. You may also rarely come across blue and yellow chevrons.",
-        "note": "None of Luxembourg\u2019s neighbours use these chevrons.\n\nThe only other European countries with this colour scheme tend to have wildly different landscapes: Iceland, Norway, Finland, Ireland, and Portugal.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/luxembourg/Chevrons.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs"
-        ]
-      },
-      {
-        "id": "meta_luxembourg_local_kha4b",
-        "country": "Luxembourg",
-        "section": "Step 1",
-        "title": "Blue Street Signs",
-        "description": "Street signs are almost always short and usually have a white background. The exact designs vary from town to town.\n\nA very common design is the one pictured on the left in the example image, with slanted blue corners.",
-        "note": "Belgian street signs often appear short as well, but can have other background colours \u2013 not just white.\n\nIn addition, Dutch street signs almost always have a blue background and tend to be much longer than they are tall.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/luxembourg/Street_signs.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs"
         ]
       }
     ]
@@ -52578,17 +51678,6 @@
         ]
       },
       {
-        "id": "meta_montenegro_local_je3ev",
-        "country": "Montenegro",
-        "section": "Step 1",
-        "title": "Sky Rifts",
-        "description": "\u2018Rifts\u2019 can commonly be seen in Montenegrin coverage, due to poor stitching.",
-        "note": "Rifts are also common in Albania, and can rarely be seen in various other countries.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/montenegro/Rifts.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_montenegro_local_m675b",
         "country": "Montenegro",
         "section": "Step 2",
@@ -52599,19 +51688,6 @@
         "scope": "countrywide",
         "tags": [
           "road"
-        ]
-      },
-      {
-        "id": "meta_montenegro_local_rolib",
-        "country": "Montenegro",
-        "section": "Step 2",
-        "title": "Rift Map (Inland vs Coast)",
-        "description": "This map shows the distribution of where rifts are found. Although rifts are common in Montenegro, coastal rounds will almost never have them. By the coast, there will be a short antenna with no rifts. There will be a long antenna with rifts inland.",
-        "note": "An exception to this is the area around the coastal villages of Utjeha and Dobra Voda.\n\nYou can click on the image to enlarge it.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/montenegro/me_riftmap_v2.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars"
         ]
       },
       {
@@ -53060,18 +52136,6 @@
         ]
       },
       {
-        "id": "meta_netherlands_hcMa",
-        "plonkitId": "hcMa",
-        "country": "Netherlands",
-        "section": "Step 2",
-        "title": "Area Code Map",
-        "description": "Dutch landline phone numbers start with a three- or four-digit area code. These are geographically grouped, except for the ones that start with 07, and two of the 02 codes.\nYou can click on the image to enlarge it.",
-        "note": "Dutch mobile phone numbers start with 06, which is a code that is not used for any of the landline area codes.",
-        "imageUrl": "https://www.plonkit.net/images/netherlands/Area_codes_of_the_Netherlands.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_netherlands_PKNI",
         "plonkitId": "PKNI",
         "country": "Netherlands",
@@ -53480,6 +52544,7 @@
       },
       {
         "id": "meta_netherlands_local_qno2a",
+        "plonkitId": "hcMa",
         "country": "Netherlands",
         "section": "Step 2",
         "title": "Phone Area Codes",
@@ -53908,20 +52973,6 @@
         ]
       },
       {
-        "id": "meta_north_macedonia_local_3rmfz",
-        "country": "North Macedonia",
-        "section": "Step 1",
-        "title": "Gen 3 No Antenna",
-        "description": "All coverage in North Macedonia is Generation 3. There will never be an antenna on the Google car.\n\nEvery other country in Europe will sometimes or always have an antenna in Generation 3 coverage. For clarity\u2019s sake: this means that cars with no antenna can be found outside North Macedonia.",
-        "note": "The only other country to have no antenna the majority of the time is Serbia, although there will be an antenna sometimes.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/north-macedonia/Antenna-FYROM.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars",
-          "camera"
-        ]
-      },
-      {
         "id": "meta_north_macedonia_local_olceg",
         "country": "North Macedonia",
         "section": "Step 1",
@@ -53929,19 +52980,6 @@
         "description": "Rural coverage in North Macedonia will normally mostly be on highways. This is because of the limited coverage outside urban areas in the country.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/resize/600/80/north-macedonia/rural_coverage.png",
-        "scope": "countrywide",
-        "tags": [
-          "road"
-        ]
-      },
-      {
-        "id": "meta_north_macedonia_local_aezsd",
-        "country": "North Macedonia",
-        "section": "Step 2",
-        "title": "Urban Coverage List",
-        "description": "Coverage is sparse, only including some highways and some cities in the country.\n\nThe cities of Skopje, Bitola, Kumanovo, Prilep, Tetovo, Veles, Ohrid, and Strumica are the only ones with significant coverage inside the city.\n\nYou can view the official coverage in more detail on this site.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/north-macedonia/mk_coverage.png",
         "scope": "countrywide",
         "tags": [
           "road"
@@ -53957,22 +52995,6 @@
         "imageUrl": "https://www.plonkit.net/images/resize/600/80/north-macedonia/Winter-Coverage-FYROM.png",
         "scope": "countrywide",
         "tags": []
-      },
-      {
-        "id": "meta_north_macedonia_local_3tckw",
-        "country": "North Macedonia",
-        "section": "Step 2",
-        "title": "Green Truck Glitch",
-        "description": "A green truck is visible behind the Google Car for a portion of the E-65. The truck is visible from Kichevo to Arbinovo.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/north-macedonia/Green-Truck-FYROM.png",
-        "scope": "road",
-        "tags": [
-          "plants",
-          "cars",
-          "road"
-        ],
-        "road": "E-65"
       },
       {
         "id": "meta_north_macedonia_local_77chh",
@@ -54260,20 +53282,6 @@
         "scope": "countrywide",
         "tags": [
           "road"
-        ]
-      },
-      {
-        "id": "meta_norway_u4g0",
-        "plonkitId": "u4g0",
-        "country": "Norway",
-        "section": "Step 1",
-        "title": "Norwegian Language Contains",
-        "description": "The Norwegian language contains the special letters \u00c6, \u00d8 and \u00c5.\n- Danish uses \u00c6, \u00d8 and \u00c5.\n- Swedish uses \u00c5, but not \u00c6 or \u00d8. Norwegian also uses more E\u2019s than Swedish, while Swedish uses more A\u2019s instead. Norwegian uses \u201ckk\u201d where Swedish uses \u201cck\u201d.\n- Icelandic uses \u00c6, but not \u00d8 or \u00c5.\n- Finnish uses \u00c5, although it is viewed as a Swedish letter.",
-        "note": "The special letters found in Norwegian can also be found in some of the other Nordic languages:",
-        "imageUrl": "https://www.plonkit.net/images/norway/no_language.png",
-        "scope": "countrywide",
-        "tags": [
-          "language"
         ]
       },
       {
@@ -54966,20 +53974,6 @@
         ]
       },
       {
-        "id": "meta_norway_c3nG",
-        "plonkitId": "c3nG",
-        "country": "Norway",
-        "section": "Step 2",
-        "title": "Coastal Coverage",
-        "description": "Rusty guardrails are almost exclusively found in coastal regions, and particularly on the southern half of the west coast.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/norway/no_rustyguardrail.png",
-        "scope": "10km",
-        "tags": [
-          "road"
-        ]
-      },
-      {
         "id": "meta_norway_NRTp",
         "plonkitId": "NRTp",
         "country": "Norway",
@@ -55069,6 +54063,7 @@
       },
       {
         "id": "meta_norway_local_f0ove",
+        "plonkitId": "u4g0",
         "country": "Norway",
         "section": "Step 1",
         "title": "Language Characters",
@@ -55106,6 +54101,7 @@
       },
       {
         "id": "meta_norway_local_op0rp",
+        "plonkitId": "c3nG",
         "country": "Norway",
         "section": "Step 2",
         "title": "Rusty Guardrails",
@@ -55996,20 +54992,6 @@
         "scope": "10km",
         "tags": [
           "signs"
-        ]
-      },
-      {
-        "id": "meta_poland_local_b5w4k",
-        "country": "Poland",
-        "section": "Step 1",
-        "title": "Road Bollards",
-        "description": "Polish bollards have a red strip that wraps all the way around the bollard. This strip has a red reflector on the front (sometimes hard to see), and a white reflector on the back. Bollards sometimes have numbers on them.",
-        "note": "The same design can be found in Zakarpattia Oblast in Ukraine.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/poland/Poland-bollard.png",
-        "scope": "countrywide",
-        "tags": [
-          "bollards",
-          "road"
         ]
       }
     ]
@@ -60814,43 +59796,6 @@
         ]
       },
       {
-        "id": "meta_serbia_local_qkf18",
-        "country": "Serbia",
-        "section": "Step 1",
-        "title": "No Antenna Coverage",
-        "description": "Most of the coverage in Serbia was taken by a Google car with no antenna.",
-        "note": "Other than North Macedonia, almost all of central and eastern Europe has antenna coverage in Generation 3.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/serbia/image.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars",
-          "camera"
-        ]
-      },
-      {
-        "id": "meta_serbia_local_rt86o",
-        "country": "Serbia",
-        "section": "Step 2",
-        "title": "Coverage Map",
-        "description": "This is a coverage map of Serbia. Most of the coverage is in the north in Vojvodina, around Belgrade and in the southeast around Ni\u0161. Kosovo does not have any coverage.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/serbia/Serbia_Coverage_Map_.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_serbia_local_iy2av",
-        "country": "Serbia",
-        "section": "Step 2",
-        "title": "Autumn Coverage (Valjevo)",
-        "description": "Fall coverage can be seen in this region south of \u010ca\u010dak, and a small area around Valjevo.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/serbia/fall.png",
-        "scope": "city",
-        "tags": [],
-        "city": "Valjevo"
-      },
-      {
         "id": "meta_serbia_local_2j73g",
         "country": "Serbia",
         "section": "Step 3",
@@ -64653,50 +63598,6 @@
         "tags": [
           "cars"
         ]
-      },
-      {
-        "id": "meta_spain_local_bg198",
-        "country": "Spain",
-        "section": "Step 1",
-        "title": "Chevrons",
-        "description": "Spain has two chevrons: black with white arrows, and blue with white arrows. Chevrons with a single arrow are rare.",
-        "note": "In Southern Europe, black with white chevrons can be found in Italy, Greece and Albania.\n\nFrance is the only other European country that has blue with white chevrons.\n\nPortugal has black with yellow chevrons.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/spain/Chevrons.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs",
-          "road"
-        ]
-      },
-      {
-        "id": "meta_spain_local_hcc4f",
-        "country": "Spain",
-        "section": "Step 2",
-        "title": "Regional Road Codes",
-        "description": "Spanish regional road numbers feature region-specific codes. These are found on road markers, and sometimes on direction signs.\n\nFor example, the SG code on road markers refers to a road in Segovia province.\n\nThe infographic shows almost all the regional codes, except for some very rare codes. Click on the image to enlarge it.",
-        "note": "National roads use the following codes: E, AP, A, R, N. These can be found anywhere in the country.\n\nBe careful: A is also used for community roads in Andalusia and Aragon.\n\nSome autonomous communities do not have community roads, only provincial roads. These have been indicated with grey on the map.\n\nAsturias uniquely has a large variety of local road codes.\n\nCeuta only has N-roads. Melilla uses the code ML.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/spain/Spain-road-codes-small-version-v2_darkmode.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs",
-          "language",
-          "road"
-        ]
-      },
-      {
-        "id": "meta_spain_local_4ws9e",
-        "country": "Spain",
-        "section": "Step 2",
-        "title": "Mallorca Mountains",
-        "description": "The north-west of Palma has a tall mountain range that can be seen from many places on the island. It is the only island in the Balearics with mountains this big.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/spain/Mallorca_mountains.png",
-        "scope": "region",
-        "tags": [],
-        "region": [
-          "Balearic Islands",
-          "Illes Balears"
-        ]
       }
     ]
   },
@@ -64911,18 +63812,6 @@
         "tags": [
           "plates"
         ]
-      },
-      {
-        "id": "meta_sweden_TMZ2",
-        "plonkitId": "TMZ2",
-        "country": "Sweden",
-        "section": "Step 1",
-        "title": "Language Features",
-        "description": "Swedish is a North Germanic language that is closely related to Danish and Norwegian. The Swedish alphabet contains the special letters \u00c5, \u00c4 and \u00d6.\n- Danish uses \u00c5, but not \u00c4 or \u00d6.\n- Norwegian uses \u00c5, but not \u00c4 or \u00d6.\n- Icelandic uses \u00d6, but not \u00c5 or \u00c4.\nFinnish uses \u00c4 and \u00d6. \u00c5 is also used, but is treated as Swedish. Finnish words are typically longer and often use double vowels, which are very rare in Swedish.",
-        "note": "The special letters found in Swedish can also be found in some of the other Northern Germanic languages:",
-        "imageUrl": "https://www.plonkit.net/images/sweden/spr_C3_A5k.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_sweden_yImG",
@@ -65355,18 +64244,6 @@
           "plants",
           "soil"
         ]
-      },
-      {
-        "id": "meta_sweden_Ugnu",
-        "plonkitId": "Ugnu",
-        "country": "Sweden",
-        "section": "Step 2",
-        "title": "Beech Forests Which",
-        "description": "Beech forests, which can generally be recognised by the barren ground covered in brown leaves, are mainly found in the far south.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/sweden/bokskog.png",
-        "scope": "region",
-        "tags": []
       },
       {
         "id": "meta_sweden_ZI20",
@@ -65925,18 +64802,6 @@
         ]
       },
       {
-        "id": "meta_sweden_Kgx2",
-        "plonkitId": "Kgx2",
-        "country": "Sweden",
-        "section": "Step 2",
-        "title": "Bus Stop Designs",
-        "description": "Many regions have their own distinct type of bus shelters, which may either replace or complement the bus stop signs. This image contains the ones which are most common and easily recognizable.\nYou can click on the image to enlarge it.",
-        "note": "Every region has multiple types of bus shelters, these are simply the most common.",
-        "imageUrl": "https://www.plonkit.net/images/sweden/busskurer.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_sweden_Kd2Q",
         "plonkitId": "Kd2Q",
         "country": "Sweden",
@@ -66120,18 +64985,6 @@
         "tags": [
           "cars"
         ]
-      },
-      {
-        "id": "meta_sweden_vZOl",
-        "plonkitId": "vZOl",
-        "country": "Sweden",
-        "section": "Step 2",
-        "title": "Area Code Map",
-        "description": "The first 3-4 (2 in Stockholm) digits of landline phone numbers in Sweden are the area code. The map shows the first two digits in every region. Within the regions, the third and fourth digit of area codes typically increase to the northeast.\nYou can click on the image to enlarge it.",
-        "note": "Mobile phone numbers always begin with 07.",
-        "imageUrl": "https://www.plonkit.net/images/sweden/Phone_numbers_darkmode.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_sweden_leAt",
@@ -66792,6 +65645,7 @@
       },
       {
         "id": "meta_sweden_local_y8yyr",
+        "plonkitId": "TMZ2",
         "country": "Sweden",
         "section": "Step 1",
         "title": "Swedish Language",
@@ -66805,6 +65659,7 @@
       },
       {
         "id": "meta_sweden_local_x5n0h",
+        "plonkitId": "Ugnu",
         "country": "Sweden",
         "section": "Step 2",
         "title": "Southern Beech Forests",
@@ -66822,6 +65677,7 @@
       },
       {
         "id": "meta_sweden_local_yb6l4",
+        "plonkitId": "Kgx2",
         "country": "Sweden",
         "section": "Step 2",
         "title": "Regional Bus Shelters",
@@ -66835,6 +65691,7 @@
       },
       {
         "id": "meta_sweden_local_uibzl",
+        "plonkitId": "vZOl",
         "country": "Sweden",
         "section": "Step 2",
         "title": "Area Codes",
@@ -68072,18 +66929,6 @@
         ]
       },
       {
-        "id": "meta_ukraine_ugIv",
-        "plonkitId": "ugIv",
-        "country": "Ukraine",
-        "section": "Step 1",
-        "title": "Gen 2 Coverage",
-        "description": "All coverage in Ukraine is Generation 3. Most of it was made using a red Google car. This car is almost unique to Ukraine. It sometimes has an antenna, and sometimes no antenna. Note that the car is not always visible, though at times you will still be able to tell its colour due to the car blur glitch.\n- Most importantly, you will not find the red Generation 3 car in Russia.\n- Russia can have Generation 4 (and sometimes Generation 2). Ukraine never has either Generation.\n- Russian Generation 3 cars always have either a short or long antenna. If you see no antenna at all, consider Ukraine.\nAlso note that some parts of Belgium can have a red google car with a long antenna.",
-        "note": "The car meta can be very useful to tell Ukraine and Russia apart:",
-        "imageUrl": "https://www.plonkit.net/images/ukraine/Red_car.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_ukraine_JmjH",
         "plonkitId": "JmjH",
         "country": "Ukraine",
@@ -68710,6 +67555,7 @@
       },
       {
         "id": "meta_ukraine_local_5mpsc",
+        "plonkitId": "ugIv",
         "country": "Ukraine",
         "section": "Step 1",
         "title": "Red Car Meta",
@@ -69159,18 +68005,6 @@
         "tags": []
       },
       {
-        "id": "meta_united_kingdom_rm9B",
-        "plonkitId": "rm9B",
-        "country": "United Kingdom",
-        "section": "Step 2",
-        "title": "Mountain Terrain",
-        "description": "The Scottish Highlands can be distinguished by the semi-barren, very mountainous landscape.\nIn addition, some of the most mountainous parts of Wales and Northern England can look similar.",
-        "note": "A lot of Generation 4 coverage in the Highlands is from (early) spring, meaning that the vegetation often looks brown and yellow.",
-        "imageUrl": "https://www.plonkit.net/images/united-kingdom/UK-Scottish-Highlands.png",
-        "scope": "region",
-        "tags": []
-      },
-      {
         "id": "meta_united_kingdom_RtMf",
         "plonkitId": "RtMf",
         "country": "United Kingdom",
@@ -69475,6 +68309,7 @@
       },
       {
         "id": "meta_united_kingdom_local_clkew",
+        "plonkitId": "rm9B",
         "country": "United Kingdom",
         "section": "Step 2",
         "title": "Scottish Highlands",
@@ -70820,20 +69655,6 @@
         ]
       },
       {
-        "id": "meta_canada_Xmvk",
-        "plonkitId": "Xmvk",
-        "country": "Canada",
-        "section": "Step 2",
-        "title": "License Plates",
-        "description": "Each province has its own unique licence plates, some recognizable from afar even when blurred. Multiple provinces do not require front plates, which can be useful when deciding between provinces.\nYou can click on the image to enlarge it.",
-        "note": "Since 2019, front plates are no longer required in New Brunswick. However, you should still expect to see them in older coverage. As well, all commercial vehicles in Newfoundland and Labrador are required to use front plates, and so it is possible to see them on vans and pickup trucks.",
-        "imageUrl": "https://www.plonkit.net/images/canada/ca_license_plates_updated.png.png",
-        "scope": "countrywide",
-        "tags": [
-          "plates"
-        ]
-      },
-      {
         "id": "meta_canada_hHgh",
         "plonkitId": "hHgh",
         "country": "Canada",
@@ -71894,32 +70715,6 @@
         "region": "Newfoundland and Labrador"
       },
       {
-        "id": "meta_canada_wJ1d",
-        "plonkitId": "wJ1d",
-        "country": "Canada",
-        "section": "Step 2",
-        "title": "Area Code Map",
-        "description": "Canadian phone numbers start with a three-digit area code. Both landlines and mobile phones use the same area codes.\nYou can click on the image to enlarge it.",
-        "note": "Canadian phone numbers are formatted XXX XXX XXXX, with the area code being the first three digits. It is fairly common to see 7-digit numbers with the area code omitted.",
-        "imageUrl": "https://www.plonkit.net/images/canada/Canada_area_codes2.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_canada_NqxH",
-        "plonkitId": "NqxH",
-        "country": "Canada",
-        "section": "Step 2",
-        "title": "Provincial Flags Appear",
-        "description": "Provincial flags appear decently often. The Fleurdelis\u00e9 of Qu\u00e9bec in particular is very common.\nYou can click on the image to enlarge it.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/canada/ca_flags2.png",
-        "scope": "countrywide",
-        "tags": [
-          "language"
-        ]
-      },
-      {
         "id": "meta_canada_eMcz",
         "plonkitId": "eMcz",
         "country": "Canada",
@@ -72279,34 +71074,8 @@
         ]
       },
       {
-        "id": "meta_canada_local_ew5s4",
-        "country": "Canada",
-        "section": "Step 1",
-        "title": "Smallcam Generation",
-        "description": "Canada also has Generation 4 \u201csmallcam\u201d coverage, which is mounted lower than regular Generation 4 and has a relatively big circular blur with a small protrusion at the front. The blur can also be fully transparent, making it harder to spot. When the car isn\u2019t blurred properly, you will usually see a mirror sticking out on the right side.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/Smallcam_NA_.png",
-        "scope": "countrywide",
-        "tags": [
-          "camera"
-        ]
-      },
-      {
-        "id": "meta_canada_local_v4vlr",
-        "country": "Canada",
-        "section": "Step 1",
-        "title": "Diamond T-Junctions",
-        "description": "Canada uses unique diamond-shaped T-Intersection signs.\n\nSome provinces use different designs. You can learn more about those in the region guessing section.",
-        "note": "Canada is the only country in the world where you can find these signs. The US, for example, uses rectangular T-Intersection signs.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/Checkerboard.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs",
-          "road"
-        ]
-      },
-      {
         "id": "meta_canada_local_l7otz",
+        "plonkitId": "Xmvk",
         "country": "Canada",
         "section": "Step 2",
         "title": "Province Plates",
@@ -72319,22 +71088,6 @@
           "cars",
           "camera"
         ]
-      },
-      {
-        "id": "meta_canada_local_mtjno",
-        "country": "Canada",
-        "section": "Step 2",
-        "title": "Yukon Landscape",
-        "description": "Yukon has a very northern, boreal landscape that is mostly hilly, sometimes with large mountains in the distance. Coniferous trees line the roads and the further north you go, the thinner and shorter the trees get. While this region recently got a lot of new Generation 4, older Generation 2 coverage is still very common.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/Yukon_landscape.png",
-        "scope": "region",
-        "tags": [
-          "plants",
-          "road",
-          "camera"
-        ],
-        "region": "Yukon"
       },
       {
         "id": "meta_canada_local_z6mnx",
@@ -72360,6 +71113,7 @@
       },
       {
         "id": "meta_canada_local_xf01f",
+        "plonkitId": "wJ1d",
         "country": "Canada",
         "section": "Step 2",
         "title": "Phone Area Codes",
@@ -72371,6 +71125,7 @@
       },
       {
         "id": "meta_canada_local_re4dh",
+        "plonkitId": "NqxH",
         "country": "Canada",
         "section": "Step 2",
         "title": "Provincial Flags",
@@ -72379,58 +71134,6 @@
         "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/ca_flags2.png",
         "scope": "countrywide",
         "tags": []
-      },
-      {
-        "id": "meta_canada_local_gz9wb",
-        "country": "Canada",
-        "section": "Step 2",
-        "title": "Acadian Cultural Region",
-        "description": "Acadia is a French-speaking cultural region in the Canadian Maritimes. It does not have clearly defined borders, but is usually understood to at least include north and east New Brunswick. It has its own flag, which is very commonly seen in this region. The flag is a French-style tricolour with a yellow star in the blue band.",
-        "note": "There are some isolated Acadian communities in Nova Scotia and Prince Edward Island (shaded pink on the minimap).",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/Acadian-flag-2.png",
-        "scope": "region",
-        "tags": [
-          "language"
-        ]
-      },
-      {
-        "id": "meta_canada_local_wlq8t",
-        "country": "Canada",
-        "section": "Step 3",
-        "title": "Trans-Labrador Highway",
-        "description": "The Trans-Labrador Highway (road numbers 500 and 510) is a recognizable road, covered by Generation 4, mostly during sunny weather conditions. Thin pine trees line the side of the road, and it has a remote, cold, and northern feel. On many parts of the road, the sun is low in the sky.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/NL510_map.png",
-        "scope": "road",
-        "tags": [
-          "plants",
-          "road",
-          "camera"
-        ],
-        "road": [
-          "Trans-Labrador Highway",
-          "Southern Labrador Highway"
-        ]
-      },
-      {
-        "id": "meta_canada_local_twg8a",
-        "country": "Canada",
-        "section": "Step 3",
-        "title": "Newfoundland Route 430",
-        "description": "Route 430 on Newfoundland runs in a roughly south-southwest to north-northeast direction, with the road lines slightly washed out. It is located in a remote and sparsely populated part of the island. On many sections of the road, the coast is visible to your west. To your east, you will usually see low pine tree forests, and occasionally an imposing wall of mountains in the far distance.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/NL_430_v3.png",
-        "scope": "road",
-        "tags": [
-          "plants",
-          "architecture",
-          "road"
-        ],
-        "road": [
-          "The Viking Trail",
-          "Viking Trail",
-          "NL-430"
-        ]
       },
       {
         "id": "meta_alm_179",
@@ -73608,19 +72311,6 @@
         ]
       },
       {
-        "id": "meta_costa_rica_local_rnba4",
-        "country": "Costa Rica",
-        "section": "Step 2",
-        "title": "Limited Coverage",
-        "description": "The coverage in Costa Rica is very limited, mainly being found in and around San Jos\u00e9 and by the northern west coast. There is also coverage on Cocos Island, located 500 kilometres southwest of the coast, as well as a boat trekker around Ca\u00f1o Island by the southern west coast.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/costa-rica/cr_coveragemap.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars"
-        ]
-      },
-      {
         "id": "meta_costa_rica_local_stu5q",
         "country": "Costa Rica",
         "section": "Step 2",
@@ -73830,19 +72520,6 @@
         "imageUrl": "https://www.plonkit.net/images/dominican-republic/Santo_Domingo_Evening_Coverage.png",
         "scope": "10km",
         "tags": []
-      },
-      {
-        "id": "meta_dominican_republic_local_byzns",
-        "country": "Dominican Republic",
-        "section": "Step 1",
-        "title": "Dominican Republic Car",
-        "description": "This unique car was used for all street view coverage in the Dominican Republic. It can be recognized by the two metal bars, the thick black stripes on them, as well as the white hood visible at the front.",
-        "note": "These stripes can also be found on one of the Mongolian cars, but the landscape should allow you to tell them apart.\n\nWithin the Americas, you will also see metal bars in Guatemala and Cura\u00e7ao. However, they will not have thick black stripes.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/dominican-republic/googlecar.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars"
-        ]
       }
     ]
   },
@@ -75009,18 +73686,6 @@
         ]
       },
       {
-        "id": "meta_guatemala_mgoz",
-        "plonkitId": "mgoz",
-        "country": "Guatemala",
-        "section": "Step 1",
-        "title": "Like Mexico Panama",
-        "description": "Like Mexico, Panama and Costa Rica, Guatemala uses the word \u201cALTO\u201d on stop signs.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/guatemala/gt_alto.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_guatemala_kyzr",
         "plonkitId": "kyzr",
         "country": "Guatemala",
@@ -75348,6 +74013,7 @@
       },
       {
         "id": "meta_guatemala_local_8j4oy",
+        "plonkitId": "mgoz",
         "country": "Guatemala",
         "section": "Step 1",
         "title": "Alto Stop Sign",
@@ -82471,182 +81137,6 @@
         ]
       },
       {
-        "id": "meta_united_states_local_j9j5c",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "Us Uses Phrase",
-        "description": "The US uses the phrase \u2018Speed Limit\u2019 on their speed signs.\n\nThe numbers on American speed signs are usually lower than that of Canada\u2019s, since they use miles instead of kilometres. In addition, speed limits ending in 5 are more common in the US.",
-        "note": "Canada uses the word \u2018Maximum\u2019 on their speed signs.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/speedsign.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_eta4v",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "American Yield Signs",
-        "description": "American yield signs are shaped like an upside down triangle with a red border, with a white field with the word \u2018YIELD\u2019.",
-        "note": "Canadian yield signs look similar, but lack the \u2018YIELD\u2019 text.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/yield_sign.png",
-        "scope": "countrywide",
-        "tags": [
-          "plants",
-          "signs",
-          "language"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_h48hw",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "Interstate Highways Us",
-        "description": "Interstate highways, US highways, and some state roads have rumble strips in each edge of the road; which are small indentations in the pavement perpendicular to the road. These can be located on the outside edges of the road and in between lanes on multi-lane highways.",
-        "note": "Rumble strips may appear in Canada, but are much more rare.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/rumble_strips.png",
-        "scope": "countrywide",
-        "tags": [
-          "road"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_wkuvz",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "Pictured Here Group",
-        "description": "Pictured here is a group of gas stations and convenience store chains that operate in the United States, but not in Canada. This is not a comprehensive list, but some of the most common American-only chains. Regional gas station chains are found near the end of the \u2018Step 2\u2019 section of this guide.\n\nYou can click on the image to enlarge it.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/american_gas_station_only_chains.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_united_states_local_y5u50",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "Pictured Here Group",
-        "description": "Pictured here is a group of restaurant chains that operate in the United States, but not in Canada (Chick Fil A is the only exception with a few locations in the Toronto area.) This is not a comprehensive list, but some of the most common American-only chains. Regional restaurant chains are found at the end of the \u2018Step 2\u2019 section of this guide.\n\nYou can click on the image to enlarge it.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/american_food_chains.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_united_states_local_ivxb0",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "Thin Metal Sign",
-        "description": "Thin metal sign posts are common. They will typically either have several small holes or have a U-profile.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/us_signposts.png",
-        "scope": "countrywide",
-        "tags": [
-          "signs"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_skt2c",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "Concrete Poles",
-        "description": "North America primarily uses wooden utility poles.\n\nSeveral European countries also primarily use wooden utility poles. However, a concrete pole in particular is mostly associated with Europe.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/poles.png",
-        "scope": "countrywide",
-        "tags": [
-          "poles"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_532rj",
-        "country": "United States of America",
-        "section": "Step 1",
-        "title": "Utility Poles",
-        "description": "This style of insulator, that is raised slightly on top of the utility pole, can be a good clue for the US and Canada. It is not typically found in Europe. It is especially apparent on simple poles with a single insulator.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/na_insulator_final.png",
-        "scope": "countrywide",
-        "tags": [
-          "poles"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_2fm5q",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "License Plates",
-        "description": "The US, as well as most of the Americas, uses short licence plates, in contrast to longer European ones. Each US state has their own unique licence plate design. Some of these are recognizable through the blur, and are thus worth learning. Around half of the states also do not require front plates, which can also be useful in determining the state.\n\nYou can click on the image to enlarge it. Here you can also find a map showing the locations of each plate.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/us_licenceplates_2025.png",
-        "scope": "countrywide",
-        "tags": [
-          "plates",
-          "camera"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_4i6vm",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "Coastal Coverage",
-        "description": "Interstate Highways are divided highways that often span large areas of the United States. Even-numbered Interstates run west to east, with the lowest numbers along the Gulf Coast and Mexico border. Odd-numbered highways run south to north, with the lowest numbers along the West Coast.\n\nUS Highways are also typically long roads that are sometimes (but not always) divided. The numbering system is generally the inverse of Interstate Highways, with low odd-numbered highways located along the East Coast and low even-numbered highways located close to the Canadian border in the north of the country.",
-        "note": "There are generally more exceptions to the US Highway numbering system than the Interstate Highway numbering system, in terms of placement.\n\nYou can click on the image to enlarge it.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/us_highway_map_final.png",
-        "scope": "countrywide",
-        "tags": [
-          "road"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_bi6o2",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "Each 50 States",
-        "description": "Each of the 50 states has its own state flag. These appear frequently enough that they are worth learning.\n\nYou can click on the image to enlarge it.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/us_stateflags_v2.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_united_states_local_i3h29",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "Valley Landscape",
-        "description": "Cotton is a crop that produces large fields of fluffy white flowers. It is most commonly produced in coastal Southeast States, the Lower Mississippi River Valley, Western Texas, and parts of California and Arizona. You can click here for a more detailed map.",
-        "note": "When cotton is not fully grown (earlier in the year) cotton fields often look like this.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/updated_cotton_image.png",
-        "scope": "region",
-        "tags": [
-          "plants"
-        ],
-        "region": [
-          "Mississippi",
-          "Alabama",
-          "Georgia",
-          "Arkansas",
-          "Louisiana",
-          "Texas",
-          "Arizona",
-          "California"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_1byz8",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "Southwest Centred Around",
-        "description": "The Southwest, centred around the Four Corners region of Utah, Arizona, New Mexico, and Colorado, feature many mesas and tablelands. Often, these rock formations will be red in colour. Additionally, red soil is common in these areas.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/southwest_rocks_final.png",
-        "scope": "region",
-        "tags": [
-          "soil"
-        ]
-      },
-      {
         "id": "meta_united_states_local_vfgrm",
         "country": "United States of America",
         "section": "Step 2",
@@ -82771,18 +81261,6 @@
         "region": "Wyoming"
       },
       {
-        "id": "meta_united_states_local_wr61p",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "Minnesota Features",
-        "description": "On most rural \u2018stop\u2019 signposts in Minnesota, a black-and-white marker is attached to the posts horizontally. The shape may vary slightly.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/21Mn_zoomed_in_stop_sign_marker_final.png",
-        "scope": "region",
-        "tags": [],
-        "region": "Minnesota"
-      },
-      {
         "id": "meta_united_states_local_mttzg",
         "country": "United States of America",
         "section": "Step 2",
@@ -82826,19 +81304,6 @@
         ]
       },
       {
-        "id": "meta_united_states_local_qqfk2",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "New Features",
-        "description": "Older three story wooden houses, also called \u2018stacked triplexes,\u2019 are very common in urban areas of the Northeast. They are most prevalent in New York, Connecticut, Rhode Island, and Massachusetts.",
-        "note": "These types of houses are also somewhat common in cities in Atlantic Canada.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/three-decker.png",
-        "scope": "10km",
-        "tags": [
-          "architecture"
-        ]
-      },
-      {
         "id": "meta_united_states_local_8afjg",
         "country": "United States of America",
         "section": "Step 2",
@@ -82848,51 +81313,6 @@
         "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/12in_n_out_burger.png",
         "scope": "region",
         "tags": []
-      },
-      {
-        "id": "meta_united_states_local_iw8k6",
-        "country": "United States of America",
-        "section": "Step 3",
-        "title": "As Part Promotional",
-        "description": "As part of a promotional campaign, the TransAmerica Trail from Oregon to North Carolina was covered by a Ford Bronco. The car can recognised by its unblurred black roof and red hood, and is mostly found on unpaved rural roads.\n\nLooking backwards, you will see two other Ford SUVs escorting the camera car.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/fordbronco.png",
-        "scope": "10km",
-        "tags": [
-          "architecture",
-          "road",
-          "camera"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_syyti",
-        "country": "United States of America",
-        "section": "Step 3",
-        "title": "Neighbourhoods All Around",
-        "description": "Neighbourhoods all around the city of New Orleans feature many colourful, historic, shotgun-style houses.\n\nBuildings in central areas of New Orleans often feature colourful facades with second story wrap-around balconies.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/us_neworleans.png",
-        "scope": "region",
-        "tags": [
-          "architecture"
-        ]
-      },
-      {
-        "id": "meta_united_states_local_alnd0",
-        "country": "United States of America",
-        "section": "Step 3",
-        "title": "Coastal Coverage",
-        "description": "Historical areas of Miami and Miami beach are home to many historical, multi-story art deco buildings. These buildings are commonly painted in bright colours and are located near the coast.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/30miami_art_deco_final.png",
-        "scope": "city",
-        "tags": [
-          "architecture"
-        ],
-        "city": [
-          "Miami",
-          "Miami Beach"
-        ]
       },
       {
         "id": "meta_alm_835792",
@@ -83373,18 +81793,6 @@
         "tags": [
           "road"
         ]
-      },
-      {
-        "id": "meta_australia_0WyC",
-        "plonkitId": "0WyC",
-        "country": "Australia",
-        "section": "Step 1",
-        "title": "White Road Lines",
-        "description": "Outside lines in Australia sometimes feature rumble strips that look like small white stripes perpendicular to the road line.\nIn addition, you can find similar rumble strips in New Zealand.",
-        "note": "Northern Territory roads very rarely have rumble strips.",
-        "imageUrl": "https://www.plonkit.net/images/australia/au_strips.webp",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_australia_YdCf",
@@ -84579,6 +82987,7 @@
       },
       {
         "id": "meta_australia_local_3fe5r",
+        "plonkitId": "0WyC",
         "country": "Australia",
         "section": "Step 1",
         "title": "Rumble Strips",
@@ -84637,19 +83046,6 @@
         "scope": "region",
         "tags": [
           "soil"
-        ]
-      },
-      {
-        "id": "meta_australia_local_wh63r",
-        "country": "Australia",
-        "section": "Step 2",
-        "title": "Rare Google Cars",
-        "description": "Australia is home to dozens of rare Google cars, which can usually be found in natural reserves.\n\nMost rare Google cars with snorkels are located in New South Wales and the Australian Capital Territory. The snorkels are dark grey or black extensions to the side of the car, to keep the engine dry when submerged in water.",
-        "note": "The only snorkels outside NSW and ACT are found on two cars in Western Australia (1 and 2).\n\nGeoHints has a complete overview of all rare cars, which can be found on this page.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/australia/Snorkel_cars.png",
-        "scope": "countrywide",
-        "tags": [
-          "architecture"
         ]
       },
       {
@@ -85503,20 +83899,6 @@
         ]
       },
       {
-        "id": "meta_new_zealand_2F6z",
-        "plonkitId": "2F6z",
-        "country": "New Zealand",
-        "section": "Step 2",
-        "title": "Two-digit State Highway",
-        "description": "Two-digit state highway numbers follow a sequential pattern from North to South, making them easy to find. Single digit highways run through large parts of the country, but are easy to remember due to the small number of them.\nYou can click on the image to enlarge it.",
-        "note": "Bollards can sometimes have highway numbers written on them.",
-        "imageUrl": "https://www.plonkit.net/images/new-zealand/highway_numbering_darkmode_v2.png",
-        "scope": "countrywide",
-        "tags": [
-          "bollards"
-        ]
-      },
-      {
         "id": "meta_new_zealand_fUk2",
         "plonkitId": "fUk2",
         "country": "New Zealand",
@@ -85525,18 +83907,6 @@
         "description": "New Zealand phone numbers are seven digits with a two-digit area code in front of it. Numbers starting with 02 are mobile numbers.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/new-zealand/nz_area_codes_new.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
-        "id": "meta_new_zealand_8lMO",
-        "plonkitId": "8lMO",
-        "country": "New Zealand",
-        "section": "Step 2",
-        "title": "Lake Views",
-        "description": "The first digit of Fonterra farm signs follows the regional pattern seen on the map.\nThis image was provided by snowf\\lake and brainy. You can click on the image to enlarge it.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/new-zealand/nz_fonterrafarmsign.png",
         "scope": "countrywide",
         "tags": []
       },
@@ -85573,18 +83943,6 @@
             "locationCount": 5
           }
         ]
-      },
-      {
-        "id": "meta_new_zealand_MNql",
-        "plonkitId": "MNql",
-        "country": "New Zealand",
-        "section": "Step 2",
-        "title": "Several New Zealand",
-        "description": "Several New Zealand cities have distinctive rubbish bins. The distinguishing feature of the bins are the council logos on the front. The colour of the bin lid varies within cities.\nYou can click on the image to enlarge it.",
-        "note": "It is rare to find bins with green lids outside of Christchurch.",
-        "imageUrl": "https://www.plonkit.net/images/new-zealand/rubbish_bins_darkmode.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_new_zealand_9ga3",
@@ -85676,18 +84034,6 @@
         "description": "The area of the Southern Alps, north and south of Queenstown, contains many glacial lakes, which can be recognized by their teal colours and clear waters.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/new-zealand/lakes_district.png",
-        "scope": "region",
-        "tags": []
-      },
-      {
-        "id": "meta_new_zealand_ynPy",
-        "plonkitId": "ynPy",
-        "country": "New Zealand",
-        "section": "Step 2",
-        "title": "Mount Taranaki Formerly",
-        "description": "Mount Taranaki, formerly known as Mount Egmont, is easily distinguished due to its relatively smooth slopes and its pointed, often snowy peak. It can frequently be identified from afar, as the surrounding area is flat.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/new-zealand/mt_taranaki.png",
         "scope": "region",
         "tags": []
       },
@@ -86469,6 +84815,7 @@
       },
       {
         "id": "meta_new_zealand_local_namq6",
+        "plonkitId": "2F6z",
         "country": "New Zealand",
         "section": "Step 2",
         "title": "Highway Numbering",
@@ -86484,6 +84831,7 @@
       },
       {
         "id": "meta_new_zealand_local_axaah",
+        "plonkitId": "8lMO",
         "country": "New Zealand",
         "section": "Step 2",
         "title": "Fonterra Farm Signs",
@@ -86497,6 +84845,7 @@
       },
       {
         "id": "meta_new_zealand_local_wb82g",
+        "plonkitId": "MNql",
         "country": "New Zealand",
         "section": "Step 2",
         "title": "Rubbish Bins",
@@ -86510,6 +84859,7 @@
       },
       {
         "id": "meta_new_zealand_local_tyh0n",
+        "plonkitId": "ynPy",
         "country": "New Zealand",
         "section": "Step 2",
         "title": "Mount Taranaki",
@@ -86518,32 +84868,6 @@
         "imageUrl": "https://www.plonkit.net/images/resize/600/80/new-zealand/mt_taranaki.png",
         "scope": "10km",
         "tags": []
-      },
-      {
-        "id": "meta_new_zealand_local_1zpe5",
-        "country": "New Zealand",
-        "section": "Step 2",
-        "title": "Northern Fences",
-        "description": "Wooden fences with tightly packed fence posts are most common on the Northern Island and the north of the South Island, as well as on Akaroa.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/new-zealand/nz_northernfence.png",
-        "scope": "region",
-        "tags": [
-          "architecture"
-        ]
-      },
-      {
-        "id": "meta_new_zealand_local_mc0y9",
-        "country": "New Zealand",
-        "section": "Step 3",
-        "title": "Banks Peninsula",
-        "description": "Banks peninsula, also known as Akaroa, is rocky with grassy hills, and small patches of trees.",
-        "note": "This region can sometimes have gorse, which are also commonly found on the Otago peninsula.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/new-zealand/nz_akaroa.png",
-        "scope": "10km",
-        "tags": [
-          "plants"
-        ]
       }
     ]
   },
@@ -91265,21 +89589,6 @@
         "road": "BR-319"
       },
       {
-        "id": "meta_brazil_CeyJ",
-        "plonkitId": "CeyJ",
-        "country": "Brazil",
-        "section": "Step 3",
-        "title": "Dry Hills",
-        "description": "The Par\u00e1 section of the 163 is often hilly, curvy, dry, and sometimes hazy. It has a wide range of amazonian vegetation. The road is frequently trafficked, usually by transportation trucks. It is covered by the blue Generation 4 car in the north and the Smallcam car in the south.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/brazil/para163.png",
-        "scope": "10km",
-        "tags": [
-          "camera",
-          "plants"
-        ]
-      },
-      {
         "id": "meta_brazil_MfEn",
         "plonkitId": "MfEn",
         "country": "Brazil",
@@ -91474,19 +89783,6 @@
         ]
       },
       {
-        "id": "meta_brazil_local_jff7z",
-        "country": "Brazil",
-        "section": "Step 1",
-        "title": "Portuguese Language",
-        "description": "Portuguese is spoken in Brazil, as opposed to most Latin American countries which speak Spanish. Compared to Spanish, some essential differences are that Portuguese uses -\u00e3o rather than -\u00f3n, -ch instead of -ll and -nh instead of -\u00f1.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/brazil/Portuguese.png",
-        "scope": "countrywide",
-        "tags": [
-          "language"
-        ]
-      },
-      {
         "id": "meta_brazil_local_m4km4",
         "country": "Brazil",
         "section": "Step 2",
@@ -91571,6 +89867,7 @@
       },
       {
         "id": "meta_brazil_local_t2fxk",
+        "plonkitId": "CeyJ",
         "country": "Brazil",
         "section": "Step 3",
         "title": "Para 163",
@@ -93695,20 +91992,6 @@
         "tags": [
           "camera"
         ]
-      },
-      {
-        "id": "meta_curacao_local_oj9l9",
-        "country": "Cura\u00e7ao",
-        "section": "Step 3",
-        "title": "Queen Juliana Bridge",
-        "description": "The Queen Juliana Bridge is a wide four lane bridge in Willemstad. It can be recognized by the yellow and blue guardrails, and the view over the city.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/curacao/bridge.png",
-        "scope": "city",
-        "tags": [
-          "road"
-        ],
-        "city": "Willemstad"
       }
     ]
   },
@@ -94252,20 +92535,6 @@
           "plants",
           "soil"
         ]
-      },
-      {
-        "id": "meta_ecuador_local_nmyat",
-        "country": "Ecuador",
-        "section": "Step 1",
-        "title": "Antenna Variations",
-        "description": "All Generation 3 coverage is made with a white car, with a short and thick antenna (\u201cstubby antenna\u201d). The antenna and or car are not always visible.",
-        "note": "Mexico, Brazil and Colombia can also have this same short antenna.\n\nThis antenna on a black car can only be found in Colombia, which can help with tough 50-50s with Ecuador. Note that Colombia can also simply have a white car.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/ecuador/ec_antenna.png",
-        "scope": "countrywide",
-        "tags": [
-          "cars",
-          "camera"
-        ]
       }
     ]
   },
@@ -94400,18 +92669,6 @@
         "tags": [
           "plates"
         ]
-      },
-      {
-        "id": "meta_peru_YZbB",
-        "plonkitId": "YZbB",
-        "country": "Peru",
-        "section": "Step 1",
-        "title": "Gen 3 Coverage",
-        "description": "In Gen 3 coverage, Peru uses a solid black or white Google car.\n- The black Google car is only found in Peru, Argentina and Uruguay.\n- The white Google car is only found in Peru, Bolivia and Chile.",
-        "note": "In South America, these two cars are limited to the following countries:",
-        "imageUrl": "https://www.plonkit.net/images/peru/1.gen3cars.png",
-        "scope": "countrywide",
-        "tags": []
       },
       {
         "id": "meta_peru_EoKI",
@@ -95276,18 +93533,6 @@
         "tags": []
       },
       {
-        "id": "meta_peru_Aqvn",
-        "plonkitId": "Aqvn",
-        "country": "Peru",
-        "section": "Step 2",
-        "title": "Street Lamps",
-        "description": "Lamp posts in Lima and Lima Department often have a distinct, sweeping curve at the top, resembling an inverted \"J\" shape.\nFor other, more specific patterns, please see this document.",
-        "note": "This design can occasionally be found in other parts of the country, such as Iquitos and Pucallpa.",
-        "imageUrl": "https://www.plonkit.net/images/peru/lima_lamps_v2.png",
-        "scope": "region",
-        "tags": []
-      },
-      {
         "id": "meta_peru_NIjJ",
         "plonkitId": "NIjJ",
         "country": "Peru",
@@ -95619,6 +93864,7 @@
       },
       {
         "id": "meta_peru_local_sxq6q",
+        "plonkitId": "YZbB",
         "country": "Peru",
         "section": "Step 1",
         "title": "Car Colors",
@@ -95633,6 +93879,7 @@
       },
       {
         "id": "meta_peru_local_liupp",
+        "plonkitId": "Aqvn",
         "country": "Peru",
         "section": "Step 2",
         "title": "Lima Curved Lamps",
@@ -96095,18 +94342,6 @@
         ]
       },
       {
-        "id": "meta_uruguay_lQlm",
-        "plonkitId": "lQlm",
-        "country": "Uruguay",
-        "section": "Step 1",
-        "title": "Many Parts Uruguay",
-        "description": "In many parts of Uruguay, you can find reddish soil. The tint can range from light pink (pictured here) to deep red.\nHowever, be cautious with using this meta in the inverse way: the absence of this type of soil does not exclude Uruguay, as you can still find a lot of generic white and brown soil throughout the country.",
-        "note": "This type of reddish soil is less common in the similar-looking parts of Argentina. Hence, it can be a good clue for Uruguay when you are faced with a tough decision.",
-        "imageUrl": "https://www.plonkit.net/images/uruguay/Reddish_soil.png",
-        "scope": "countrywide",
-        "tags": []
-      },
-      {
         "id": "meta_uruguay_gxV0",
         "plonkitId": "gxV0",
         "country": "Uruguay",
@@ -96348,6 +94583,7 @@
       },
       {
         "id": "meta_uruguay_local_suta6",
+        "plonkitId": "lQlm",
         "country": "Uruguay",
         "section": "Step 1",
         "title": "Reddish Soil",
