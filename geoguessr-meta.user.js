@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.8.6
+// @version      0.8.7
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -64,7 +64,6 @@
     const DATA_REFRESH_AFTER_SAVE_MS = 2500;
     const COMMUNITY_SYNC_POLL_INTERVAL_MS = 15000;
     const COMMUNITY_SYNC_POLL_DURATION_MS = 2 * 60 * 1000;
-    const SAVE_COMPLETE_RESET_MS = 1000;
     const DATA_FETCH_TIMEOUT_MS = 8000;
     const GITHUB_API_TIMEOUT_MS = 45000;
     const GITHUB_API_WRITE_TIMEOUT_MS = 90000;
@@ -522,7 +521,8 @@
     let selectedAdminMetaId = null;
     let selectedAdminTransferTargetId = null;
     let adminSortMode = 'country';
-    let activeMutationCount = 0;
+    let mutationInProgress = false;
+    let activeDialog = null;
     let backgroundRefreshTimer = null;
     
     const ALL_SCOPES = ['countrywide', 'region', 'city', 'road', '1000km', '100km', '10km', '1km', 'unique'];
@@ -1501,6 +1501,7 @@
             --gg-context-accent: var(--gg-context-pat);
         }
 
+        #gg-dialog-modal.gg-context-danger,
         .gg-context-danger {
             --gg-context-rgb: 239, 68, 68;
             --gg-context-accent: var(--gg-context-danger);
@@ -1539,6 +1540,9 @@
         }
 
         .gg-dialog-message {
+            overflow-wrap: anywhere;
+            max-height: 30vh;
+            overflow: auto;
             color: rgba(255, 255, 255, 0.82);
             font-size: 0.86rem;
             font-weight: 500;
@@ -1830,12 +1834,6 @@
             opacity: 0.58;
             cursor: wait;
             transform: none;
-            pointer-events: none;
-        }
-
-        .gg-operation-busy .gg-tag-pill,
-        .gg-operation-busy .gg-admin-location-item,
-        .gg-operation-busy .gg-meta-list-item {
             pointer-events: none;
         }
 
@@ -2451,23 +2449,6 @@
             word-break: break-all;
         }
 
-        /* Spinner */
-        .gg-spinner {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
-            border-top-color: #fff;
-            animation: gg-spin 1s ease-in-out infinite;
-            margin-right: 8px;
-            flex-shrink: 0;
-        }
-
-        @keyframes gg-spin {
-            to { transform: rotate(360deg); }
-        }
-
         /* Hide reaction wheel when HUD is active */
         body.gg-hud-active button.styles_hudButton__kzfFK.styles_sizeSmall__O7Bw_.styles_roundBoth__hcuEN {
             display: none !important;
@@ -3020,6 +3001,10 @@
         systemLocationMap = { ...systemLocationMap };
         updateLocations(userLocationMap);
         updateLocations(systemLocationMap);
+        const pending = loadPendingLocalChanges();
+        pending.metas = pending.metas.filter(meta => meta.id !== metaId);
+        updateLocations(pending.locations);
+        savePendingLocalChanges(pending);
         metasData = metasData.filter(meta => meta.id !== metaId);
         rebuildMetaIndexes();
         userMetaIds.delete(metaId);
@@ -3063,8 +3048,9 @@
         systemMetaIds = snapshot.systemMetaIds;
         savePendingLocalChanges(snapshot.pendingLocalChanges || getEmptyPendingLocalChanges());
 
-        renderAdminMetas(document.getElementById('gg-admin-search')?.value || '');
-        if (selectedAdminMetaId) openAdminMetaDetails(selectedAdminMetaId);
+        if (document.getElementById('gg-meta-admin-modal')?.style.display === 'block') {
+            renderAdminMetas(document.getElementById('gg-admin-search')?.value || '');
+        }
         if (currentPanoid) refreshDisplay();
     }
 
@@ -3231,58 +3217,30 @@
         refreshDisplay();
     }
 
-    function setControlsDisabled(container, disabled) {
-        if (!container) return;
-
-        container.classList.toggle('gg-operation-busy', disabled);
-        container.querySelectorAll('button, input, textarea, select').forEach(control => {
-            if (disabled) {
-                control.dataset.ggWasDisabled = control.disabled ? '1' : '0';
-                control.disabled = true;
-            } else {
-                control.disabled = control.dataset.ggWasDisabled === '1';
-                delete control.dataset.ggWasDisabled;
-            }
-        });
-    }
-
-    function setButtonBusy(button, busy, busyText = '') {
-        if (!button) return;
-
-        if (busy) {
-            if (!button.dataset.ggOriginalHtml) button.dataset.ggOriginalHtml = button.innerHTML;
-            button.disabled = true;
-            if (busyText) button.innerHTML = `<span class="gg-spinner"></span>${escapeHtml(busyText)}`;
-            return;
+    async function runBackgroundMutation(errorTitle, mutate, backup = null) {
+        // Only serialize writes. The game and the HUD stay interactive during sync.
+        if (mutationInProgress) {
+            return showToolAlert('Sync in Progress', 'Please retry this change when the previous sync finishes.');
         }
 
-        if (button.dataset.ggOriginalHtml) {
-            button.innerHTML = button.dataset.ggOriginalHtml;
-            delete button.dataset.ggOriginalHtml;
+        const snapshot = createLocalDataSnapshot();
+        mutationInProgress = true;
+        dataLoadSequence++; // Ignore reads started before this change.
+        try {
+            hideAllModals();
+            hidePreviewPopup();
+            await mutate();
+        } catch (err) {
+            console.error('[BetterMetas]', errorTitle, err);
+            restoreLocalDataSnapshot(snapshot);
+            updateStatus(errorTitle);
+            return showMutationError(errorTitle, err, backup);
+        } finally {
+            mutationInProgress = false;
+            // A multi-file write can also fail after a partial commit.
+            clearStoredValue(DATA_CACHE_STORAGE_KEY);
+            scheduleBackgroundDataRefresh();
         }
-    }
-
-    function beginMutationUi({ scope = null, button = null, busyText = 'Saving...', statusText = '' } = {}) {
-        if (activeMutationCount > 0) {
-            updateStatus('Finishing previous change...');
-            return null;
-        }
-
-        activeMutationCount += 1;
-        if (statusText) updateStatus(statusText);
-        if (scope) setControlsDisabled(scope, true);
-        setButtonBusy(button, true, busyText);
-
-        return ({ buttonText = null, restoreButton = true } = {}) => {
-            if (buttonText && button) {
-                button.textContent = buttonText;
-                delete button.dataset.ggOriginalHtml;
-            } else if (restoreButton) {
-                setButtonBusy(button, false);
-            }
-            if (scope) setControlsDisabled(scope, false);
-            activeMutationCount = Math.max(0, activeMutationCount - 1);
-        };
     }
 
     function scheduleBackgroundDataRefresh(delay = DATA_REFRESH_AFTER_SAVE_MS) {
@@ -3523,6 +3481,7 @@
         message = '',
         confirmText = 'OK',
         cancelText = '',
+        backup = null,
         danger = false
     } = {}) {
         const dialog = document.getElementById('gg-dialog-modal');
@@ -3535,6 +3494,7 @@
         dialog.innerHTML = `
             <div class="gg-modal-header">${escapeHtml(title)}</div>
             <div class="gg-dialog-message">${escapeHtml(message)}</div>
+            ${backup ? `<details><summary>Backup JSON</summary><pre class="gg-dialog-message">${escapeHtml(stringifyJsonContent(backup))}</pre></details>` : ''}
             <div class="gg-dialog-actions">
                 ${cancelText ? `<button class="gg-btn-secondary" id="gg-dialog-cancel">${escapeHtml(cancelText)}</button>` : ''}
                 <button class="${danger ? 'gg-btn-danger' : 'gg-btn-primary'}" id="gg-dialog-confirm">${escapeHtml(confirmText)}</button>
@@ -3545,8 +3505,9 @@
         backgroundModals.forEach(modal => modal.classList.add('gg-modal-background-blurred'));
         dialog.style.display = 'block';
 
-        return new Promise(resolve => {
+        activeDialog = new Promise(resolve => {
             const close = (result) => {
+                activeDialog = null;
                 dialog.style.display = 'none';
                 dialog.innerHTML = '';
                 backgroundModals.forEach(modal => modal.classList.remove('gg-modal-background-blurred'));
@@ -3561,6 +3522,18 @@
             if (cancelBtn) cancelBtn.addEventListener('click', () => close(false), { once: true });
 
             requestAnimationFrame(() => confirmBtn.focus());
+        });
+        return activeDialog;
+    }
+
+    async function showMutationError(title, error, backup) {
+        // Keep any confirmation opened in the meantime intact.
+        while (activeDialog) await activeDialog;
+        return showToolDialog({
+            title,
+            message: error?.message || String(error),
+            danger: true,
+            backup
         });
     }
 
@@ -3608,8 +3581,9 @@
         backgroundModals.forEach(modal => modal.classList.add('gg-modal-background-blurred'));
         dialog.style.display = 'block';
 
-        return new Promise(resolve => {
+        activeDialog = new Promise(resolve => {
             const close = (result) => {
+                activeDialog = null;
                 dialog.style.display = 'none';
                 dialog.innerHTML = '';
                 backgroundModals.forEach(modal => modal.classList.remove('gg-modal-background-blurred'));
@@ -3627,6 +3601,7 @@
 
             requestAnimationFrame(() => (toggleBtn || editBtn || cancelBtn).focus());
         });
+        return activeDialog;
     }
 
     // --- UI Construction ---
@@ -4729,7 +4704,7 @@
             event.stopPropagation();
             selectedAdminTransferTargetId = btn.dataset.metaId || null;
             hidePreviewPopup();
-            deleteAdminMeta(selectedAdminTransferTargetId, btn);
+            deleteAdminMeta(selectedAdminTransferTargetId);
         });
     }
 
@@ -4818,19 +4793,7 @@
         }
 
         // Mode: Admin (Token) - Direct API commit
-        const linkBtn = document.getElementById('gg-link-selected-btn');
-        const finishUi = beginMutationUi({
-            scope: document.getElementById('gg-meta-modal'),
-            button: linkBtn,
-            busyText: 'Linking...',
-            statusText: `Linking ${metaIds.length} metas...`
-        });
-        if (!finishUi) return;
-
-        const snapshot = createLocalDataSnapshot();
-        let linkedSuccessfully = false;
-        
-        try {
+        return runBackgroundMutation('Link Failed', async () => {
             const unknownMetaIds = metaIds.filter(id => !systemMetaIds.has(id) && !userMetaIds.has(id));
 
             if (unknownMetaIds.length > 0) {
@@ -4838,8 +4801,9 @@
             }
 
             applyLocalLocationLinks(panoid, metaIds);
+            selectedMetaIds.clear();
+            updateLinkSelectedBtn();
             updateStatus('Linked. Syncing...');
-            renderExistingMetas(document.getElementById('meta-search')?.value || '');
 
             await updateGitHubJsonFile(
                 API_USER_LOCATIONS_URL,
@@ -4853,21 +4817,7 @@
             );
 
             updateStatus('Linked!');
-            linkedSuccessfully = true;
-            scheduleBackgroundDataRefresh();
-        } catch (e) {
-            console.error(e);
-            restoreLocalDataSnapshot(snapshot);
-            await showToolAlert('Link Failed', e.message);
-            updateStatus('Link Failed');
-        } finally {
-            finishUi();
-            if (linkedSuccessfully) {
-                selectedMetaIds.clear();
-                updateLinkSelectedBtn();
-                renderExistingMetas(document.getElementById('meta-search')?.value || '');
-            }
-        }
+        });
     }
 
     async function unlinkMultipleMetas(metaIds) {
@@ -4905,16 +4855,7 @@
             return;
         }
 
-        const finishUi = beginMutationUi({
-            scope: document.getElementById('gg-meta-hud'),
-            busyText: 'Unlinking...',
-            statusText: `Removing ${removableMetaIds.length} meta${removableMetaIds.length === 1 ? '' : 's'}...`
-        });
-        if (!finishUi) return;
-
-        const snapshot = createLocalDataSnapshot();
-
-        try {
+        return runBackgroundMutation('Unlink Failed', async () => {
             applyLocalLocationUnlinks(panoid, removableMetaIds);
             updateStatus('Unlinked. Syncing...');
 
@@ -4930,15 +4871,7 @@
             );
 
             updateStatus('Unlinked!');
-            scheduleBackgroundDataRefresh();
-        } catch (e) {
-            console.error(e);
-            restoreLocalDataSnapshot(snapshot);
-            await showToolAlert('Unlink Failed', e.message);
-            updateStatus('Unlink Failed');
-        } finally {
-            finishUi();
-        }
+        });
     }
 
     async function generateJSON() {
@@ -4985,7 +4918,6 @@
             meta: newMeta
         };
 
-        const btn = document.getElementById('meta-generate-btn');
         const output = document.getElementById('gg-json-output');
         
         // Save to GitHub
@@ -5025,22 +4957,8 @@
         }
 
         // Mode: Admin (Token)
-        const finishUi = beginMutationUi({
-            scope: document.getElementById('gg-meta-modal'),
-            button: btn,
-            busyText: 'Saving...',
-            statusText: 'Saving meta...'
-        });
-        if (!finishUi) return;
-
-        output.style.display = 'none';
-        const snapshot = createLocalDataSnapshot();
-
-        try {
+        return runBackgroundMutation('Save Failed', async () => {
             applyLocalSavedMeta(newMeta, panoid);
-            updateStatus('Saved. Syncing...');
-            hideMetaModal();
-            hideBackdrop();
 
             updateStatus('Saving user_metas.json...');
             await updateGitHubJsonFile(
@@ -5069,27 +4987,7 @@
             );
 
             updateStatus('Saved!');
-            scheduleBackgroundDataRefresh();
-            setTimeout(() => finishUi({ buttonText: META_SAVE_BUTTON_LABEL }), SAVE_COMPLETE_RESET_MS);
-
-        } catch (err) {
-            console.error('Save error:', err);
-            restoreLocalDataSnapshot(snapshot);
-            showMetaModal();
-            output.textContent = `Error saving to GitHub:\n${err.message}\n\nBackup JSON:\n${stringifyJsonContent(submission)}`;
-            output.style.display = 'block';
-            await showToolAlert('Save Failed', err.message);
-            finishUi();
-        }
-    }
-
-    async function refreshAfterAdminMutation({ optimisticMeta = null } = {}) {
-        clearStoredValue(DATA_CACHE_STORAGE_KEY);
-        if (optimisticMeta) applyAdminMetaLocally(optimisticMeta);
-        await fetchLocationData();
-        if (optimisticMeta) applyAdminMetaLocally(optimisticMeta);
-        renderAdminMetas(document.getElementById('gg-admin-search')?.value || '');
-        if (currentPanoid) refreshDisplay();
+        }, submission);
     }
 
     async function saveAdminMeta() {
@@ -5113,22 +5011,8 @@
         }
 
         const source = getAdminMetaSource(existingMeta.id);
-        const saveBtn = document.getElementById('gg-admin-save-btn');
-        const finishUi = beginMutationUi({
-            scope: document.getElementById('gg-meta-admin-modal'),
-            button: saveBtn,
-            busyText: 'Saving...',
-            statusText: `Saving meta ${existingMeta.id}...`
-        });
-        if (!finishUi) return;
-
-        const snapshot = createLocalDataSnapshot();
-
-        try {
-            const savedMetaId = existingMeta.id;
+        return runBackgroundMutation('Save Failed', async () => {
             applyAdminMetaLocally(updatedMeta);
-            renderAdminMetas(document.getElementById('gg-admin-search')?.value || '');
-            openAdminMetaDetails(savedMetaId);
             if (currentPanoid) refreshDisplay();
             updateStatus('Meta saved. Syncing...');
 
@@ -5166,22 +5050,10 @@
             }
 
             updateStatus('Meta saved!');
-            refreshAfterAdminMutation({ optimisticMeta: updatedMeta }).catch(err => {
-                console.warn('[BetterMetas] Admin data refresh after save failed:', err);
-            });
-            setTimeout(() => {
-                finishUi({ buttonText: 'Save Meta' });
-            }, SAVE_COMPLETE_RESET_MS);
-        } catch (err) {
-            console.error(err);
-            restoreLocalDataSnapshot(snapshot);
-            await showToolAlert('Save Failed', err.message || String(err));
-            updateStatus('Save Failed');
-            finishUi();
-        }
+        });
     }
 
-    async function deleteAdminMeta(transferTargetId = null, actionButton = null) {
+    async function deleteAdminMeta(transferTargetId = null) {
         if (transferTargetId && typeof transferTargetId !== 'string') {
             transferTargetId = null;
         }
@@ -5226,24 +5098,9 @@
         if (!confirmed) return;
 
         const source = getAdminMetaSource(existingMeta.id);
-        const actionBtn = actionButton || document.getElementById('gg-admin-delete-btn');
-        const finishUi = beginMutationUi({
-            scope: document.getElementById('gg-meta-admin-modal'),
-            button: actionBtn,
-            busyText: normalizedTransferTargetId ? 'Reassigning...' : 'Deleting...',
-            statusText: normalizedTransferTargetId
-                ? `Transferring ${existingMeta.id}...`
-                : `Deleting meta ${existingMeta.id}...`
-        });
-        if (!finishUi) return;
-
-        const snapshot = createLocalDataSnapshot();
-
-        try {
+        return runBackgroundMutation('Delete Failed', async () => {
             const deletedMetaId = existingMeta.id;
             applyAdminDeleteLocally(deletedMetaId, normalizedTransferTargetId);
-            showAdminMainView();
-            renderAdminMetas(document.getElementById('gg-admin-search')?.value || '');
             updateStatus(normalizedTransferTargetId ? 'Reassigned. Syncing...' : 'Deleted. Syncing...');
 
             const updateLocations = normalizedTransferTargetId
@@ -5301,18 +5158,8 @@
                 throw new Error(`Unknown meta source for ${deletedMetaId}`);
             }
 
-            refreshAfterAdminMutation().catch(err => {
-                console.warn('[BetterMetas] Admin data refresh after delete failed:', err);
-            });
             updateStatus(normalizedTransferTargetId ? 'Reassignment complete!' : 'Meta deleted!');
-        } catch (err) {
-            console.error(err);
-            restoreLocalDataSnapshot(snapshot);
-            await showToolAlert('Delete Failed', err.message || String(err));
-            updateStatus('Delete Failed');
-        } finally {
-            finishUi();
-        }
+        });
     }
 
     async function deleteSavedUserData() {
@@ -5322,13 +5169,8 @@
             return;
         }
 
-        updateStatus('Deleting saved user data...');
-        const btn = document.getElementById('gg-delete-user-data');
-        const origText = btn.innerText;
-        btn.innerText = "Deleting Saved User Data...";
-        btn.disabled = true;
-
-        try {
+        return runBackgroundMutation('Clear Failed', async () => {
+            updateStatus('Deleting saved user data...');
             await updateGitHubJsonFile(
                 API_USER_METAS_URL,
                 token,
@@ -5344,17 +5186,15 @@
                 "Delete saved BetterMetas user location links"
             );
 
-            await showToolAlert('User Data Deleted', 'Saved user metas and saved user location links deleted.');
-            location.reload();
-
-        } catch (e) {
-            console.error(e);
-            await showToolAlert('Clear Failed', e.message);
-            updateStatus('Clear Failed');
-        } finally {
-            btn.innerText = origText;
-            btn.disabled = false;
-        }
+            savePendingLocalChanges(getEmptyPendingLocalChanges());
+            userLocationMap = {};
+            userMetaIds.clear();
+            metasData = metasData.filter(meta => systemMetaIds.has(meta.id));
+            rebuildMetaIndexes();
+            proximityIndexDirty = true;
+            if (currentPanoid) refreshDisplay();
+            updateStatus('User data deleted!');
+        });
     }
 
     function updateHUD(metas, predicted = []) {
@@ -6599,6 +6439,7 @@
 
     // --- Data Fetching ---
     async function fetchLocationData() {
+        if (mutationInProgress) return;
         console.log('[BetterMetas] Fetching data...');
         if (!metasData.length) updateStatus('Loading DB...');
         const token = getSettingsTokenValue();

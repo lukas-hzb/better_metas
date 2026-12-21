@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 // Exercise the userscript without starting Google Maps hooks or network requests.
 const source = fs.readFileSync(require.resolve('../geoguessr-meta.user.js'), 'utf8');
-function loadHud(storage = {}) {
+function loadHud(storage = {}, setup = '') {
     const context = {
         document: { querySelectorAll: () => [] },
         window: { innerWidth: 1200, innerHeight: 800, location: { href: 'https://www.geoguessr.com/' } },
@@ -14,6 +14,7 @@ function loadHud(storage = {}) {
         URL
     };
     vm.runInNewContext(source.replace('    init();', `
+        ${setup}
         window.predict = (metas, location, locations = {}) => {
             systemLocationMap = locations;
             metasData = metas;
@@ -490,4 +491,126 @@ test('a single relevant detail appears once in the main description', () => {
     meta.description = window.clueDescription(meta);
     assert.equal(meta.description, 'First. Second.');
     assert.equal(window.clueDescription(meta), meta.description);
+});
+
+function loadMutationHud() {
+    const storage = {
+        gg_gh_token: 'test',
+        gg_pending_local_changes: JSON.stringify({ metas: [{ id: 'old' }], locations: { panorama: ['old'] } })
+    };
+    const context = loadHud(storage, `
+        metasData = [{ id: 'old' }, { id: 'target' }];
+        rebuildMetaIndexes();
+        userMetaIds = new Set(['old']);
+        systemMetaIds = new Set(['target']);
+        userLocationMap = { panorama: ['old'] };
+        systemLocationMap = { another: ['old', 'target'] };
+        selectedAdminMetaId = 'old';
+        updateGitHubJsonFileWithOptions = () => window.write();
+        refreshDisplay = () => { window.renderedPano = currentPanoid; };
+        Object.assign(window, { deleteAdminMeta, deleteSavedUserData, showToolConfirm });
+        window.links = () => [userLocationMap.panorama, systemLocationMap.another].map(getLocationMetaIds);
+    `);
+    const { document, window, localStorage } = context;
+    localStorage.removeItem = key => { delete storage[key]; };
+    localStorage.setItem = (key, value) => { storage[key] = value; };
+    context.requestAnimationFrame = callback => callback();
+    context.clearTimeout = () => {};
+    context.setTimeout = () => { window.refreshScheduled = true; };
+    window.getComputedStyle = node => node.style;
+    const elements = {};
+    for (const id of ['gg-meta-admin-modal', 'gg-settings-modal', 'gg-dialog-modal', 'gg-modal-backdrop']) {
+        const classes = new Set(['gg-visible']);
+        elements[id] = {
+            style: { display: 'block' },
+            classList: {
+                add: name => classes.add(name),
+                contains: name => classes.has(name),
+                remove: (...names) => names.forEach(name => classes.delete(name))
+            },
+            querySelector: selector => ({
+                focus() {},
+                addEventListener: (_, listener) => { elements[selector] = listener; }
+            })
+        };
+    }
+    document.getElementById = id => elements[id];
+    const dialog = elements['gg-dialog-modal'];
+    dialog.style.display = 'none';
+    const write = Promise.withResolvers();
+    window.write = () => write.promise;
+    return {
+        window, write, dialog, storage,
+        confirm: () => elements['#gg-dialog-confirm'](),
+        cancel: () => elements['#gg-dialog-cancel'](),
+        assertGameFree() {
+            assert.equal(dialog.style.display, 'none');
+            assert.equal(elements['gg-meta-admin-modal'].style.display, 'none');
+            assert.equal(elements['gg-settings-modal'].style.display, 'none');
+            assert.equal(elements['gg-modal-backdrop'].classList.contains('gg-visible'), false);
+        }
+    };
+}
+
+test('reassignment releases the game before GitHub responds and removes stale pending links', async () => {
+    const { window, confirm, write, storage, assertGameFree } = loadMutationHud();
+    const operation = window.deleteAdminMeta('target');
+    confirm();
+    await Promise.resolve();
+    assertGameFree();
+    assert.equal(window.getMetaById('old'), undefined);
+    assert.deepEqual(window.links().join('|'), 'target|target');
+    assert.doesNotMatch(storage.gg_pending_local_changes, /old/);
+    write.resolve();
+    await operation;
+    assertGameFree();
+    assert.ok(window.refreshScheduled);
+});
+
+test('failed deletion restores links in the current round and respects another open dialog', async () => {
+    const { window, confirm, cancel, write, dialog, assertGameFree } = loadMutationHud();
+    const operation = window.deleteAdminMeta();
+    confirm();
+    await Promise.resolve();
+    assertGameFree();
+    window.setCurrentPano('new-round');
+    const other = window.showToolConfirm('Other action', 'Continue?');
+    write.reject(new Error('GitHub <offline>'));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(window.renderedPano, 'new-round');
+    assert.equal(window.getMetaById('old').id, 'old');
+    assert.equal(window.links().join('|'), 'old|old,target');
+    assert.match(dialog.innerHTML, /Other action/);
+    cancel();
+    assert.equal(await other, false);
+    assert.match(dialog.innerHTML, /Delete Failed/);
+    assert.match(dialog.innerHTML, /GitHub &lt;offline&gt;/);
+    assert.ok(dialog.classList.contains('gg-context-danger'));
+    confirm();
+    await operation;
+    assertGameFree();
+});
+
+test('clearing user data keeps system metas without a success dialog or page reload', async () => {
+    const { window, write, storage, assertGameFree } = loadMutationHud();
+    const operation = window.deleteSavedUserData();
+    assertGameFree();
+    write.resolve();
+    await operation;
+    assertGameFree();
+    assert.equal(window.getMetaById('old'), undefined);
+    assert.equal(window.getMetaById('target').id, 'target');
+    assert.equal(storage.gg_pending_local_changes, undefined);
+});
+
+test('cancelling deletion preserves the meta and never starts a write', async () => {
+    const { window, cancel } = loadMutationHud();
+    let writes = 0;
+    window.write = () => { writes++; };
+    const operation = window.deleteAdminMeta();
+    cancel();
+    await operation;
+    assert.equal(writes, 0);
+    assert.equal(window.getMetaById('old').id, 'old');
+    assert.equal(window.refreshScheduled, undefined);
 });
