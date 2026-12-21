@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.9.2
+// @version      0.9.3
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -2533,6 +2533,7 @@
         if (hudStyle && !hudStyle.isConnected) {
             (document.head || document.documentElement).appendChild(hudStyle);
         }
+        if (layoutFrame && !layoutFrame.isConnected) document.body.appendChild(layoutFrame);
         let restoredHud = false;
         for (const node of uiNodes) {
             if (node.isConnected) continue;
@@ -3445,17 +3446,26 @@
         showBackdrop();
     }
 
-    // Hold the view from the instant Settings opens. A shadow root keeps the
-    // snapshot out of both GeoGuessr's queries and our round-result observer.
-    let settingsFrame = null;
-
-    function releaseSettingsFrame() {
-        settingsFrame?.remove();
-        settingsFrame = null;
+    function createLayoutMap() {
+        const map = document.createElement('iframe');
+        map.title = 'Germany – HUD layout preview';
+        map.src = 'https://www.google.com/maps?ll=51.1657,10.4515&z=6&hl=de&output=embed';
+        map.referrerPolicy = 'no-referrer';
+        map.tabIndex = -1;
+        map.style.cssText = 'display:block;width:100%;height:100%;border:0;pointer-events:none';
+        return map;
     }
 
-    function freezeSettingsFrame() {
-        releaseSettingsFrame();
+    // Isolate the frozen game from both GeoGuessr and our round-result observer.
+    let layoutFrame = null;
+
+    function releaseLayoutFrame() {
+        layoutFrame?.remove();
+        layoutFrame = null;
+    }
+
+    function freezeLayoutFrame() {
+        releaseLayoutFrame();
         const frame = document.createElement('div');
         frame.id = 'gg-settings-frame';
         frame.setAttribute('aria-hidden', 'true');
@@ -3464,16 +3474,19 @@
         scene.inert = true;
         scene.style.cssText = 'position:absolute;inset:0;overflow:hidden';
         const scrollPositions = [];
+        let mapContainer = null;
+        let mapArea = 0;
 
         function snapshot(node) {
             if (node.nodeType === 3) return node.cloneNode();
             if (node.nodeType !== 1 || uiNodes.includes(node) ||
-                node.matches('script,style,link,iframe,object,embed,audio,template,input,textarea,select,dialog') ||
-                node.localName.includes('-')) return null;
+                node.matches('script,style,link,iframe,object,embed,audio,template,input,textarea,select,dialog')) return null;
             const style = window.getComputedStyle(node);
             if (style.display === 'none' || style.opacity === '0') return null;
             const media = node.matches('canvas,video');
-            const copy = media ? document.createElement('canvas') : node.cloneNode(false);
+            // Custom elements must not start a second map when connected.
+            const copy = media ? document.createElement('canvas') :
+                node.localName.includes('-') ? document.createElement('div') : node.cloneNode(false);
             for (const attr of copy.getAttributeNames()) {
                 if (attr.startsWith('on') || attr === 'autofocus') copy.removeAttribute(attr);
             }
@@ -3485,7 +3498,15 @@
                 rules.push(key + ':' + style.getPropertyValue(key));
             }
             copy.style.cssText = rules.join(';');
-            if (media) {
+            // Replace the main map in place so the frozen score and round
+            // controls keep their original stacking order above the preview.
+            if (node.matches('.gm-style, gmp-map')) {
+                const { width, height } = node.getBoundingClientRect();
+                if (width * height > mapArea) {
+                    mapArea = width * height;
+                    mapContainer = copy;
+                }
+            } else if (media) {
                 copy.width = node.videoWidth || node.width;
                 copy.height = node.videoHeight || node.height;
                 try {
@@ -3493,7 +3514,9 @@
                 } catch { /* An unavailable frame must not prevent opening Settings. */ }
             } else {
                 if (node.scrollTop || node.scrollLeft) scrollPositions.push([copy, node.scrollLeft, node.scrollTop]);
-                for (const child of node.childNodes) {
+                const children = node.localName === 'slot' ? node.assignedNodes({ flatten: true }) :
+                    (node.shadowRoot || node).childNodes;
+                for (const child of children) {
                     const layer = snapshot(child);
                     if (layer) copy.appendChild(layer);
                 }
@@ -3506,15 +3529,17 @@
                 const layer = snapshot(child);
                 if (layer) scene.appendChild(layer);
             }
+            if (mapContainer) mapContainer.appendChild(createLayoutMap());
+            else scene.replaceChildren(createLayoutMap());
             shadow.appendChild(scene);
-            if (!scene.childElementCount) return;
             document.body.appendChild(frame);
-            settingsFrame = frame;
+            layoutFrame = frame;
             for (const [node, x, y] of scrollPositions) node.scrollTo(x, y);
         } catch (error) {
-            frame.remove();
-            settingsFrame = null;
-            console.warn('[BetterMetas] Could not freeze the result view:', error);
+            shadow.replaceChildren(createLayoutMap());
+            if (!frame.isConnected) document.body.appendChild(frame);
+            layoutFrame = frame;
+            console.warn('[BetterMetas] Using the map without the result overlay:', error);
         }
     }
 
@@ -3540,7 +3565,6 @@
     }
 
     function hideSettingsModal() {
-        if (!editingLayout) releaseSettingsFrame();
         setElementDisplay('gg-settings-modal', 'none');
     }
 
@@ -4218,7 +4242,6 @@
         settingsModal.querySelector('[role="radiogroup"]').addEventListener('change', updateLayoutButtons);
 
         document.getElementById('gg-settings-btn').addEventListener('click', () => {
-            freezeSettingsFrame();
             settingsModal.querySelector(duelsEnabled ? '#gg-enable-duels' : '#gg-maps-only').checked = true;
             updateLayoutButtons();
             const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '';
@@ -4334,6 +4357,7 @@
         const layoutTitle = hud.querySelector('.gg-resize-mode-title');
         function enterHudResizeMode(mode) {
             editingLayout = mode;
+            freezeLayoutFrame();
             hideAllModals();
             hidePreviewPopup();
             layoutTitle.textContent = mode === 'duels' ? 'Move Duels HUD' : 'Move Maps HUD';
@@ -4343,6 +4367,7 @@
 
         function exitHudResizeMode() {
             editingLayout = null;
+            releaseLayoutFrame();
             displayedLayout = null;
             hud.classList.remove('gg-resize-mode');
             updateVisibility();
@@ -5830,13 +5855,6 @@
         // A background tab may navigate between games without a poll in between.
         if (window.location.pathname !== resultPath) {
             resultPath = window.location.pathname;
-            // The game can navigate to the summary while the editor is open.
-            // Keep the frame until the user actually exits Settings.
-            if (editingLayout && !settingsFrame) {
-                editingLayout = null;
-                displayedLayout = null;
-                document.getElementById('gg-meta-hud')?.classList.remove('gg-resize-mode');
-            }
             resultElement = null;
             visibilityResultActive = false;
             userDismissed = false;

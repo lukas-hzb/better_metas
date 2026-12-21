@@ -242,6 +242,35 @@ test('solo and team Duels require opt-in and a visible result on each game route
     }
 });
 
+test('layout editor shows the same non-interactive Germany map even without a game map', () => {
+    const { document, window } = loadHud({}, 'Object.assign(window, { freezeLayoutFrame, releaseLayoutFrame });');
+    const frames = new Set();
+    document.body = { children: [], appendChild: frame => frames.add(frame) };
+    document.createElement = tag => ({
+        tag, style: {}, setAttribute() {},
+        attachShadow() { return this.shadow = document.createElement('shadow'); },
+        appendChild(child) { this.child = child; },
+        replaceChildren(child) { this.child = child; },
+        remove() { frames.delete(this); }
+    });
+    for (const path of ['/game/example', '/duels/example']) {
+        window.location.pathname = path;
+        window.freezeLayoutFrame();
+        assert.equal(frames.size, 1);
+        const [frame] = frames;
+        const map = frame.shadow.child.child;
+        assert.equal(map.tag, 'iframe');
+        const url = new URL(map.src);
+        assert.equal(url.origin, 'https://www.google.com');
+        assert.equal(url.searchParams.get('ll'), '51.1657,10.4515');
+        assert.equal(url.searchParams.get('z'), '6');
+        assert.equal(map.tabIndex, -1);
+        assert.match(map.style.cssText, /pointer-events:none/);
+        window.releaseLayoutFrame();
+        assert.equal(frames.size, 0);
+    }
+});
+
 test('Duels opt-in only shows round results and switches layouts independently', () => {
     const { document, window } = loadHud({
         gg_duels_hud_enabled: 'true',
