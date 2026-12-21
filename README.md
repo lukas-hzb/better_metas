@@ -9,7 +9,9 @@
   <a href="data"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Flukas-hzb%2Fbetter_metas%2Fmain%2Fdata%2Fstats.json&amp;query=%24.locations&amp;label=Locations&amp;color=brightgreen" alt="Current number of unique locations" /></a>
 </p>
 
-BetterMetas combines a large Plonk It–based database with smart location predictions to eliminate the need for manual location classification. Explore suggested clues through descriptions and images, then add new findings or link existing metas to the current panorama.
+BetterMetas shows clues from Plonk It, Learnable Meta, and community contributions after each round. Review the images and descriptions, then add new findings or link existing clues to the panorama.
+
+[Current database counts](data/stats.json) include unique metas and panoramas across both data sources. The badges above may lag behind the file.
 
 ## Features
 
@@ -32,8 +34,6 @@ BetterMetas combines a large Plonk It–based database with smart location predi
 
 ## Installation
 
-There is no separate website or hosted application; install the userscript directly using the steps below.
-
 1. Install a compatible userscript manager such as [Tampermonkey](https://www.tampermonkey.net/).
 2. If your browser requires it, enable the manager's [permission to execute userscripts](https://www.tampermonkey.net/faq.php?locale=en&q=Q209).
 3. Open the official [`geoguessr-meta.user.js`](https://raw.githubusercontent.com/lukas-hzb/better_metas/main/geoguessr-meta.user.js) installation URL.
@@ -45,9 +45,9 @@ The userscript's update metadata points to the official `main` branch. Use your 
 
 ## Usage
 
-1. Complete a GeoGuessr round and open its result screen; the HUD appears when BetterMetas recognizes that screen.
-2. Review predicted metas, use the arrows below an image to browse additional examples, and filter scopes from the settings panel.
-3. Use **Add** to search existing metas or describe a new clue. Without a maintainer token, a contribution opens a pre-filled GitHub issue. Check the proposed content before submitting it; see [CONTRIBUTING.md](CONTRIBUTING.md) for the current process.
+1. Complete a GeoGuessr round and open its result screen. To include Duels, select **Maps & Duels** in Settings.
+2. Scroll through the linked and suggested metas. Scope filters in Settings apply to suggestions. Directly linked clues stay visible.
+3. Use **Add** to search existing metas or describe a new clue. Without a maintainer token, a contribution opens a pre-filled GitHub issue. Check the proposed content before submitting it. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current process.
 
 BetterMetas is intended for learning from completed rounds. Follow [GeoGuessr's Community Rules](https://www.geoguessr.com/community-rules); result-screen visibility is not a guarantee of permission to use it in every game mode or competition.
 

@@ -26,7 +26,7 @@ better_metas/
 ├── scraper.js             Plonk It guide importer
 ├── scripts/               Location extraction, enrichment, and shared utilities
 ├── docs/                  Development and maintainer instructions
-└── .github/workflows/     Existing community-issue automation
+└── .github/workflows/     Community submissions and database counts
 ```
 
 The userscript handles location detection, result-screen visibility, geographic matching, browser caching, the HUD, and GitHub-backed contributions in one file. It loads the four JSON data files from `main`; changing a local JSON file alone does not change what an installed script downloads.
@@ -43,19 +43,16 @@ To regenerate the counts locally, run `node scripts/update_stats.js`. Do not edi
 
 Use a separate browser profile for development. Install a local copy through the userscript manager's editor and disable any other BetterMetas copy in that profile. Prevent automatic updates from overwriting local edits. Leave the GitHub token field empty.
 
-Check syntax without executing the scripts:
+Run syntax checks and the offline regression suite from the repository root.
 
 ```sh
 node --check geoguessr-meta.user.js
 node --check scraper.js
-node --check scripts/cli_utils.js
-node --check scripts/json_utils.js
-node --check scripts/plonkit_utils.js
-node --check scripts/extract_guide_locations.js
-node --check scripts/enrich_tags.js
-node --check scripts/enrich_scopes.js
-node --check scripts/generate_titles_ai.js
+for file in scripts/*.js; do node --check "$file" || break; done
+node --test scripts/*.test.js
 ```
+
+The tests cover HUD behavior, matching, duplicate review, queued writes, data imports, and geographic scopes. GitHub writes and browser interactions are simulated. Check the installed userscript separately.
 
 The following enrichment previews read local JSON without writing it or calling external services:
 
@@ -64,7 +61,7 @@ npm run enrich:tags:dry-run
 npm run enrich:scopes:dry-run
 ```
 
-There is currently no `npm test` command or general CI workflow. Do not describe these syntax and preview checks as a complete automated test suite. The live scraper smoke test and other network operations are documented separately in [DATA_MAINTENANCE.md](DATA_MAINTENANCE.md).
+See [Data maintenance](DATA_MAINTENANCE.md) for the live scraper smoke test and network operations.
 
 ## Manual Browser Checks
 

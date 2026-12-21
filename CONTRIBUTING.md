@@ -47,7 +47,7 @@ Do not commit credentials, browser-profile exports, logs, or personal operationa
 - The browser caches data, so repository changes may not appear immediately. The settings screenshots also show some older control labels.
 - Community issue processing has no mandatory review gate, does not handle unlink submissions, and can mishandle zero-valued coordinates. These require implementation changes; this documentation does not imply they are fixed.
 - Maintainer credentials are currently stored in page-accessible storage. See the [token precautions](docs/DATA_MAINTENANCE.md#maintainer-tokens-and-direct-writes).
-- The repository has no general automated test suite or general CI workflow yet. Syntax checks and manual browser checks do not establish full compatibility or security.
+- Run the [automated tests](docs/DEVELOPMENT.md#edit-and-check-the-userscript) locally. The repository workflows handle contributions and database counts. They do not run the test suite.
 
 ## Contribution Terms
 

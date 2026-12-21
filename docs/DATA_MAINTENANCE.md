@@ -72,6 +72,8 @@ npm run scrape:test
 
 The scraper also supports `--limit=N` for the number of countries and `--help` for its options.
 
+The [September 2026 refresh summary](https://github.com/lukas-hzb/better_metas/blob/c9d627dc47ed41f49835e8061f340026e408b734/docs/DATA_REFRESH_2026-09-27.md) and its detailed report remain available in Git history.
+
 ## Extract Linked Locations
 
 Preview before writing:
@@ -170,3 +172,16 @@ Ordinary users need no GitHub token. A token configured in the current Settings 
 If you already use this feature, use a short-lived, narrowly scoped credential restricted to the required repository, never share it, and revoke it if exposure is suspected. Clearing the Settings field and saving removes the saved value for that browser origin but does not revoke the credential on GitHub. Do not put credentials in screenshots, issues, shell history, or committed files.
 
 **Delete Saved User Data** clears the shared user-meta and user-location data through the GitHub API; it does not merely clear a local browser cache. Do not use it for troubleshooting or routine testing.
+
+### Background writes
+
+Each confirmed change appears locally while the userscript saves it to GitHub. It collects changes for 2.5 seconds and groups up to 25 compatible actions. Each changed file gets its own write. If a batch fails, BetterMetas retries actions individually and skips completed files. A multi-file operation can therefore succeed only in part. Check the affected files after an error.
+
+Reloading the same tab resumes saved work. Keep the tab open until synchronization finishes. If the token is missing, save it in Settings to resume. The userscript clears the saved queue and its tab identifier once processing finishes.
+
+### Review possible duplicates
+
+Open **Manage Metas → Duplicates** to compare original image URLs, descriptions, and shared locations. Check both cards before deciding. Similar wording or a shared image can describe different clues.
+
+- **Keep this** asks for confirmation, transfers the other card’s location links, and deletes that card. The chosen card retains its own text and image.
+- **Keep both** records a short local identifier for the reviewed pair. Use **Kept → Return to review** to undo that decision. Changes to the reviewed content can bring the pair back into the list.
