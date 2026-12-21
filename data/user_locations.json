@@ -2835,5 +2835,17 @@
     "metas": [
       "meta_alm_179"
     ]
+  },
+  "cpVcI4mv5XLuBWwys1wemw": {
+    "lat": 44.2231,
+    "lng": 22.55399,
+    "country": "Serbia",
+    "nominatimCountry": "Serbia",
+    "region": "Central Serbia",
+    "city": "\u041d\u0435\u0433\u043e\u0442\u0438\u043d",
+    "road": "12. \u041c\u0430\u0458\u0430",
+    "metas": [
+      "meta_romania_qXOq"
+    ]
   }
 }
