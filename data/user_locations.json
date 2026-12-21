@@ -2811,5 +2811,17 @@
     "region": "V\u00e4sterbottens l\u00e4n",
     "city": "Umn\u00e4s",
     "road": "Umn\u00e4s"
+  },
+  "7eNxKi8wgEoBPX9mgDnRiA": {
+    "lat": -17.05183,
+    "lng": 145.777,
+    "country": "Australia",
+    "nominatimCountry": "Australia",
+    "region": "Queensland",
+    "city": "Gordonvale",
+    "road": "Warner Road",
+    "metas": [
+      "meta_australia_LyHG"
+    ]
   }
 }
