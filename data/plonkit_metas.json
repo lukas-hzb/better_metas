@@ -41411,26 +41411,6 @@
         ]
       },
       {
-        "id": "meta_estonia_bdr3",
-        "plonkitId": "bdr3",
-        "country": "Estonia",
-        "section": "Step 1",
-        "title": "Road Markings",
-        "description": "Outer road lines sometimes consist of short dashes.\nIn addition, Sweden primarily uses short dashes as outer road lines.",
-        "note": "Lithuania also sometimes has short dashes.",
-        "imageUrl": "https://learnablemeta.com/images/186/t008Yfaw2c9TsyZRVws9sIegLus95TOGR13Q.avif",
-        "scope": "countrywide",
-        "tags": [],
-        "learnable": [
-          {
-            "mapId": "679bc3149a51a0b977a93e46",
-            "id": "8349",
-            "title": "Short Dashes",
-            "locationCount": 10
-          }
-        ]
-      },
-      {
         "id": "meta_estonia_eXbS",
         "plonkitId": "eXbS",
         "country": "Estonia",
