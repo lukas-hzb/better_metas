@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.9.1
+// @version      0.9.2
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -12,6 +12,7 @@
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_deleteValue
 // @grant        GM_getResourceText
 // @resource     plonkitMetas https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/plonkit_metas.json
 // @resource     plonkitLocations https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/plonkit_locations.json
@@ -24,8 +25,6 @@
 (function() {
     'use strict';
 
-
-    const SHOW_LOCATION_HUD = false;
     const DEBUG_LOGGING = false;
     const REPO_OWNER = 'lukas-hzb';
     const REPO_NAME = 'better_metas';
@@ -217,14 +216,6 @@
         });
     }
 
-    function getCombinedLocationCount() {
-        let count = Object.keys(systemLocationMap).length;
-        Object.keys(userLocationMap).forEach(panoid => {
-            if (!Object.prototype.hasOwnProperty.call(systemLocationMap, panoid)) count += 1;
-        });
-        return count;
-    }
-
     function addMetaIdsToLocationMap(locations, panoid, metaIds, locationSnapshot) {
         const entry = normalizeLocationEntry(locations[panoid]) || { ...locationSnapshot, metas: [] };
         locations[panoid] = entry;
@@ -310,28 +301,22 @@
         });
     }
 
-    function applyDataSnapshot(snapshot, options = {}) {
-        const normalized = options.alreadyNormalized ? snapshot : normalizeDataSnapshot(snapshot);
-        if (!normalized) return null;
-
+    function applyDataSnapshot(normalized, { prunePending = false } = {}) {
         const tempUserMetas = normalized.userMetas.slice();
         const tempUserLocationMap = { ...normalized.userLocationMap };
 
-        if (options.prunePending) {
+        if (prunePending) {
             pruneConfirmedPendingLocalChanges(tempUserMetas, tempUserLocationMap);
         }
 
-        const pending = mergePendingLocalChangesInto(tempUserMetas, tempUserLocationMap);
+        mergePendingLocalChangesInto(tempUserMetas, tempUserLocationMap);
 
         userLocationMap = tempUserLocationMap;
         systemLocationMap = normalized.systemLocationMap;
-        proximityIndexDirty = true;
         userMetaIds = new Set(tempUserMetas.map(meta => meta.id).filter(Boolean));
         systemMetaIds = new Set(normalized.systemMetas.map(meta => meta.id).filter(Boolean));
         metasData = buildUniqueMetas(tempUserMetas, normalized.systemMetas);
         rebuildMetaIndexes();
-
-        return { pending, userMetas: tempUserMetas, userLocationMap: tempUserLocationMap };
     }
 
     function rebuildMetaIndexes() {
@@ -428,9 +413,8 @@
     }
 
     function clearStoredValue(key) {
-        if (typeof GM_setValue === 'function') {
-            GM_setValue(key, null);
-        }
+        if (typeof GM_deleteValue === 'function') GM_deleteValue(key);
+        else if (typeof GM_setValue === 'function') GM_setValue(key, null);
         localStorage.removeItem(key);
     }
 
@@ -489,7 +473,7 @@
         const initial = cached?.systemMetas.length ? cached : loadBundledDataSnapshot();
         if (!initial?.systemMetas.length) return false;
 
-        applyDataSnapshot(initial, { alreadyNormalized: true });
+        applyDataSnapshot(initial);
         if (currentPanoid) {
             updateStatus(`ID: ${currentPanoid.substring(0,12)}...`);
             refreshDisplay();
@@ -502,6 +486,7 @@
     let currentPanoid = null;
     let selectedMetaIds = new Set();
     let duplicateReview = null;
+    let completeReviewData = false;
     let selectedAdminMetaId = null;
     let selectedAdminTransferTargetId = null;
     let adminSortMode = 'country';
@@ -547,7 +532,6 @@
     
     /** Current Location State */
     let currentLocationData = {
-        address: null,
         country: null,          // Normalized (Google preferred)
         nominatimCountry: null, // Raw Nominatim result
         googleCountry: null,    // Raw Google result
@@ -605,7 +589,7 @@
     }
 
     function renderTagPills(tags) {
-        return tags.map(tag => `<span class="gg-tag-pill gg-tag-filter-pill">${escapeHtml(tag)}</span>`).join('');
+        return tags.map(tag => `<span class="gg-tag-pill">${escapeHtml(tag)}</span>`).join('');
     }
 
     function escapeHtml(value) {
@@ -801,8 +785,6 @@
         return new Set(ALL_SCOPES);
     }
 
-
-
     // --- Styles ---
     const STYLES = `
         #gg-meta-hud {
@@ -903,7 +885,6 @@
         }
 
         #gg-meta-hud.gg-resize-mode .gg-meta-content,
-        #gg-meta-hud.gg-resize-mode #gg-location-info,
         #gg-meta-hud.gg-resize-mode #gg-status {
             visibility: hidden;
             pointer-events: none;
@@ -1109,13 +1090,10 @@
             border-color: #7950e5;
         }
 
-
-
         #gg-meta-hud * {
             font-family: inherit !important;
             font-weight: inherit;
         }
-        /* Hover effect removed */
         .gg-meta-title {
             font-weight: 800;
             color: #fff; /* White title like compass directions */
@@ -1124,7 +1102,6 @@
             justify-content: space-between;
             align-items: center;
             font-size: 0.95rem;
-            /* text-transform: uppercase; Removed to allow BetterMetas mixed case */
             letter-spacing: 0.05em;
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding-bottom: var(--gg-meta-divider-gap);
@@ -1145,7 +1122,7 @@
             width: 0;
             height: 0;
         }
-        .gg-meta-tag, .gg-tag-pill {
+        .gg-tag-pill {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1353,40 +1330,6 @@
             padding-bottom: 0;
         }
 
-        /* Location Info Box */
-        #gg-location-info {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            padding: 8px;
-            margin-bottom: 12px;
-            font-size: 0.8rem;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .gg-loc-row {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 4px;
-        }
-        .gg-loc-row:last-child { margin-bottom: 0; }
-        .gg-loc-label {
-            color: rgba(255,255,255,0.5);
-            width: 70px;
-            flex-shrink: 0;
-            font-weight: 600;
-        }
-        .gg-loc-val {
-            color: #fff;
-            font-weight: 500;
-            word-break: break-word;
-        }
-        .gg-loc-val-country {
-            color: var(--gg-primary-green);
-        }
-        .gg-loc-coords {
-            font-family: monospace;
-            color: #ffd700;
-        }
-
         #gg-settings-btn,
         #gg-meta-admin-btn {
             margin-right: 8px;
@@ -1421,15 +1364,12 @@
             --gg-primary-green: #97e851;
             --gg-primary-border: #479440;
             --gg-primary-gradient: linear-gradient(var(--ds-color-green-50, #97e851), var(--ds-color-green-80, #479440));
-            --gg-edit-yellow: #f4c542;
             --gg-edit-yellow-dark: #a97912;
             --gg-edit-gradient: linear-gradient(180deg, #f4c542 0%, #d9a91f 100%);
             --gg-danger-red: #ef4444;
             --gg-danger-red-soft: rgba(239, 68, 68, 0.14);
             --gg-tag-grey: rgba(255, 255, 255, 0.18);
             --gg-tag-grey-active: rgba(255, 255, 255, 0.19);
-            --gg-scope-blue: #60a5fa;
-            --gg-scope-blue-soft: rgba(96, 165, 250, 0.14);
             --gg-country-orange: #fb923c;
             --gg-context-neutral: #a89de0;
             --gg-context-normal: #97e851;
@@ -1644,22 +1584,8 @@
             opacity: 0.78;
         }
 
-        .gg-modal-section-title {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.58);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin: var(--modal-spacing-lg) 0 var(--modal-section-gap) 0;
-            text-align: center;
-        }
-
         /* Form Elements */
         .gg-form-group {
-            margin-bottom: var(--modal-section-gap);
-        }
-
-        .gg-form-group-lg {
             margin-bottom: var(--modal-section-gap);
         }
 
@@ -2834,12 +2760,7 @@
     }
 
     function updateAdminImagePreview() {
-        const preview = document.getElementById('gg-admin-image-preview');
         const imageInput = document.getElementById('gg-admin-meta-image');
-        if (preview) {
-            preview.removeAttribute('src');
-            preview.style.display = 'none';
-        }
         if (imageInput?.matches(':hover')) showAdminImageUrlPreview();
     }
 
@@ -3105,7 +3026,6 @@
             userLocations[panoid] = mergeLocationEntries(userLocations[panoid], pending.locations[panoid]);
         });
 
-        return pending;
     }
 
     function pruneConfirmedPendingLocalChanges(rawUserMetas, rawUserLocations) {
@@ -3181,7 +3101,9 @@
     function saveMutationQueue() {
         const key = getQueueStorageKey();
         if (!mutationQueue.length) {
-            GM_setValue(key, null);
+            clearStoredValue(key);
+            sessionStorage.removeItem(QUEUE_TAB_KEY);
+            queueStorageKey = null;
             return;
         }
         GM_setValue(key, JSON.stringify({
@@ -3195,7 +3117,10 @@
         let saved;
         try {
             const id = sessionStorage.getItem(QUEUE_TAB_KEY);
-            if (id) saved = JSON.parse(GM_getValue(getQueueStorageKey(), null));
+            if (id) {
+                saved = JSON.parse(GM_getValue(getQueueStorageKey(), null));
+                if (!saved) saveMutationQueue();
+            }
             if (saved) {
                 if (!Array.isArray(saved.commands)) throw new Error('Invalid saved queue.');
                 savePendingLocalChanges(saved.pending);
@@ -3273,6 +3198,7 @@
                 return;
             }
             dataLoadSequence++;
+            completeReviewData = false;
             hideAllModals();
             hidePreviewPopup();
             if (currentPanoid) refreshDisplay();
@@ -3847,10 +3773,6 @@
                 </div>
             </div>
             <div class="gg-resize-hitbox" id="gg-resize-hitbox" title="Drag to resize"></div>
-            <div id="gg-location-info" class="gg-hidden-control">
-                <!-- Filled by JS -->
-            </div>
-
             <div id="gg-meta-container" class="gg-meta-content">
                 <div class="gg-empty-state">Waiting for location...</div>
             </div>
@@ -3896,7 +3818,7 @@
             <div class="gg-modal-container gg-context-surface gg-context-neutral">
                 <div class="gg-modal-header">Settings</div>
                 
-                <div class="gg-form-group gg-form-group-lg">
+                <div class="gg-form-group">
                     <label class="gg-form-label">Scope Filter</label>
                     <div id="gg-settings-scope-filter" class="gg-pill-grid">
                         <!-- Filled by JS -->
@@ -4219,8 +4141,6 @@
             }
         });
 
-
-
         // Add Toggle logic
         const showDetails = () => {
             document.getElementById('meta-main-view').classList.add('gg-hidden');
@@ -4277,11 +4197,6 @@
                 await tryRecoverPanoid();
             }
 
-            // Allow opening even without active location for testing, but warn
-            if (!currentPanoid) {
-                console.log('No active location found even after recovery attempt.');
-                // Optional: Alert user?
-            }
             showMetaModal();
             setUiContext(modal, 'normal');
             document.getElementById('meta-main-view').classList.remove('gg-hidden');
@@ -4335,19 +4250,8 @@
              localStorage.setItem(DUELS_ENABLED_KEY, String(duelsEnabled));
              updateVisibility();
 
-             // Save Token
-             if (token) {
-                 localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token);
-             } else if (localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY)) {
-                 // If field is empty but we had one, do we clear it? 
-                 // Current logic implies empty field = no change if we don't want to clear.
-                 // But typically empty input means user wants to clear if they deleted it.
-                 // Let's stick to existing behavior or safest approach:
-                 // If user explicitly clears it, maybe they want to clear it?
-                 // For now, let's assume they might.
-                 localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, '');
-             }
-
+             if (token) localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token);
+             else localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
              if (token && mutationQueue.length && !queueRunning) void processMutationQueue();
 
              // Save Scopes from UI state
@@ -4522,8 +4426,6 @@
         });
 
         document.getElementById('meta-generate-btn').addEventListener('click', generateJSON);
-
-
 
         document.getElementById('gg-status').addEventListener('click', () => {
             syncPanoidForUserAction('manual refresh');
@@ -4894,12 +4796,14 @@
         try {
             const saved = JSON.parse(readStoredValue(KEPT_PAIRS_KEY, '[]')) || [];
             const current = new Map(pairs.map(pair => [pair.version.slice(0, 8), pair.version]));
+            const pruneMissing = completeReviewData && mutationQueue.length === 0;
             let changed = false;
             for (const entry of saved) {
                 const version = entry.startsWith('[[') ? pairVersion(JSON.parse(entry)) : entry;
                 const latest = current.get(version.slice(0, 8));
-                if (!latest || latest === version) kept.add(version);
-                if (version !== entry || (latest && latest !== version)) changed = true;
+                if (latest === version || (!latest && !pruneMissing)) kept.add(version);
+                else changed = true;
+                if (version !== entry) changed = true;
             }
             if (changed) saveKeptPairs(kept);
         } catch (error) {
@@ -5502,7 +5406,6 @@
         lastHudRenderKey = renderKey;
     }
 
-
     function openMetaEditorFromTitle(metaId) {
         if (!hasSavedGitHubToken()) {
             updateAdminButtonVisibility();
@@ -5548,7 +5451,6 @@
         }
     };
 
-
     win.quickToggleMeta = async function(metaId, title, action = 'link') {
         if (action === 'unlink') {
             const confirmed = await showToolConfirm(
@@ -5592,12 +5494,12 @@
             return activeScopes.has(normalizeScope(m.scope));
         };
 
-        // Get exact metas - BYPASS SCOPE FILTER
+        // Scope filters only apply to predictions.
         const exactMetas = sortLinkedMetasByPrecision(metaIds.map(id => {
             const found = getMetaById(id);
             if (!found) console.warn('[BetterMetas] Could not find exact meta data for ID:', id);
             return found;
-        }).filter(Boolean)); // Removed .filter(isScopeActive) to always show linked metas
+        }).filter(Boolean));
 
         // Get predicted/nearby metas
         const predictedMetas = evaluateProximityMetas()
@@ -5616,10 +5518,6 @@
     function updateStatus(msg) {
         const el = document.getElementById('gg-status');
         if (el) el.textContent = msg;
-    }
-
-    function showDebug(msg) {
-        debugLog('[GG Meta]', msg);
     }
 
     function isValidPanoid(panoid) {
@@ -6113,16 +6011,10 @@
                             return; 
                         }
                         
-                        // If we don't have a road, we might want to let it proceed to geocoding...
-                        // But we should carry over existing country/region/address if valid
-                        currentLocationData.address = currentLocationData.address || desc;
-                        currentLocationData.country = currentLocationData.country || country;
-                        // Region and Road are null, so let them be re-fetched below
-                        
+                        currentLocationData.country ||= country;
                     } else {
                         // New location, reset
                         currentLocationData = {
-                            address: desc,
                             country: country,
                             region: null,
                             city: null,
@@ -6131,9 +6023,7 @@
                             lng: newLngStr
                         };
                     }
-                    
-                    updateLocationUI();
-                    
+
                     // Immediate trigger with basic info (Lat/Lng is enough for radius checks)
                     if (currentPanoid) checkLocation(currentPanoid);
 
@@ -6181,7 +6071,6 @@
                                 if (gCity && !currentLocationData.city) currentLocationData.city = gCity;
                                 if (gRoad && !currentLocationData.road) currentLocationData.road = gRoad;
                                 
-                                updateLocationUI();
                                 if (currentPanoid) checkLocation(currentPanoid);
                             }
                         } else {
@@ -6205,7 +6094,6 @@
                     .then(data => {
                         if (data && data.address) {
                             const a = data.address;
-                            const address = data.display_name;
                             let nCountry = a.country || country;
                             let realNomCountry = normalizeCountry(nCountry, lat, lng);
                             let region = a.state || a.region || a.province || a.county || a.district || null;
@@ -6226,7 +6114,6 @@
                             if (currentLocationData.lat === newLatStr && currentLocationData.lng === newLngStr) {
                                 currentLocationData.nominatimCountry = realNomCountry;
                                 currentLocationData.nominatimCounty = a.county;
-                                currentLocationData.address = address; // Prefer Nominatim address
                                 
                                 // Fallback for Country if Google failed
                                 if (!currentLocationData.country) {
@@ -6238,7 +6125,6 @@
                                 if (road && !currentLocationData.road) currentLocationData.road = road;
                             }
 
-                            updateLocationUI();
                             if (currentPanoid) checkLocation(currentPanoid);
                         }
                     })
@@ -6264,57 +6150,6 @@
             }
         }, STREETVIEW_RETRY_DELAY_MS);
     }
-
-    function updateLocationUI() {
-        const box = document.getElementById('gg-location-info');
-        debugLog('[BetterMetas] updateLocationUI called. Box:', box, 'Data:', currentLocationData);
-        if (!box) return;
-
-        // Respect configuration
-        if (!SHOW_LOCATION_HUD) {
-            box.style.display = 'none';
-            return;
-        }
-
-        const { address, country, region, road, lat, lng } = currentLocationData;
-        const roadLabel = Array.isArray(road) ? road.join(', ') : road;
-        
-        if (!lat || !lng) {
-            debugLog('[BetterMetas] updateLocationUI: Missing lat/lng, hiding box.');
-            box.style.display = 'none';
-            return;
-        }
-
-        box.innerHTML = `
-            <div class="gg-loc-row">
-                <div class="gg-loc-label">Address:</div>
-                <div class="gg-loc-val">${escapeHtml(address || 'N/A')}</div>
-            </div>
-             <div class="gg-loc-row">
-                <div class="gg-loc-label">Country:</div>
-                <div class="gg-loc-val gg-loc-val-country">${escapeHtml(country || 'N/A')}</div>
-            </div>
-            ${region ? `
-            <div class="gg-loc-row">
-                <div class="gg-loc-label">Region:</div>
-                <div class="gg-loc-val">${escapeHtml(region)}</div>
-            </div>` : ''}
-            ${currentLocationData.city ? `
-            <div class="gg-loc-row">
-                <div class="gg-loc-label">City:</div>
-                <div class="gg-loc-val">${escapeHtml(currentLocationData.city)}</div>
-            </div>` : ''}
-            ${roadLabel ? `
-            <div class="gg-loc-row">
-                <div class="gg-loc-label">Road:</div>
-                <div class="gg-loc-val">${escapeHtml(roadLabel)}</div>
-            </div>` : ''}
-        `;
-        box.style.display = 'block';
-    }
-
-
-
 
     function decodeGitHubJsonContent(content) {
         const decoded = decodeURIComponent(escape(window.atob((content || '').replace(/\n/g, ""))));
@@ -6470,7 +6305,11 @@
     function readGitHubWriteLock() {
         try {
             const value = readStoredValue(GITHUB_WRITE_LOCK_STORAGE_KEY);
-            return value ? JSON.parse(value) : null;
+            if (!value) return null;
+            const lock = JSON.parse(value);
+            if (lock?.expiresAt > Date.now()) return lock;
+            clearGitHubWriteLock();
+            return null;
         } catch (error) {
             console.warn('[BetterMetas] Could not read GitHub write lock:', error);
             return null;
@@ -6485,20 +6324,16 @@
         clearStoredValue(GITHUB_WRITE_LOCK_STORAGE_KEY);
     }
 
-    async function acquireGitHubWriteLock(label) {
+    async function acquireGitHubWriteLock() {
         const deadline = Date.now() + GITHUB_WRITE_LOCK_MAX_WAIT_MS;
 
         while (Date.now() < deadline) {
             if (pageLeaving) throw new Error('Page closing');
             const now = Date.now();
             const lock = readGitHubWriteLock();
-            const lockExpired = !lock || !lock.expiresAt || lock.expiresAt <= now;
-            const ownLock = lock && lock.owner === GITHUB_WRITE_LOCK_OWNER;
-
-            if (lockExpired || ownLock) {
+            if (!lock || lock.owner === GITHUB_WRITE_LOCK_OWNER) {
                 writeGitHubWriteLock({
                     owner: GITHUB_WRITE_LOCK_OWNER,
-                    label,
                     expiresAt: now + GITHUB_WRITE_LOCK_TTL_MS
                 });
 
@@ -6522,9 +6357,9 @@
 
     let githubWriteQueue = Promise.resolve();
 
-    function withGitHubWriteLock(label, operation) {
+    function withGitHubWriteLock(operation) {
         const run = githubWriteQueue.catch(() => {}).then(async () => {
-            const releaseLock = await acquireGitHubWriteLock(label);
+            const releaseLock = await acquireGitHubWriteLock();
             try {
                 return await operation();
             } finally {
@@ -6537,7 +6372,7 @@
     }
 
     async function updateGitHubJsonFileIfChanged(apiUrl, token, normalizeContent, updateContent, message) {
-        return withGitHubWriteLock(message, async () => {
+        return withGitHubWriteLock(async () => {
             let lastError = null;
 
             for (let attempt = 1; attempt <= GITHUB_CONTENT_UPDATE_MAX_ATTEMPTS; attempt++) {
@@ -6592,83 +6427,60 @@
         });
     }
 
-    async function fetchRawJsonWithRetry(urlFactory, label, normalize, defaultValue, options = {}) {
+    async function fetchRawJsonWithRetry(file, normalize, defaultValue) {
+        const allowMissing = defaultValue !== undefined;
         let lastError = null;
 
         for (let attempt = 1; attempt <= DATA_FETCH_MAX_ATTEMPTS; attempt++) {
             try {
-                const response = await requestRawText(urlFactory(), label);
+                const response = await requestRawText(getRawFileUrl(file), file);
                 if (response.status === 200) {
                     return normalize(JSON.parse(response.responseText));
                 }
 
-                if (options.allowMissing && (response.status === 404 || response.status === 204)) {
+                if (allowMissing && (response.status === 404 || response.status === 204)) {
                     return defaultValue;
                 }
 
-                throw new Error(`${label} HTTP ${response.status}: ${response.statusText || 'unknown error'}`);
+                throw new Error(`${file} HTTP ${response.status}: ${response.statusText || 'unknown error'}`);
             } catch (err) {
                 lastError = err;
                 if (attempt < DATA_FETCH_MAX_ATTEMPTS) {
-                    console.warn(`[BetterMetas] ${label} load failed (attempt ${attempt}/${DATA_FETCH_MAX_ATTEMPTS}), retrying:`, err);
+                    console.warn(`[BetterMetas] ${file} load failed (attempt ${attempt}/${DATA_FETCH_MAX_ATTEMPTS}), retrying:`, err);
                     await wait(DATA_FETCH_RETRY_DELAY_MS * attempt);
                 }
             }
         }
 
-        if (options.allowMissing) {
-            console.warn(`[BetterMetas] ${label} unavailable after retries, continuing with empty data:`, lastError);
+        if (allowMissing) {
+            console.warn(`[BetterMetas] ${file} unavailable after retries, continuing with empty data:`, lastError);
             return defaultValue;
         }
 
-        throw lastError || new Error(`${label} load failed`);
+        throw lastError || new Error(`${file} load failed`);
     }
 
-    async function loadDataSource(token, options) {
-        if (options.preferRaw) {
-            const data = await fetchRawJsonWithRetry(
-                () => getRawFileUrl(options.file),
-                options.logName,
-                options.normalize,
-                options.defaultValue,
-                { allowMissing: options.allowMissing }
-            );
-            console.log(`[BetterMetas] Loaded ${options.count(data)} ${options.description} from raw.`);
-            return data;
+    async function loadDataSource(token, { file, normalize, apiUrl, defaultValue }) {
+        if (apiUrl) {
+            try {
+                return normalize(await fetchGitHubContentJson(apiUrl, token));
+            } catch (err) {
+                console.warn(`[BetterMetas] GitHub API fetch failed for ${file}, falling back to raw:`, err);
+            }
         }
-
-        try {
-            const data = options.normalize(await fetchGitHubContentJson(options.apiUrl, token));
-            console.log(`[BetterMetas] Loaded ${options.count(data)} ${options.description} from GitHub API.`);
-            return data;
-        } catch (err) {
-            console.warn(`[BetterMetas] GitHub API ${options.apiLogName} fetch failed, falling back to raw:`, err);
-        }
-
-        const data = await fetchRawJsonWithRetry(
-            () => getRawFileUrl(options.file),
-            options.logName,
-            options.normalize,
-            options.defaultValue,
-            { allowMissing: options.allowMissing }
-        );
-        console.log(`[BetterMetas] Loaded ${options.count(data)} ${options.description} from raw.`);
-        return data;
+        return fetchRawJsonWithRetry(file, normalize, defaultValue);
     }
 
-    const locationCount = (data) => Object.keys(data).length;
-    const metaCount = (data) => data.length;
     const DATA_SOURCES = {
-        userLocations: { apiUrl: API_USER_LOCATIONS_URL, file: USER_LOCATIONS_FILE, apiLogName: 'user_locations', logName: 'user_locations.json', normalize: normalizeLocationMap, defaultValue: {}, allowMissing: true, count: locationCount, description: 'user location mappings' },
-        userMetas: { apiUrl: API_USER_METAS_URL, file: USER_METAS_FILE, apiLogName: 'user_metas', logName: 'user_metas.json', normalize: normalizeMetaList, defaultValue: [], allowMissing: true, count: metaCount, description: 'user metas' },
-        systemLocations: { apiUrl: API_SYSTEM_LOCATIONS_URL, file: SYSTEM_LOCATIONS_FILE, apiLogName: 'plonkit_locations', logName: 'plonkit_locations.json', normalize: normalizeLocationMap, defaultValue: {}, allowMissing: false, count: locationCount, description: 'system location mappings', preferRaw: true },
-        systemMetas: { apiUrl: API_SYSTEM_METAS_URL, file: SYSTEM_METAS_FILE, apiLogName: 'plonkit_metas', logName: 'plonkit_metas.json', normalize: normalizeSystemMetas, defaultValue: [], allowMissing: false, count: metaCount, description: 'system metas', preferRaw: true },
+        userLocations: { file: USER_LOCATIONS_FILE, normalize: normalizeLocationMap, apiUrl: API_USER_LOCATIONS_URL, defaultValue: {} },
+        userMetas: { file: USER_METAS_FILE, normalize: normalizeMetaList, apiUrl: API_USER_METAS_URL, defaultValue: [] },
+        systemLocations: { file: SYSTEM_LOCATIONS_FILE, normalize: normalizeLocationMap },
+        systemMetas: { file: SYSTEM_METAS_FILE, normalize: normalizeSystemMetas }
     };
 
     // --- Data Fetching ---
     async function fetchLocationData() {
         if (mutationQueue.length) return;
-        console.log('[BetterMetas] Fetching data...');
         if (!metasData.length) updateStatus('Loading DB...');
         const token = getSettingsTokenValue();
         const loadId = ++dataLoadSequence;
@@ -6681,10 +6493,7 @@
                 loadDataSource(token, DATA_SOURCES.systemMetas)
             ]);
 
-            if (loadId !== dataLoadSequence) {
-                console.log('[BetterMetas] Ignoring stale DB load result.');
-                return;
-            }
+            if (loadId !== dataLoadSequence) return;
 
             const snapshot = {
                 userLocationMap: loadedUserLocationMap,
@@ -6692,14 +6501,12 @@
                 userMetas: loadedUserMetas,
                 systemMetas: loadedSystemMetas
             };
-            const applied = applyDataSnapshot(snapshot, { prunePending: true, alreadyNormalized: true });
+            // Only a complete remote snapshot can establish that a pair has disappeared.
+            completeReviewData = loadedSystemMetas.length > 0 &&
+                loadedUserMetas !== DATA_SOURCES.userMetas.defaultValue &&
+                loadedUserLocationMap !== DATA_SOURCES.userLocations.defaultValue;
+            applyDataSnapshot(snapshot, { prunePending: true });
             saveDataSnapshotCache(snapshot);
-
-            const locCount = getCombinedLocationCount();
-            const userLocCount = Object.keys(userLocationMap).length;
-            const systemLocCount = Object.keys(systemLocationMap).length;
-            const pendingLocCount = Object.keys(applied.pending.locations).length;
-            console.log(`[BetterMetas] DB Ready: ${locCount} locs (${userLocCount} user, ${systemLocCount} system), ${metasData.length} unique metas (${userMetaIds.size} user, ${systemMetaIds.size} system). Pending local merge: ${applied.pending.metas.length} metas, ${pendingLocCount} locs.`);
 
             syncPanoidForUserAction('DB ready');
 
@@ -6725,8 +6532,6 @@
 
         updateStatus(`Offline (${reason})`);
     }
-
-
 
     // --- Google Maps Hooks ---
     function watchConfigurableProperty(target, prop, onSet) {
@@ -6850,11 +6655,8 @@
             win.google.maps.StreetViewPanorama.prototype.setPosition.__betterMetasHooked = true;
         }
         
-        console.log('[BetterMetas] Hooks installed successfully.');
         return true;
     }
-
-
 
     function startObserver() {
          // UI Poller
@@ -6866,7 +6668,6 @@
              installHooks();
              
              if (nextPanoid && (!resultActive || userDismissed)) {
-                 console.log('[BetterMetas] Applying queued panoid:', nextPanoid);
                  checkLocation(nextPanoid, { bypassResultLock: true });
              }
          };
@@ -6909,7 +6710,6 @@
          }, true);
 
          installGoogleHookWatcher();
-         console.log('[BetterMetas] Observer started.');
     }
 
     // --- Initialization ---
@@ -6918,7 +6718,7 @@
         if (!document.body) return false;
 
         uiInitialized = true;
-        console.log('[Geoguessr Meta] Initializing UI...');
+        readGitHubWriteLock(); // Discard expired locks left by interrupted saves.
         addStyles();
         createHUD();
         restoreMutationQueue();
@@ -6951,7 +6751,6 @@
             pageLeaving = false;
             if (mutationQueue.length && !queueRunning) void processMutationQueue();
         });
-        console.log('[Geoguessr Meta] Initializing...');
         // The HUD is useful even if the page prevents a Google Maps hook.
         try {
             startObserver();

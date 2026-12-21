@@ -509,7 +509,7 @@ function loadMutationHud(previous = {}) {
         const writeFile = updateGitHubJsonFileIfChanged;
         window.useRemoteFiles = files => {
             updateGitHubJsonFileIfChanged = writeFile;
-            withGitHubWriteLock = (label, run) => run();
+            withGitHubWriteLock = run => run();
             getGitHubJsonFile = async url => ({ content: files[url.split('/').pop()] });
             putGitHubJsonFile = async (url, token, sha, content, message) => window.write(message, content);
         };
@@ -548,11 +548,13 @@ function loadMutationHud(previous = {}) {
     const gm = previous.gm || {};
     context.sessionStorage = {
         getItem: key => session[key] ?? null,
-        setItem: (key, value) => { session[key] = value; }
+        setItem: (key, value) => { session[key] = value; },
+        removeItem: key => { delete session[key]; }
     };
     context.crypto = require('node:crypto');
     context.GM_getValue = (key, fallback) => gm[key] ?? fallback;
     context.GM_setValue = (key, value) => { gm[key] = value; };
+    context.GM_deleteValue = key => { delete gm[key]; };
     context.Date = Date;
     const elements = {};
     for (const id of ['meta-title', 'meta-desc', 'meta-tags', 'meta-image', 'meta-scope',
@@ -1062,4 +1064,71 @@ test('older keep-both decisions are compacted without retaining the card content
     const version = ctx.window.pairVersion(rows);
     assert.ok(ctx.window.loadKeptPairs([{ version }]).has(version));
     assert.match(storage.gg_kept_meta_pairs, /^\["[a-f0-9]{16}"\]$/);
+});
+
+test('finishing a queue clears its own saved commands and tab identifier only', async () => {
+    const { window, gm, session, write } = loadMutationHud();
+    gm.other = 'unrelated';
+    window.setRound('next-round', 'Italy');
+    const operation = window.linkMultipleMetas(['target']);
+    assert.ok(session.gg_mutation_tab);
+    assert.ok(Object.keys(gm).some(key => key.startsWith('gg_queue_v1:')));
+    write.resolve();
+    await operation;
+    assert.deepEqual(gm, { other: 'unrelated' });
+    assert.equal(session.gg_mutation_tab, undefined);
+});
+
+test('expired write locks are removed while active locks survive', () => {
+    const ctx = loadHud({}, 'window.lock = readGitHubWriteLock;');
+    let lock = { owner: 'another tab', expiresAt: 10001 };
+    ctx.GM_getValue = () => JSON.stringify(lock);
+    ctx.GM_deleteValue = key => { assert.equal(key, 'gg_github_write_lock'); lock = null; };
+    ctx.localStorage.removeItem = () => {};
+    assert.equal(ctx.window.lock().owner, 'another tab');
+    lock.expiresAt = 9999;
+    assert.equal(ctx.window.lock(), null);
+    assert.equal(lock, null);
+});
+
+test('missing duplicate decisions are pruned only with complete data and an idle queue', () => {
+    const storage = { gg_kept_meta_pairs: JSON.stringify(['12345678abcdef00']) };
+    const ctx = loadHud(storage, `
+        window.decisions = (complete, busy) => {
+            completeReviewData = complete;
+            mutationQueue.length = busy ? 1 : 0;
+            return loadKeptPairs([]).size;
+        };
+    `);
+    ctx.localStorage.removeItem = key => { delete storage[key]; };
+    assert.equal(ctx.window.decisions(false, false), 1);
+    assert.equal(ctx.window.decisions(true, true), 1);
+    assert.equal(ctx.window.decisions(true, false), 0);
+    assert.deepEqual(storage, {});
+});
+
+test('data loading retains the API fallback for user files and requires system files', async () => {
+    const { window } = loadHud({}, `
+        window.load = name => loadDataSource('', DATA_SOURCES[name]);
+        fetchGitHubContentJson = async () => {
+            window.apiCalls++;
+            throw new Error('API unavailable');
+        };
+        requestRawText = async (url, file) => {
+            window.rawFiles.push(file);
+            return window.response;
+        };
+        wait = async () => {};
+    `);
+    window.apiCalls = 0;
+    window.rawFiles = [];
+    window.response = { status: 200, responseText: '[{"id":"test"}]' };
+    assert.equal((await window.load('userMetas'))[0].id, 'test');
+    window.response = { status: 404 };
+    assert.equal(Object.keys(await window.load('userLocations')).length, 0);
+    await assert.rejects(window.load('systemLocations'), /plonkit_locations.json HTTP 404/);
+    assert.equal(window.apiCalls, 2);
+    assert.deepEqual(window.rawFiles.slice(0, 3), [
+        'data/user_metas.json', 'data/user_locations.json', 'data/plonkit_locations.json'
+    ]);
 });
