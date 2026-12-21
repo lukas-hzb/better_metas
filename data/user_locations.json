@@ -2847,5 +2847,17 @@
     "metas": [
       "meta_romania_qXOq"
     ]
+  },
+  "0tXfnKr7T0wlumAgwkijNg": {
+    "lat": 23.7888,
+    "lng": 120.31798,
+    "country": "Taiwan",
+    "nominatimCountry": "Taiwan",
+    "region": "Yunlin County",
+    "city": "Lunbei Township",
+    "road": null,
+    "metas": [
+      "meta_taiwan_s6am"
+    ]
   }
 }
