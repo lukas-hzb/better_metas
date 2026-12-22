@@ -26689,8 +26689,7 @@
   },
   "JcPC0PqDhyHZZ2Ky-GL6dA": {
     "metas": [
-      "meta_costa_rica_local_stu5q",
-      "meta_costa_rica_nmwZ"
+      "meta_costa_rica_local_stu5q"
     ],
     "lat": 10.556403,
     "lng": -85.693054,
@@ -58496,7 +58495,8 @@
     "subregion": "Gavrilovsky District",
     "road": "\u0420-208",
     "addressSource": "Nominatim",
-    "geocodedAt": "2026-12-22T15:14:16.648Z"
+    "geocodedAt": "2026-12-22T15:14:16.648Z",
+    "city": null
   },
   "NfXoJ1jBXMdnTL9VyxdP5g": {
     "lat": 58.1828147,
@@ -58606,7 +58606,8 @@
     "subregion": "Petrovsky District",
     "road": "07\u041a-034",
     "addressSource": "Nominatim",
-    "geocodedAt": "2026-12-22T15:14:31.748Z"
+    "geocodedAt": "2026-12-22T15:14:31.748Z",
+    "city": null
   },
   "2KDz_muLKuNVYYXBT9YOSA": {
     "lat": 54.7483527,
@@ -58621,6 +58622,7 @@
     "subregion": "\u0433\u043e\u0440\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u043a\u0440\u0443\u0433 \u0423\u0444\u0430",
     "city": "Ufa",
     "addressSource": "Nominatim",
-    "geocodedAt": "2026-12-22T15:14:33.607Z"
+    "geocodedAt": "2026-12-22T15:14:33.607Z",
+    "road": null
   }
 }
