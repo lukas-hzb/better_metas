@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.11.0
+// @version      0.11.1
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -14,6 +14,7 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_deleteValue
+// @grant        GM_info
 // @grant        GM_getResourceText
 // @resource     plonkitMetas https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/plonkit_metas.json
 // @resource     almMetas https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/alm_metas.json
@@ -1423,6 +1424,23 @@
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding-bottom: var(--gg-meta-divider-gap);
         }
+        #gg-about-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            letter-spacing: inherit;
+            text-shadow: inherit;
+            cursor: pointer;
+        }
+        #gg-about-btn svg { opacity: 0.65; }
+        #gg-about-btn:hover svg, #gg-about-btn:focus-visible svg { opacity: 1; }
+        #gg-about-btn:hover, #gg-about-btn:focus-visible { color: #d3cbff; }
+        #gg-about-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
         .gg-meta-content {
             font-size: 0.9rem;
             min-height: 40px;
@@ -1713,6 +1731,7 @@
         #gg-meta-modal,
         #gg-settings-modal .gg-modal-container,
         #gg-meta-admin-modal,
+        #gg-about-modal,
         #gg-dialog-modal {
             position: fixed;
             top: 50%;
@@ -1793,6 +1812,60 @@
             width: 360px;
             display: none;
             box-sizing: border-box;
+        }
+
+        #gg-about-modal {
+            margin: 0;
+            width: min(390px, 92vw);
+            max-width: 92vw;
+            box-sizing: border-box;
+            overscroll-behavior: contain;
+        }
+        #gg-about-modal::backdrop {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        #gg-about-modal .gg-modal-header { margin: 0 0 14px; }
+        #gg-about-modal p {
+            margin: 0;
+            color: rgba(255,255,255,0.84);
+            font-size: 0.89rem;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        #gg-about-modal .gg-about-version {
+            display: block;
+            margin-bottom: 5px;
+            color: #c8bfff;
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+        }
+        #gg-about-modal h3 {
+            font-size: 0.95rem;
+            margin: 20px 0 8px;
+        }
+        #gg-about-modal .gg-credits {
+            display: grid;
+            border-radius: 14px;
+            background: rgba(10,8,35,0.32);
+            padding: 4px 14px;
+        }
+        #gg-about-modal .gg-credits a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            font-size: 0.84rem;
+            color: #f0edff;
+            padding: 9px 0;
+            text-decoration: none;
+        }
+        #gg-about-modal .gg-credits a + a { border-top: 1px solid rgba(255,255,255,0.1); }
+        #gg-about-modal .gg-credits a::after { content: '↗'; color: #c8bfff; }
+        #gg-about-modal .gg-credits a:hover, #gg-about-modal .gg-credits a:focus-visible {
+            color: var(--gg-context-normal);
+            text-decoration: underline;
         }
 
         .gg-dialog-message {
@@ -4171,6 +4244,42 @@
     }
 
     // --- UI Construction ---
+    function setupAboutDialog(trigger) {
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.11.1';
+        const credits = [
+            ['Plonk It', 'https://www.plonkit.net/'],
+            ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
+            ['Google Maps Platform', 'https://mapsplatform.google.com/'],
+            ['Nominatim', 'https://nominatim.org/'],
+            ['© OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright']
+        ];
+        const dialog = document.createElement('dialog');
+        dialog.id = 'gg-about-modal';
+        dialog.className = 'gg-context-surface gg-context-neutral';
+        dialog.setAttribute('aria-labelledby', 'gg-about-title');
+        dialog.innerHTML = `
+            <span class="gg-about-version">Version ${escapeHtml(version)}</span>
+            <h2 class="gg-modal-header" id="gg-about-title">Welcome to BetterMetas!</h2>
+            <p>After each round, explore the clues that can help you recognize a place next time. Linked clues belong to the exact panorama. Predicted clues are suggestions based on the location.</p>
+            <h3>Credits</h3>
+            <div class="gg-credits">
+                ${credits.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`).join('')}
+            </div>
+            <button type="button" class="gg-btn-primary" autofocus>Close</button>
+        `;
+        mountUiNode(dialog);
+        trigger.addEventListener('click', () => {
+            if (!editingLayout && !dialog.open) dialog.showModal();
+        });
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        });
+    }
+
     function createHUD() {
         if (document.getElementById('gg-meta-hud')) return;
 
@@ -4180,7 +4289,10 @@
         syncHudLayout(hud);
         hud.innerHTML = `
             <div class="gg-meta-title">
-                <span class="gg-normal-title">BetterMetas</span>
+                <button type="button" id="gg-about-btn" class="gg-normal-title" aria-haspopup="dialog" aria-controls="gg-about-modal" title="About BetterMetas &amp; credits" aria-label="About BetterMetas and credits">
+                    BetterMetas
+                    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.5v.1"/></svg>
+                </button>
                 <span class="gg-resize-mode-title">Move HUD</span>
                 <div class="gg-normal-controls">
                     <button id="gg-meta-admin-btn" title="Manage Metas" aria-label="Manage Metas">
@@ -4206,12 +4318,12 @@
                 <div class="gg-empty-state">Waiting for location...</div>
             </div>
             <div class="gg-status-msg">
-                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="float:left;color:inherit">© OpenStreetMap contributors</a>
                 <span id="gg-status" title="Click to retry finding location">Waiting for location...</span>
             </div>
         `;
         mountUiNode(hud);
 
+        setupAboutDialog(hud.querySelector('#gg-about-btn'));
         setupImageMagnifier(hud);
         hud.addEventListener('error', retryOriginalImage, true);
 
@@ -7007,6 +7119,7 @@
 
          // Input Capture for Instant Hide
          document.addEventListener('keydown', (e) => {
+             if (e.target?.closest?.('#gg-about-btn, #gg-about-modal')) return;
              if (e.code === 'Space' || e.key === ' ') {
                  // Only hide if currently visible (on result screen)
                  // And ensure we aren't typing in an input

@@ -1403,3 +1403,50 @@ test('a shared panorama keeps links to both sources without duplicate IDs', () =
     assert.equal(merged.p.region, 'Bretagne');
     assert.equal(merged.p.city, 'Brest');
 });
+
+test('the HUD title opens a versioned credits dialog outside the status line', () => {
+    const {window, document} = loadHud({}, 'window.setupAboutDialog = setupAboutDialog');
+    const headerVersion = source.match(/@version\s+(\S+)/)[1];
+    const hud = source.slice(source.indexOf('function createHUD()'), source.indexOf('mountUiNode(hud);'));
+    assert.match(hud, /<button[^>]+id="gg-about-btn"[^>]+aria-haspopup="dialog"/);
+    assert.doesNotMatch(hud, /openstreetmap/i);
+    const node = () => ({
+        handlers: {},
+        addEventListener(name, callback, capture) { if (!capture) this.handlers[name] = callback; }
+    });
+    const trigger = node(), close = node();
+    const dialog = {
+        ...node(),
+        setAttribute(name, value) { this[name] = value; },
+        querySelector: () => close,
+        showModal() { this.open = true; },
+        close() { this.open = false; },
+        getBoundingClientRect: () => ({left:10, top:10, right:50, bottom:50})
+    };
+    document.createElement = tag => { assert.equal(tag, 'dialog'); return dialog; };
+    document.body = { appendChild: element => assert.equal(element, dialog) };
+    window.setupAboutDialog(trigger);
+    assert.ok(dialog.innerHTML.includes('Version ' + headerVersion));
+    assert.match(dialog.innerHTML, /Welcome to BetterMetas!/);
+    assert.match(dialog.innerHTML, /https:\/\/www.openstreetmap.org\/copyright/);
+    assert.equal(dialog.innerHTML.match(/rel="noopener noreferrer"/g).length, 5);
+    trigger.handlers.click();
+    assert.equal(dialog.open, true);
+    dialog.handlers.click({target:dialog,clientX:25,clientY:20});
+    assert.equal(dialog.open, true);
+    close.handlers.click();
+    assert.equal(dialog.open, false);
+    trigger.handlers.click();
+    dialog.handlers.click({target:dialog,clientX:0,clientY:0});
+    assert.equal(dialog.open, false);
+});
+
+test('the About dialog prefers the installed userscript version', () => {
+    const ctx = loadHud({}, 'window.setupAboutDialog = setupAboutDialog');
+    ctx.GM_info = {script:{version:'1.2.3-beta'}};
+    const dialog = {setAttribute() {}, addEventListener() {}, querySelector: () => dialog};
+    ctx.document.createElement = () => dialog;
+    ctx.document.body = {appendChild() {}};
+    ctx.window.setupAboutDialog(dialog);
+    assert.match(dialog.innerHTML, /Version 1\.2\.3-beta/);
+});
