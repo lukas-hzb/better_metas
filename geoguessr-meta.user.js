@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.12.0
+// @version      0.12.1
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -861,12 +861,12 @@
         };
     }
 
-    function renderMetaImage(imageUrl, deferred = false) {
+    function renderMetaImage(imageUrl, deferred = false, lazy = false) {
         const { src, original } = imageSources(imageUrl);
         if (!src) return '';
         const fallback = original && original !== src ? ` data-gg-original="${escapeHtml(original)}"` : '';
         const sourceAttribute = deferred ? 'data-gg-src' : 'src';
-        return `<img ${sourceAttribute}="${escapeHtml(src)}"${fallback} class="gg-meta-image" referrerpolicy="no-referrer" decoding="async" alt="Clue image">`;
+        return `<img ${lazy ? 'loading="lazy" ' : ''}${sourceAttribute}="${escapeHtml(src)}"${fallback} class="gg-meta-image" referrerpolicy="no-referrer" decoding="async" alt="Clue image">`;
     }
 
     const LEARNABLE_MAPS = new Map([
@@ -941,6 +941,15 @@
         const single = meta.learnable?.length === 1 && meta.learnable[0];
         const detail = single && LEARNABLE_MAPS.has(single.mapId) && single.detail?.trim();
         return detail && !text.includes(detail) ? [text, detail].filter(Boolean).join(' ') : text;
+    }
+
+    function renderMetaPreview(meta, title, comparison = false) {
+        return `
+            <div class="gg-meta-item-title">${escapeHtml(title)}</div>
+            ${renderMetaImage(meta.imageUrl, false, comparison)}
+            <div class="gg-meta-description">${escapeHtml(clueDescription(meta))}${comparison && meta.note
+                ? `<div class="gg-duplicate-note">${escapeHtml(meta.note)}</div>` : ''}</div>
+        `;
     }
 
     function retryOriginalImage(event) {
@@ -1561,7 +1570,8 @@
             font-style: italic;
         }
 
-        #gg-meta-hud .gg-meta-description {
+        #gg-meta-hud .gg-meta-description,
+        .gg-duplicate-pair .gg-meta-description {
             font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.8);
             line-height: 1.4;
@@ -2308,34 +2318,88 @@
             margin-top: var(--modal-related-gap);
         }
 
-        #gg-meta-admin-modal.gg-reviewing-duplicates { width: min(760px, calc(100vw - 32px)); }
-        .gg-reviewing-duplicates .gg-admin-sort-control { display: none; }
-        .gg-reviewing-duplicates #gg-admin-meta-list { height: min(54vh, 550px); padding: 12px; }
-        .gg-duplicate-nav, .gg-duplicate-pair {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.82rem;
+        #gg-meta-admin-modal.gg-reviewing-duplicates { --modal-window-width: 760px; }
+        .gg-reviewing-duplicates .gg-admin-controls,
+        .gg-reviewing-duplicates #gg-admin-duplicates,
+        #gg-meta-admin-modal:not(.gg-reviewing-duplicates) .gg-review-header,
+        .gg-reviewing-duplicates .gg-manage-header { display: none; }
+        .gg-reviewing-duplicates #gg-admin-meta-list {
+            height: min(65vh, 680px);
+            padding: 0 14px;
+            margin-top: 0;
         }
-        .gg-duplicate-nav { margin-bottom: 10px; flex-wrap: wrap; }
-        .gg-duplicate-nav button:disabled { opacity: 0.4; }
-        .gg-duplicate-pair { align-items: stretch; margin: 12px 0; flex-wrap: wrap; }
-        .gg-duplicate-pair section {
-            flex: 1 1 245px;
-            min-width: 0;
+        #gg-review-count { margin-left: 6px; color: #aaa7cf; font-size: 0.9rem; }
+        #gg-review-history {
+            position: absolute;
+            right: 0;
+            top: 0;
             display: flex;
-            flex-direction: column;
-            gap: 8px;
+            align-items: center;
+            gap: 6px;
+            padding: 2px;
+            border: 0;
+            background: none;
+            color: #c5c1e2;
+            font: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        #gg-review-history[hidden] { display: none; }
+        #gg-review-history:hover { color: #fff; }
+        @media (max-width: 520px) {
+            #gg-review-history { position: static; margin: 6px auto 0; }
+        }
+        .gg-duplicate-pair {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            column-gap: 12px;
+            padding: 12px;
+            margin: 14px 0;
             background: var(--modal-control-bg);
             border-radius: var(--modal-control-radius);
-            padding: 12px;
+            text-align: left;
+        }
+        .gg-duplicate-pair section {
+            display: grid;
+            grid-row: 1 / 5;
+            grid-column: 1 / 4;
+            grid-template-columns: subgrid;
+            grid-template-rows: subgrid;
             overflow-wrap: anywhere;
         }
-        .gg-duplicate-pair small, .gg-duplicate-note { color: rgba(255,255,255,0.72); }
-        .gg-duplicate-pair p { margin: 0; white-space: pre-line; line-height: 1.45; }
-        .gg-duplicate-pair .gg-meta-image { width: 100%; height: 150px; }
-        .gg-duplicate-pair button { margin: auto auto 0; padding: 9px 14px; }
+        .gg-duplicate-pair section:last-of-type { grid-column: 4 / 7; }
+        .gg-duplicate-pair section > * { grid-column: 1 / -1; }
+        .gg-duplicate-pair .gg-meta-image {
+            width: 100%;
+            align-self: start;
+        }
+        .gg-duplicate-pair .gg-meta-description {
+            grid-row: 3;
+            margin-bottom: 14px;
+        }
+        .gg-duplicate-note { margin-top: 6px; white-space: pre-line; opacity: 0.8; }
+        .gg-duplicate-pair button {
+            grid-row: 4;
+            height: 34px;
+            margin: 0;
+            font-size: 0.78rem;
+        }
+        .gg-duplicate-pair section:first-of-type button { grid-column: 1 / 3; }
+        .gg-duplicate-pair section:last-of-type button { grid-column: 2 / 4; }
+        .gg-duplicate-pair [data-both] {
+            grid-column: 3 / 5;
+            z-index: 1;
+            background: #302d50;
+            color: #fff;
+        }
+        .gg-duplicate-pair [data-both]:hover { background: #443f6a; }
+        @media (max-width: 520px) {
+            .gg-duplicate-pair, .gg-duplicate-pair section {
+                display: flex;
+                flex-direction: column;
+            }
+            .gg-duplicate-pair { gap: 12px; }
+        }
 
         .gg-admin-meta-item {
             cursor: default;
@@ -3497,9 +3561,13 @@
             }
             dataLoadSequence++;
             completeReviewData = false;
-            hideAllModals();
+            if (duplicateReview && command.type === 'delete' && command.transferTargetId) {
+                refreshMutationViews();
+            } else {
+                hideAllModals();
+                if (currentPanoid) refreshDisplay();
+            }
             hidePreviewPopup();
-            if (currentPanoid) refreshDisplay();
             updateStatus(`Syncing changes (${mutationQueue.length})...`);
             if (queueRunning || batchTimer !== null) return;
             // Fixed window from the first action. Later clicks cannot postpone it.
@@ -3896,7 +3964,6 @@
         const duplicateButton = document.getElementById('gg-admin-duplicates');
         if (duplicateButton) {
             duplicateButton.setAttribute('aria-pressed', 'false');
-            duplicateButton.textContent = 'Manage Duplicates';
             document.getElementById('gg-meta-admin-modal').classList.remove('gg-reviewing-duplicates');
         }
         setElementDisplay('gg-meta-admin-modal', 'none');
@@ -4086,7 +4153,7 @@
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.0';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.1';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
@@ -4280,7 +4347,20 @@
         adminModal.style.display = 'none';
         adminModal.innerHTML = `
             <div id="gg-admin-main-view" class="gg-modal-subview">
-                <div class="gg-modal-header">Manage Metas</div>
+                <div class="gg-modal-header gg-manage-header">Manage Metas</div>
+                <div class="gg-modal-header gg-modal-header-with-back gg-review-header">
+                    <button type="button" class="gg-modal-back-btn" id="gg-review-back" aria-label="Back to Meta List">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+                    </button>
+                    <span id="gg-review-title">Manage Duplicates</span>
+                    <span id="gg-review-count"></span>
+                    <button type="button" id="gg-review-history" hidden>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6M12 7v5l3 2"/>
+                        </svg>
+                        <span id="gg-review-switch-label"></span>
+                    </button>
+                </div>
                 <div class="gg-form-group gg-admin-controls">
                     <input type="text" id="gg-admin-search" class="gg-form-input" placeholder="Filter by country, title or description (e.g. Kenya; snorkel)">
                     <div class="gg-admin-sort-control">
@@ -4632,19 +4712,21 @@
 
         const duplicateButton = document.getElementById('gg-admin-duplicates');
         adminModal.addEventListener('error', retryOriginalImage, true);
-        duplicateButton.addEventListener('click', () => {
-            const enabled = duplicateButton.getAttribute('aria-pressed') !== 'true';
+        function setDuplicateMode(enabled) {
             duplicateButton.setAttribute('aria-pressed', String(enabled));
-            duplicateButton.textContent = enabled ? 'All metas' : 'Manage Duplicates';
             adminModal.classList.toggle('gg-reviewing-duplicates', enabled);
             duplicateReview = null;
             hidePreviewPopup();
             renderAdminMetas(document.getElementById('gg-admin-search').value);
-        });
+            document.getElementById('gg-admin-meta-list').scrollTop = 0;
+            (enabled ? document.getElementById('gg-review-back') : duplicateButton).focus();
+        }
+        duplicateButton.addEventListener('click', () => setDuplicateMode(true));
+        document.getElementById('gg-review-history').addEventListener('click', toggleDuplicateHistory);
+        document.getElementById('gg-review-back').addEventListener('click', () => setDuplicateMode(false));
 
         document.getElementById('gg-admin-search').addEventListener('input', debounce((e) => {
-            if (duplicateReview) duplicateReview.index = 0;
-            renderAdminMetas(e.target.value);
+            if (!duplicateReview) renderAdminMetas(e.target.value);
         }));
 
         document.getElementById('gg-admin-sort-options').addEventListener('change', (e) => {
@@ -5000,11 +5082,8 @@
                 delete current.previewPopup.dataset.ggPreviewCleanupId;
                 current.previewPopup.dataset.ggPreviewMode = 'meta';
                 current.previewPopup.classList.remove('gg-image-url-preview');
-                current.previewPopup.innerHTML = `
-                    <div class="gg-meta-item-title">${escapeHtml(current.options.titleFallback ? meta.title || meta.id : meta.title)}</div>
-                    ${renderMetaImage(meta.imageUrl)}
-                    <div class="gg-meta-description">${escapeHtml(clueDescription(meta))}</div>
-                `;
+                current.previewPopup.innerHTML = renderMetaPreview(meta,
+                    current.options.titleFallback ? meta.title || meta.id : meta.title);
 
                 if (!current.modal) return;
                 const modalRect = current.modal.getBoundingClientRect();
@@ -5070,13 +5149,8 @@
                 if (!sameImage && !(sameText && text.length >= 32) && !similar) continue;
                 let shared = 0;
                 for (const pano of locations) if (other.locations.has(pano)) shared++;
-                const reasons = [];
-                if (sameImage) reasons.push('Same original image URL');
-                if (sameText) reasons.push('Same description');
-                else if (similar) reasons.push('Similar descriptions');
-                if (shared) reasons.push(`${shared} shared location${shared === 1 ? '' : 's'}`);
                 pairs.push({
-                    metas: [other.meta, meta], counts: [other.locations.size, locations.size], shared, reasons,
+                    metas: [other.meta, meta], shared,
                     score: (sameImage ? 4 : 0) + (sameText ? 3 : similar ? 2 : 0) + (shared ? 1 : 0)
                 });
             }
@@ -5087,15 +5161,9 @@
     function duplicateCard(pair, index) {
         const meta = pair.metas[index];
         const from = pair.metas[1 - index];
-        const added = pair.counts[1 - index] - pair.shared;
         return `<section>
-            <strong>${escapeHtml(meta.title || meta.id)}</strong>
-            <small>${escapeHtml(meta.country)} · ${escapeHtml(getScopeLabel(displayScope(meta)))} · ${pair.counts[index]} locations</small>
-            <small>${escapeHtml(meta.id)}</small>
-            ${renderMetaImage(meta.imageUrl)}
-            <p>${escapeHtml(clueDescription(meta))}</p>
-            ${meta.note ? `<p class="gg-duplicate-note">${escapeHtml(meta.note)}</p>` : ''}
-            <button type="button" class="gg-btn-link-meta" data-keep="${escapeHtml(meta.id)}" data-remove="${escapeHtml(from.id)}">Keep this · +${added} links</button>
+            ${renderMetaPreview(meta, meta.title || 'Untitled', true)}
+            <button type="button" class="gg-btn-primary" data-keep="${escapeHtml(meta.id)}" data-remove="${escapeHtml(from.id)}">Keep This</button>
         </section>`;
     }
 
@@ -5168,7 +5236,15 @@
         return kept;
     }
 
-    function renderDuplicateReview(container, terms) {
+    function toggleDuplicateHistory() {
+        if (!duplicateReview) return;
+        const list = document.getElementById('gg-admin-meta-list');
+        duplicateReview.showKept = !duplicateReview.showKept;
+        list.scrollTop = 0;
+        renderDuplicateReview(list);
+    }
+
+    function renderDuplicateReview(container) {
         if (!duplicateReview || duplicateReview.metas !== metasData ||
             duplicateReview.user !== userLocationMap || duplicateReview.system !== systemLocationMap) {
             const pairs = findDuplicatePairs(metasData);
@@ -5177,41 +5253,37 @@
             }
             duplicateReview = {
                 metas: metasData, user: userLocationMap, system: systemLocationMap,
-                pairs, kept: loadKeptPairs(pairs), showKept: false, index: 0
+                pairs, kept: loadKeptPairs(pairs), showKept: duplicateReview?.showKept ?? false
             };
         }
         const review = duplicateReview;
-        const matching = review.pairs.filter(pair => pair.metas.some(meta => matchesMetaSearch(meta, terms)));
-        const pairs = matching.filter(pair => review.kept.has(pair.version) === review.showKept);
-        const index = Math.min(review.index, pairs.length - 1);
-        const pair = pairs[index];
-        const switchList = `<button class="gg-btn-link-meta" data-switch="true">${review.showKept ? 'Pending' : 'Kept'} (${matching.length - pairs.length})</button>`;
-        const content = pair ? `
-            <div class="gg-duplicate-nav">
-                <button class="gg-btn-link-meta" data-step="-1" ${index === 0 ? 'disabled' : ''}>Previous</button>
-                <span>Pair ${index + 1} of ${pairs.length}</span>
-                <button class="gg-btn-link-meta" data-step="1" ${index === pairs.length - 1 ? 'disabled' : ''}>Next</button>
-            </div>
-            <div class="gg-form-hint">${pair.reasons.join(' · ')}</div>
-            <div class="gg-duplicate-pair">${duplicateCard(pair, 0)}${duplicateCard(pair, 1)}</div>
-            <div class="gg-form-hint">Keeping one meta deletes the other after confirmation. Only location links are transferred.</div>
-        ` : '<div class="gg-form-hint gg-list-empty-state">No matching pairs in this list.</div>';
-        resetIncrementalList(container, `<div class="gg-duplicate-nav">
-            ${switchList}
-            ${pair ? `<button class="gg-btn-link-meta" data-both="true">${review.showKept ? 'Return to review' : 'Keep both'}</button>` : ''}
-        </div>${content}`);
-        container.scrollTop = 0;
+        const keptCount = review.pairs.filter(pair => review.kept.has(pair.version)).length;
+        if (!keptCount) review.showKept = false;
+        const pairs = review.pairs.filter(pair => review.kept.has(pair.version) === review.showKept);
+        document.getElementById('gg-review-title').textContent = review.showKept ? 'Kept Pairs' : 'Manage Duplicates';
+        document.getElementById('gg-review-count').textContent = String(pairs.length);
+        document.getElementById('gg-review-history').hidden = !keptCount;
+        document.getElementById('gg-review-switch-label').textContent = review.showKept
+            ? `Pending (${review.pairs.length - keptCount})` : `Kept (${keptCount})`;
+        const content = pairs.map(pair => `
+            <div class="gg-duplicate-pair">
+                ${duplicateCard(pair, 0)}
+                <button type="button" class="gg-btn-secondary" data-both="${pair.version}">${review.showKept ? 'Return to review' : 'Keep Both'}</button>
+                ${duplicateCard(pair, 1)}
+            </div>`).join('');
+        const scrollTop = container.scrollTop;
+        resetIncrementalList(container, content || '<div class="gg-form-hint gg-list-empty-state">No pairs in this list.</div>');
+        container.scrollTop = scrollTop;
         setMetaListClickHandler(container, event => {
             const button = event.target.closest('button');
             if (!button || button.disabled || review !== duplicateReview) return;
             if (review.metas !== metasData || review.user !== userLocationMap || review.system !== systemLocationMap) {
-                renderDuplicateReview(container, terms);
+                renderDuplicateReview(container);
                 return;
             }
-            if (button.dataset.switch) {
-                review.showKept = !review.showKept;
-                review.index = 0;
-            } else if (button.dataset.both) {
+            if (button.dataset.both) {
+                const pair = pairs.find(item => item.version === button.dataset.both);
+                if (!pair) return;
                 const kept = loadKeptPairs(review.pairs);
                 if (review.showKept) kept.delete(pair.version);
                 else kept.add(pair.version);
@@ -5222,14 +5294,12 @@
                     void showMutationError('Review Save Failed', error);
                     return;
                 }
-            } else if (button.dataset.step) {
-                review.index = index + Number(button.dataset.step);
             } else if (button.dataset.keep) {
                 selectedAdminMetaId = button.dataset.remove;
                 void deleteAdminMeta(button.dataset.keep);
                 return;
             }
-            renderDuplicateReview(container, terms);
+            renderDuplicateReview(container);
         });
     }
 
@@ -5237,11 +5307,10 @@
         const container = document.getElementById('gg-admin-meta-list');
         if (!container) return;
 
-        const terms = getMetaSearchTerms(searchTerm);
-
         if (document.getElementById('gg-admin-duplicates')?.getAttribute('aria-pressed') === 'true') {
-            return renderDuplicateReview(container, terms);
+            return renderDuplicateReview(container);
         }
+        const terms = getMetaSearchTerms(searchTerm);
 
         const filtered = metasData.map((meta, index) => ({ meta, index })).filter(entry => {
             const meta = entry.meta;
@@ -6746,6 +6815,7 @@
                 loadedUserLocationMap !== DATA_SOURCES.userLocations.defaultValue;
             applyDataSnapshot(snapshot, { prunePending: true });
             saveDataSnapshotCache(snapshot);
+            if (duplicateReview) renderAdminMetas();
 
             syncPanoidForUserAction('DB ready');
 

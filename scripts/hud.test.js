@@ -561,7 +561,7 @@ function loadMutationHud(previous = {}) {
         refreshDisplay = () => { window.renderedPano = currentPanoid; };
         // Exercise commands persisted by versions that still had the bulk delete button.
         window.queueLegacyClear = () => enqueueMutation({ type: 'clear' }, getSettingsTokenValue());
-        Object.assign(window, { deleteAdminMeta, showToolConfirm, restoreMutationQueue, processMutationQueue });
+        Object.assign(window, { deleteAdminMeta, showToolConfirm, restoreMutationQueue, processMutationQueue, renderAdminMetas });
         window.links = () => [userLocationMap.panorama, systemLocationMap.another].map(getLocationMetaIds);
     `);
     const { document, window, localStorage } = context;
@@ -616,7 +616,7 @@ function loadMutationHud(previous = {}) {
     const write = Promise.withResolvers();
     window.write = () => write.promise;
     return {
-        window, write, dialog, storage, gm, session,
+        window, write, dialog, storage, gm, session, elements,
         confirm: () => elements['#gg-dialog-confirm'](),
         cancel: () => elements['#gg-dialog-cancel'](),
         assertGameFree() {
@@ -627,6 +627,47 @@ function loadMutationHud(previous = {}) {
         }
     };
 }
+
+function reviewHeader() {
+    return {
+        'gg-review-title': {}, 'gg-review-count': {}, 'gg-review-history': {}, 'gg-review-switch-label': {}
+    };
+}
+
+test('duplicate review stays open for consecutive merges while GitHub is still syncing', async () => {
+    const { window, elements, confirm, cancel, write, dialog } = loadMutationHud();
+    let click;
+    const list = { scrollTop: 140, addEventListener: (_, listener) => { click = listener; } };
+    Object.assign(elements, reviewHeader());
+    elements['gg-admin-meta-list'] = list;
+    elements['gg-admin-duplicates'] = { getAttribute: () => 'true' };
+    window.seedUserMetas(['a', 'b', 'c', 'd'].map((id, i) => ({
+        id, title: id, imageUrl: 'https://example.com/image' + Math.floor(i / 2) + '.png'
+    })));
+    window.renderAdminMetas();
+    const press = dataset => click({ target: { closest: () => ({ dataset }) } });
+    assert.equal(elements['gg-review-count'].textContent, '2');
+    press({ keep: 'a', remove: 'b' });
+    cancel();
+    await Promise.resolve();
+    assert.equal(elements['gg-review-count'].textContent, '2');
+    for (const [keep, remove, count] of [['a', 'b', 1], ['c', 'd', 0]]) {
+        press({ keep, remove });
+        assert.equal(dialog.style.display, 'block');
+        confirm();
+        await Promise.resolve();
+        assert.equal(dialog.style.display, 'none');
+        assert.equal(elements['gg-meta-admin-modal'].style.display, 'block');
+        assert.ok(elements['gg-modal-backdrop'].classList.contains('gg-visible'));
+        assert.equal(list.scrollTop, 140);
+        assert.equal(elements['gg-review-count'].textContent, String(count));
+        assert.equal(window.getMetaById(remove), undefined);
+        assert.ok(window.getMetaById(keep));
+    }
+    write.resolve();
+    await window.processMutationQueue();
+    assert.equal(elements['gg-meta-admin-modal'].style.display, 'block');
+});
 
 test('reassignment releases the game before GitHub responds and removes stale pending links', async () => {
     const { window, confirm, write, storage, assertGameFree } = loadMutationHud();
@@ -1028,12 +1069,15 @@ test('duplicate detection compares original image paths and counts distinct pano
         { id: 'c', title: 'Sign', country: 'Peru', imageUrl: 'https://example.com/images/peru/a.png' }
     ]);
     assert.equal(pairs.length, 1);
-    assert.deepEqual(Array.from(pairs[0].counts), [2, 2]);
     assert.equal(pairs[0].shared, 1);
     const card = window.duplicateCard(pairs[0], 0);
     assert.match(card, /&lt;sign&gt;/);
     assert.match(card, /data-keep="a" data-remove="b"/);
-    assert.match(card, /\+1 links/);
+    assert.match(card, /gg-meta-item-title.*?<img .*?gg-meta-image.*?gg-meta-description/s);
+    assert.doesNotMatch(card, /<small>|Peru|2 locations/);
+    assert.match(card, />Keep This<\/button>/);
+    assert.doesNotMatch(card, />a</);
+    assert.doesNotMatch(card, /if kept/);
 });
 
 test('duplicate text suggestions require evidence beyond a repeated title or shared location', () => {
@@ -1050,17 +1094,18 @@ test('duplicate text suggestions require evidence beyond a repeated title or sha
         { ...first, id: 'elsewhere', country: 'India' }
     ]);
     assert.equal(pairs.length, 1);
-    assert.equal(pairs[0].reasons[0], 'Similar descriptions');
+    assert.equal(pairs[0].score, 2);
     assert.equal(pairs[0].metas[1].id, 'similar');
 });
 
 test('keep both is local, reversible and expires when the reviewed content changes', () => {
     const storage = {};
     const ctx = loadHud(storage, `
+        window.toggleHistory = toggleDuplicateHistory;
         window.review = (metas, container) => {
             metasData = metas;
             rebuildMetaIndexes();
-            renderDuplicateReview(container, []);
+            renderDuplicateReview(container);
         };
     `);
     ctx.localStorage.setItem = (key, value) => { storage[key] = value; };
@@ -1068,27 +1113,70 @@ test('keep both is local, reversible and expires when the reviewed content chang
     let click;
     const container = { addEventListener: (_, listener) => { click = listener; } };
     const press = dataset => click({ target: { closest: () => ({ dataset }) } });
+    const header = reviewHeader();
+    ctx.document.getElementById = id => header[id] || (id === 'gg-admin-meta-list' ? container : null);
     const metas = ['a', 'b'].map(id => ({ id, imageUrl: 'https://example.com/road.png', title: id }));
     ctx.window.review(metas, container);
-    assert.match(container.innerHTML, /Pair 1 of 1/);
+    assert.equal(header['gg-review-count'].textContent, '1');
+    assert.equal(header['gg-review-history'].hidden, true);
     assert.deepEqual(storage, {});
-    press({ both: 'true' });
+    press({ both: container.innerHTML.match(/data-both="(.*?)"/)[1] });
     const saved = JSON.parse(storage.gg_kept_meta_pairs);
     assert.equal(saved.length, 1);
     assert.match(saved[0], /^[a-f0-9]{16}$/);
     ctx.window.review([...metas].reverse(), container);
-    assert.match(container.innerHTML, /Kept \(1\)/);
+    assert.equal(header['gg-review-switch-label'].textContent, 'Kept (1)');
+    assert.equal(header['gg-review-history'].hidden, false);
     assert.doesNotMatch(container.innerHTML, /data-remove/);
-    press({ switch: 'true' });
+    ctx.window.toggleHistory();
     assert.match(container.innerHTML, /Return to review/);
-    press({ both: 'true' });
-    press({ switch: 'true' });
-    assert.match(container.innerHTML, /Pair 1 of 1/);
+    press({ both: container.innerHTML.match(/data-both="(.*?)"/)[1] });
+    assert.equal(header['gg-review-title'].textContent, 'Manage Duplicates');
+    assert.equal(header['gg-review-count'].textContent, '1');
+    assert.equal(header['gg-review-history'].hidden, true);
     assert.deepEqual(storage, {});
-    press({ both: 'true' });
+    press({ both: container.innerHTML.match(/data-both="(.*?)"/)[1] });
     ctx.window.review([{ ...metas[0], description: 'New evidence' }, metas[1]], container);
-    assert.match(container.innerHTML, /Pair 1 of 1/);
+    assert.equal(header['gg-review-count'].textContent, '1');
+    assert.equal(header['gg-review-history'].hidden, true);
     assert.deepEqual(storage, {});
+});
+
+test('duplicate review lists all pairs independently of search and acts on the selected pair', () => {
+    const storage = {};
+    const ctx = loadHud(storage, `
+        window.toggleHistory = toggleDuplicateHistory;
+        window.review = metas => {
+            metasData = metas;
+            rebuildMetaIndexes();
+            renderAdminMetas('unrelated search');
+        };
+        deleteAdminMeta = target => { window.transfer = [selectedAdminMetaId, target]; };
+    `);
+    let click;
+    const container = { scrollTop: 0, addEventListener: (_, listener) => { click = listener; } };
+    const header = reviewHeader();
+    ctx.document.getElementById = id => header[id] || (id === 'gg-admin-meta-list' ? container : { getAttribute: () => 'true' });
+    ctx.localStorage.setItem = (key, value) => { storage[key] = value; };
+    const metas = ['a', 'b', 'c', 'd', 'e', 'f'].map((id, i) => ({
+        id, title: id, imageUrl: 'https://example.com/road' + Math.floor(i / 2) + '.png'
+    }));
+    ctx.window.review(metas);
+    const buttons = [...container.innerHTML.matchAll(/data-both="([^"]+)"/g)];
+    assert.equal(buttons.length, 3);
+    assert.match(container.innerHTML, /class="gg-btn-primary" data-keep="a".*?class="gg-btn-secondary" data-both="[^"]+">Keep Both<.*?class="gg-btn-primary" data-keep="b"/s);
+    assert.doesNotMatch(container.innerHTML, /data-step|Previous|Next|Same original image URL|Similar descriptions/);
+    const press = dataset => click({ target: { closest: () => ({ dataset }) } });
+    container.scrollTop = 320;
+    press({ both: buttons[1][1] });
+    assert.equal(container.scrollTop, 320);
+    assert.equal(header['gg-review-count'].textContent, '2');
+    assert.doesNotMatch(container.innerHTML, /data-keep="[cd]"/);
+    assert.match(container.innerHTML, /data-keep="e"/);
+    ctx.window.toggleHistory();
+    assert.match(container.innerHTML, /data-keep="c" data-remove="d"/);
+    press({ keep: 'c', remove: 'd' });
+    assert.deepEqual([...ctx.window.transfer], ['d', 'c']);
 });
 
 test('older keep-both decisions are compacted without retaining the card contents', () => {
