@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.9.3
+// @version      0.10.0
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -50,6 +50,7 @@
     
     const win = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
     const HUD_LAYOUT_KEYS = { maps: 'gg_hud_size', duels: 'gg_duels_hud_layout' };
+    const MAGNIFIER_ENABLED_KEY = 'gg_image_magnifier_enabled';
     const DUELS_ENABLED_KEY = 'gg_duels_hud_enabled';
     const PENDING_LOCAL_CHANGES_STORAGE_KEY = 'gg_pending_local_changes';
     const DATA_CACHE_STORAGE_KEY = 'gg_data_cache';
@@ -505,6 +506,7 @@
     let activeScopes = loadActiveScopes();
     let editingLayout = null;
     let displayedLayout = null;
+    let magnifierEnabled = localStorage.getItem(MAGNIFIER_ENABLED_KEY) !== 'false';
     let duelsEnabled = localStorage.getItem(DUELS_ENABLED_KEY) === 'true';
     
     // Locking & Visibility State
@@ -712,7 +714,58 @@
         image.src = original;
     }
 
+    function setupImageMagnifier(hud) {
+        const container = hud.querySelector('#gg-meta-container');
+        const lens = document.createElement('canvas');
+        lens.id = 'gg-image-lens';
+        lens.setAttribute('aria-hidden', 'true');
+        lens.hidden = true;
+        hud.appendChild(lens);
+        const context = lens.getContext('2d');
+        if (!context) return;
+
+        const hide = () => { if (!lens.hidden) lens.hidden = true; };
+        container.addEventListener('pointerout', hide);
+        container.addEventListener('pointercancel', hide);
+        container.addEventListener('scroll', hide);
+        window.addEventListener('blur', hide);
+        window.addEventListener('resize', hide);
+
+        container.addEventListener('pointermove', event => {
+            const image = event.target;
+            if (!magnifierEnabled || event.pointerType === 'touch' || event.buttons ||
+                !image.matches('img.gg-meta-image') || !image.naturalWidth) return hide();
+
+            // Account for the margins created by object-fit: contain.
+            const rect = image.getBoundingClientRect();
+            const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
+            const width = image.naturalWidth * scale;
+            const height = image.naturalHeight * scale;
+            const x = event.clientX - rect.left - (rect.width - width) / 2;
+            const y = event.clientY - rect.top - (rect.height - height) / 2;
+            if (!scale || x < 0 || x > width || y < 0 || y > height) return hide();
+
+            if (lens.hidden) lens.hidden = false;
+            const size = lens.offsetWidth;
+            const pixels = Math.round(size * window.devicePixelRatio);
+            if (lens.width !== pixels) lens.width = lens.height = pixels;
+            const bounds = hud.getBoundingClientRect();
+            const left = Math.max(6, Math.min(event.clientX - size / 2, window.innerWidth - size - 6));
+            const top = Math.max(6, Math.min(event.clientY - size / 2, window.innerHeight - size - 6));
+            lens.style.left = (left - bounds.left - hud.clientLeft) + 'px';
+            lens.style.top = (top - bounds.top - hud.clientTop) + 'px';
+
+            const zoom = 2;
+            const ratio = pixels / size;
+            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            context.clearRect(0, 0, size, size);
+            context.drawImage(image, event.clientX - left - zoom * x, event.clientY - top - zoom * y,
+                zoom * width, zoom * height);
+        });
+    }
+
     function resetHudImageLoading(container) {
+        document.getElementById('gg-image-lens').hidden = true;
         hudImageObserver?.disconnect();
         hudImageObserver = null;
         container?.querySelectorAll('.gg-meta-image[src]').forEach(image => image.removeAttribute('src'));
@@ -1319,6 +1372,17 @@
             border-radius: 8px;
             margin-bottom: 8px;
             display: block;
+        }
+        #gg-image-lens {
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            background: #14132f;
+            box-shadow: 0 0 0 2px #afa5e1, 0 0 0 6px rgba(20, 19, 47, 0.88),
+                        0 8px 24px rgba(0, 0, 0, 0.45);
         }
         .gg-meta-image[data-gg-src] {
             width: 100%;
@@ -2163,11 +2227,6 @@
             --gg-context-accent: var(--gg-context-pat);
         }
 
-        #gg-settings-modal .gg-settings-danger-group {
-            --gg-context-rgb: 239, 68, 68;
-            --gg-context-accent: var(--gg-context-danger);
-        }
-
         #meta-details-view > .gg-form-group:not(:last-of-type),
         .gg-admin-details-grid > .gg-form-group:not(:last-child) {
             position: relative;
@@ -2609,19 +2668,6 @@
     function getSettingsTokenValue() {
         const tokenInput = document.getElementById('gg-gh-token');
         return ((tokenInput && tokenInput.value) || localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '').trim();
-    }
-
-    function updateDeleteUserDataSectionVisibility() {
-        const deleteSection = document.getElementById('gg-delete-user-data-section');
-        const deleteSectionDivider = document.getElementById('gg-delete-user-data-divider');
-        const tokenInput = document.getElementById('gg-gh-token');
-        const hasToken = tokenInput
-            ? Boolean(tokenInput.value.trim())
-            : hasSavedGitHubToken();
-        const display = hasToken ? '' : 'none';
-
-        if (deleteSection) deleteSection.style.display = display;
-        if (deleteSectionDivider) deleteSectionDivider.style.display = display;
     }
 
     function hasSavedGitHubToken() {
@@ -3804,6 +3850,7 @@
         `;
         mountUiNode(hud);
 
+        setupImageMagnifier(hud);
         hud.addEventListener('error', retryOriginalImage, true);
 
         // Backdrop
@@ -3882,13 +3929,20 @@
                 </div>
                 <hr class="gg-modal-divider">
 
-                <div class="gg-form-group gg-settings-danger-group" id="gg-delete-user-data-section">
-                    <label class="gg-form-label">Saved User Data</label>
-                    <button class="gg-btn-danger" id="gg-delete-user-data">Delete Saved User Data</button>
-                    <div class="gg-form-hint">Deletes user_metas.json and user_locations.json. Plonkit data stays untouched.</div>
+                <div class="gg-form-group" role="radiogroup" aria-labelledby="gg-magnifier-label">
+                    <div class="gg-form-label" id="gg-magnifier-label">Magnify images on hover</div>
+                    <div class="gg-pill-grid">
+                        <label class="gg-mode-option">
+                            <input type="radio" name="gg-magnifier" id="gg-magnifier-on">
+                            <span class="gg-tag-pill">On</span>
+                        </label>
+                        <label class="gg-mode-option">
+                            <input type="radio" name="gg-magnifier" id="gg-magnifier-off">
+                            <span class="gg-tag-pill">Off</span>
+                        </label>
+                    </div>
                 </div>
-
-                <hr class="gg-modal-divider" id="gg-delete-user-data-divider">
+                <hr class="gg-modal-divider">
 
                 <button class="gg-btn-primary" id="gg-save-settings">Save Changes</button>
                 
@@ -3904,7 +3958,6 @@
             input.addEventListener('keypress', (e) => e.stopPropagation());
             input.addEventListener('keyup', (e) => e.stopPropagation());
         });
-        settingsModal.querySelector('#gg-gh-token').addEventListener('input', updateDeleteUserDataSectionVisibility);
 
         // ADMIN MODAL
         const adminModal = document.createElement('div');
@@ -4239,14 +4292,14 @@
         function updateLayoutButtons() {
             duelsLayoutButton.disabled = !duelsOption.checked;
         }
-        settingsModal.querySelector('[role="radiogroup"]').addEventListener('change', updateLayoutButtons);
+        duelsOption.closest('[role="radiogroup"]').addEventListener('change', updateLayoutButtons);
 
         document.getElementById('gg-settings-btn').addEventListener('click', () => {
             settingsModal.querySelector(duelsEnabled ? '#gg-enable-duels' : '#gg-maps-only').checked = true;
             updateLayoutButtons();
             const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '';
             document.getElementById('gg-gh-token').value = token;
-            updateDeleteUserDataSectionVisibility();
+            settingsModal.querySelector(magnifierEnabled ? '#gg-magnifier-on' : '#gg-magnifier-off').checked = true;
             
             // Render Scope Filter
             const scopeContainer = document.getElementById('gg-settings-scope-filter');
@@ -4269,6 +4322,8 @@
         document.getElementById('gg-save-settings').addEventListener('click', () => {
              const token = document.getElementById('gg-gh-token').value.trim();
              
+             magnifierEnabled = settingsModal.querySelector('#gg-magnifier-on').checked;
+             localStorage.setItem(MAGNIFIER_ENABLED_KEY, String(magnifierEnabled));
              duelsEnabled = duelsOption.checked;
              localStorage.setItem(DUELS_ENABLED_KEY, String(duelsEnabled));
              updateVisibility();
@@ -4414,22 +4469,6 @@
             exitHudResizeMode();
         });
         document.getElementById('gg-resize-close').addEventListener('click', exitHudResizeMode);
-
-        document.getElementById('gg-delete-user-data').addEventListener('click', async () => {
-            const confirmed = await showToolConfirm(
-                'Delete Saved User Data',
-                'This deletes your own BetterMetas entries from GitHub: user_metas.json and user_locations.json. Plonkit data stays untouched.',
-                { confirmText: 'Review Deletion', cancelText: 'Cancel', danger: true }
-            );
-            if (!confirmed) return;
-
-            const reallyConfirmed = await showToolConfirm(
-                'Delete Saved User Data?',
-                'Your saved user metas and saved user location links will be lost.',
-                { confirmText: 'Delete User Data', cancelText: 'Cancel', danger: true }
-            );
-            if (reallyConfirmed) await deleteSavedUserData();
-        });
 
         document.getElementById('meta-close-btn').addEventListener('click', () => {
             hideMetaModal();
@@ -5349,16 +5388,6 @@
         }, token);
     }
 
-    async function deleteSavedUserData() {
-        const token = getSettingsTokenValue();
-        if (!token) {
-            await showToolAlert('No Token Saved', 'Cannot delete saved user data without a saved GitHub token.');
-            return;
-        }
-
-        return enqueueMutation({ type: 'clear' }, token);
-    }
-
     function updateHUD(metas, predicted = []) {
         const container = document.getElementById('gg-meta-container');
         if (!container) return;
@@ -5924,6 +5953,10 @@
 
         const shouldShow = Boolean(editingLayout) || (resultActive && !userDismissed);
         document.body.classList.toggle('gg-hud-active', shouldShow);
+        if (!shouldShow || editingLayout) {
+            const lens = hud.querySelector('#gg-image-lens');
+            if (!lens.hidden) lens.hidden = true;
+        }
         hud.classList.toggle('gg-visible', shouldShow);
         if (resultBecameActive || (resultActive && !currentPanoid)) {
             syncPanoidForUserAction('result visibility');

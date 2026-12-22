@@ -171,8 +171,6 @@ Ordinary users need no GitHub token. A token configured in the current Settings 
 
 If you already use this feature, use a short-lived, narrowly scoped credential restricted to the required repository, never share it, and revoke it if exposure is suspected. Clearing the Settings field and saving removes the saved value for that browser origin but does not revoke the credential on GitHub. Do not put credentials in screenshots, issues, shell history, or committed files.
 
-**Delete Saved User Data** clears the shared user-meta and user-location data through the GitHub API; it does not merely clear a local browser cache. Do not use it for troubleshooting or routine testing.
-
 ### Background writes
 
 Each confirmed change appears locally while the userscript saves it to GitHub. It collects changes for 2.5 seconds and groups up to 25 compatible actions. Each changed file gets its own write. If a batch fails, BetterMetas retries actions individually and skips completed files. A multi-file operation can therefore succeed only in part. Check the affected files after an error.

@@ -77,7 +77,7 @@ Do not use maintainer edit/delete controls for a smoke test. They write to the o
 
 If the HUD does not appear, check userscript-manager execution permissions, confirm that only one copy is enabled, reload GeoGuessr, and test a recognized round-result screen. Collect redacted console errors rather than exporting a browser profile.
 
-Cached data can delay visible changes. A fresh test profile avoids mixing old cached data with a new test. **Delete Saved User Data** is a maintainer repository operation, not a local cache reset.
+Cached data can delay visible changes. A fresh test profile avoids mixing old cached data with a new test.
 
 Before publishing a userscript change, review its `@version`, `@match`, `@grant`, `@connect`, `@updateURL`, and `@downloadURL` metadata. Increment `@version` for a new userscript update. Keep the official `main` distribution URLs intact; changing the branch or file path requires a deliberate migration. Documentation-only changes do not need a userscript-version bump.
 

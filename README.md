@@ -46,7 +46,7 @@ The userscript's update metadata points to the official `main` branch. Use your 
 ## Usage
 
 1. Complete a GeoGuessr round and open its result screen. To include Duels, select **Maps & Duels** in Settings.
-2. Scroll through the linked and suggested metas. Scope filters in Settings apply to suggestions. Directly linked clues stay visible.
+2. Scroll through the linked and suggested metas. Hover over a clue image to magnify it. To disable the lens, set **Magnify images on hover** to **Off** in Settings and save your changes. Scope filters in Settings apply to suggestions. Directly linked clues stay visible.
 3. Use **Add** to search existing metas or describe a new clue. Without a maintainer token, a contribution opens a pre-filled GitHub issue. Check the proposed content before submitting it. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current process.
 
 BetterMetas is intended for learning from completed rounds. Follow [GeoGuessr's Community Rules](https://www.geoguessr.com/community-rules); result-screen visibility is not a guarantee of permission to use it in every game mode or competition.
