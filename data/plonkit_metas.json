@@ -43197,7 +43197,10 @@
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/france/2_bordeauxpine.png",
         "scope": "region",
-        "tags": [],
+        "tags": [
+          "plants",
+          "landscape"
+        ],
         "learnable": [
           {
             "mapId": "683b693d2f73cb18916106b7",
