@@ -1409,6 +1409,8 @@ test('the HUD title opens a versioned credits dialog outside the status line', (
     const headerVersion = source.match(/@version\s+(\S+)/)[1];
     const hud = source.slice(source.indexOf('function createHUD()'), source.indexOf('mountUiNode(hud);'));
     assert.match(hud, /<button[^>]+id="gg-about-btn"[^>]+aria-haspopup="dialog"/);
+    assert.match(hud, /id="gg-about-btn"[^>]*>BetterMetas<\/button>/);
+    assert.doesNotMatch(source, /#gg-about-btn:hover/);
     assert.doesNotMatch(hud, /openstreetmap/i);
     const node = () => ({
         handlers: {},
@@ -1427,7 +1429,10 @@ test('the HUD title opens a versioned credits dialog outside the status line', (
     document.body = { appendChild: element => assert.equal(element, dialog) };
     window.setupAboutDialog(trigger);
     assert.ok(dialog.innerHTML.includes('Version ' + headerVersion));
-    assert.match(dialog.innerHTML, /Welcome to BetterMetas!/);
+    assert.match(dialog.innerHTML, /id="gg-about-title">BetterMetas<\/h2>/);
+    assert.doesNotMatch(dialog.innerHTML, /After each round/);
+    assert.match(dialog.innerHTML, /Version [^<]+<\/div>\s*<hr class="gg-modal-divider">\s*<div class="gg-credits"/);
+    assert.match(dialog.innerHTML, /<hr class="gg-modal-divider">\s*<button type="button" class="gg-btn-secondary" autofocus>Close<\/button>/);
     assert.match(dialog.innerHTML, /https:\/\/www.openstreetmap.org\/copyright/);
     assert.equal(dialog.innerHTML.match(/rel="noopener noreferrer"/g).length, 5);
     trigger.handlers.click();

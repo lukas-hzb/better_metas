@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.11.1
+// @version      0.11.2
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -1425,21 +1425,9 @@
             padding-bottom: var(--gg-meta-divider-gap);
         }
         #gg-about-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 3px 0;
-            border: 0;
-            background: none;
-            color: inherit;
-            font: inherit;
-            letter-spacing: inherit;
-            text-shadow: inherit;
+            all: unset;
             cursor: pointer;
         }
-        #gg-about-btn svg { opacity: 0.65; }
-        #gg-about-btn:hover svg, #gg-about-btn:focus-visible svg { opacity: 1; }
-        #gg-about-btn:hover, #gg-about-btn:focus-visible { color: #d3cbff; }
         #gg-about-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
         .gg-meta-content {
             font-size: 0.9rem;
@@ -1816,8 +1804,7 @@
 
         #gg-about-modal {
             margin: 0;
-            width: min(390px, 92vw);
-            max-width: 92vw;
+            width: min(420px, calc(100vw - 32px));
             box-sizing: border-box;
             overscroll-behavior: contain;
         }
@@ -1826,47 +1813,20 @@
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
         }
-        #gg-about-modal .gg-modal-header { margin: 0 0 14px; }
-        #gg-about-modal p {
-            margin: 0;
-            color: rgba(255,255,255,0.84);
-            font-size: 0.89rem;
-            line-height: 1.5;
-            font-weight: 500;
-        }
-        #gg-about-modal .gg-about-version {
-            display: block;
-            margin-bottom: 5px;
-            color: #c8bfff;
-            font-size: 0.76rem;
-            letter-spacing: 0.06em;
-        }
-        #gg-about-modal h3 {
-            font-size: 0.95rem;
-            margin: 20px 0 8px;
-        }
+        #gg-about-modal .gg-modal-header { margin: 0; }
+        #gg-about-modal .gg-modal-header::after { display: none; }
         #gg-about-modal .gg-credits {
-            display: grid;
-            border-radius: 14px;
-            background: rgba(10,8,35,0.32);
-            padding: 4px 14px;
+            margin: 0;
+            font-size: 0.76rem;
+            line-height: 1.65;
+            font-weight: 500;
+            color: rgba(255,255,255,0.68);
         }
         #gg-about-modal .gg-credits a {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-align: left;
-            font-size: 0.84rem;
-            color: #f0edff;
-            padding: 9px 0;
+            color: rgba(255,255,255,0.68);
             text-decoration: none;
         }
-        #gg-about-modal .gg-credits a + a { border-top: 1px solid rgba(255,255,255,0.1); }
-        #gg-about-modal .gg-credits a::after { content: '↗'; color: #c8bfff; }
-        #gg-about-modal .gg-credits a:hover, #gg-about-modal .gg-credits a:focus-visible {
-            color: var(--gg-context-normal);
-            text-decoration: underline;
-        }
+        #gg-about-modal a:is(:hover, :focus-visible) { text-decoration: underline; }
 
         .gg-dialog-message {
             overflow-wrap: anywhere;
@@ -2432,9 +2392,8 @@
             margin-top: var(--modal-related-gap);
         }
 
-        #gg-admin-duplicates { margin-right: 10px; }
         #gg-meta-admin-modal.gg-reviewing-duplicates { width: min(760px, calc(100vw - 32px)); }
-        .gg-reviewing-duplicates .gg-admin-sort-control > :not(button) { display: none; }
+        .gg-reviewing-duplicates .gg-admin-sort-control { display: none; }
         .gg-reviewing-duplicates #gg-admin-meta-list { height: min(54vh, 550px); padding: 12px; }
         .gg-duplicate-nav, .gg-duplicate-pair {
             display: flex;
@@ -4055,7 +4014,7 @@
         const duplicateButton = document.getElementById('gg-admin-duplicates');
         if (duplicateButton) {
             duplicateButton.setAttribute('aria-pressed', 'false');
-            duplicateButton.textContent = 'Duplicates';
+            duplicateButton.textContent = 'Manage Duplicates';
             document.getElementById('gg-meta-admin-modal').classList.remove('gg-reviewing-duplicates');
         }
         setElementDisplay('gg-meta-admin-modal', 'none');
@@ -4245,7 +4204,7 @@
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.11.1';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.11.2';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
@@ -4258,14 +4217,16 @@
         dialog.className = 'gg-context-surface gg-context-neutral';
         dialog.setAttribute('aria-labelledby', 'gg-about-title');
         dialog.innerHTML = `
-            <span class="gg-about-version">Version ${escapeHtml(version)}</span>
-            <h2 class="gg-modal-header" id="gg-about-title">Welcome to BetterMetas!</h2>
-            <p>After each round, explore the clues that can help you recognize a place next time. Linked clues belong to the exact panorama. Predicted clues are suggestions based on the location.</p>
-            <h3>Credits</h3>
-            <div class="gg-credits">
-                ${credits.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`).join('')}
+            <h2 class="gg-modal-header" id="gg-about-title">BetterMetas</h2>
+            <div class="gg-form-hint">Version ${escapeHtml(version)}</div>
+            <hr class="gg-modal-divider">
+            <div class="gg-credits" role="group" aria-label="Credits">
+                ${[credits.slice(0, 2), credits.slice(2, 4), credits.slice(4)].map(row =>
+                    row.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`).join(' · ')
+                ).join('<br>')}
             </div>
-            <button type="button" class="gg-btn-primary" autofocus>Close</button>
+            <hr class="gg-modal-divider">
+            <button type="button" class="gg-btn-secondary" autofocus>Close</button>
         `;
         mountUiNode(dialog);
         trigger.addEventListener('click', () => {
@@ -4289,10 +4250,7 @@
         syncHudLayout(hud);
         hud.innerHTML = `
             <div class="gg-meta-title">
-                <button type="button" id="gg-about-btn" class="gg-normal-title" aria-haspopup="dialog" aria-controls="gg-about-modal" title="About BetterMetas &amp; credits" aria-label="About BetterMetas and credits">
-                    BetterMetas
-                    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.5v.1"/></svg>
-                </button>
+                <button type="button" id="gg-about-btn" class="gg-normal-title" aria-haspopup="dialog" aria-controls="gg-about-modal" aria-label="About BetterMetas and credits">BetterMetas</button>
                 <span class="gg-resize-mode-title">Move HUD</span>
                 <div class="gg-normal-controls">
                     <button id="gg-meta-admin-btn" title="Manage Metas" aria-label="Manage Metas">
@@ -4444,7 +4402,6 @@
                 <div class="gg-form-group gg-admin-controls">
                     <input type="text" id="gg-admin-search" class="gg-form-input" placeholder="Filter by country, title or tags (e.g. Kenya; snorkel)">
                     <div class="gg-admin-sort-control">
-                        <button type="button" id="gg-admin-duplicates" class="gg-btn-link-meta" aria-pressed="false">Duplicates</button>
                         <label class="gg-form-label" for="gg-admin-sort-options">Sort by</label>
                         <span class="gg-admin-sort-select-wrap">
                             <select id="gg-admin-sort-options" class="gg-form-input gg-admin-sort-select">
@@ -4458,7 +4415,10 @@
                 </div>
                 <div id="gg-admin-meta-list" class="gg-admin-meta-list"></div>
                 <hr class="gg-modal-divider">
-                <button class="gg-btn-secondary" id="gg-admin-close-btn">Close</button>
+                <div class="gg-admin-actions">
+                    <button type="button" id="gg-admin-duplicates" class="gg-btn-primary gg-btn-edit" aria-pressed="false">Manage Duplicates</button>
+                    <button type="button" class="gg-btn-secondary" id="gg-admin-close-btn">Close</button>
+                </div>
             </div>
 
             <div id="gg-admin-details-view" class="gg-modal-subview gg-hidden">
@@ -4836,7 +4796,7 @@
         duplicateButton.addEventListener('click', () => {
             const enabled = duplicateButton.getAttribute('aria-pressed') !== 'true';
             duplicateButton.setAttribute('aria-pressed', String(enabled));
-            duplicateButton.textContent = enabled ? 'All metas' : 'Duplicates';
+            duplicateButton.textContent = enabled ? 'All metas' : 'Manage Duplicates';
             adminModal.classList.toggle('gg-reviewing-duplicates', enabled);
             duplicateReview = null;
             hidePreviewPopup();
