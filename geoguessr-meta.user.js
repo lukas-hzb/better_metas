@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.10.0
+// @version      0.11.0
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -10,12 +10,15 @@
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=geoguessr.com
 // @run-at       document-start
 // @grant        GM_xmlhttpRequest
+// @grant        GM_registerMenuCommand
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_deleteValue
 // @grant        GM_getResourceText
 // @resource     plonkitMetas https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/plonkit_metas.json
+// @resource     almMetas https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/alm_metas.json
 // @resource     plonkitLocations https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/plonkit_locations.json
+// @resource     almLocations https://raw.githubusercontent.com/lukas-hzb/better_metas/main/data/alm_locations.json
 // @grant        unsafeWindow
 // @connect      github.com
 // @connect      raw.githubusercontent.com
@@ -24,6 +27,230 @@
 
 (function() {
     'use strict';
+
+    function roadNames(value) {
+        const values = Array.isArray(value) ? value : [value];
+        return values
+            .flatMap(value => String(value || '').split(';'))
+            .map(road => road.trim())
+            .filter(Boolean);
+    }
+
+    function getNormalizedRoadNames(value) {
+        return roadNames(value).map(road => road.toLowerCase().replace(/[’‘]/g, "'").replace(/\b([a-z]{1,4})[ -](?=\d)/g, '$1'));
+    }
+
+    const COUNTRY_ALIAS_MAP = {
+        "france": (lat, lng) => {
+            // Reunion Check
+            if (lat < -19 && lat > -22 && lng > 54 && lng < 57) return "Reunion";
+            return "France";
+        },
+        "china": (lat, lng) => {
+            // Hong Kong / Macau Check
+            if (lat > 22 && lat < 23 && lng > 113.8 && lng < 114.5) return "Hong Kong";
+            if (lat > 22 && lat < 22.3 && lng > 113.5 && lng < 113.6) return "Macau";
+            return "China";
+        },
+        "south georgia and the south sandwich islands": "South Georgia & Sandwich Islands",
+        "israel": "Israel & the West Bank",
+        "curacao": "Curaçao",
+        "bosnia & herzegovina": "Bosnia and Herzegovina",
+        "bosnia and herzegovina": "Bosnia and Herzegovina",
+        "åland islands": "Finland",
+        "usa": "United States of America",
+        "united states": "United States of America",
+        "united states of america": "United States of America",
+        "uk": "United Kingdom",
+        "united kingdom": "United Kingdom",
+        "uae": "United Arab Emirates",
+        "united arab emirates": "United Arab Emirates",
+        "virgin islands, u.s.": "US Virgin Islands",
+        "u.s. virgin islands": "US Virgin Islands",
+        "us virgin islands": "US Virgin Islands"
+    };
+
+    function normalizeCountry(name, lat, lng) {
+        if (typeof name !== 'string' || !name.trim() || /^(?:unknown(?: location)?|\d+)$/i.test(name.trim())) return 'Unknown';
+        let target = name;
+        const aliasKey = String(name).trim().toLowerCase();
+        if (Object.hasOwn(COUNTRY_ALIAS_MAP, aliasKey)) {
+            const mapping = COUNTRY_ALIAS_MAP[aliasKey];
+            if (typeof mapping === 'function') {
+                target = mapping(parseFloat(lat), parseFloat(lng));
+            } else {
+                target = mapping;
+            }
+        }
+        return target;
+    }
+
+    function normalizedPlace(value, scope) {
+        const name = String(value || '').normalize('NFD').replace(/\p{M}/gu, '')
+            .toLowerCase().trim().replace(/[’‘]/g, "'").replace(/[\s–—-]+/g, ' ');
+        // Keep directional words: West Virginia and Virginia are different states.
+        return scope === 'region'
+            ? name.replace(/ (?:province|prefecture|region|governorate|county|state)$/, '')
+            : name;
+    }
+
+    function placeMatches(names, current, scope) {
+        if (!names || !current) return false;
+        const key = normalizedPlace(current, scope);
+        return (Array.isArray(names) ? names : [names]).some(name => normalizedPlace(name, scope) === key);
+    }
+
+    function roadMatches(left, right) {
+        if (left === right) return true;
+        // Match a whole alphanumeric route code even with a local road name.
+        // Never infer a route from a shared prefix or number alone.
+        const code = /^(?:[a-z]{1,4}-?\d+[a-z]?(?:-[a-z])?)$/;
+        const includesCode = (road, ref) => code.test(ref) &&
+            road.split(/[^a-z0-9-]+/).includes(ref);
+        return includesCode(left, right) || includesCode(right, left);
+    }
+
+    function googleAddress(components) {
+        const part = type => components.find(c => c.types.includes(type));
+        return {
+            country: part('country')?.long_name,
+            code: part('country')?.short_name,
+            region: part('administrative_area_level_1')?.long_name,
+            subregion: part('administrative_area_level_2')?.long_name,
+            city: part('locality')?.long_name || part('postal_town')?.long_name,
+            road: part('route')?.long_name
+        };
+    }
+
+    function reverseLookupUrl(lat, lng, endpoint = 'https://nominatim.openstreetmap.org/reverse') {
+        return `${endpoint}?format=json&lat=${Number(lat.toFixed(5))}&lon=${Number(lng.toFixed(5))}&accept-language=en`;
+    }
+
+    function nominatimAddress(a) {
+        const road = a.road || a.pedestrian || a.highway || a.street;
+        const isSweden = a.country_code === 'se';
+        const municipality = isSweden || a.country_code === 'nl';
+        return {
+            country: a.country, code: a.country_code?.toUpperCase(),
+            region: a.state || (isSweden && a.county) || a.region || a.province,
+            subregion: municipality ? a.municipality : a.county || a.department,
+            city: a.city || a.town || a.village || a.hamlet || a.municipality,
+            road: road?.includes(';') ? road.split(';').map(s => s.trim()).filter(Boolean) : road
+        };
+    }
+
+    function areaKey(name, country, scope) {
+        const key = normalizedPlace(name, scope);
+        if (country === 'Russia' && scope === 'region') {
+            if (key === 'st. petersburg') return 'saint petersburg';
+            if (key === 'republic of bashkortostan') return 'bashkortostan';
+            if (key === 'bashkiria') return 'bashkortostan';
+            if (/^(tambov|yaroslavl|ryazan|rostov|penza|volgograd) oblast$/.test(key)) return key.slice(0, -7);
+        }
+        if (country === 'Sweden') {
+            if (scope === 'subregion') {
+                const base = key.replace(/ (?:kommun|municipality)$/, '');
+                return ['linkopings', 'norrkopings', 'jonkopings'].includes(base) ? base.slice(0, -1) : base;
+            }
+            if (scope === 'region') {
+                const base = key.replace(/ lan$/, '');
+                return ['vasterbottens', 'ostergotlands', 'jonkopings', 'hallands'].includes(base) ? base.slice(0, -1) : base;
+            }
+        }
+        if (country === 'Netherlands' && scope === 'region' && key === 'zuid holland') return 'south holland';
+        if (country === 'Chile' && scope === 'region' && key === 'bio bio') return 'biobio';
+        if (country === 'France' && scope === 'region') {
+            if (key === 'great east') return 'grand est';
+            if (key === 'normandy') return 'normandie';
+            if (key === 'corsica') return 'corse';
+            if (key === 'brittany') return 'bretagne';
+            if (key === 'occitania') return 'occitanie';
+            if (key === 'new aquitaine') return 'nouvelle aquitaine';
+        }
+        return key;
+    }
+
+    // Merge each level independently. A missing value can be supplied by either
+    // service, but a disagreement must never be settled by response order.
+    function resolveAddress(google, nom, lat, lng, saved = null) {
+        const g = normalizeCountry(google.country, lat, lng);
+        const n = normalizeCountry(nom.country, lat, lng);
+        const conflict = google.code && nom.code ? google.code !== nom.code :
+            g !== 'Unknown' && n !== 'Unknown' && g !== n;
+        if (conflict) return { countryConflict: true };
+        const storedCountry = normalizeCountry(saved?.country || saved?.nominatimCountry, lat, lng);
+        const country = g !== 'Unknown' ? g : n !== 'Unknown' ? n : storedCountry;
+        const prior = country !== 'Unknown' && country === storedCountry ? saved : null;
+        const agree = (field, fallback) => {
+            const a = google[field], b = nom[field];
+            if (a && b && areaKey(a, country, field) !== areaKey(b, country, field)) return null;
+            return a || b || fallback || null;
+        };
+        const region = google.country === 'Åland Islands' || nom.country === 'Åland Islands' ? 'Åland' : agree('region', prior?.region);
+        const parentMatches = !prior?.region || areaKey(prior.region, country, 'region') === areaKey(region, country, 'region');
+        const local = parentMatches ? prior : null;
+        const subregion = agree('subregion', local?.subregion);
+        const sameDistrict = !local?.subregion || areaKey(local.subregion, country, 'subregion') === areaKey(subregion, country, 'subregion');
+        const detail = sameDistrict ? local : null;
+        const roads = getNormalizedRoadNames(google.road);
+        const others = roadNames(nom.road);
+        const road = roads.length && others.length
+            ? others.filter(name => {
+                const [key] = getNormalizedRoadNames(name);
+                return roads.some(other => roadMatches(key, other));
+            })
+            : nom.road || google.road || detail?.road;
+        return {
+            country: country === 'Unknown' ? null : country,
+            nominatimCountry: nom.country || null,
+            region,
+            subregion: region && subregion && !placeMatches(region, subregion, 'region') ? subregion : null,
+            city: agree('city', detail?.city),
+            road: road?.length ? road : null
+        };
+    }
+
+    // A guide card may have additional ALM examples. Keep one stable card ID
+    // and apply the curated image only to the combined view.
+    function combineSystemGroups(plonkit, alm) {
+        const groups = new Map(plonkit.map(group => [group.country, { ...group, metas: [...group.metas] }]));
+        const examples = new Map();
+        for (const group of alm) {
+            for (const {metaId, learnable, imageUrl} of group.examples || []) {
+                if (examples.has(metaId)) throw new Error('Duplicate ALM examples for ' + metaId);
+                examples.set(metaId, {learnable, ...(imageUrl ? {imageUrl} : {})});
+            }
+            const existing = groups.get(group.country);
+            if (existing) existing.metas.push(...group.metas);
+            else groups.set(group.country, {country: group.country, code: group.code, metas: [...group.metas]});
+        }
+        for (const group of groups.values()) {
+            group.metas = group.metas.map(meta => {
+                if (!examples.has(meta.id)) return meta;
+                const extra = examples.get(meta.id);
+                examples.delete(meta.id);
+                return {...meta, ...extra};
+            });
+        }
+        if (examples.size) throw new Error('Missing card for ALM examples: ' + examples.keys().next().value);
+        return [...groups.values()];
+    }
+
+    function combineSystemLocations(plonkit, alm) {
+        const locations = {...plonkit};
+        for (const [id, row] of Object.entries(alm)) {
+            locations[id] = Object.hasOwn(plonkit, id) ? mergeLocationEntries(plonkit[id], row) : row;
+        }
+        return locations;
+    }
+
+    // Import tools require this file directly so stored and live addresses use
+    // the same normalization, without starting browser hooks in Node.
+    if (typeof window === 'undefined' && typeof module !== 'undefined') {
+        module.exports = { combineSystemGroups, combineSystemLocations, normalizeCountry, areaKey, nominatimAddress, resolveAddress,
+            reverseLookupUrl, getNormalizedRoadNames, roadMatches };
+        return;
+    }
 
     const DEBUG_LOGGING = false;
     const REPO_OWNER = 'lukas-hzb';
@@ -41,6 +268,10 @@
     const API_USER_LOCATIONS_URL = getApiFileUrl(USER_LOCATIONS_FILE);
     const API_USER_METAS_URL = getApiFileUrl(USER_METAS_FILE);
     const API_SYSTEM_LOCATIONS_URL = getApiFileUrl(SYSTEM_LOCATIONS_FILE);
+    const ALM_METAS_FILE = 'data/alm_metas.json';
+    const ALM_LOCATIONS_FILE = 'data/alm_locations.json';
+    const API_ALM_METAS_URL = getApiFileUrl(ALM_METAS_FILE);
+    const API_ALM_LOCATIONS_URL = getApiFileUrl(ALM_LOCATIONS_FILE);
     const API_SYSTEM_METAS_URL = getApiFileUrl(SYSTEM_METAS_FILE);
     const getApiUrlForBranch = (apiUrl) => `${apiUrl}?ref=${encodeURIComponent(REPO_BRANCH)}`;
 
@@ -54,8 +285,9 @@
     const DUELS_ENABLED_KEY = 'gg_duels_hud_enabled';
     const PENDING_LOCAL_CHANGES_STORAGE_KEY = 'gg_pending_local_changes';
     const DATA_CACHE_STORAGE_KEY = 'gg_data_cache';
-    const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:6`;
+    const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:7`;
     const ACTIVE_SCOPES_STORAGE_KEY = 'gg_active_scopes';
+    const SUBREGION_FILTER_KEY = 'gg_subregion_filter_configured';
     const QUEUE_TAB_KEY = 'gg_mutation_tab';
     const GITHUB_TOKEN_STORAGE_KEY = 'gg_gh_token';
     const DEFAULT_HUD_WIDTH = '320px';
@@ -109,8 +341,28 @@
     let metaRenderVersion = 0;
     let lastProximityCacheKey = null;
     let lastProximityMatches = [];
-    let indexedLocationEntries = [];
-    let indexedStaticMetas = [];
+    let indexedLocationEntries;
+    let indexedStaticMetas;
+
+    function indexByCountry(entries) {
+        const groups = new Map();
+        for (const [order, entry] of entries.entries()) {
+            entry.order = order;
+            if (!groups.has(entry.country)) groups.set(entry.country, []);
+            groups.get(entry.country).push(entry);
+        }
+        return { entries, groups };
+    }
+
+    function countryCandidates(index, matchesCountry, unknown) {
+        if (unknown) return index.entries;
+        const groups = [];
+        for (const [country, group] of index.groups) {
+            if (matchesCountry(country)) groups.push(group);
+        }
+        if (groups.length < 2) return groups[0] || [];
+        return groups.flat().sort((a, b) => a.order - b.order);
+    }
     
     /** @type {Meta[]} Loaded meta definitions */
     let metasData = [];
@@ -171,17 +423,10 @@
             country: currentLocationData.country || null,
             nominatimCountry: currentLocationData.nominatimCountry || null,
             region: currentLocationData.region || null,
+            subregion: currentLocationData.subregion || null,
             city: currentLocationData.city || null,
             road: currentLocationData.road || null
         };
-    }
-
-    function getNormalizedRoadNames(value) {
-        const values = Array.isArray(value) ? value : [value];
-        return values
-            .flatMap(value => String(value || '').split(';'))
-            .map(road => road.toLowerCase().trim().replace(/[’‘]/g, "'").replace(/\b([a-z]{1,4})[ -](?=\d)/g, '$1'))
-            .filter(Boolean);
     }
 
     function mergeLocationEntries(systemEntry, userEntry) {
@@ -194,7 +439,15 @@
 
         const systemData = Array.isArray(systemEntry) ? { metas: systemEntryMetaIds } : { ...systemEntry };
         const userData = Array.isArray(userEntry) ? { metas: userEntryMetaIds } : { ...userEntry };
-        return normalizeLocationEntry({ ...systemData, ...userData, metas: mergedMetaIds });
+        const merged = { ...systemData, ...userData, metas: mergedMetaIds };
+        if (systemData.subregion && !userData.subregion) delete merged.subregion;
+        if (!userData.country || !systemData.country || systemData.country === userData.country) {
+            for (const key of ['country', 'nominatimCountry', 'region', 'city', 'road', 'lat', 'lng']) {
+                if (systemData[key] != null) merged[key] ??= systemData[key];
+            }
+            if (placeMatches(merged.region, systemData.region, 'region')) merged.subregion ??= systemData.subregion;
+        }
+        return normalizeLocationEntry(merged);
     }
 
     function getCombinedLocationEntry(panoid) {
@@ -219,6 +472,16 @@
 
     function addMetaIdsToLocationMap(locations, panoid, metaIds, locationSnapshot) {
         const entry = normalizeLocationEntry(locations[panoid]) || { ...locationSnapshot, metas: [] };
+        // Fill gaps on legacy links without replacing reviewed address data.
+        if (locationSnapshot && (!entry.country || !locationSnapshot.country || entry.country === locationSnapshot.country)) {
+            for (const field of ['lat', 'lng', 'country', 'nominatimCountry', 'region', 'city', 'road']) {
+                if (locationSnapshot[field] != null) entry[field] ??= locationSnapshot[field];
+            }
+            if (locationSnapshot.subregion && entry.region && locationSnapshot.region &&
+                areaKey(entry.region, entry.country, 'region') === areaKey(locationSnapshot.region, entry.country, 'region')) {
+                entry.subregion ??= locationSnapshot.subregion;
+            }
+        }
         locations[panoid] = entry;
         metaIds.forEach(id => {
             if (!entry.metas.includes(id)) {
@@ -343,6 +606,7 @@
                 meta.section,
                 meta.crossing ? 'Zebrastreifen Fußgängerüberweg Fussgängerüberweg zebra crossing crosswalk pedestrian crossing' : '',
                 meta.region, meta.city, meta.road,
+                ...(Array.isArray(meta.subregions) ? meta.subregions.flatMap(a => [a?.region, a?.name]) : []),
                 ...(Array.isArray(meta.learnable) ? meta.learnable.flatMap(example => [example?.title, example?.detail]) : []),
                 meta.note,
                 meta.scope,
@@ -353,12 +617,12 @@
     }
 
     function rebuildProximityIndexes() {
-        indexedLocationEntries = [];
+        const entries = [];
         forEachCombinedLocationEntry((panoid, entry) => {
             const lat = normalizeCoordinate(entry.lat);
             const lng = normalizeCoordinate(entry.lng);
             const country = normalizeCountry(entry.country || entry.nominatimCountry, lat, lng);
-            indexedLocationEntries.push({
+            entries.push({
                 metaIds: getLocationMetaIds(entry),
                 lat,
                 lng,
@@ -368,7 +632,8 @@
                 roads: getNormalizedRoadNames(entry.road)
             });
         });
-        indexedStaticMetas = metasData.map(meta => {
+        indexedLocationEntries = indexByCountry(entries);
+        indexedStaticMetas = indexByCountry(metasData.map(meta => {
             const lat = normalizeCoordinate(meta.lat);
             const lng = normalizeCoordinate(meta.lng);
             return {
@@ -380,7 +645,7 @@
                 city: meta.city,
                 roads: getNormalizedRoadNames(meta.road)
             };
-        });
+        }));
         proximityIndexDirty = false;
         proximityIndexVersion += 1;
         lastProximityCacheKey = null;
@@ -460,8 +725,8 @@
         if (typeof GM_getResourceText !== 'function') return null;
         try {
             return normalizeDataSnapshot({
-                systemMetas: JSON.parse(GM_getResourceText('plonkitMetas')),
-                systemLocationMap: JSON.parse(GM_getResourceText('plonkitLocations'))
+                systemMetas: combineSystemGroups(JSON.parse(GM_getResourceText('plonkitMetas')), JSON.parse(GM_getResourceText('almMetas'))),
+                systemLocationMap: combineSystemLocations(JSON.parse(GM_getResourceText('plonkitLocations')), JSON.parse(GM_getResourceText('almLocations')))
             });
         } catch (err) {
             console.warn('[BetterMetas] Bundled data unavailable:', err);
@@ -499,8 +764,8 @@
     let activeDialog = null;
     let backgroundRefreshTimer = null;
     
-    const ALL_SCOPES = ['countrywide', 'region', 'city', 'road', '1000km', '100km', '10km', '1km', 'unique'];
-    const LINKED_META_SCOPE_ORDER = ['unique', '1km', '10km', 'road', 'city', '100km', 'region', '1000km', 'countrywide'];
+    const ALL_SCOPES = ['countrywide', 'region', 'subregion', 'city', 'road', '1000km', '100km', '10km', '1km', 'unique'];
+    const LINKED_META_SCOPE_ORDER = ['unique', '1km', '10km', 'road', 'city', '100km', 'subregion', 'region', '1000km', 'countrywide'];
     const LINKED_META_SCOPE_RANK = new Map(LINKED_META_SCOPE_ORDER.map((scope, index) => [scope, index]));
     const TAG_PRESETS = ['plants', 'landscape', 'bollards', 'poles', 'signs', 'plates', 'cars', 'soil', 'structures', 'road', 'camera', 'language', 'architecture'];
     let activeScopes = loadActiveScopes();
@@ -529,20 +794,7 @@
     let streetViewListenerHandles = [];
     let sharedGeocoder = null;
     let activeNominatimController = null;
-    let activeNominatimKey = null;
-    const recentlyGeocodedLocations = new Set();
-    
-    /** Current Location State */
-    let currentLocationData = {
-        country: null,          // Normalized (Google preferred)
-        nominatimCountry: null, // Raw Nominatim result
-        googleCountry: null,    // Raw Google result
-        region: null,
-        city: null,
-        road: null,
-        lat: null,
-        lng: null
-    };
+    let currentLocationData = {};
 
     function getScopeLabel(scope) {
         if (!scope) return '';
@@ -550,19 +802,24 @@
         return scope.charAt(0).toUpperCase() + scope.slice(1);
     }
 
-    function normalizeScope(scope, fallback = 'countrywide') {
+    function normalizeScope(scope, fallback = 'unique') {
         const normalized = String(scope || '').trim().toLowerCase();
         if (!normalized) return fallback;
         if (normalized === 'longitude') return 'region';
         return ALL_SCOPES.includes(normalized) ? normalized : fallback;
     }
 
+    // A refinement stays a region on disk so older clients recognize its scope.
+    function displayScope(meta) {
+        return meta.scope === 'region' && Object.hasOwn(meta, 'subregions') ? 'subregion' : normalizeScope(meta.scope);
+    }
+
     function sortLinkedMetasByPrecision(metas) {
         return metas
             .map((meta, index) => ({ meta, index }))
             .sort((a, b) => {
-                const rankA = LINKED_META_SCOPE_RANK.get(normalizeScope(a.meta.scope)) ?? Number.MAX_SAFE_INTEGER;
-                const rankB = LINKED_META_SCOPE_RANK.get(normalizeScope(b.meta.scope)) ?? Number.MAX_SAFE_INTEGER;
+                const rankA = LINKED_META_SCOPE_RANK.get(displayScope(a.meta)) ?? Number.MAX_SAFE_INTEGER;
+                const rankB = LINKED_META_SCOPE_RANK.get(displayScope(b.meta)) ?? Number.MAX_SAFE_INTEGER;
                 return rankA - rankB || a.index - b.index;
             })
             .map(({ meta }) => meta);
@@ -635,6 +892,10 @@
     }
 
     const LEARNABLE_MAPS = new Map([
+        ['693eac99d117901b3b54632c', 'Montenegro · MR_Mythic'],
+        ['6813e19f970c7b33d310fa43', 'France – No car or camera metas · Benoît M'],
+        ['6936c739703a03a9c82d495d', 'Madagascar · MasterDane28'],
+        ['67ad1c69377e153f13eefce2', 'Russia - No Car Metas - 2 · Vincent Skerved'],
         ['6a8c238f956542f6201b307d', 'Georgia · RMRG'],
         ['689f1afe032a68f96bee549b', 'An Extreme Patagonia (Learnable Argentina) · MasterDane28'],
         ['68152397a639110808ea0082', 'DACH Region - RegionGHGuessing · BennoGHG'],
@@ -830,7 +1091,10 @@
                 const knownScopes = storedScopes
                     .map(scope => normalizeScope(scope, null))
                     .filter(Boolean);
-                if (knownScopes.length > 0) return new Set(knownScopes);
+                if (knownScopes.includes('region') && !localStorage.getItem(SUBREGION_FILTER_KEY)) {
+                    knownScopes.push('subregion');
+                }
+                if (knownScopes.length > 0 || !storedScopes.length) return new Set(knownScopes);
             }
         } catch (err) {
             console.warn('[BetterMetas] Invalid active scopes:', err);
@@ -1377,12 +1641,12 @@
             position: absolute;
             z-index: 2;
             pointer-events: none;
-            width: 168px;
-            height: 168px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
             background: #14132f;
-            box-shadow: 0 0 0 2px #afa5e1, 0 0 0 6px rgba(20, 19, 47, 0.88),
-                        0 8px 24px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.65),
+                        0 4px 14px rgba(0, 0, 0, 0.28);
         }
         .gg-meta-image[data-gg-src] {
             width: 100%;
@@ -2583,6 +2847,9 @@
     let hudStyle = null;
 
     function mountUiNode(node) {
+        node.addEventListener?.('click', event => {
+            if (!event.isTrusted) event.stopImmediatePropagation();
+        }, true);
         uiNodes.push(node);
         document.body.appendChild(node);
     }
@@ -2666,12 +2933,41 @@
     }
 
     function getSettingsTokenValue() {
-        const tokenInput = document.getElementById('gg-gh-token');
-        return ((tokenInput && tokenInput.value) || localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '').trim();
+        // Credentials must never use readStoredValue's page-storage fallback.
+        if (typeof GM_getValue !== 'function') return '';
+        const value = GM_getValue(GITHUB_TOKEN_STORAGE_KEY, '');
+        return typeof value === 'string' ? value.trim() : '';
     }
 
     function hasSavedGitHubToken() {
-        return Boolean((localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '').trim());
+        return Boolean(getSettingsTokenValue());
+    }
+
+    function updateTokenStatus() {
+        const status = document.getElementById('gg-token-status');
+        if (status) status.textContent = hasSavedGitHubToken() ? 'Token saved' : 'No token saved';
+    }
+
+    function configureTokenStorage() {
+        if (typeof GM_getValue !== 'function' || typeof GM_setValue !== 'function') return;
+        // Only retire the old copy after confirming the manager stored it.
+        const legacy = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY)?.trim();
+        if (legacy) {
+            if (!hasSavedGitHubToken()) GM_setValue(GITHUB_TOKEN_STORAGE_KEY, legacy);
+            if (hasSavedGitHubToken()) localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
+        }
+        if (typeof GM_registerMenuCommand !== 'function') return;
+        GM_registerMenuCommand('BetterMetas: Manage GitHub token', () => {
+            const input = window.prompt('Enter a GitHub token, leave empty to remove it, or cancel to keep it. The input is visible.', '');
+            if (input === null) return;
+            const value = input.trim();
+            if (value) GM_setValue(GITHUB_TOKEN_STORAGE_KEY, value);
+            else GM_deleteValue(GITHUB_TOKEN_STORAGE_KEY);
+            updateTokenStatus();
+            updateAdminButtonVisibility();
+            if (currentPanoid) refreshDisplay();
+            if (value && mutationQueue.length && !queueRunning) void processMutationQueue();
+        });
     }
 
     function updateAdminButtonVisibility() {
@@ -2686,13 +2982,14 @@
         const isSystem = systemMetaIds.has(metaId);
         if (isUser && isSystem) return 'both';
         if (isUser) return 'user';
-        if (isSystem) return 'system';
+        if (isSystem) return metaId.startsWith('meta_alm_') ? 'alm' : 'system';
         return 'unknown';
     }
 
     function getAdminMetaSourceLabel(source) {
         if (source === 'both') return 'User + Plonkit';
         if (source === 'user') return 'User';
+        if (source === 'alm') return 'ALM';
         if (source === 'system') return 'Plonkit';
         return 'Unknown';
     }
@@ -2734,7 +3031,7 @@
             return { ...country, metas };
         });
 
-        if (!found) throw new Error(`Meta not found in ${SYSTEM_METAS_FILE}: ${metaId}`);
+        if (!found) throw new Error(`Meta not found in ${metaId.startsWith('meta_alm_') ? ALM_METAS_FILE : SYSTEM_METAS_FILE}: ${metaId}`);
         return updatedTree;
     }
 
@@ -2782,6 +3079,44 @@
         return changed;
     }
 
+    function renderSubregionField(id) {
+        return `<div class="gg-form-group gg-hidden-control" id="${id}-group">
+            <label class="gg-form-label" for="${id}">Subregions</label>
+            <textarea class="gg-form-input" id="${id}" rows="2" placeholder="Nouvelle-Aquitaine / Gironde"></textarea>
+            <div class="gg-form-hint">Enter one Region / Subregion per line, within the same country.</div>
+        </div>`;
+    }
+
+    function showSubregionField(id, scope) {
+        document.getElementById(id + '-group').classList.toggle('gg-hidden-control', scope !== 'subregion');
+    }
+
+    function parseSubregions(text) {
+        const lines = text.split(/\r?\n/).filter(line => line.trim());
+        const areas = [];
+        for (const line of lines) {
+            const parts = line.split('/').map(value => value.trim());
+            if (parts.length !== 2 || !parts.every(Boolean)) return null;
+            const [region, name] = parts;
+            if (placeMatches(region, name, 'region')) return null;
+            areas.push({ region, name });
+        }
+        return areas.length ? areas : null;
+    }
+
+    function applyScopeSelection(meta, scope, field) {
+        if (scope === 'subregion') {
+            const areas = parseSubregions(document.getElementById(field).value);
+            if (!areas || !meta.country || meta.country === 'Unknown') return false;
+            meta.scope = 'region';
+            meta.subregions = areas;
+        } else {
+            meta.scope = scope;
+            delete meta.subregions;
+        }
+        return true;
+    }
+
     function setAdminScopeSelection(scope) {
         const normalizedScope = normalizeScope(scope);
         const scopeContainer = document.getElementById('gg-admin-scope-presets');
@@ -2789,6 +3124,7 @@
         if (!scopeContainer || !scopeInput) return;
 
         scopeInput.value = normalizedScope;
+        showSubregionField('gg-admin-subregions', normalizedScope);
         scopeContainer.querySelectorAll('.gg-tag-pill').forEach(pill => {
             pill.classList.toggle('gg-tag-selected', pill.dataset.value === normalizedScope);
         });
@@ -2901,6 +3237,7 @@
         const parts = [
             location.displayCountry || 'Unknown country',
             formatLocationValue(location.region),
+            formatLocationValue(location.subregion),
             formatLocationValue(location.city),
             formatLocationValue(location.road)
         ].filter(Boolean);
@@ -2954,9 +3291,9 @@
     function applyAdminMetaLocally(meta) {
         const normalizedMeta = normalizeMetaList([meta])[0];
         if (!normalizedMeta) throw new Error('Invalid meta.');
-        metasData = metasData.map(existingMeta => existingMeta.id === normalizedMeta.id
-            ? { ...existingMeta, ...normalizedMeta }
-            : existingMeta);
+        // The form already includes the full record. Merging again would restore
+        // deleted restrictions when changing Subregion back to Region.
+        metasData = metasData.map(item => item.id === normalizedMeta.id ? normalizedMeta : item);
         rebuildMetaIndexes();
     }
 
@@ -3019,7 +3356,7 @@
             description: readValue('gg-admin-meta-desc'),
             note: readValue('gg-admin-meta-note'),
             imageUrl: getSafeImageUrl(readValue('gg-admin-meta-image')) || null,
-            scope: normalizeScope(readValue('gg-admin-meta-scope')),
+            scope: normalizeScope(readValue('gg-admin-meta-scope'), displayScope(existingMeta)),
             tags: normalizeTags(readValue('gg-admin-meta-tags'))
         };
     }
@@ -3122,7 +3459,7 @@
     }
 
     // Keep commands in userscript storage. Only the tab identifier belongs in
-    // sessionStorage. Tokens, callbacks and full database snapshots stay in memory.
+    // sessionStorage. Queue records exclude tokens, callbacks and database snapshots.
     function getQueueStorageKey() {
         if (!queueStorageKey) {
             let id = sessionStorage.getItem(QUEUE_TAB_KEY);
@@ -3267,7 +3604,7 @@
             if (batch.length && (job.isolated || type === 'clear' ||
                 Boolean(job.command.completed?.length) !== Boolean(batch[0].command.completed?.length) ||
                 (type === 'add' && hasDelete) || (type === 'delete' && hasAdd) ||
-                (job.token || localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY)) !== token)) break;
+                (job.token || getSettingsTokenValue()) !== token)) break;
             batch.push(job);
             hasAdd ||= type === 'add';
             hasDelete ||= type === 'delete';
@@ -3284,10 +3621,10 @@
         try {
             while (mutationQueue.length && !pageLeaving) {
                 const job = mutationQueue[0];
-                const token = job.token || localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY);
+                const token = job.token || getSettingsTokenValue();
                 if (!token) {
                     updateStatus('Sync paused');
-                    void showToolAlert('Sync Paused', 'Save a GitHub token in Settings to resume your queued changes.');
+                    void showToolAlert('Sync Paused', 'Save a GitHub token in the userscript manager to resume your queued changes.');
                     return;
                 }
                 const batch = nextMutationBatch(token);
@@ -3345,8 +3682,8 @@
             });
         }
 
-        const locations = [API_USER_LOCATIONS_URL, API_SYSTEM_LOCATIONS_URL];
-        const metas = [API_USER_METAS_URL, API_SYSTEM_METAS_URL];
+        const locations = [API_USER_LOCATIONS_URL, API_SYSTEM_LOCATIONS_URL, API_ALM_LOCATIONS_URL];
+        const metas = [API_USER_METAS_URL, API_ALM_METAS_URL, API_SYSTEM_METAS_URL];
         const urls = batch.some(job => job.command.type === 'delete')
             ? [...locations, ...metas] : [...metas, ...locations];
         for (const url of urls) {
@@ -3386,7 +3723,7 @@
             write(API_USER_METAS_URL, normalizeMetaList, () => [], 'Delete saved BetterMetas user metas');
             write(API_USER_LOCATIONS_URL, normalizeLocationMap, () => ({}), 'Delete saved BetterMetas user location links');
         } else if (type === 'delete' || type === 'edit') {
-            if (!['user', 'system', 'both'].includes(source)) throw new Error(`Unknown meta source for ${id}`);
+            if (!['user', 'system', 'alm', 'both'].includes(source)) throw new Error(`Unknown meta source for ${id}`);
             const deleting = type === 'delete';
             const action = deleting ? 'Delete' : 'Edit';
             if (deleting) {
@@ -3400,8 +3737,10 @@
                     `${verb} user locations for ${id} via BetterMetas`);
                 write(API_SYSTEM_LOCATIONS_URL, normalizeLocationMap, changeLinks,
                     `${verb} Plonkit locations for ${id} via BetterMetas`);
+                write(API_ALM_LOCATIONS_URL, normalizeLocationMap, changeLinks,
+                    `${verb} ALM locations for ${id} via BetterMetas`);
             }
-            if (source !== 'system') {
+            if (source === 'user' || source === 'both') {
                 write(API_USER_METAS_URL, normalizeMetaList, metas => {
                     if (deleting) return metas.filter(item => item.id !== id);
                     if (!metas.some(item => item.id === id)) throw new Error(`Meta not found in ${USER_METAS_FILE}: ${id}`);
@@ -3409,9 +3748,29 @@
                 }, `${action} meta ${id} via BetterMetas`);
             }
             if (source !== 'user') {
-                write(API_SYSTEM_METAS_URL, normalizeSystemMetaTree,
-                    tree => deleting ? removeMetaFromSystemTree(tree, id) : updateMetaInSystemTree(tree, id, () => meta),
-                    `${action} Plonkit meta ${id} via BetterMetas`);
+                const independent = id.startsWith('meta_alm_');
+                const selected = meta?.imageUrl?.startsWith('https://learnablemeta.com/');
+                if (!independent && (deleting || meta.learnable)) {
+                    write(API_ALM_METAS_URL, normalizeSystemMetaTree, tree => {
+                        for (const group of tree) {
+                            if (!group.examples) continue;
+                            if (deleting) group.examples = group.examples.filter(item => item.metaId !== id);
+                            else for (const item of group.examples) {
+                                if (item.metaId !== id) continue;
+                                if (selected) item.imageUrl = meta.imageUrl;
+                                else delete item.imageUrl;
+                            }
+                        }
+                        return tree;
+                    }, `${action} ALM examples for ${id} via BetterMetas`);
+                }
+                write(independent ? API_ALM_METAS_URL : API_SYSTEM_METAS_URL, normalizeSystemMetaTree,
+                    tree => deleting ? removeMetaFromSystemTree(tree, id) : updateMetaInSystemTree(tree, id, original => {
+                        if (independent) return meta;
+                        const {learnable, ...guide} = meta;
+                        if (selected && learnable) guide.imageUrl = original.imageUrl;
+                        return guide;
+                    }), `${action} ${independent ? 'ALM' : 'Plonkit'} meta ${id} via BetterMetas`);
             }
         }
     }
@@ -3846,7 +4205,10 @@
             <div id="gg-meta-container" class="gg-meta-content">
                 <div class="gg-empty-state">Waiting for location...</div>
             </div>
-            <div id="gg-status" class="gg-status-msg" title="Click to retry finding location">Waiting for location...</div>
+            <div class="gg-status-msg">
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="float:left;color:inherit">© OpenStreetMap contributors</a>
+                <span id="gg-status" title="Click to retry finding location">Waiting for location...</span>
+            </div>
         `;
         mountUiNode(hud);
 
@@ -3898,11 +4260,26 @@
                 <hr class="gg-modal-divider">
 
                 <div class="gg-form-group gg-settings-pat-group">
-                    <label class="gg-form-label" for="gg-gh-token">GitHub Personal Access Token</label>
-                    <input type="password" id="gg-gh-token" class="gg-form-input" placeholder="ghp_...">
-                    <div class="gg-form-hint">Required to save new metas directly.</div>
+                    <div class="gg-form-label">GitHub access</div>
+                    <div class="gg-form-hint" id="gg-token-status"></div>
+                    <div class="gg-form-hint">Use “BetterMetas: Manage GitHub token” in your userscript manager.</div>
                 </div>
 
+                <hr class="gg-modal-divider">
+
+                <div class="gg-form-group" role="radiogroup" aria-labelledby="gg-magnifier-label">
+                    <div class="gg-form-label" id="gg-magnifier-label">Magnify images on hover</div>
+                    <div class="gg-pill-grid">
+                        <label class="gg-mode-option">
+                            <input type="radio" name="gg-magnifier" id="gg-magnifier-on">
+                            <span class="gg-tag-pill">On</span>
+                        </label>
+                        <label class="gg-mode-option">
+                            <input type="radio" name="gg-magnifier" id="gg-magnifier-off">
+                            <span class="gg-tag-pill">Off</span>
+                        </label>
+                    </div>
+                </div>
                 <hr class="gg-modal-divider">
 
                 <div class="gg-form-group" role="radiogroup" aria-labelledby="gg-modes-label">
@@ -3925,21 +4302,6 @@
                     <div class="gg-layout-buttons" role="group" aria-labelledby="gg-layout-label">
                         <button class="gg-btn-secondary" id="gg-resize-window">Edit Maps layout</button>
                         <button class="gg-btn-secondary" id="gg-resize-duels" disabled>Edit Duels layout</button>
-                    </div>
-                </div>
-                <hr class="gg-modal-divider">
-
-                <div class="gg-form-group" role="radiogroup" aria-labelledby="gg-magnifier-label">
-                    <div class="gg-form-label" id="gg-magnifier-label">Magnify images on hover</div>
-                    <div class="gg-pill-grid">
-                        <label class="gg-mode-option">
-                            <input type="radio" name="gg-magnifier" id="gg-magnifier-on">
-                            <span class="gg-tag-pill">On</span>
-                        </label>
-                        <label class="gg-mode-option">
-                            <input type="radio" name="gg-magnifier" id="gg-magnifier-off">
-                            <span class="gg-tag-pill">Off</span>
-                        </label>
                     </div>
                 </div>
                 <hr class="gg-modal-divider">
@@ -4019,6 +4381,7 @@
                             ${renderScopePills(ALL_SCOPES)}
                         </div>
                     </div>
+                    ${renderSubregionField('gg-admin-subregions')}
                     <div class="gg-form-group">
                         <label class="gg-form-label">Tags</label>
                         <input type="text" id="gg-admin-meta-tags" class="gg-form-input gg-hidden-control">
@@ -4074,10 +4437,7 @@
             const target = getEventElementTarget(e);
             if (!target || !target.classList.contains('gg-tag-pill')) return;
 
-            adminModal.querySelectorAll('#gg-admin-scope-presets .gg-tag-pill').forEach(pill => {
-                pill.classList.toggle('gg-tag-selected', pill === target);
-            });
-            document.getElementById('gg-admin-meta-scope').value = target.dataset.value || '';
+            setAdminScopeSelection(target.dataset.value);
         });
 
         adminModal.querySelector('#gg-admin-tag-presets').addEventListener('click', (e) => {
@@ -4161,6 +4521,7 @@
                     </div>
                 </div>
 
+                ${renderSubregionField('meta-subregions')}
                 <div class="gg-form-group">
                     <label class="gg-form-label">Tags</label>
                     <!-- Input hidden, using pills only -->
@@ -4214,7 +4575,14 @@
 
                 // Update hidden input
                 const selected = scopeContainer.querySelector('.gg-tag-selected');
-                document.getElementById('meta-scope').value = selected ? selected.dataset.value : '';
+                const scope = selected?.dataset.value || '';
+                document.getElementById('meta-scope').value = scope;
+                showSubregionField('meta-subregions', scope);
+                const field = document.getElementById('meta-subregions');
+                const { region, subregion } = getCurrentLocationSnapshot();
+                if (scope === 'subregion' && !field.value && region && subregion) {
+                    field.value = region + ' / ' + subregion;
+                }
             }
         });
 
@@ -4249,7 +4617,7 @@
         document.getElementById('gg-meta-admin-btn').addEventListener('click', async () => {
             if (!hasSavedGitHubToken()) {
                 updateAdminButtonVisibility();
-                await showToolAlert('No Token Saved', 'Save a GitHub Personal Access Token in Settings to manage metas.');
+                await showToolAlert('No Token Saved', 'Save a GitHub token in the userscript manager to manage metas.');
                 return;
             }
 
@@ -4275,6 +4643,10 @@
             }
 
             showMetaModal();
+            document.getElementById('meta-subregions').value = '';
+            document.getElementById('meta-scope').value = '';
+            scopeContainer.querySelector('.gg-tag-selected')?.classList.remove('gg-tag-selected');
+            showSubregionField('meta-subregions', '');
             setUiContext(modal, 'normal');
             document.getElementById('meta-main-view').classList.remove('gg-hidden');
             document.getElementById('meta-details-view').classList.add('gg-hidden');
@@ -4297,8 +4669,7 @@
         document.getElementById('gg-settings-btn').addEventListener('click', () => {
             settingsModal.querySelector(duelsEnabled ? '#gg-enable-duels' : '#gg-maps-only').checked = true;
             updateLayoutButtons();
-            const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '';
-            document.getElementById('gg-gh-token').value = token;
+            updateTokenStatus();
             settingsModal.querySelector(magnifierEnabled ? '#gg-magnifier-on' : '#gg-magnifier-off').checked = true;
             
             // Render Scope Filter
@@ -4320,17 +4691,11 @@
         });
 
         document.getElementById('gg-save-settings').addEventListener('click', () => {
-             const token = document.getElementById('gg-gh-token').value.trim();
-             
              magnifierEnabled = settingsModal.querySelector('#gg-magnifier-on').checked;
              localStorage.setItem(MAGNIFIER_ENABLED_KEY, String(magnifierEnabled));
              duelsEnabled = duelsOption.checked;
              localStorage.setItem(DUELS_ENABLED_KEY, String(duelsEnabled));
              updateVisibility();
-
-             if (token) localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token);
-             else localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
-             if (token && mutationQueue.length && !queueRunning) void processMutationQueue();
 
              // Save Scopes from UI state
              const scopeContainer = document.getElementById('gg-settings-scope-filter');
@@ -4339,6 +4704,7 @@
              
              activeScopes = new Set(selectedFromUI);
              localStorage.setItem(ACTIVE_SCOPES_STORAGE_KEY, JSON.stringify(Array.from(activeScopes)));
+             localStorage.setItem(SUBREGION_FILTER_KEY, 'true');
              
              // Refresh HUD
              if (currentPanoid) refreshDisplay();
@@ -4599,8 +4965,8 @@
             const metaA = a.meta;
             const metaB = b.meta;
             if (adminSortMode === 'scope') {
-                const scopeA = scopeOrder.get(normalizeScope(metaA.scope)) ?? Number.MAX_SAFE_INTEGER;
-                const scopeB = scopeOrder.get(normalizeScope(metaB.scope)) ?? Number.MAX_SAFE_INTEGER;
+                const scopeA = scopeOrder.get(displayScope(metaA)) ?? Number.MAX_SAFE_INTEGER;
+                const scopeB = scopeOrder.get(displayScope(metaB)) ?? Number.MAX_SAFE_INTEGER;
                 return scopeA - scopeB
                     || compareAdminCountry(metaA, metaB);
             }
@@ -4699,7 +5065,7 @@
                     <span class="gg-country-badge" title="${escapeHtml(meta.country || 'Unknown Country')}">${escapeHtml(getCountryCode(meta.country))}</span>
                     <div class="gg-meta-list-title">${escapeHtml(title)}</div>
                     <div class="gg-meta-list-tags">
-                        ${options.showScope ? `<span class="gg-tag-static gg-scope-static">${escapeHtml(getScopeLabel(normalizeScope(meta.scope)))}</span>` : ''}
+                        ${options.showScope ? `<span class="gg-tag-static gg-scope-static">${escapeHtml(getScopeLabel(displayScope(meta)))}</span>` : ''}
                         ${renderStaticTags(meta.tags)}
                     </div>
                 </div>
@@ -4823,7 +5189,7 @@
         const added = pair.counts[1 - index] - pair.shared;
         return `<section>
             <strong>${escapeHtml(meta.title || meta.id)}</strong>
-            <small>${escapeHtml(meta.country)} · ${escapeHtml(getScopeLabel(meta.scope))} · ${pair.counts[index]} locations</small>
+            <small>${escapeHtml(meta.country)} · ${escapeHtml(getScopeLabel(displayScope(meta)))} · ${pair.counts[index]} locations</small>
             <small>${escapeHtml(meta.id)}</small>
             ${renderMetaImage(meta.imageUrl)}
             <p>${escapeHtml(clueDescription(meta))}</p>
@@ -5041,7 +5407,9 @@
         setValue('gg-admin-meta-title', meta.title || '');
         setValue('gg-admin-meta-desc', meta.description || '');
         setValue('gg-admin-meta-note', meta.note || '');
-        setAdminScopeSelection(meta.scope);
+        setValue('gg-admin-subregions', Array.isArray(meta.subregions)
+            ? meta.subregions.map(a => [a?.region, a?.name].join(' / ')).join('\n') : '');
+        setAdminScopeSelection(displayScope(meta));
         setAdminTagSelection(meta.tags);
         updateAdminImagePreview();
         renderAdminLinkedLocations(meta.id);
@@ -5152,7 +5520,7 @@
             return;
         }
 
-        const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY);
+        const token = getSettingsTokenValue();
         if (!token) {
             // Mode: Community (No Token) - Submit via GitHub Issue
             const locationSnapshot = getCurrentLocationSnapshot();
@@ -5200,7 +5568,7 @@
             return;
         }
 
-        const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY);
+        const token = getSettingsTokenValue();
         if (!token) {
             const locationSnapshot = getCurrentLocationSnapshot();
             const submission = {
@@ -5230,7 +5598,8 @@
         const tagsStr = document.getElementById('meta-tags').value;
         const tags = normalizeTags(tagsStr);
         const imageUrl = getSafeImageUrl(document.getElementById('meta-image').value) || null;
-        const scope = normalizeScope(document.getElementById('meta-scope').value);
+        const scope = normalizeScope(document.getElementById('meta-scope').value, null);
+        if (!scope) return showToolAlert('Missing Scope', 'Select a scope for this meta.');
         
         if (!title || !desc) {
             await showToolAlert('Missing Details', 'Please fill in Title and Description.');
@@ -5243,6 +5612,9 @@
             return;
         }
 
+        if (scope !== 'unique' && (currentLocationData.pending || !currentLocationData.country)) {
+            return showToolAlert('Check Location', 'This scope needs a confirmed country. Retry the lookup or choose Unique for this panorama.');
+        }
         // Generate unique meta ID
         const metaId = `meta_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
         const locationSnapshot = getCurrentLocationSnapshot();
@@ -5261,6 +5633,10 @@
             addedAt: new Date().toISOString().slice(0, 10)
         };
 
+        if (!applyScopeSelection(newMeta, scope, 'meta-subregions')) {
+            return showToolAlert('Check Subregions', 'A known country and one Region / Subregion per line are required.');
+        }
+
         // For Issue submission, we send both the meta and the panoid to link
         const submission = {
             action: "add_meta",
@@ -5271,7 +5647,7 @@
         const output = document.getElementById('gg-json-output');
         
         // Save to GitHub
-        const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY);
+        const token = getSettingsTokenValue();
         
         // Mode: Community (No Token)
         if (!token) {
@@ -5311,7 +5687,7 @@
     }
 
     async function saveAdminMeta() {
-        const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY);
+        const token = getSettingsTokenValue();
         if (!token) {
             await showToolAlert('No Token Saved', 'Cannot edit metas without a saved GitHub token.');
             updateAdminButtonVisibility();
@@ -5325,6 +5701,9 @@
         }
 
         const updatedMeta = getAdminMetaFromForm(existingMeta);
+        if (!applyScopeSelection(updatedMeta, updatedMeta.scope, 'gg-admin-subregions')) {
+            return showToolAlert('Check Subregions', 'A known country and one Region / Subregion per line are required.');
+        }
         if (!updatedMeta.title || !updatedMeta.description) {
             await showToolAlert('Missing Details', 'Please fill in Title and Description.');
             return;
@@ -5339,7 +5718,7 @@
             transferTargetId = null;
         }
 
-        const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY);
+        const token = getSettingsTokenValue();
         if (!token) {
             await showToolAlert('No Token Saved', 'Cannot delete metas without a saved GitHub token.');
             updateAdminButtonVisibility();
@@ -5399,6 +5778,8 @@
             currentPanoid,
             metaRenderVersion,
             canEditMetas,
+            currentLocationData.pending,
+            currentLocationData.subregion,
             exactMetas.map(meta => meta.id),
             predictedMetas.map(meta => meta.id),
             exactMetas.filter(meta => userLinkedMetaIds.has(meta.id)).map(meta => meta.id)
@@ -5407,7 +5788,8 @@
         resetHudImageLoading(container);
 
         if (exactMetas.length === 0 && predictedMetas.length === 0) {
-            container.innerHTML = '<div class="gg-muted-empty-state">No active hints for this location.</div>';
+            const message = currentLocationData.pending ? 'Checking location…' : 'No active hints for this location.';
+            container.innerHTML = `<div class="gg-muted-empty-state">${message}</div>`;
             lastHudRenderKey = renderKey;
             return;
         }
@@ -5426,8 +5808,11 @@
              // Badge logic
              let badge = '';
             if (isPredicted) {
-                // Predicted badge - Styled EXACTLY like Linked but Grey
-                 badge = '<span class="gg-meta-badge gg-meta-badge-predicted">PREDICTED</span>';
+                 const scope = displayScope(m);
+                 const reason = scope === 'subregion'
+                     ? [currentLocationData.subregion, currentLocationData.region, m.country].filter(Boolean).join(', ')
+                     : getScopeLabel(scope);
+                 badge = `<span class="gg-meta-badge gg-meta-badge-predicted" title="${escapeHtml(reason)}">PREDICTED</span>`;
              } else {
                  // Linked badge - Styled with Green to match theme
                  badge = '<span class="gg-meta-badge gg-meta-badge-linked">LINKED</span>';
@@ -5454,7 +5839,7 @@
 
         container.querySelectorAll('.gg-clickable-meta-title').forEach(titleEl => {
             titleEl.addEventListener('click', () => {
-                win.handleMetaTitleClick(titleEl.dataset.metaId, titleEl.dataset.metaTitle || '', titleEl.dataset.action || '');
+                handleMetaTitleClick(titleEl.dataset.metaId, titleEl.dataset.metaTitle || '', titleEl.dataset.action || '');
             });
         });
         lastHudRenderKey = renderKey;
@@ -5463,7 +5848,7 @@
     function openMetaEditorFromTitle(metaId) {
         if (!hasSavedGitHubToken()) {
             updateAdminButtonVisibility();
-            return showToolAlert('No Token Saved', 'Save a GitHub Personal Access Token in Settings to edit metas.');
+            return showToolAlert('No Token Saved', 'Save a GitHub token in the userscript manager to edit metas.');
         }
 
         const meta = getMetaById(metaId);
@@ -5478,9 +5863,9 @@
         return Promise.resolve();
     }
 
-    win.handleMetaTitleClick = async function(metaId, title, action = '') {
+    async function handleMetaTitleClick(metaId, title, action = '') {
         if (!hasSavedGitHubToken()) {
-            if (action) await win.quickToggleMeta(metaId, title, action);
+            if (action) await quickToggleMeta(metaId, title, action);
             return;
         }
 
@@ -5503,9 +5888,9 @@
         if (selectedAction === 'link') {
             linkMultipleMetas([metaId]);
         }
-    };
+    }
 
-    win.quickToggleMeta = async function(metaId, title, action = 'link') {
+    async function quickToggleMeta(metaId, title, action = 'link') {
         if (action === 'unlink') {
             const confirmed = await showToolConfirm(
                 'Unlink Meta',
@@ -5526,7 +5911,7 @@
         if (confirmed) {
             linkMultipleMetas([metaId]);
         }
-    };
+    }
 
     function refreshDisplay() {
         if (!currentPanoid) return;
@@ -5545,7 +5930,7 @@
 
         // Helper to check scope
         const isScopeActive = (m) => {
-            return activeScopes.has(normalizeScope(m.scope));
+            return activeScopes.has(displayScope(m));
         };
 
         // Scope filters only apply to predictions.
@@ -5654,6 +6039,7 @@
 
         if (activePanoid !== currentPanoid) {
             debugLog(`[BetterMetas] Syncing active panoid for ${reason}: ${activePanoid} (was ${currentPanoid || 'none'})`);
+            currentLocationData = {};
             currentPanoid = activePanoid;
             nextPanoid = null;
             updateStatus(`ID: ${currentPanoid.substring(0,12)}...`);
@@ -5697,84 +6083,17 @@
         return 0;
     }
 
-    const COUNTRY_ALIAS_MAP = {
-        "france": (lat, lng) => {
-            // Reunion Check
-            if (lat < -19 && lat > -22 && lng > 54 && lng < 57) return "Reunion";
-            return "France";
-        },
-        "china": (lat, lng) => {
-            // Hong Kong / Macau Check
-            if (lat > 22 && lat < 23 && lng > 113.8 && lng < 114.5) return "Hong Kong";
-            if (lat > 22 && lat < 22.3 && lng > 113.5 && lng < 113.6) return "Macau";
-            return "China";
-        },
-        "south georgia and the south sandwich islands": "South Georgia & Sandwich Islands",
-        "israel": "Israel & the West Bank",
-        "curacao": "Curaçao",
-        "bosnia & herzegovina": "Bosnia and Herzegovina",
-        "bosnia and herzegovina": "Bosnia and Herzegovina",
-        "åland islands": "Finland",
-        "usa": "United States of America",
-        "united states": "United States of America",
-        "united states of america": "United States of America",
-        "uk": "United Kingdom",
-        "united kingdom": "United Kingdom",
-        "uae": "United Arab Emirates",
-        "united arab emirates": "United Arab Emirates",
-        "virgin islands, u.s.": "US Virgin Islands",
-        "u.s. virgin islands": "US Virgin Islands",
-        "us virgin islands": "US Virgin Islands"
-    };
-
-    function normalizeCountry(name, lat, lng) {
-        if (!name) return "Unknown";
-        let target = name;
-        const aliasKey = String(name).trim().toLowerCase();
-        if (COUNTRY_ALIAS_MAP[aliasKey]) {
-            const mapping = COUNTRY_ALIAS_MAP[aliasKey];
-            if (typeof mapping === 'function') {
-                target = mapping(parseFloat(lat), parseFloat(lng));
-            } else {
-                target = mapping;
-            }
-        }
-        return target;
-    }
-
-    function normalizedPlace(value, scope) {
-        const name = String(value || '').normalize('NFD').replace(/\p{M}/gu, '')
-            .toLowerCase().trim().replace(/[\s-]+/g, ' ');
-        // Keep directional words: West Virginia and Virginia are different states.
-        return scope === 'region'
-            ? name.replace(/ (?:province|prefecture|region|governorate|county|state)$/, '')
-            : name;
-    }
-
-    function placeMatches(names, current, scope) {
-        if (!names || !current) return false;
-        const key = normalizedPlace(current, scope);
-        return (Array.isArray(names) ? names : [names]).some(name => normalizedPlace(name, scope) === key);
-    }
-
-    function roadMatches(left, right) {
-        if (left === right) return true;
-        // Match a whole alphanumeric route code even with a local road name.
-        // Never infer a route from a shared prefix or number alone.
-        const code = /^(?:[a-z]{1,4}-?\d+[a-z]?(?:-[a-z])?)$/;
-        const includesCode = (road, ref) => code.test(ref) &&
-            road.split(/[^a-z0-9-]+/).includes(ref);
-        return includesCode(left, right) || includesCode(right, left);
-    }
-
     function evaluateProximityMetas() {
+        if (currentLocationData.countryConflict || currentLocationData.pending) return [];
         const curLat = normalizeCoordinate(currentLocationData.lat);
         const curLng = normalizeCoordinate(currentLocationData.lng);
         const curCountry = normalizeCountry(currentLocationData.country, curLat, curLng);
         const curNomCountry = normalizeCountry(currentLocationData.nominatimCountry, curLat, curLng);
         const curRegion = currentLocationData.country === 'Åland Islands' ? 'Åland' : currentLocationData.region;
         // UK geocoders often return England as the region and the county separately.
-        const counties = [currentLocationData.googleCounty, currentLocationData.nominatimCounty].filter(Boolean);
+        const counties = [currentLocationData.subregion, currentLocationData.googleCounty, currentLocationData.nominatimCounty].filter(Boolean);
+        const subregion = counties.length && counties.every(name =>
+            areaKey(name, curCountry, 'subregion') === areaKey(counties[0], curCountry, 'subregion')) ? counties[0] : null;
         const curCity = currentLocationData.city;
         
         const curRoads = getNormalizedRoadNames(currentLocationData.road);
@@ -5806,7 +6125,7 @@
             Madeira: 'Portugal', Azores: 'Portugal', Svalbard: 'Norway',
             'Christmas Island': 'Australia', 'Cocos Islands': 'Australia'
         };
-        const currentCountries = new Set([curCountry, curNomCountry]);
+        const currentCountries = new Set([curCountry !== 'Unknown' ? curCountry : curNomCountry]);
         const matchesCountry = country => country !== 'Unknown' && (currentCountries.has(country) ||
             (currentCountries.has(parents[country]) && placeMatches(country, curRegion, 'region')));
         const matchesScope = (meta, entry) => {
@@ -5822,9 +6141,16 @@
             }
             if (!matchesCountry(entry.country)) return false;
             if (scope === 'countrywide') return true;
+            if (scope === 'subregion' || (scope === 'region' && Object.hasOwn(meta, 'subregions'))) {
+                return Boolean(curRegion && subregion && Array.isArray(meta.subregions) &&
+                    meta.subregions.some(area => area?.region && area.name &&
+                        areaKey(area.region, entry.country, 'region') === areaKey(curRegion, entry.country, 'region') &&
+                        areaKey(area.name, entry.country, 'subregion') === areaKey(subregion, entry.country, 'subregion')));
+            }
             if (scope === 'region') {
-                return placeMatches(entry.region, curRegion, scope) ||
-                    (entry.country === 'United Kingdom' && counties.some(name => placeMatches(entry.region, name, scope)));
+                return (curRegion && [entry.region].flat().some(name => name &&
+                    areaKey(name, entry.country, scope) === areaKey(curRegion, entry.country, scope))) ||
+                    (entry.country === 'United Kingdom' && placeMatches(entry.region, subregion, scope));
             }
             if (scope === 'city') return placeMatches(entry.city, curCity, scope);
             if (scope === 'road') {
@@ -5843,11 +6169,12 @@
 
         // A curated name takes priority over an example panorama's address.
         // Exact panorama links are handled independently in refreshDisplay.
-        indexedLocationEntries.forEach(entry => {
+        const unknown = curCountry === 'Unknown' && curNomCountry === 'Unknown';
+        countryCandidates(indexedLocationEntries, matchesCountry, unknown).forEach(entry => {
             entry.metaIds.forEach(id => {
                 if (matchedMetaIds.has(id)) return;
                 const meta = getMetaById(id);
-                if (!meta || meta.scope === 'countrywide' || meta.scope === 'unique') return;
+                if (!meta || meta.scope === 'countrywide' || meta.scope === 'unique' || Object.hasOwn(meta, 'subregions')) return;
                 if (['region', 'city', 'road'].includes(meta.scope) && meta[meta.scope] &&
                     !(meta.scope === 'road' && meta.roadRadiusKm != null)) return;
                 if (meta.country && normalizeCountry(meta.country, entry.lat, entry.lng) !== entry.country) return;
@@ -5858,7 +6185,7 @@
             });
         });
 
-        indexedStaticMetas.forEach(entry => {
+        countryCandidates(indexedStaticMetas, matchesCountry, unknown).forEach(entry => {
             const meta = entry.meta;
             if (!matchedMetaIds.has(meta.id) && matchesScope(meta, entry)) {
                 matchedMetaIds.add(meta.id);
@@ -5960,6 +6287,10 @@
         hud.classList.toggle('gg-visible', shouldShow);
         if (resultBecameActive || (resultActive && !currentPanoid)) {
             syncPanoidForUserAction('result visibility');
+            if (currentLocationData.deferred) {
+                currentLocationData.deferred = false;
+                void geocodePoint(currentLocationData);
+            }
         }
     }
 
@@ -5986,6 +6317,7 @@
         nextPanoid = null;
         
         if (changed) {
+            currentLocationData = {};
             debugLog('[BetterMetas] New Location detected:', panoid);
             updateStatus(`ID: ${panoid.substring(0,12)}...`);
             
@@ -5997,6 +6329,79 @@
         refreshDisplay();
     }
     
+    const NOM_CACHE_KEY = 'gg_nominatim_en_v1';
+    const NOM_NEXT_KEY = 'gg_nominatim_next';
+    const NOM_MAX_AGE = 7 * 86400000;
+    let nextLookup = 0;
+
+    function lookupNominatim(lat, lng, signal) {
+        const run = async () => {
+            const stored = typeof GM_getValue === 'function';
+            const endpoint = stored ? GM_getValue('gg_nominatim_endpoint', undefined) : undefined;
+            const url = reverseLookupUrl(lat, lng, endpoint || undefined);
+            if (!url.startsWith('https://') || signal.aborted) return {};
+            const cache = stored ? GM_getValue(NOM_CACHE_KEY, []) : [];
+            const fresh = cache.filter(item => Date.now() - item.time < NOM_MAX_AGE);
+            const hit = fresh.find(item => item.url === url);
+            if (hit) return hit.address;
+
+            const next = Math.max(nextLookup, stored ? GM_getValue(NOM_NEXT_KEY, 0) : 0);
+            const wait = next - Date.now();
+            if (wait > 1500) return {};
+            if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+            if (signal.aborted) return {};
+            nextLookup = Date.now() + 1200;
+            if (stored) GM_setValue(NOM_NEXT_KEY, nextLookup);
+            const response = await fetch(url, { signal, credentials: 'omit' });
+            if (response.status === 429 || response.status === 503) {
+                const delay = Number(response.headers?.get('Retry-After')) || 60;
+                nextLookup = Date.now() + Math.max(60, delay) * 1000;
+                if (stored) GM_setValue(NOM_NEXT_KEY, nextLookup);
+                return {};
+            }
+            if (response.ok === false) return {};
+            const data = await response.json();
+            if (!data?.address?.country || signal.aborted) return {};
+            const address = nominatimAddress(data.address);
+            if (stored) {
+                fresh.push({ url, time: Date.now(), address });
+                GM_setValue(NOM_CACHE_KEY, fresh.slice(-256));
+            }
+            return address;
+        };
+        // One queue across tabs of this origin. Never request a stale point
+        // after waiting for another result to finish.
+        return window.navigator?.locks?.request
+            ? window.navigator.locks.request('bettermetas-nominatim', {signal}, run) : run();
+    }
+
+    async function geocodePoint(point) {
+        const { lat, lng } = point;
+        activeNominatimController?.abort();
+        const controller = new AbortController();
+        activeNominatimController = controller;
+        const google = new Promise((resolve, reject) => {
+            sharedGeocoder ||= new win.google.maps.Geocoder();
+            sharedGeocoder.geocode({ location: { lat, lng }, language: 'en' }, (results, status) => {
+                if (status === 'OK' && results?.[0]) resolve(results[0].address_components);
+                else reject(new Error(status));
+            });
+        }).then(googleAddress);
+        const nominatim = lookupNominatim(lat, lng, controller.signal);
+        let timer;
+        const timeout = new Promise(resolve => { timer = setTimeout(() => resolve({}), 3500); });
+        const [g, n] = await Promise.all([google, nominatim].map(request =>
+            Promise.race([request.catch(() => ({})), timeout])));
+        clearTimeout(timer);
+        controller.abort();
+        if (activeNominatimController === controller) activeNominatimController = null;
+        if (currentLocationData !== point) return;
+        Object.assign(point, resolveAddress(g, n, lat, lng, getCombinedLocationEntry(currentPanoid)), {
+            pending: false, retryAfter: g.country && n.country ? Infinity : Date.now() + 10000
+        });
+        if (currentPanoid) refreshDisplay();
+    }
+
     function extractLocationData(attempt = 0, extractionId = null) {
         const maxAttempts = 10;
         if (extractionId === null) {
@@ -6025,171 +6430,22 @@
                 } 
                 
                 if (loc) {
-                    const desc = loc.description || loc.shortDescription || "Unknown Location";
                     const latLng = loc.latLng;
-                    const lat = latLng ? (typeof latLng.lat === 'function' ? latLng.lat() : latLng.lat) : 0;
-                    const lng = latLng ? (typeof latLng.lng === 'function' ? latLng.lng() : latLng.lng) : 0;
-                    
-                    debugLog(`[BetterMetas] Location Found: ${desc} (${lat}, ${lng})`);
-
-                    // Simple heuristic for "Country" from address (last part after comma)
-                    let country = "Unknown";
-                    if (desc && desc.includes(',')) {
-                        const parts = desc.split(',');
-                        country = parts[parts.length - 1].trim();
-                        // Filter out zip codes if mixed in (basic check)
-                        if (/^\d+$/.test(country) && parts.length > 1) {
-                            country = parts[parts.length - 2].trim();
-                        }
-                    } else {
-                        country = desc; // Fallback
-                    }
-
-                    // Check if we already have this location data to prevent overwriting with nulls during race conditions
-                    const newLatStr = lat.toFixed(5);
-                    const newLngStr = lng.toFixed(5);
-                    
-                    if (currentLocationData && 
-                        currentLocationData.lat === newLatStr && 
-                        currentLocationData.lng === newLngStr) {
-                         
-                        // Location hasn't changed.
-                        // If we already have a Road, don't wipe it out!
-                        if (currentLocationData.road) {
-                            debugLog('[BetterMetas] Road already exists for this location, skipping reset/re-geocode.');
-                            // Ensure HUD is refreshed just in case
-                            if (currentPanoid) checkLocation(currentPanoid);
-                            return; 
-                        }
-                        
-                        currentLocationData.country ||= country;
-                    } else {
-                        // New location, reset
-                        currentLocationData = {
-                            country: country,
-                            region: null,
-                            city: null,
-                            road: null,
-                            lat: newLatStr,
-                            lng: newLngStr
-                        };
-                    }
-
-                    // Immediate trigger with basic info (Lat/Lng is enough for radius checks)
-                    if (currentPanoid) checkLocation(currentPanoid);
-
-                    // Dual Geocoding Strategy
-                    const latVal = parseFloat(lat);
-                    const lngVal = parseFloat(lng);
-                    const geocodeKey = `${newLatStr},${newLngStr}`;
-                    if (recentlyGeocodedLocations.has(geocodeKey)) {
-                        debugLog('[BetterMetas] Geocoding already running for this location.');
+                    const lat = typeof latLng?.lat === 'function' ? latLng.lat() : latLng?.lat;
+                    const lng = typeof latLng?.lng === 'function' ? latLng.lng() : latLng?.lng;
+                    if (!Number.isFinite(lat) || !Number.isFinite(lng) ||
+                        (loc.pano && currentPanoid && loc.pano !== currentPanoid)) {
+                        if (attempt < maxAttempts) extractLocationData(attempt + 1, extractionId);
                         return;
                     }
-                    recentlyGeocodedLocations.add(geocodeKey);
-                    setTimeout(() => recentlyGeocodedLocations.delete(geocodeKey), 10000);
-                    
-                    // 1. Google Geocoding (Dominant for country)
-                    sharedGeocoder ||= new win.google.maps.Geocoder();
-                    sharedGeocoder.geocode({ location: { lat: latVal, lng: lngVal } }, (results, status) => {
-                        if (status === "OK" && results[0]) {
-                            const res = results[0];
-                            const addrComp = res.address_components;
-                            
-                            let gCountry = null;
-                            let gRegion = null;
-                            let gCity = null;
-                            let gRoad = null;
-                            
-                            addrComp.forEach(comp => {
-                                if (comp.types.includes("country")) gCountry = comp.long_name;
-                                if (comp.types.includes("administrative_area_level_1")) gRegion = comp.long_name;
-                                if (comp.types.includes("locality") || comp.types.includes("administrative_area_level_2")) {
-                                    if (!gCity) gCity = comp.long_name; // Prefer locality
-                                }
-                                if (comp.types.includes("route")) gRoad = comp.long_name;
-                            });
-                            
-                            if (currentLocationData.lat === newLatStr && currentLocationData.lng === newLngStr) {
-                                currentLocationData.googleCountry = gCountry;
-                                currentLocationData.googleCounty = addrComp.find(comp =>
-                                    comp.types.includes('administrative_area_level_2'))?.long_name;
-                                // Primary country selection (Google preferred)
-                                if (gCountry) {
-                                    currentLocationData.country = normalizeCountry(gCountry, lat, lng);
-                                }
-                                if (gRegion && !currentLocationData.region) currentLocationData.region = gRegion;
-                                if (gCity && !currentLocationData.city) currentLocationData.city = gCity;
-                                if (gRoad && !currentLocationData.road) currentLocationData.road = gRoad;
-                                
-                                if (currentPanoid) checkLocation(currentPanoid);
-                            }
-                        } else {
-                            console.warn('[BetterMetas] Google geocode failed:', status);
-                        }
-                    });
-
-                    // 2. Nominatim Geocoding (Detail/Fallback)
-                    const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latVal}&lon=${lngVal}&accept-language=en`;
-                    if (activeNominatimController && activeNominatimKey !== geocodeKey) {
-                        activeNominatimController.abort();
-                    }
-                    const nominatimController = typeof AbortController === 'function' ? new AbortController() : null;
-                    activeNominatimController = nominatimController;
-                    activeNominatimKey = geocodeKey;
-                    fetch(nominatimUrl, {
-                        headers: { 'User-Agent': 'GeoguessrBetterMetas/1.0' },
-                        signal: nominatimController?.signal
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data && data.address) {
-                            const a = data.address;
-                            let nCountry = a.country || country;
-                            let realNomCountry = normalizeCountry(nCountry, lat, lng);
-                            let region = a.state || a.region || a.province || a.county || a.district || null;
-                            let city = a.city || a.town || a.village || a.hamlet || a.municipality || null;
-                            
-                            // Road Logic
-                            let road = null;
-                            const roadName = a.road || a.pedestrian || a.highway || a.street || null;
-                            if (roadName) {
-                                if (roadName.includes(';')) {
-                                    road = roadName.split(';').map(s => s.trim());
-                                } else {
-                                    road = roadName;
-                                }
-                            }
-
-                            // Update Location Data (if still relevant)
-                            if (currentLocationData.lat === newLatStr && currentLocationData.lng === newLngStr) {
-                                currentLocationData.nominatimCountry = realNomCountry;
-                                currentLocationData.nominatimCounty = a.county;
-                                
-                                // Fallback for Country if Google failed
-                                if (!currentLocationData.country) {
-                                    currentLocationData.country = realNomCountry;
-                                }
-                                
-                                if (region && !currentLocationData.region) currentLocationData.region = region;
-                                if (city && !currentLocationData.city) currentLocationData.city = city;
-                                if (road && !currentLocationData.road) currentLocationData.road = road;
-                            }
-
-                            if (currentPanoid) checkLocation(currentPanoid);
-                        }
-                    })
-                    .catch(error => {
-                        if (error?.name !== 'AbortError') {
-                            console.error('[BetterMetas] Nominatim geocode failed:', error);
-                        }
-                    })
-                    .finally(() => {
-                        if (activeNominatimController === nominatimController) {
-                            activeNominatimController = null;
-                            activeNominatimKey = null;
-                        }
-                    });
+                    const key = lat.toFixed(5) + ',' + lng.toFixed(5);
+                    if (currentLocationData.key === key &&
+                        (currentLocationData.pending || Date.now() < currentLocationData.retryAfter)) return;
+                    const point = { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)), key, pending: true };
+                    currentLocationData = point;
+                    if (currentPanoid) refreshDisplay();
+                    if (visibilityResultActive && !userDismissed) void geocodePoint(point);
+                    else point.deferred = true;
                 } else {
                     debugLog(`[BetterMetas] svInstance.getLocation() returned null/empty (Attempt ${attempt+1}/${maxAttempts}).`);
                     if (attempt < maxAttempts) {
@@ -6256,7 +6512,14 @@
             'Content-Type': 'application/json',
             'Cache-Control': 'no-cache'
         };
-        if (token) headers.Authorization = `Bearer ${token}`;
+        if (token) {
+            const target = new URL(url);
+            if (target.origin !== 'https://api.github.com' ||
+                !target.pathname.startsWith(`/repos/${REPO_OWNER}/${REPO_NAME}/`)) {
+                return Promise.reject(new Error('Unexpected GitHub API destination.'));
+            }
+            headers.Authorization = `Bearer ${token}`;
+        }
 
         return new Promise((resolve, reject) => {
             GM_xmlhttpRequest({
@@ -6526,7 +6789,9 @@
         userLocations: { file: USER_LOCATIONS_FILE, normalize: normalizeLocationMap, apiUrl: API_USER_LOCATIONS_URL, defaultValue: {} },
         userMetas: { file: USER_METAS_FILE, normalize: normalizeMetaList, apiUrl: API_USER_METAS_URL, defaultValue: [] },
         systemLocations: { file: SYSTEM_LOCATIONS_FILE, normalize: normalizeLocationMap },
-        systemMetas: { file: SYSTEM_METAS_FILE, normalize: normalizeSystemMetas }
+        systemMetas: { file: SYSTEM_METAS_FILE, normalize: normalizeSystemMetaTree },
+        almMetas: { file: ALM_METAS_FILE, normalize: normalizeSystemMetaTree },
+        almLocations: { file: ALM_LOCATIONS_FILE, normalize: normalizeLocationMap }
     };
 
     // --- Data Fetching ---
@@ -6537,18 +6802,22 @@
         const loadId = ++dataLoadSequence;
 
         try {
-            const [loadedUserLocationMap, loadedSystemLocationMap, loadedUserMetas, loadedSystemMetas] = await Promise.all([
+            const [loadedUserLocationMap, loadedSystemLocationMap, loadedUserMetas, plonkit, alm, almLocations] = await Promise.all([
                 loadDataSource(token, DATA_SOURCES.userLocations),
                 loadDataSource(token, DATA_SOURCES.systemLocations),
                 loadDataSource(token, DATA_SOURCES.userMetas),
-                loadDataSource(token, DATA_SOURCES.systemMetas)
+                loadDataSource(token, DATA_SOURCES.systemMetas),
+                loadDataSource(token, DATA_SOURCES.almMetas),
+                loadDataSource(token, DATA_SOURCES.almLocations)
             ]);
 
             if (loadId !== dataLoadSequence) return;
 
+            if (!plonkit.length || !alm.length) throw new Error('Incomplete system database');
+            const loadedSystemMetas = normalizeSystemMetas(combineSystemGroups(plonkit, alm));
             const snapshot = {
                 userLocationMap: loadedUserLocationMap,
-                systemLocationMap: loadedSystemLocationMap,
+                systemLocationMap: combineSystemLocations(loadedSystemLocationMap, almLocations),
                 userMetas: loadedUserMetas,
                 systemMetas: loadedSystemMetas
             };
@@ -6793,6 +7062,11 @@
     }
 
     function init() {
+        try {
+            configureTokenStorage();
+        } catch {
+            console.warn('[BetterMetas] Could not configure userscript credential storage.');
+        }
         window.addEventListener('pagehide', () => {
             pageLeaving = true;
             if (readGitHubWriteLock()?.owner === GITHUB_WRITE_LOCK_OWNER) clearGitHubWriteLock();

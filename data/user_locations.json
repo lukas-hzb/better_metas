@@ -511,11 +511,14 @@
     ],
     "lat": 31.76003,
     "lng": 35.49362,
-    "country": "90",
+    "country": "Palestinian Territories",
     "nominatimCountry": "Palestinian Territories",
     "region": "Judea and Samaria",
     "city": "Megilot Yam HaMelakh Regional Council",
-    "road": "Al Bahr Al Mayet"
+    "road": "Al Bahr Al Mayet",
+    "subregion": "Area C",
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:31.923Z"
   },
   "VHFE4emStfDLgDwK7xcVuw": {
     "metas": [
@@ -623,7 +626,13 @@
     "nominatimCountry": "France",
     "region": "Provence-Alpes-C\u00f4te d'Azur",
     "city": "Esparron-de-Verdon",
-    "road": "Chemin de Beau Regard"
+    "road": "Chemin de Beau Regard",
+    "subregion": "Alpes-de-Haute-Provence",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "04081",
+      "date": "2026-12-22"
+    }
   },
   "iVej_ZWZFevKJJPyxlW8yA": {
     "metas": [
@@ -731,7 +740,13 @@
     "nominatimCountry": "France",
     "region": "Nouvelle-Aquitaine",
     "city": "Val-de-Livenne",
-    "road": "Route des Vignerons"
+    "road": "Route des Vignerons",
+    "subregion": "Gironde",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "33380",
+      "date": "2026-12-22"
+    }
   },
   "h4x4czuyM6Co6lrrgZT59g": {
     "metas": [
@@ -1283,7 +1298,15 @@
     "nominatimCountry": "France",
     "region": "Nouvelle-Aquitaine",
     "city": "Lugos",
-    "road": "D110"
+    "road": "D110",
+    "subregion": "Gironde",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "33260",
+      "date": "2026-12-22"
+    },
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:33.851Z"
   },
   "hB6GSfxtTVwjlqKgU7hwaQ": {
     "metas": [
@@ -1427,7 +1450,13 @@
     "nominatimCountry": "France",
     "region": "Nouvelle-Aquitaine",
     "city": "Saint-Perdon",
-    "road": "Route de Haut Mauco"
+    "road": "Route de Haut Mauco",
+    "subregion": "Landes",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "40280",
+      "date": "2026-12-22"
+    }
   },
   "mI338e8HZkjWDbhdC8RHjQ": {
     "metas": [
@@ -1699,11 +1728,14 @@
     ],
     "lat": -37.91743,
     "lng": -71.34119,
-    "country": "Unknown Location",
+    "country": "Chile",
     "nominatimCountry": "Chile",
     "region": "Biobio Region",
     "city": "Alto Biob\u00edo",
-    "road": "Comunidad Vegas de Ralco"
+    "road": null,
+    "subregion": "Provincia de B\u00edo-B\u00edo",
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:35.983Z"
   },
   "A4bjee3nSSewuuvUEafJ5w": {
     "metas": [
@@ -1943,7 +1975,15 @@
     "nominatimCountry": "France",
     "region": "Nouvelle-Aquitaine",
     "city": "Lanton",
-    "road": "Route de Bordeaux"
+    "road": "Route de Bordeaux",
+    "subregion": "Gironde",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "33229",
+      "date": "2026-12-22"
+    },
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:37.952Z"
   },
   "1bTud3jUByzNeCseIIhUYA": {
     "metas": [
@@ -1991,7 +2031,13 @@
     "nominatimCountry": "France",
     "region": "Occitania",
     "city": "Abeilhan",
-    "road": "Chemin des Passes"
+    "road": "Chemin des Passes",
+    "subregion": "H\u00e9rault",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "34001",
+      "date": "2026-12-22"
+    }
   },
   "QPGRiy-F4mD0dc-fTIah-A": {
     "metas": [
@@ -2147,7 +2193,13 @@
     "nominatimCountry": "France",
     "region": "Grand Est",
     "city": "Furdenheim",
-    "road": "D225"
+    "road": "D225",
+    "subregion": "Bas-Rhin",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "67150",
+      "date": "2026-12-22"
+    }
   },
   "wU3fK6NwCAVqhAuql5KWKA": {
     "metas": [
@@ -2255,7 +2307,15 @@
     "nominatimCountry": "France",
     "region": "Nouvelle-Aquitaine",
     "city": "Lesperon",
-    "road": "Route de Linxe"
+    "road": "Route de Linxe",
+    "subregion": "Landes",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "40152",
+      "date": "2026-12-22"
+    },
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:39.832Z"
   },
   "ZcJTSeOTmN8-kM_e61SnqA": {
     "metas": [
@@ -2810,7 +2870,10 @@
     "nominatimCountry": "Sweden",
     "region": "V\u00e4sterbottens l\u00e4n",
     "city": "Umn\u00e4s",
-    "road": "Umn\u00e4s"
+    "road": "Umn\u00e4s",
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:41.705Z",
+    "subregion": "Storumans kommun"
   },
   "7eNxKi8wgEoBPX9mgDnRiA": {
     "lat": -17.05183,
@@ -2846,7 +2909,10 @@
     "road": "12. \u041c\u0430\u0458\u0430",
     "metas": [
       "meta_romania_qXOq"
-    ]
+    ],
+    "subregion": "Bor Administrative District",
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:50.949Z"
   },
   "0tXfnKr7T0wlumAgwkijNg": {
     "lat": 23.7888,

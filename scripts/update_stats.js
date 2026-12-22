@@ -5,7 +5,7 @@ const dataDir = path.join(__dirname, '..', 'data');
 const read = name => JSON.parse(fs.readFileSync(path.join(dataDir, name), 'utf8'));
 
 // Plonk It stores metas inside country groups; also support flattened exports.
-const systemMetas = read('plonkit_metas.json').flatMap(entry => {
+const systemMetas = read('plonkit_metas.json').concat(read('alm_metas.json')).flatMap(entry => {
     if (entry && entry.id) return [entry];
     if (Array.isArray(entry)) return entry;
     return entry && Array.isArray(entry.metas) ? entry.metas : [];
@@ -15,6 +15,7 @@ const metaIds = new Set([...systemMetas, ...read('user_metas.json')]
     .map(meta => meta.id));
 const panoIds = new Set([
     ...Object.keys(read('plonkit_locations.json')),
+    ...Object.keys(read('alm_locations.json')),
     ...Object.keys(read('user_locations.json')),
 ]);
 

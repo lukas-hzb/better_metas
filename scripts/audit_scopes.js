@@ -20,11 +20,25 @@ function audit(metas, ...locationMaps) {
         }
     }
     const missing = [];
+    const review = [];
     const roadTags = {};
     for (const meta of metas) {
         const { id, scope, country, title } = meta;
         const anchors = byId.get(id);
         if (!valid.has(scope) || !hasName(country)) errors.push(`${id}: invalid scope or country`);
+        const refined = Object.hasOwn(meta, 'subregions');
+        if (refined) {
+            if (scope !== 'region' || !Array.isArray(meta.subregions) || !meta.subregions.length ||
+                meta.subregions.some(area => typeof area?.region !== 'string' || !area.region.trim() ||
+                    typeof area.name !== 'string' || !area.name.trim() || area.region === area.name)) {
+                errors.push(`${id}: invalid subregions`);
+            }
+        } else if (scope === 'region' && /\b(county|counties|districts?|départements?|departments?|municipalit(?:y|ies)|landkreis)\b/i.test(
+            [title, meta.description, meta.note].join(' '))) {
+            review.push({ id, country, title, region: meta.region, examples: anchors.map(a => ({
+                region: a.region, subregion: a.subregion, lat: a.lat, lng: a.lng
+            })) });
+        }
         if (meta.tags?.includes('road')) roadTags[scope] = (roadTags[scope] || 0) + 1;
         if (meta.roadRadiusKm != null && (scope !== 'road' || !Number.isFinite(meta.roadRadiusKm) ||
             meta.roadRadiusKm <= 0 || !hasName(meta.road) || ![meta, ...anchors].some(coordinates))) {
@@ -32,11 +46,11 @@ function audit(metas, ...locationMaps) {
         }
         if ((scope === 'unique' && !anchors.length) ||
             (distances.includes(scope) && ![meta, ...anchors].some(coordinates)) ||
-            (named.includes(scope) && ![meta, ...anchors].some(row => hasName(row[scope])))) {
+            (!refined && named.includes(scope) && ![meta, ...anchors].some(row => hasName(row[scope])))) {
             missing.push({ id, country, title, scope, panoramas: anchors.length });
         }
     }
-    return { checked: metas.length, roadTags, errors, missing };
+    return { checked: metas.length, roadTags, errors, missing, review };
 }
 
 // GeoJSON rings use longitude first. Holes exclude the point regardless of winding.
@@ -86,30 +100,31 @@ function regionLookup(collection) {
 
 function main(argv) {
     const data = file => path.join(__dirname, '../data', file + '.json');
-    const groups = readJson(data('plonkit_metas'));
+    const groups = readJson(data('plonkit_metas')).concat(readJson(data('alm_metas')));
     const metas = groups.flatMap(c => c.metas).concat(readJson(data('user_metas')));
     const system = readJson(data('plonkit_locations'));
+    const alm = readJson(data('alm_locations'));
     const users = readJson(data('user_locations'));
     const boundaries = getArg(argv, '--boundaries=');
     if (boundaries) {
         const lookup = regionLookup(readJson(boundaries));
-        const needed = new Set(metas.filter(m => m.scope === 'region' && !hasName(m.region)).map(m => m.id));
+        const needed = new Set(metas.filter(m => m.scope === 'region' && !m.subregions && !hasName(m.region)).map(m => m.id));
         const codes = new Map(groups.map(c => [c.country, c.code]));
         let count = 0;
-        for (const row of Object.values(system)) {
+        for (const row of [...Object.values(system), ...Object.values(alm)]) {
             if (row.region || !coordinates(row) || !row.metas?.some(id => needed.has(id))) continue;
             const name = lookup(codes.get(row.country), row);
             if (!name || name === row.country) continue;
-            row.region = name;
+            console.log(row.country, row.lat, row.lng, name);
             count++;
         }
         console.log(`Matched ${count} missing regions`);
-        if (argv.includes('--write')) writeJsonAscii(data('plonkit_locations'), system);
     }
-    const result = audit(metas, system, users);
+    const result = audit(metas, system, alm, users);
     const report = getArg(argv, '--report=');
     if (report) writeJsonAscii(report, result);
     console.log(`Checked ${result.checked} metas. Missing scope anchors: ${result.missing.length}. Errors: ${result.errors.length}.`);
+    console.log(`Regional cards to review for smaller areas: ${result.review.length}.`);
     if (result.errors.length) {
         console.error(result.errors);
         process.exitCode = 1;

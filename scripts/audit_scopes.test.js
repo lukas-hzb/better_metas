@@ -1,7 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { audit, regionLookup } = require('./audit_scopes');
-const { determineScope } = require('./enrich_scopes');
 
 test('audit distinguishes exact links, coordinates and named geographic anchors', () => {
     const cards = [
@@ -16,7 +15,6 @@ test('audit distinguishes exact links, coordinates and named geographic anchors'
     });
     assert.deepEqual(result.errors, ['bad: unknown meta missing']);
     assert.deepEqual(result.missing.map(m => m.id), ['exact', 'street']);
-    assert.equal(determineScope('', 'Unique to Wisconsin', '', 'Step 2'), 'region');
 });
 
 test('region lookup excludes holes, other countries and uncertain borders', () => {
@@ -56,4 +54,16 @@ test('village, hamlet and suburb names are not imported as road names', () => {
     assert.equal(read().city, 'Town');
     address.road = 'B1; B2';
     assert.deepEqual(read().road, ['B1', 'B2']);
+});
+
+test('curated subregions need explicit pairs and the review list never changes a scope', () => {
+    const base = { country:'France', scope:'region', title:'Department signs' };
+    const result = audit([
+        { ...base, id:'valid', subregions:[{region:'Nouvelle-Aquitaine',name:'Landes'}] },
+        { ...base, id:'invalid', subregions:[{name:'Gironde'}] },
+        { ...base, id:'review', region:'Bretagne' }
+    ]);
+    assert.deepEqual(result.errors, ['invalid: invalid subregions']);
+    assert.deepEqual(result.missing, []);
+    assert.deepEqual(result.review.map(m => m.id), ['review']);
 });

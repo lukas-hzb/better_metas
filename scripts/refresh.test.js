@@ -119,3 +119,26 @@ test('guide refresh updates guide photos and preserves selected Learnable Meta p
     assert.equal(curated.imageUrl, selected);
     assert.deepEqual(curated.learnable, sources);
 });
+
+test('guide refresh preserves reviewed areas and imports distinct address levels', () => {
+    const subregions = [{ region: 'Bretagne', name: 'Finistère' }];
+    const result = merge([meta('reviewed', { subregions })], [meta('reviewed', { scope:'countrywide' })]);
+    assert.deepEqual(result.data[0].metas[0].subregions, subregions);
+    assert.equal(result.data[0].metas[0].scope, 'region');
+    const { formatLocation } = require('./extract_guide_locations');
+    const row = formatLocation({ country:'France' }, { lat:48, lng:-4 }, {
+        address: { country:'France', state:'Bretagne', county:'Finistère', town:'Brest' }
+    });
+    assert.equal(row.region, 'Bretagne');
+    assert.equal(row.subregion, 'Finistère');
+    assert.equal(row.city, 'Brest');
+});
+
+test('import rejects conflicting countries and preserves the observation time of cached data', () => {
+    const {formatLocation} = require('./extract_guide_locations');
+    const task = {country:'France'}, point = {lat:48, lng:-4};
+    assert.equal(formatLocation(task,point,{address:{country:'Germany',state:'Bayern'}}),null);
+    const observedAt = '2026-12-20T12:00:00.000Z';
+    const result = formatLocation(task,point,{address:{country:'France'},observedAt});
+    assert.equal(result.geocodedAt,observedAt);
+});

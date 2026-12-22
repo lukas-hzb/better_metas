@@ -11,12 +11,12 @@
 
 BetterMetas shows clues from Plonk It, Learnable Meta, and community contributions after each round. Review the images and descriptions, then add new findings or link existing clues to the panorama.
 
-[Current database counts](data/stats.json) include unique metas and panoramas across both data sources. The badges above may lag behind the file.
+[Current database counts](data/stats.json) include unique metas and panoramas across Plonk It, Learnable Meta and community data. The badges above may lag behind the file.
 
 ## Features
 
 - **Result-screen HUD** — Displays relevant hints, tags, and images while reviewing a completed round.
-- **Geographic matching** — Suggests metas using country, region, city, road, distance, and configured scopes instead of relying only on exact panorama matches.
+- **Geographic matching** — Suggests metas by country, region, subregion, city, road, or distance alongside direct panorama links.
 - **Plonk It integration** — Includes structured entries derived from the detailed Plonk It guides.
 - **Location context** — Uses available panorama coordinates and address information to match clues to the location.
 - **Community contributions** — Opens a pre-filled GitHub issue for new metas or links to existing metas, without requiring a GitHub token.
@@ -39,24 +39,26 @@ BetterMetas shows clues from Plonk It, Learnable Meta, and community contributio
 3. Open the official [`geoguessr-meta.user.js`](https://raw.githubusercontent.com/lukas-hzb/better_metas/main/geoguessr-meta.user.js) installation URL.
 4. Review the requested permissions, confirm installation, and reload [GeoGuessr](https://www.geoguessr.com/).
 
-Normal use requires no Node.js installation, terminal commands, or GitHub token. Leave the optional token field in Settings empty.
+Normal use requires no Node.js installation, terminal commands, or GitHub token.
 
 The userscript's update metadata points to the official `main` branch. Use your userscript manager's update check, or enable its automatic updates. Forks and copied files are not official update channels.
 
 ## Usage
 
 1. Complete a GeoGuessr round and open its result screen. To include Duels, select **Maps & Duels** in Settings.
-2. Scroll through the linked and suggested metas. Hover over a clue image to magnify it. To disable the lens, set **Magnify images on hover** to **Off** in Settings and save your changes. Scope filters in Settings apply to suggestions. Directly linked clues stay visible.
+2. Scroll through the linked and suggested metas. Hover over a clue image to magnify it. To disable the lens, set **Magnify images on hover** to **Off** in Settings and save your changes. Hover over **Predicted** to see the matching scope or subregion. Scope filters in Settings apply to suggestions. Directly linked clues stay visible.
 3. Use **Add** to search existing metas or describe a new clue. Without a maintainer token, a contribution opens a pre-filled GitHub issue. Check the proposed content before submitting it. See [CONTRIBUTING.md](CONTRIBUTING.md) for the current process.
+
+For a clue limited to a county, département, or similar area, select **Subregion**. Enter one pair per line, such as `Nouvelle-Aquitaine / Gironde`. Check the suggested names before saving.
 
 BetterMetas is intended for learning from completed rounds. Follow [GeoGuessr's Community Rules](https://www.geoguessr.com/community-rules); result-screen visibility is not a guarantee of permission to use it in every game mode or competition.
 
 ## Data, Permissions, and Network Access
 
 - BetterMetas runs only on `https://www.geoguessr.com/*` and reads the current game state to identify locations.
-- Script updates and meta data come from GitHub. Location coordinates may be sent to Google Maps and Nominatim for reverse geocoding; clue images load from the hosts recorded in the data.
+- Script updates and meta data come from GitHub. Result coordinates may be sent to Google Maps and Nominatim for reverse geocoding. The userscript caches recent Nominatim responses locally for up to seven days. Clue images load from the hosts recorded in the data.
 - Preferences and cached data are stored in the browser profile. Submitted GitHub issues make their panorama IDs, location details, and meta content public.
-- Optional maintainer tokens enable direct repository writes. The current implementation stores them in page-accessible browser storage, not isolated userscript-manager storage. See the [maintainer notes](docs/DATA_MAINTENANCE.md#maintainer-tokens-and-direct-writes) before using this feature.
+- Optional maintainer tokens enable direct repository writes. Manage them from the userscript manager menu. Settings shows the saved status only. Read the [token precautions](SECURITY.md) before using this feature.
 
 ## Tech Stack
 
@@ -81,7 +83,7 @@ BetterMetas is built using the following projects and resources:
 
 Bug reports, focused feature proposals, and sourced meta corrections are welcome. Code contributions and public forks require prior written authorization because BetterMetas is proprietary source-available software. See [CONTRIBUTING.md](CONTRIBUTING.md) for known limitations, the contribution process, and contribution terms. Report vulnerabilities according to [SECURITY.md](SECURITY.md).
 
-Development and test commands live in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); scraper, enrichment, and maintainer commands live in [docs/DATA_MAINTENANCE.md](docs/DATA_MAINTENANCE.md).
+See [Contributing](CONTRIBUTING.md) for setup, data sources and tests.
 
 ## License
 

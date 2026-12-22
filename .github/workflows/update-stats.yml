@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'data/plonkit_metas.json'
+      - 'data/alm_metas.json'
+      - 'data/alm_locations.json'
       - 'data/user_metas.json'
       - 'data/plonkit_locations.json'
       - 'data/user_locations.json'

@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const {system: systemCards, locations: systemLinks} = require('./validate_data').loadData();
 
 // Exercise the userscript without starting Google Maps hooks or network requests.
 const source = fs.readFileSync(require.resolve('../geoguessr-meta.user.js'), 'utf8');
@@ -55,7 +56,7 @@ test('Duels hides the HUD before the next paint and rejects stale results on pan
         observe() {}
         disconnect() {}
     };
-    const hud = { style: {}, classList: { toggle: (_, value) => { hud.visible = value; } } };
+    const hud = { querySelector: () => ({ hidden: true }), style: {}, classList: { toggle: (_, value) => { hud.visible = value; } } };
     document.body = { classList: { toggle() {} } };
     document.getElementById = () => hud;
     let result = {
@@ -100,10 +101,11 @@ test('initial data is available synchronously and a fresh cache wins over bundle
     assert.equal(window.applyInitialDataSnapshot(), false);
     ctx.GM_getResourceText = key => ({
         plonkitMetas: '[{"metas":[{"id":"bundled"}]}]',
-        plonkitLocations: '{}'
+        plonkitLocations: '{}', almMetas: '[{"country":"Test","metas":[{"id":"meta_alm_1"}]}]', almLocations: '{}'
     })[key];
     assert.equal(window.applyInitialDataSnapshot(), true);
     assert.equal(window.getMetaById('bundled').id, 'bundled');
+    assert.equal(window.getMetaById('meta_alm_1').id, 'meta_alm_1');
     window.saveDataSnapshotCache({ systemMetas: [{ id: 'fresh' }] });
     assert.equal(window.applyInitialDataSnapshot(), true);
     assert.equal(window.getMetaById('fresh').id, 'fresh');
@@ -151,6 +153,7 @@ test('a stale image observer cannot disconnect the next round', () => {
     };
     const container = { querySelectorAll: () => [{ dataset: { ggSrc: 'example.png' } }] };
     context.window.startHudImageLoading(container);
+    context.document.getElementById = () => ({ hidden: false });
     context.window.resetHudImageLoading();
     context.window.startHudImageLoading(container);
     observers[0].notify();
@@ -162,9 +165,9 @@ test('a stale image observer cannot disconnect the next round', () => {
 test('published metas render one deferred image and keep Learnable Meta source links', () => {
     const { window } = loadHud();
     const seen = new Set();
-    const linked = new Set(Object.values(require('../data/plonkit_locations.json')).flatMap(location => location.metas));
+    const linked = new Set(Object.values(systemLinks).flatMap(location => location.metas));
     const metas = [
-        ...require('../data/plonkit_metas.json').flatMap(group => group.metas),
+        ...systemCards,
         ...require('../data/user_metas.json')
     ];
     for (const meta of metas) {
@@ -191,7 +194,7 @@ test('published metas render one deferred image and keep Learnable Meta source l
 
 test('Chilean road examples require the complete route and the right country', () => {
     const { window } = loadHud();
-    const roads = require('../data/plonkit_metas.json').flatMap(c => c.metas).filter(m => m.id.startsWith('meta_alm_') && m.scope === 'road');
+    const roads = systemCards.filter(m => m.id.startsWith('meta_alm_') && m.scope === 'road');
     const predict = (road, country = 'Chile') => window.predict(roads, { lat: -23, lng: -70, road, country });
     assert.equal(predict('Ruta B-440')[0]?.road, 'B-440');
     assert.equal(predict('440').length, 0);
@@ -202,8 +205,8 @@ test('Chilean road examples require the complete route and the right country', (
 test('Japanese insulator comparison links trigger separate regional cards', () => {
     const { window } = loadHud();
     const ids = ['meta_alm_360', 'meta_alm_613259'];
-    const metas = require('../data/plonkit_metas.json').flatMap(c => c.metas).filter(m => ids.includes(m.id));
-    const locations = require('../data/plonkit_locations.json');
+    const metas = systemCards.filter(m => ids.includes(m.id));
+    const locations = systemLinks;
     for (const [i, location] of [{ lat: 36.068, lng: 140.179 }, { lat: 32.968, lng: 130.778 }].entries()) {
         const matches = window.predict(metas, { ...location, country: 'Japan' }, locations);
         assert.deepEqual(Array.from(matches, m => m.id), [ids[i]]);
@@ -212,7 +215,7 @@ test('Japanese insulator comparison links trigger separate regional cards', () =
 
 test('regional ALM cards handle accented names and stay within their country', () => {
     const { window } = loadHud();
-    const metas = require('../data/plonkit_metas.json').flatMap(c => c.metas)
+    const metas = systemCards
         .filter(m => m.id.startsWith('meta_alm_') && m.scope === 'region');
     const predict = (country, region) => window.predict(metas, { lat: 46, lng: -72, country, region });
     assert.equal(predict('Canada', 'Québec')[0]?.region, 'Quebec');
@@ -310,7 +313,7 @@ test('in-tab game navigation restores detached UI and clears the previous dismis
     const nodes = [];
     const appendChild = node => { nodes.push(node); node.isConnected = true; };
     const subscribe = (name, fn) => { handlers[name] = fn; };
-    const hud = { id: 'gg-meta-hud', style: {}, classList: {
+    const hud = { id: 'gg-meta-hud', querySelector: () => ({ hidden: true }), style: {}, classList: {
         toggle: (_, value) => { hud.visible = value; },
         remove: () => { hud.visible = false; }
     } };
@@ -391,9 +394,9 @@ test('a replaced Street View constructor is hooked once per replacement', () => 
 
 test('Oman truck details stay at their panorama or within one kilometer', () => {
     const { window } = loadHud();
-    const metas = require('../data/plonkit_metas.json').flatMap(c => c.metas)
+    const metas = systemCards
         .filter(m => m.id.startsWith('meta_oman_local_') && !['meta_oman_local_qszul', 'meta_oman_local_048vk'].includes(m.id));
-    const locations = Object.entries(require('../data/plonkit_locations.json'));
+    const locations = Object.entries(systemLinks);
     assert.equal(metas.filter(m => m.scope === 'unique').length, 9);
     assert.equal(metas.filter(m => m.scope === '1km').length, 13);
     for (const meta of metas) {
@@ -412,7 +415,7 @@ test('Oman truck details stay at their panorama or within one kilometer', () => 
 
 test('pedestrian signs are searchable and explicit city aliases override example addresses', () => {
     const { window } = loadHud();
-    const cards = require('../data/plonkit_metas.json').flatMap(c => c.metas).filter(m => m.crossing);
+    const cards = systemCards.filter(m => m.crossing);
     assert.equal(cards.filter(m => m.learnable?.some(x => x.mapId === '67655173ff4ef64687b7ac08')).length, 30);
     window.predict(cards, { lat: 0, lng: 0 });
     for (const card of cards) assert.ok(window.matchesMetaSearch(card, ['zebrastreifen']), card.title);
@@ -449,8 +452,8 @@ test('a Hawaii guide cannot leak into other US states through the geocoder count
 
 test('road sections require a matching road near a linked point, even when names are explicit', () => {
     const { window } = loadHud();
-    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas).filter(m => m.roadRadiusKm);
-    const locations = Object.entries(require('../data/plonkit_locations.json'));
+    const cards = systemCards.filter(m => m.roadRadiusKm);
+    const locations = Object.entries(systemLinks);
     assert.ok(cards.length > 0);
     for (const card of cards) {
         const links = locations.filter(([, loc]) => loc.metas?.includes(card.id));
@@ -470,9 +473,9 @@ test('road sections require a matching road near a linked point, even when names
 
 test('different portions of the Namibian B1 do not trigger together', () => {
     const { window } = loadHud();
-    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas)
+    const cards = systemCards
         .filter(m => m.country === 'Namibia' && m.road === 'B1');
-    const locations = require('../data/plonkit_locations.json');
+    const locations = systemLinks;
     assert.ok(cards.length > 1);
     for (const card of cards) {
         const point = Object.values(locations).find(loc => loc.metas?.includes(card.id));
@@ -483,7 +486,7 @@ test('different portions of the Namibian B1 do not trigger together', () => {
 
 test('county-level UK bus signs match either geocoder without matching all of England', () => {
     const { window } = loadHud();
-    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas)
+    const cards = systemCards
         .filter(m => m.country === 'United Kingdom' && m.title === 'Cornwall Bus Stops');
     assert.equal(cards.length, 1);
     const predict = extra => window.predict(cards, {
@@ -497,8 +500,8 @@ test('county-level UK bus signs match either geocoder without matching all of En
 
 test('the Santa Cruz RN3 clue stays near its examples and on the correct highway', () => {
     const { window } = loadHud();
-    const cards = require('../data/plonkit_metas.json').flatMap(g => g.metas).filter(m => m.id === 'meta_alm_528084');
-    const locations = require('../data/plonkit_locations.json');
+    const cards = systemCards.filter(m => m.id === 'meta_alm_528084');
+    const locations = systemLinks;
     const points = Object.values(locations).filter(row => row.metas?.includes('meta_alm_528084'));
     assert.equal(points.length, 5);
     for (const point of points) {
@@ -509,7 +512,7 @@ test('the Santa Cruz RN3 clue stays near its examples and on the correct highway
 
 test('Oaxaca retains the larger matching photo as its sole image', () => {
     const { window } = loadHud();
-    const meta = require('../data/plonkit_metas.json').flatMap(g => g.metas).find(m => m.id === 'meta_mexico_RbcF');
+    const meta = systemCards.find(m => m.id === 'meta_mexico_RbcF');
     assert.match(meta.imageUrl, /^https:\/\/learnablemeta\.com\/images\//);
     assert.equal(window.clueDescription(meta), meta.description);
 });
@@ -524,7 +527,6 @@ test('a single relevant detail appears once in the main description', () => {
 
 function loadMutationHud(previous = {}) {
     const storage = previous.storage || {
-        gg_gh_token: 'test',
         gg_pending_local_changes: JSON.stringify({ metas: [{ id: 'old' }], locations: { panorama: ['old'] } })
     };
     const context = loadHud(storage, `
@@ -557,7 +559,9 @@ function loadMutationHud(previous = {}) {
         window.firstId = () => metasData[0].id;
         Object.assign(window, { linkMultipleMetas, unlinkMultipleMetas, generateJSON, saveAdminMeta });
         refreshDisplay = () => { window.renderedPano = currentPanoid; };
-        Object.assign(window, { deleteAdminMeta, deleteSavedUserData, showToolConfirm, restoreMutationQueue, processMutationQueue });
+        // Exercise commands persisted by versions that still had the bulk delete button.
+        window.queueLegacyClear = () => enqueueMutation({ type: 'clear' }, getSettingsTokenValue());
+        Object.assign(window, { deleteAdminMeta, showToolConfirm, restoreMutationQueue, processMutationQueue });
         window.links = () => [userLocationMap.panorama, systemLocationMap.another].map(getLocationMetaIds);
     `);
     const { document, window, localStorage } = context;
@@ -574,7 +578,7 @@ function loadMutationHud(previous = {}) {
     };
     window.getComputedStyle = node => node.style;
     const session = previous.session || {};
-    const gm = previous.gm || {};
+    const gm = previous.gm || { gg_gh_token: 'test' };
     context.sessionStorage = {
         getItem: key => session[key] ?? null,
         setItem: (key, value) => { session[key] = value; },
@@ -606,6 +610,7 @@ function loadMutationHud(previous = {}) {
         };
     }
     document.getElementById = id => elements[id];
+    elements['meta-scope'].value = 'region';
     const dialog = elements['gg-dialog-modal'];
     dialog.style.display = 'none';
     const write = Promise.withResolvers();
@@ -665,7 +670,7 @@ test('failed deletion restores links in the current round and respects another o
 
 test('clearing user data keeps system metas without a success dialog or page reload', async () => {
     const { window, write, storage, assertGameFree } = loadMutationHud();
-    const operation = window.deleteSavedUserData();
+    const operation = window.queueLegacyClear();
     assertGameFree();
     write.resolve();
     await operation;
@@ -712,8 +717,8 @@ test('consecutive deletes disappear immediately and batch their location files',
     write.resolve();
     await Promise.all([first, second]);
     assert.deepEqual(messages.map(message => message.split(' via')[0]), [
-        'Apply 2 changes to user_locations.json', 'Apply 2 changes to plonkit_locations.json',
-        'Delete meta old', 'Delete Plonkit meta target'
+        'Apply 2 changes to user_locations.json', 'Apply 2 changes to plonkit_locations.json', 'Apply 2 changes to alm_locations.json',
+        'Delete meta old', 'Delete ALM examples for target', 'Delete Plonkit meta target'
     ]);
     assert.ok(window.refreshScheduled);
     assertGameFree();
@@ -738,7 +743,7 @@ test('queued add, edit, link, unlink and clear use the submitted round and order
     window.setRound('second-round', 'Germany');
     const link = window.linkMultipleMetas([id]);
     const unlink = window.unlinkMultipleMetas([id]);
-    const clear = window.deleteSavedUserData();
+    const clear = window.queueLegacyClear();
     window.setRound('third-round', 'Spain');
     assert.equal(window.getMetaById(id), undefined);
     assert.equal(messages.length, 0);
@@ -774,7 +779,8 @@ test('failed jobs leave subsequent changes intact and popups do not stall the qu
     window.setRound('next-round', 'Austria');
     write.reject(new Error('First failed'));
     await new Promise(resolve => setImmediate(resolve));
-    assert.equal(messages.length, 6);
+    assert.equal(messages.length, 8);
+    assert.ok(messages.some(message => message.startsWith('Delete ALM examples for target')));
     assert.equal(window.renderedPano, 'next-round');
     assert.equal(window.getMetaById('old').id, 'old');
     assert.equal(window.getMetaById('target'), undefined);
@@ -817,7 +823,7 @@ test('a failed creation skips dependent links while independent writes continue'
 
 test('reload resumes the interrupted file and later actions in order without storing credentials', async () => {
     const original = loadMutationHud();
-    original.storage.gg_gh_token = 'private-test-token';
+    original.gm.gg_gh_token = 'private-test-token';
     let count = 0;
     original.window.write = () => ++count === 1 ? undefined : original.write.promise;
     original.window.deleteAdminMeta('target');
@@ -828,7 +834,7 @@ test('reload resumes the interrupted file and later actions in order without sto
     assert.equal(count, 2);
     original.window.setRound('next-round', 'Austria');
     original.window.linkMultipleMetas(['target']);
-    assert.doesNotMatch(JSON.stringify([original.gm, original.session]), /private-test-token/);
+    assert.doesNotMatch(JSON.stringify([original.storage, original.session, Object.entries(original.gm).filter(([key]) => key !== 'gg_gh_token')]), /private-test-token/);
 
     const resumed = loadMutationHud(original);
     const writes = [];
@@ -840,13 +846,13 @@ test('reload resumes the interrupted file and later actions in order without sto
     assert.equal(resumed.window.getMetaById('old'), undefined);
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(writes.map(message => message.split(' via')[0]), [
-        'Transfer Plonkit locations for old', 'Delete meta old', 'Link 1 metas to next-round'
+        'Transfer Plonkit locations for old', 'Transfer ALM locations for old', 'Delete meta old', 'Link 1 metas to next-round'
     ]);
     const again = loadMutationHud(resumed);
     again.window.write = message => writes.push(message);
     again.window.restoreMutationQueue();
     await new Promise(resolve => setImmediate(resolve));
-    assert.equal(writes.length, 3);
+    assert.equal(writes.length, 4);
 });
 
 test('reload after a lost response skips already applied changes without duplicate writes', async () => {
@@ -856,7 +862,7 @@ test('reload after a lost response skips already applied changes without duplica
     await Promise.resolve();
     const resumed = loadMutationHud(original);
     resumed.window.useRemoteFiles({
-        'user_locations.json': {}, 'plonkit_locations.json': {}, 'user_metas.json': []
+        'user_locations.json': {}, 'plonkit_locations.json': {}, 'alm_locations.json': {}, 'user_metas.json': []
     });
     const puts = [];
     resumed.window.write = message => puts.push(message);
@@ -874,7 +880,7 @@ test('a saved creation and its edit survive reload and wait for a missing token'
     const id = original.window.firstId();
     original.window.select(id);
     original.window.saveAdminMeta();
-    delete original.storage.gg_gh_token;
+    delete original.gm.gg_gh_token;
     const resumed = loadMutationHud(original);
     const writes = [];
     resumed.window.write = message => writes.push(message);
@@ -883,7 +889,7 @@ test('a saved creation and its edit survive reload and wait for a missing token'
     assert.match(resumed.dialog.innerHTML, /Sync Paused/);
     assert.equal(writes.length, 0);
     resumed.confirm();
-    resumed.storage.gg_gh_token = 'replacement';
+    resumed.gm.gg_gh_token = 'replacement';
     await resumed.window.processMutationQueue();
     assert.deepEqual(writes.map(message => message.split(' ')[0]), ['Apply', 'Link']);
     assert.ok(writes[1].includes(id));
@@ -893,7 +899,7 @@ test('a reload during clear skips the completed file and preserves later queued 
     const original = loadMutationHud();
     let count = 0;
     original.window.write = () => ++count === 1 ? undefined : original.write.promise;
-    original.window.deleteSavedUserData();
+    original.window.queueLegacyClear();
     await new Promise(resolve => setImmediate(resolve));
     original.window.setRound('next-round', 'Italy');
     original.window.linkMultipleMetas(['target']);
@@ -958,17 +964,17 @@ test('a shared checkpoint covers both deletes and survives reload mid-batch', as
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(locations.panorama.metas.join(','), 'other');
     assert.deepEqual(messages.map(message => message.split(' via')[0]), [
-        'Apply 2 changes to plonkit_locations.json', 'Delete meta old', 'Delete Plonkit meta target'
+        'Apply 2 changes to plonkit_locations.json', 'Apply 2 changes to alm_locations.json', 'Delete meta old', 'Delete ALM examples for target', 'Delete Plonkit meta target'
     ]);
 });
 
 test('a token change separates batches even for the same file', async () => {
-    const { window, storage } = loadMutationHud();
+    const { window, gm } = loadMutationHud();
     const writes = [];
     window.write = message => writes.push(message);
     window.setRound('first-round', 'France');
     const first = window.linkMultipleMetas(['old']);
-    storage.gg_gh_token = 'different';
+    gm.gg_gh_token = 'different';
     window.setRound('second-round', 'Germany');
     await Promise.all([first, window.linkMultipleMetas(['target'])]);
     assert.equal(writes.length, 2);
@@ -989,7 +995,7 @@ test('ten reassignments write each changed file once and keep only the target co
     window.useRemoteFiles({
         'user_metas.json': metas,
         'user_locations.json': { panorama: metas.map(meta => meta.id) },
-        'plonkit_locations.json': { another: sources.map(meta => meta.id) }
+        'alm_locations.json': {}, 'plonkit_locations.json': { another: sources.map(meta => meta.id) }
     });
     const puts = [];
     window.write = (message, content) => puts.push({ message, content });
@@ -1104,7 +1110,7 @@ test('finishing a queue clears its own saved commands and tab identifier only', 
     assert.ok(Object.keys(gm).some(key => key.startsWith('gg_queue_v1:')));
     write.resolve();
     await operation;
-    assert.deepEqual(gm, { other: 'unrelated' });
+    assert.deepEqual(gm, { other: 'unrelated', gg_gh_token: 'test' });
     assert.equal(session.gg_mutation_tab, undefined);
 });
 
@@ -1160,4 +1166,240 @@ test('data loading retains the API fallback for user files and requires system f
     assert.deepEqual(window.rawFiles.slice(0, 3), [
         'data/user_metas.json', 'data/user_locations.json', 'data/plonkit_locations.json'
     ]);
+});
+
+test('French department restrictions override every example, including user links', () => {
+    const { window } = loadHud();
+    const cards = systemCards
+        .filter(meta => ['meta_france_zDEN', 'meta_france_Xe70'].includes(meta.id));
+    const links = { ...systemLinks, ...require('../data/user_locations.json') };
+    const predictions = (subregion, region = 'Nouvelle-Aquitaine', country = 'France') =>
+        Array.from(window.predict(cards, { lat: 45, lng: 1, country, region, subregion }, links), m => m.title);
+    for (const name of ['Gironde', 'Landes']) assert.deepEqual(predictions(name), ['Landes Pine Forests']);
+    assert.deepEqual(predictions('Pyrenees Atlantiques'), ['Grey-Green Signbacks']);
+    assert.deepEqual(predictions('Côtes-d’Armor', 'Brittany'), ['Grey-Green Signbacks']);
+    for (const name of ['Haute-Vienne', 'Creuse', undefined]) assert.deepEqual(predictions(name), []);
+    assert.deepEqual(predictions('Gironde', 'Bretagne'), []);
+    assert.deepEqual(predictions('Gironde', 'Nouvelle-Aquitaine', 'Canada'), []);
+    assert.deepEqual(predictions('Ille-et-Vilaine', 'Bretagne'), []);
+});
+
+test('both address services support every named scope without treating a county as a city', () => {
+    const { window } = loadHud({}, 'Object.assign(window, {googleAddress, nominatimAddress, resolveAddress});');
+    const google = window.googleAddress([
+        ['country', 'United States'], ['administrative_area_level_1', 'Oregon'],
+        ['administrative_area_level_2', 'Washington County'], ['locality', 'Hillsboro'], ['route', 'US 26']
+    ].map(([type, long_name]) => ({ types: [type], long_name })));
+    const nom = window.nominatimAddress({ country: 'United States of America', state: 'Oregon',
+        county: 'Washington County', town: 'Hillsboro', road: 'US-26' });
+    const cards = ['countrywide','region','city','road','1km','unique'].map(scope => ({
+        id: scope, scope, country: 'USA', region: 'Oregon', city: 'Hillsboro', road: 'US 26', lat: 45, lng: -123
+    }));
+    cards.push({ id: 'county', country: 'USA', scope: 'region',
+        subregions: [{ region: 'Oregon', name: 'Washington County' }] });
+    for (const [g,n] of [[google,nom],[google,{}],[{},nom]]) {
+        const address = window.resolveAddress(g,n,45,-123);
+        assert.deepEqual(Array.from(window.predict(cards, { ...address, lat:45, lng:-123 }), m => m.id),
+            ['countrywide','region','city','road','1km','county']);
+    }
+    assert.equal(window.googleAddress([{ types:['administrative_area_level_2'], long_name:'Gironde' }]).city, undefined);
+    assert.deepEqual(Array.from(window.resolveAddress(google, {...nom,road:['US-26','US-60']},45,-123).road), ['US-26']);
+    const conflict = window.resolveAddress(google, { ...nom, subregion:'Benton County', road:'US 60' },45,-123);
+    assert.equal(conflict.subregion, null);
+    assert.equal(conflict.region, 'Oregon');
+    assert.equal(conflict.road, null);
+    const border = window.resolveAddress(google, { country:'Canada' },45,-123);
+    assert.equal(window.predict(cards, {lat:45, lng:-123, ...border}).length, 0);
+});
+
+test('stored panorama fills missing levels without overwriting conflicting live details', () => {
+    const { window } = loadHud({}, 'Object.assign(window, {resolveAddress, mergeLocationEntries, addMetaIdsToLocationMap});');
+    const saved = { country:'France', region:'Nouvelle-Aquitaine', subregion:'Gironde', city:'Lugos', metas:['old'] };
+    const legacy = { here:['old'] };
+    window.addMetaIdsToLocationMap(legacy, 'here', ['new'], saved);
+    assert.deepEqual(Array.from(legacy.here.metas), ['old','new']);
+    assert.equal(legacy.here.subregion, 'Gironde');
+    const merged = window.mergeLocationEntries(saved, { metas:['new'], region:null });
+    assert.equal(window.resolveAddress({}, {}, 44,-1, merged).subregion, 'Gironde');
+    assert.equal(window.resolveAddress({country:'France'}, {city:'Bordeaux'},44,-1,merged).city, 'Bordeaux');
+    assert.equal(window.resolveAddress({country:'France',region:'Bretagne'}, {},44,-1,merged).subregion, null);
+    assert.equal(window.resolveAddress({country:'Belgium'}, {},44,-1,merged).region, null);
+    const cards = [{ id:'old', country:'France', scope:'region' }];
+    assert.equal(window.predict(cards, {lat:44,lng:-1,...saved},legacy).length, 1);
+    assert.equal(window.predict(cards, {lat:44,lng:-1,country:'France'},legacy).length, 0);
+});
+
+test('filters migrate once and refined scopes round-trip through the editor and storage', () => {
+    const load = storage => loadHud(storage, 'Object.assign(window,{activeScopes,displayScope,applyScopeSelection,normalizeMetaList});');
+    const { window, document } = load({ gg_active_scopes:'["region"]' });
+    assert.ok(window.activeScopes.has('subregion'));
+    assert.ok(!load({ gg_active_scopes:'["city"]' }).window.activeScopes.has('subregion'));
+    assert.ok(!load({ gg_active_scopes:'["region"]', gg_subregion_filter_configured:'true' }).window.activeScopes.has('subregion'));
+    const field = { value:'Nouvelle-Aquitaine / Gironde\nBretagne / Finistère' };
+    document.getElementById = () => field;
+    const meta = {id:'test',country:'France',scope:'region'};
+    assert.ok(window.applyScopeSelection(meta,'subregion','field'));
+    const [stored] = window.normalizeMetaList(JSON.parse(JSON.stringify([meta])));
+    assert.equal(stored.scope, 'region');
+    assert.equal(stored.subregions.length, 2);
+    assert.equal(window.displayScope(stored),'subregion');
+    field.value = 'Gironde';
+    assert.equal(window.applyScopeSelection(meta,'subregion','field'),false);
+    assert.ok(window.applyScopeSelection(meta,'region','field'));
+    assert.ok(!Object.hasOwn(meta,'subregions'));
+    assert.equal(window.normalizeMetaList([{ id:'unknown', scope:'invalid' }])[0].scope, 'unique');
+});
+
+test('exact links remain visible when the subregion is unknown and suggestions are off', () => {
+    const {window} = loadHud({gg_active_scopes:'[]'}, `
+        window.run = () => {
+            currentPanoid = 'linked';
+            systemLocationMap = { linked: ['card'] };
+            metasData = [{ id:'card', scope:'region', country:'France', subregions:[{region:'Bretagne',name:'Finistère'}] }];
+            rebuildMetaIndexes();
+            updateHUD = (exact, predicted) => { window.visible = [exact[0].id, predicted.length]; };
+            refreshDisplay();
+        };
+    `);
+    window.run();
+    assert.deepEqual(Array.from(window.visible), ['card',0]);
+});
+
+test('late geocoder responses cannot replace a newer panorama or depend on completion order', async () => {
+    const ctx = loadHud({}, `
+        window.lookup = point => {
+            currentLocationData = point;
+            currentPanoid = point.key;
+            return geocodePoint(point);
+        };
+        refreshDisplay = () => { window.rendered = getCurrentLocationSnapshot(); };
+    `);
+    const callbacks = [];
+    const replies = [];
+    ctx.window.google = { maps:{ Geocoder:class {
+        geocode(request, callback) { callbacks.push(callback); }
+    } } };
+    Object.assign(ctx, { AbortController, setTimeout, clearTimeout, fetch() {
+        const reply = Promise.withResolvers();
+        replies.push(address => reply.resolve({json: async () => ({address})}));
+        return reply.promise;
+    } });
+    let now = 10000;
+    ctx.Date = { now: () => now };
+    const first = ctx.window.lookup({key:'earlier',lat:40,lng:1});
+    now += 1500;
+    const second = ctx.window.lookup({key:'current',lat:44,lng:-1});
+    replies[1]({country:'France',state:'Nouvelle-Aquitaine',city:'Lugos'});
+    callbacks[1]([{address_components:[{types:['administrative_area_level_2'],long_name:'Gironde'}]}],'OK');
+    await second;
+    assert.equal(ctx.window.rendered.subregion,'Gironde');
+    callbacks[0]([], 'ZERO_RESULTS');
+    replies[0]({country:'Spain',city:'Madrid'});
+    await first;
+    assert.equal(ctx.window.rendered.city,'Lugos');
+    now += 1500;
+    const third = ctx.window.lookup({key:'fallback',lat:40,lng:1});
+    callbacks[2]([], 'ZERO_RESULTS');
+    replies[2]({country:'Spain',city:'Madrid'});
+    await third;
+    assert.equal(ctx.window.rendered.city,'Madrid');
+});
+
+test('editing a refined card back to Region removes the restriction immediately', () => {
+    const {window} = loadHud({}, `
+        window.edit = () => {
+            const original = {
+                id:'test', country:'France', scope:'region', region:'Bretagne',
+                subregions:[{region:'Bretagne',name:'Finistère'}]
+            };
+            metasData = [original];
+            const updated = {...original};
+            applyScopeSelection(updated,'region');
+            applyAdminMetaLocally(updated);
+            return displayScope(getMetaById(original.id));
+        };
+    `);
+    assert.equal(window.edit(),'region');
+});
+
+test('credentials migrate once to manager storage and never populate page inputs', () => {
+    const storage = { gg_gh_token:'legacy' };
+    const ctx = loadHud(storage, 'Object.assign(window, {configureTokenStorage, getSettingsTokenValue});');
+    const gm = {};
+    let menu;
+    ctx.localStorage.removeItem = key => delete storage[key];
+    assert.equal(ctx.window.getSettingsTokenValue(), '');
+    ctx.GM_getValue = (key, fallback) => gm[key] ?? fallback;
+    ctx.GM_setValue = (key, value) => { gm[key] = value; };
+    ctx.GM_deleteValue = key => delete gm[key];
+    ctx.GM_registerMenuCommand = (_, action) => { menu = action; };
+    ctx.document.getElementById = () => null;
+    ctx.window.configureTokenStorage();
+    assert.equal(storage.gg_gh_token, undefined);
+    assert.equal(ctx.window.getSettingsTokenValue(), 'legacy');
+    ctx.window.prompt = (_, initial) => { assert.equal(initial, ''); return 'new'; };
+    menu();
+    assert.equal(ctx.window.getSettingsTokenValue(), 'new');
+    ctx.window.prompt = () => '';
+    menu();
+    assert.equal(ctx.window.getSettingsTokenValue(), '');
+    assert.doesNotMatch(source, /id="gg-gh-token"/);
+});
+
+test('Nominatim caches coordinates, spaces requests and respects server backoff', async () => {
+    const ctx = loadHud({}, 'window.lookup = lookupNominatim;');
+    let now = 10000;
+    const calls = [], gm = {};
+    Object.assign(ctx, {
+        GM_getValue: (key, fallback) => gm[key] ?? fallback,
+        GM_setValue: (key, value) => { gm[key] = value; },
+        setTimeout: (callback, delay) => { now += delay; callback(); },
+        Date: { now: () => now },
+        fetch: async () => {
+            calls.push(now);
+            return calls.length === 2 ? {status:429} : {json: async () => ({address:{country:'France',county:'Gironde'}})};
+        }
+    });
+    const read = lat => ctx.window.lookup(lat, -1, new AbortController().signal);
+    assert.equal((await read(44)).subregion, 'Gironde');
+    assert.equal((await read(44)).subregion, 'Gironde');
+    await read(45);
+    await read(46);
+    assert.deepEqual(calls, [10000,11200]);
+    now += 60001;
+    await read(46);
+    assert.equal(calls.length, 3);
+});
+
+test('editing independent ALM cards and shared examples writes the correct source files', () => {
+    const {window} = loadHud({}, 'window.plan = planMutation');
+    const plan = meta => {
+        const files = {};
+        window.plan({type:'edit', source:'system', meta}, (url, normalize, update) => {
+            files[url.split('/').pop()] = update;
+        });
+        return files;
+    };
+    const card = {id:'meta_alm_7', title:'New'};
+    const single = plan(card);
+    assert.deepEqual(Object.keys(single), ['alm_metas.json']);
+    assert.equal(single['alm_metas.json']([{metas:[{id:card.id}]}])[0].metas[0].title, 'New');
+    const shared = {id:'guide', title:'Updated', learnable:[{id:'7'}], imageUrl:'https://learnablemeta.com/images/7.jpg'};
+    const updates = plan(shared);
+    const tree = [{metas:[{id:'guide', imageUrl:'original'}]}];
+    const guide = updates['plonkit_metas.json'](tree)[0].metas[0];
+    assert.equal(guide.imageUrl, 'original');
+    assert.equal(guide.title, 'Updated');
+    assert.equal(guide.learnable, undefined);
+    const extra = updates['alm_metas.json']([{examples:[{metaId:'guide'}]}]);
+    assert.equal(extra[0].examples[0].imageUrl, shared.imageUrl);
+});
+
+test('a shared panorama keeps links to both sources without duplicate IDs', () => {
+    const {combineSystemLocations} = require('../geoguessr-meta.user.js');
+    const merged = combineSystemLocations({p:{metas:['guide'],country:'France',region:'Bretagne'}},
+        {p:{metas:['guide','meta_alm_1'],country:'France',city:'Brest'}});
+    assert.deepEqual(merged.p.metas, ['guide','meta_alm_1']);
+    assert.equal(merged.p.region, 'Bretagne');
+    assert.equal(merged.p.city, 'Brest');
 });

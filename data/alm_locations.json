@@ -1,0 +1,6312 @@
+{
+  "jcBxtoMgh80gTLh2J1qjgw": {
+    "lat": -34.69136,
+    "lng": -55.618432,
+    "country": "Uruguay",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/tVczXC3vsVSWaCZw5",
+    "metas": [
+      "meta_uruguay_GZAj"
+    ]
+  },
+  "8CoSbJwwf3ICNtfJ01Ir8w": {
+    "lat": 41.0792449,
+    "lng": -112.0336991,
+    "country": "United States of America",
+    "region": "Utah",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/pxJzZtogJE7MoRNy6",
+    "metas": [
+      "meta_united_states_QHSQ"
+    ],
+    "subregion": "Davis County",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "49011",
+      "date": "2026-12-22"
+    }
+  },
+  "iND_H1N3zvOSPJnsYw5pdg": {
+    "lat": 44.6356859,
+    "lng": -105.3355339,
+    "country": "United States of America",
+    "region": "Wyoming",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/atZPypoYhE7vNKZk9",
+    "metas": [
+      "meta_united_states_FNeR"
+    ],
+    "subregion": "Campbell County",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "56005",
+      "date": "2026-12-22"
+    }
+  },
+  "skJAknc8rOorDHMbbSOGSQ": {
+    "lat": 46.475417,
+    "lng": -119.559298,
+    "country": "United States of America",
+    "region": "Washington",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/JWXyCzVvNiAQ4NVV8",
+    "metas": [
+      "meta_united_states_jNem"
+    ],
+    "subregion": "Benton County",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "53005",
+      "date": "2026-12-22"
+    }
+  },
+  "APTnQgoJF1tDSWd8MvS1Nw": {
+    "lat": 46.306093,
+    "lng": -108.816099,
+    "country": "United States of America",
+    "region": "Montana",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/rpu2S7wW7cq7UCXV9",
+    "metas": [
+      "meta_united_states_ir1O"
+    ]
+  },
+  "un9DNp4QUEZ5uloLZzJoEA": {
+    "lat": 38.594266,
+    "lng": -112.581607,
+    "country": "United States of America",
+    "region": "Utah",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/zXgYeFd7TBuuRywv6",
+    "metas": [
+      "meta_united_states_6HTI"
+    ],
+    "subregion": "Millard County",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "49027",
+      "date": "2026-12-22"
+    }
+  },
+  "VbwqUGSG4Nz-F_eVRRYxZA": {
+    "lat": -0.1062777,
+    "lng": 34.5682194,
+    "country": "Kenya",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/ikoiFyXWzkoo89Yd6",
+    "metas": [
+      "meta_kenya_0UwZ"
+    ]
+  },
+  "x4AlHaV6EitKCX5a749j9w": {
+    "lat": -1.035248,
+    "lng": 38.0142652,
+    "country": "Kenya",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/8pKMM9UmiABeQ5JWA",
+    "metas": [
+      "meta_kenya_0UwZ"
+    ]
+  },
+  "Haf7huIx6WiV-3GYpuiD6w": {
+    "lat": 2.6627769,
+    "lng": 38.0810673,
+    "country": "Kenya",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/WM987ahC4aCCZtLB9",
+    "metas": [
+      "meta_kenya_0UwZ"
+    ]
+  },
+  "qgZCvh5CLA-NIwhxkvFTHA": {
+    "lat": 2.1528963,
+    "lng": 40.1179926,
+    "country": "Kenya",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/cysAiN7mGE66ZSJ97",
+    "metas": [
+      "meta_kenya_0UwZ"
+    ]
+  },
+  "hdtqhnvtBtn4UBv7FX0AgA": {
+    "lat": -3.193951928070629,
+    "lng": 40.11513029138722,
+    "country": "Kenya",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/k9LPg72T65jHNfLi8",
+    "metas": [
+      "meta_kenya_Rz26"
+    ]
+  },
+  "LNjnMplnamHME1tnCGplYg": {
+    "lat": -2.9110219,
+    "lng": 37.5157002,
+    "country": "Kenya",
+    "region": "Rift Valley",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/aRSZy6jApL8BNXkm7",
+    "metas": [
+      "meta_kenya_TVBv"
+    ]
+  },
+  "Qx24KovkFfJudnWTEDvytw": {
+    "lat": -25.890371,
+    "lng": 18.086339,
+    "country": "Namibia",
+    "region": "Karas",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YjAFjGq1fFnfehcR7",
+    "metas": [
+      "meta_namibia_X6Ct"
+    ]
+  },
+  "H-uZo0XY4LwPfghyZvzQ3g": {
+    "lat": -27.385928,
+    "lng": 18.534434,
+    "country": "Namibia",
+    "region": "Karas",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/HJnq9L8fJT87JCJB6",
+    "metas": [
+      "meta_namibia_ANJr"
+    ]
+  },
+  "jInh59bd0UAgncmMXuI24w": {
+    "lat": -17.547983,
+    "lng": 15.039157,
+    "country": "Namibia",
+    "region": "Omusati",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/VFNb81hmYCpw6gNY8",
+    "metas": [
+      "meta_namibia_BXmN"
+    ]
+  },
+  "Ebv9f3lmyHLTwnkqjD3Udg": {
+    "lat": -24.881963,
+    "lng": 18.774632,
+    "country": "Namibia",
+    "region": "Hardap",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/jsk2o2cmYARgmVAY7",
+    "metas": [
+      "meta_namibia_nfvM"
+    ]
+  },
+  "MK0Bgg_XoY4u4Vc6wd9wJg": {
+    "lat": -23.955651,
+    "lng": 18.946704,
+    "country": "Namibia",
+    "region": "Hardap",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/SN2Vcep8NbA69Cxd8",
+    "metas": [
+      "meta_namibia_nfvM"
+    ]
+  },
+  "QRRCLu0tuDuWMoPU9DgEzQ": {
+    "lat": -26.01149,
+    "lng": 18.138246,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/enThcbiWS4e37Xx19",
+    "metas": [
+      "meta_namibia_qoqD"
+    ]
+  },
+  "2MgZCL2FBM1GmrA5R74GOQ": {
+    "lat": -24.729857,
+    "lng": 17.942761,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YS14ugmHJm9DeBqx5",
+    "metas": [
+      "meta_namibia_qoqD"
+    ]
+  },
+  "zyqpCJp57BW3kxTiul7SkQ": {
+    "lat": -21.222389,
+    "lng": 16.811607,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/TDSJUQXQbwBwL9CNA",
+    "metas": [
+      "meta_namibia_py4w"
+    ]
+  },
+  "3ekyHNkQd5fZMyxfducwwA": {
+    "lat": -26.756279,
+    "lng": 17.655457,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/LnyJcQw9FVFwQbiRA",
+    "metas": [
+      "meta_namibia_IOve"
+    ]
+  },
+  "CH4cfUy9PGIjTiHV7YUkrQ": {
+    "lat": -26.773441,
+    "lng": 17.589532,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/uKxxvnhYT7HLAqBk7",
+    "metas": [
+      "meta_namibia_IOve"
+    ]
+  },
+  "mNOqXjatvWxRMWCWl245BQ": {
+    "lat": -26.796571,
+    "lng": 17.869524,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/gzgznEv2KFa2Gsr29",
+    "metas": [
+      "meta_namibia_kzLO"
+    ]
+  },
+  "e6oVgjXiKgSqeYlJBqx52Q": {
+    "lat": -26.792994,
+    "lng": 17.890196,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Vy4TJZ6S5giURVcYA",
+    "metas": [
+      "meta_namibia_kzLO"
+    ]
+  },
+  "eTC7qQj7fmC7W8J2eyQUyA": {
+    "lat": -26.69732,
+    "lng": 18.02287,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/4rz1mXGEGvJXA45k8",
+    "metas": [
+      "meta_namibia_kzLO"
+    ]
+  },
+  "gVmrjubVcDyN4ucyH3ArpQ": {
+    "lat": -22.541891,
+    "lng": 17.31178,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/HKH2ANTv77TFfAKp8",
+    "metas": [
+      "meta_namibia_yt7p"
+    ]
+  },
+  "kuloDbL76ILrXlM-jeqCrg": {
+    "lat": -22.40313,
+    "lng": 18.738829,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/LPHBgkFuNUibVNjm8",
+    "metas": [
+      "meta_namibia_yt7p"
+    ]
+  },
+  "B1K4m5dC4pLkbwagXKyxuQ": {
+    "lat": -26.4607565,
+    "lng": 17.1344289,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/aJvPPxGcTbmq5hnB7",
+    "metas": [
+      "meta_namibia_1eVI"
+    ]
+  },
+  "R4lNBJKbtQPOShT9_UecKQ": {
+    "lat": -17.6143,
+    "lng": 15.209956,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/A2iuCsBL27yXdx5L8",
+    "metas": [
+      "meta_namibia_B9nv"
+    ]
+  },
+  "AOwAByM-OIwiMAf9t0GOyg": {
+    "lat": -17.418885,
+    "lng": 14.541041,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/TkmT5fLgDYyqJGRC7",
+    "metas": [
+      "meta_namibia_B9nv"
+    ]
+  },
+  "ruTzDGnwfWs691a2blp_Ew": {
+    "lat": -17.677697,
+    "lng": 15.520621,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8ETt6hv4choo1q9B6",
+    "metas": [
+      "meta_namibia_B9nv"
+    ]
+  },
+  "G1gn_zp360Xa0nyWUOA4hQ": {
+    "lat": -17.846491,
+    "lng": 15.02775,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/oe2n4NQt2GrYct8G6",
+    "metas": [
+      "meta_namibia_B9nv"
+    ]
+  },
+  "QQh25ozXZ0Mw-fTbLUv0VQ": {
+    "lat": -17.490512,
+    "lng": 16.273861,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/pj18CXj2apN1rFNF9",
+    "metas": [
+      "meta_namibia_B9nv"
+    ]
+  },
+  "ZkXPx9QibQDP3o7diq3eaw": {
+    "lat": -17.712477,
+    "lng": 18.695856,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/t2rL31dKFVdiAHhs7",
+    "metas": [
+      "meta_namibia_B9nv"
+    ]
+  },
+  "6BeTz3KXDSsZUKCNTp08dA": {
+    "lat": -17.739835,
+    "lng": 18.738633,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/DSwUn3Fn5S9pfiVW7",
+    "metas": [
+      "meta_namibia_B9nv"
+    ]
+  },
+  "W-6BgH5I85gGhNCzGTCMGw": {
+    "lat": -22.5709859,
+    "lng": 17.0819093,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/2FUr1J4JEF7QN7D96",
+    "metas": [
+      "meta_namibia_HF3M"
+    ]
+  },
+  "fisBL5KoYituAsGuNTuh7Q": {
+    "lat": -22.514489,
+    "lng": 17.010149,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/SfddeDfHCm1tL2Ds6",
+    "metas": [
+      "meta_namibia_HF3M"
+    ]
+  },
+  "7Hg5BThLDeNBxECCUgKHrQ": {
+    "lat": -22.450206,
+    "lng": 18.994976,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/yc9JLDVMMF9166Go7",
+    "metas": [
+      "meta_namibia_CqNa"
+    ]
+  },
+  "xAwUBq4stIpyRxXd06CZeg": {
+    "lat": -22.941454,
+    "lng": 14.527385,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/wrtSH3P4gsmkEgXy6",
+    "metas": [
+      "meta_namibia_nOBK"
+    ]
+  },
+  "vYQWQxZNyHXXobSNyuz12g": {
+    "lat": -22.648155,
+    "lng": 14.556667,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/tqK6dNW6hqXnVhBR9",
+    "metas": [
+      "meta_namibia_nOBK"
+    ]
+  },
+  "EzTr3hp4iMKhSTSPqH7hAQ": {
+    "lat": -22.676534,
+    "lng": 14.525529,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8DgByYnCTwNfJgTG7",
+    "metas": [
+      "meta_namibia_nOBK"
+    ]
+  },
+  "lJdgM58d58wepMf6UOZC2Q": {
+    "lat": -28.552133,
+    "lng": 16.432223,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/P3Su4Jd2vpxZqgDCA",
+    "metas": [
+      "meta_namibia_ZxG0"
+    ]
+  },
+  "dPembchC9aVqcWYuJ1N5Cg": {
+    "lat": -28.549799,
+    "lng": 16.429385,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/3pZrSDpLRb4ZCa5E6",
+    "metas": [
+      "meta_namibia_ZxG0"
+    ]
+  },
+  "vh70NXD1LmwrsDpu1zKMHg": {
+    "lat": -28.551251,
+    "lng": 16.431395,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/zQgR2ugtF3LkBsoZ7",
+    "metas": [
+      "meta_namibia_ZxG0"
+    ]
+  },
+  "6sl6B2OExWpBYkYroJsNtQ": {
+    "lat": -21.925991,
+    "lng": 15.859897,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/VZT5WhPkZaDvGadR9",
+    "metas": [
+      "meta_namibia_8tHZ"
+    ]
+  },
+  "1mqAJU-BGzQXiCmIgQLgbw": {
+    "lat": -21.93108,
+    "lng": 15.869668,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ix95xqTwU1d6oC1g7",
+    "metas": [
+      "meta_namibia_8tHZ"
+    ]
+  },
+  "9jfpeZEl9GSOQ2w7pZyDVA": {
+    "lat": -21.976715,
+    "lng": 15.59303,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/DSp83gUhu7qPXGCF7",
+    "metas": [
+      "meta_namibia_GQP9"
+    ]
+  },
+  "-vqSi9Es6Og1B8nC5k25lg": {
+    "lat": -21.211336,
+    "lng": 14.863883,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/eegoCaedE3ehW8Mp7",
+    "metas": [
+      "meta_namibia_of42"
+    ]
+  },
+  "epbqnIApV1kj8bdQoKxuXw": {
+    "lat": -21.218455,
+    "lng": 14.870496,
+    "country": "Namibia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/W2KRgzq2Wsv83HRU8",
+    "metas": [
+      "meta_namibia_of42"
+    ]
+  },
+  "VWVCwEpCYQQ-qQsKErjrLQ": {
+    "lat": -24.2702353,
+    "lng": 29.5504343,
+    "country": "South Africa",
+    "region": "Limpopo",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/hLARbuFeBKWx6hot7",
+    "metas": [
+      "meta_south_africa_GgUS"
+    ]
+  },
+  "D0aiQBJBtlNk11YSI6KUfw": {
+    "lat": -22.7423706,
+    "lng": 31.1751247,
+    "country": "South Africa",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/C4VRQ6v1PyAStJUz7",
+    "metas": [
+      "meta_south_africa_EHXL"
+    ]
+  },
+  "47YiwoGbTxPQRrmI7E2ahA": {
+    "lat": -29.8111741,
+    "lng": 30.8831155,
+    "country": "South Africa",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/C94hkSvFEopmUoJx9",
+    "metas": [
+      "meta_south_africa_IPzM"
+    ]
+  },
+  "YCzZlGcK-td99ThgQhjPcg": {
+    "lat": -12.3953316,
+    "lng": 130.8842423,
+    "country": "Australia",
+    "region": "Northern Territory",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/UR1Qq4BcyJGkCZ9n8",
+    "metas": [
+      "meta_australia_6oil"
+    ]
+  },
+  "3bHn8dCgUp90rExR7tKu9Q": {
+    "lat": -36.8049483,
+    "lng": 146.4289096,
+    "country": "Australia",
+    "region": "Victoria",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/p8m8EP5gHfnEgxyV7",
+    "metas": [
+      "meta_australia_B6K8"
+    ]
+  },
+  "9Lba7o6HzJNP2gNIVH_wAA": {
+    "lat": -31.936424,
+    "lng": 115.862465,
+    "country": "Australia",
+    "region": "Western Australia",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/3G4CJepKWTr6Zw1e7",
+    "metas": [
+      "meta_australia_RFNj"
+    ]
+  },
+  "GYd7KPA5yqwa8swSVZ4V4A": {
+    "lat": -16.9221604,
+    "lng": 145.7724708,
+    "country": "Australia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/3HjnCsgmbsdWAFMA9",
+    "metas": [
+      "meta_australia_0RLy"
+    ]
+  },
+  "1v_WcVg5Lt48cdygLqpS0g": {
+    "lat": -35.3868811,
+    "lng": -71.6078978,
+    "country": "Chile",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/1nNGSJYhdk9Th3c9A",
+    "metas": [
+      "meta_chile_cQZV"
+    ]
+  },
+  "yMjo84ZdQjFK_lybcJDMuA": {
+    "lat": -35.3867824,
+    "lng": -71.6078324,
+    "country": "Chile",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/sk6weUxKpaC7pAvz7",
+    "metas": [
+      "meta_chile_cQZV"
+    ]
+  },
+  "QY8M55J0yc-QfoAfU-VKqg": {
+    "lat": -18.2834339,
+    "lng": -69.5858179,
+    "country": "Chile",
+    "region": "Arica y Parinacota",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/5sCeUaH9QXJVz6vt9",
+    "metas": [
+      "meta_chile_JwjE"
+    ]
+  },
+  "xDf8Q4C-NIhp5c3k7tIhsA": {
+    "lat": -52.9871197,
+    "lng": -70.8161026,
+    "country": "Chile",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/gD4ACFHPsD4bqpC37",
+    "metas": [
+      "meta_chile_JwjE"
+    ]
+  },
+  "kHmB3CKKEy2NAt8iKilgGw": {
+    "lat": -18.4524637,
+    "lng": -69.7631675,
+    "country": "Chile",
+    "region": "Arica y Parinacota",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/SRJ52GEYhEnuRU9G6",
+    "metas": [
+      "meta_chile_UfwZ"
+    ]
+  },
+  "KPfESHnkF-kMjKjo-aGQ6Q": {
+    "lat": -23.022753,
+    "lng": -67.611816,
+    "country": "Chile",
+    "region": "Antofagasta",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Z18RdxWXXB2c1FAr7",
+    "metas": [
+      "meta_chile_nGYF"
+    ]
+  },
+  "Qf0FXLYP50YwGTbTMrSk3A": {
+    "lat": -38.6355149,
+    "lng": -70.9536427,
+    "country": "Chile",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/j5q5VVZamhkFDLSQ6",
+    "metas": [
+      "meta_chile_nARv"
+    ]
+  },
+  "sGeMRqDZFpUVzIdSQokN5A": {
+    "lat": -40.677732,
+    "lng": -71.999393,
+    "country": "Chile",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/vvvheTYM3U7XohwK9",
+    "metas": [
+      "meta_chile_Imir"
+    ]
+  },
+  "ign5oKD1JTDpihMNtma40Q": {
+    "lat": -48.4680718,
+    "lng": -72.5615508,
+    "country": "Chile",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/QGUzYaHWvb8PphP99",
+    "metas": [
+      "meta_chile_c7Jz"
+    ]
+  },
+  "KAn-l_P1I_fgFHSTNl8CCQ": {
+    "lat": -29.983833,
+    "lng": -71.340176,
+    "country": "Chile",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/xfQm8JHGpC6VCDR47",
+    "metas": [
+      "meta_chile_PgUw"
+    ]
+  },
+  "EdeV3t9e4Qk4njcpGTUefA": {
+    "lat": 2.3731078,
+    "lng": -60.6843227,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/NhuDAxCVQ9TjhSUF7",
+    "metas": [
+      "meta_brazil_y0J7"
+    ]
+  },
+  "cMOxccH6aBlEWudMU0MOCg": {
+    "lat": -12.7997929,
+    "lng": -40.3567578,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/nKHjWrdrmbWcUULn6",
+    "metas": [
+      "meta_brazil_y0J7"
+    ]
+  },
+  "4TnWg_60638aQstcJ1J72A": {
+    "lat": -20.0209872,
+    "lng": -43.4191446,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/cX9hiLoFAWmSxYLp8",
+    "metas": [
+      "meta_brazil_l5MR"
+    ]
+  },
+  "ksbiR6gCdAwc37eNqM08rA": {
+    "lat": -20.7661189,
+    "lng": -55.1910221,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/8m72fEE5hMYAQKF27",
+    "metas": [
+      "meta_brazil_l5MR"
+    ]
+  },
+  "UIVTw6rdian8km1NteCbsw": {
+    "lat": -9.8530187,
+    "lng": -66.9040414,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/fkcFJmPtRwACz2Jv7",
+    "metas": [
+      "meta_brazil_l5MR"
+    ]
+  },
+  "eoXgdr70toXO4rTZ4rCJJw": {
+    "lat": -10.91873,
+    "lng": -37.0693357,
+    "country": "Brazil",
+    "region": "Sergipe",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/wKc1PEDRwyae19DW8",
+    "metas": [
+      "meta_brazil_sjAl"
+    ]
+  },
+  "Sju1n3bYIjssbNiZBS2LfA": {
+    "lat": -6.543496,
+    "lng": -42.143879,
+    "country": "Brazil",
+    "region": "Piau\u00ed",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/A3k1mmWsApnmRQpU9",
+    "metas": [
+      "meta_brazil_kmTs"
+    ]
+  },
+  "jSEXSw0HMIrTVpIurJvEBA": {
+    "lat": -26.3337558,
+    "lng": -48.849982,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/1UTu9TZ3KLZK4kxv7",
+    "metas": [
+      "meta_brazil_AThg"
+    ]
+  },
+  "HC-onUMFrc_gnmeeff11Iw": {
+    "lat": -5.4849199,
+    "lng": -60.6146092,
+    "country": "Brazil",
+    "region": "Amazonas",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/oUDek9JNat9NFZAt6",
+    "metas": [
+      "meta_brazil_GV3p"
+    ]
+  },
+  "DvLoSGC0XZPs13XG0CwvuQ": {
+    "lat": -2.5162274,
+    "lng": -42.8828758,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/atT5yDswGMP8jaWs9",
+    "metas": [
+      "meta_brazil_ctHo"
+    ]
+  },
+  "BqIKVW6sXyRL0rThyJr4Bg": {
+    "lat": -3.855205,
+    "lng": -32.4510177,
+    "country": "Brazil",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/YGr29mutxGNbnuXL7",
+    "metas": [
+      "meta_brazil_Jc9u"
+    ]
+  },
+  "HlAWUzKbIvQbbX3HFSomeA": {
+    "lat": -17.1663151,
+    "lng": -71.4394759,
+    "country": "Peru",
+    "region": "Arequipa",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/4XWT67dUk3PGbCAo6",
+    "metas": [
+      "meta_peru_0b4U"
+    ]
+  },
+  "zz0MGDi8mwyK2DGp006cyQ": {
+    "lat": -4.4684504,
+    "lng": -73.5942184,
+    "country": "Peru",
+    "region": "Loreto",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/YRV9ZwPAv3LBSqWM9",
+    "metas": [
+      "meta_peru_0b4U"
+    ]
+  },
+  "_E_8T7sTn_EpboohNab2xQ": {
+    "lat": -4.533644,
+    "lng": -79.617131,
+    "country": "Peru",
+    "region": "Piura",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/2sAyUVLu4AdVCyuc7#extra%5Btags%5D=Sandy+Orange&extra%5BloadMode%5D=latLng",
+    "metas": [
+      "meta_peru_mbNm"
+    ]
+  },
+  "eMT7a1IYju8E8vaT6IdJvw": {
+    "lat": -13.533178,
+    "lng": -71.986663,
+    "country": "Peru",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/SPo96ELYh9L8WLkX9",
+    "metas": [
+      "meta_peru_Ig22"
+    ]
+  },
+  "_X3fc9nnE8qQQXXmEEXgVw": {
+    "lat": -13.517254,
+    "lng": -71.979815,
+    "country": "Peru",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/gEzLN3km1TnyiaUk8",
+    "metas": [
+      "meta_peru_Ig22"
+    ]
+  },
+  "L3FnptzqxSfxKyu0kArBrw": {
+    "lat": -32.9760572,
+    "lng": -55.4142461,
+    "country": "Uruguay",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/64EEWrb8oLht4QVB7",
+    "metas": [
+      "meta_uruguay_local_suta6"
+    ]
+  },
+  "NJYUM1_Gb8JKNT2IzzRi-Q": {
+    "lat": -34.5129633,
+    "lng": -55.3482413,
+    "country": "Uruguay",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/1ZNebpfyoL27cq6C9",
+    "metas": [
+      "meta_uruguay_sGGa"
+    ]
+  },
+  "eXJ7EcvQ21F_1X1u37z0jw": {
+    "lat": 62.932535,
+    "lng": -143.4616,
+    "country": "Alaska",
+    "region": "Alaska",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/mFe2xNzxYnqgY5Af6",
+    "metas": [
+      "meta_alaska_S3bK"
+    ],
+    "subregion": "Copper River Census Area",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "02066",
+      "date": "2026-12-22"
+    }
+  },
+  "dCDeMiuQiOjs_hsbnsMXyA": {
+    "lat": 64.949317,
+    "lng": -147.686171,
+    "country": "Alaska",
+    "region": "Alaska",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/oaa8n8a7AbYVj7YSA",
+    "metas": [
+      "meta_alaska_S3bK"
+    ],
+    "subregion": "Fairbanks North Star Borough",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "02090",
+      "date": "2026-12-22"
+    }
+  },
+  "Ep1fI48iXFP_uXFBmtBFvQ": {
+    "lat": 63.875541,
+    "lng": -160.792152,
+    "country": "Alaska",
+    "region": "Alaska",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/1DYUKxvbEs7sR17v5",
+    "metas": [
+      "meta_alaska_DnwM"
+    ],
+    "subregion": "Nome Census Area",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "02180",
+      "date": "2026-12-22"
+    }
+  },
+  "oqMkHcN2KRfZeF0Pa2MPUQ": {
+    "lat": 64.741164,
+    "lng": -156.953936,
+    "country": "Alaska",
+    "region": "Alaska",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/aX2axEUDjqNexfiR6",
+    "metas": [
+      "meta_alaska_DnwM"
+    ],
+    "subregion": "Yukon-Koyukuk Census Area",
+    "boundaryCheck": {
+      "source": "TIGER/Line 2026",
+      "code": "02290",
+      "date": "2026-12-22"
+    }
+  },
+  "YhEZNO_ASEdiqRj1M9qeVQ": {
+    "lat": 52.9588443,
+    "lng": -113.6474095,
+    "country": "Canada",
+    "region": "Alberta",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/VocoBEyMAyYWS6TNA",
+    "metas": [
+      "meta_canada_GAxI"
+    ]
+  },
+  "wqH7OVkeCkEWjGass03ahQ": {
+    "lat": 51.0086521,
+    "lng": -114.1574649,
+    "country": "Canada",
+    "region": "Alberta",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@51.0086521,-114.1574649,3a,15y,332.03h,76.57t/data=!3m6!1e1!3m4!1swqH7OVkeCkEWjGass03ahQ!2e0!7i16384!8i8192",
+    "metas": [
+      "meta_canada_GAxI"
+    ]
+  },
+  "OAFFhMEkY051OMV8geKMog": {
+    "lat": 53.6289425,
+    "lng": -113.3790425,
+    "country": "Canada",
+    "region": "Alberta",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@53.6289425,-113.3790425,3a,15y,31.12h,80.5t,0.35r/data=!3m6!1e1!3m4!1sOAFFhMEkY051OMV8geKMog!2e0!7i16384!8i8192",
+    "metas": [
+      "meta_canada_GAxI"
+    ]
+  },
+  "ZegsRGrZanaOSUNQx-8_Ig": {
+    "lat": 54.645419,
+    "lng": -99.8712033,
+    "country": "Canada",
+    "region": "Manitoba",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Fuj6Rivmhcg3sS5dA",
+    "metas": [
+      "meta_canada_GjWG"
+    ]
+  },
+  "j_AJvwx6WvRZihgATnyI2A": {
+    "lat": 43.652505,
+    "lng": -79.796751,
+    "country": "Canada",
+    "region": "Ontario",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/ZVECCo5w5KVtJRmT6",
+    "metas": [
+      "meta_canada_z3w1"
+    ]
+  },
+  "uaAQFroZnl4zXWhyvyop6w": {
+    "lat": 49.0171793,
+    "lng": -55.4396494,
+    "country": "Canada",
+    "region": "Newfoundland and Labrador",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/hBq3pYWKuD2MkgFQ7",
+    "metas": [
+      "meta_canada_gj69"
+    ]
+  },
+  "rRSp8GP0P04YVsbN5ZLv_g": {
+    "lat": 47.8119322,
+    "lng": -53.9672827,
+    "country": "Canada",
+    "region": "Newfoundland and Labrador",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/grcv9vSj4wF5MUzZ7",
+    "metas": [
+      "meta_canada_gj69"
+    ]
+  },
+  "Hc_xxUZNiky2EgRu3feRPA": {
+    "lat": 46.516605,
+    "lng": -84.339641,
+    "country": "Canada",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/962rfJYMzZ8SikSd6",
+    "metas": [
+      "meta_canada_stpJ"
+    ]
+  },
+  "OUakxJFN5FE-Hufn5nW0Xg": {
+    "lat": 53.039207,
+    "lng": -60.45694,
+    "country": "Canada",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/oGGyzG5H1sVvQot78",
+    "metas": [
+      "meta_canada_FCIr"
+    ]
+  },
+  "l9EUCZRc-ZKdCHlu9EPJeg": {
+    "lat": 49.624841,
+    "lng": -74.300268,
+    "country": "Canada",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8TUyRYbPxNvXMX2m9",
+    "metas": [
+      "meta_canada_kj4w"
+    ]
+  },
+  "R6Wwvxu7AYQ_tISVDbXjzg": {
+    "lat": 49.81276,
+    "lng": -57.8695694,
+    "country": "Canada",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@49.81276,-57.8695694,3a,90y,101.84h,97.1t/data=!3m6!1e1!3m4!1sR6Wwvxu7AYQ_tISVDbXjzg!2e0!7i13312!8i6656",
+    "metas": [
+      "meta_canada_oiV6"
+    ]
+  },
+  "h2HcMAwMKaux8dXjGIxWJA": {
+    "lat": 56.5611399,
+    "lng": -79.2314476,
+    "country": "Canada",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/7xhV916CkhjwrEhU8",
+    "metas": [
+      "meta_canada_TOm0"
+    ]
+  },
+  "MNybKnElY5kxgung90SjuA": {
+    "lat": 56.5468908,
+    "lng": -61.6892389,
+    "country": "Canada",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/UeGydx1F6QdyViVg7",
+    "metas": [
+      "meta_canada_jz1c"
+    ]
+  },
+  "grBw_6Bd8QYQJ5-hNk9ivA": {
+    "lat": 25.862951,
+    "lng": 51.377296,
+    "country": "Qatar",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8zw6N5R1F83nVcoE7#extra%5BloadMode%5D=latLng",
+    "metas": [
+      "meta_qatar_WcSv"
+    ]
+  },
+  "Cb7YE33y4V7ZUDcBRMB-DQ": {
+    "lat": 25.967236,
+    "lng": 51.395982,
+    "country": "Qatar",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/TccRhQzayTorZkmP9#extra%5BloadMode%5D=latLng",
+    "metas": [
+      "meta_qatar_WcSv"
+    ]
+  },
+  "5MY83kbapWUrVy2NhhFT4Q": {
+    "lat": 25.420132,
+    "lng": 51.024106,
+    "country": "Qatar",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Zc4PecYmyuGQXYju7#extra%5BloadMode%5D=latLng",
+    "metas": [
+      "meta_qatar_WcSv"
+    ]
+  },
+  "r51hjEmy-TregVlWjHiJ4w": {
+    "lat": 25.326739,
+    "lng": 51.351944,
+    "country": "Qatar",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/HH42iSf57P7GxfVD9",
+    "metas": [
+      "meta_qatar_IL8W"
+    ]
+  },
+  "c7NwdELDvjgAAAQzzsZXMg": {
+    "lat": 25.2629746,
+    "lng": 51.6150646,
+    "country": "Qatar",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Bgbsuqhkc4g98q1E7",
+    "metas": [
+      "meta_qatar_tm4B"
+    ]
+  },
+  "zJ0PF274SApj6caA8pP1qg": {
+    "lat": 14.435742,
+    "lng": 120.491137,
+    "country": "Philippines",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/BJcyas8RAYUKhYgv9",
+    "metas": [
+      "meta_philippines_LrWc"
+    ]
+  },
+  "y7mA7jfRiDpFVrGgwtJQpA": {
+    "lat": 14.599548,
+    "lng": 120.394847,
+    "country": "Philippines",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/3BfLZHBPRJogywTB8",
+    "metas": [
+      "meta_philippines_LrWc"
+    ]
+  },
+  "aYXTgFybLzsJh2lqJu8IKg": {
+    "lat": 15.02666,
+    "lng": 120.686683,
+    "country": "Philippines",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/RQpRQ69K63Lxzvbf8",
+    "metas": [
+      "meta_philippines_LrWc"
+    ]
+  },
+  "HfXzJH0ls7iLqFWhBXsoxg": {
+    "lat": 15.315514,
+    "lng": 120.580964,
+    "country": "Philippines",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/78N5YwJE9SDQm4Gr6",
+    "metas": [
+      "meta_philippines_LrWc"
+    ]
+  },
+  "qDaTXDs5lNPuLyww98JMQw": {
+    "lat": 8.67289,
+    "lng": 117.542726,
+    "country": "Philippines",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/7VB1HRxdQfBNCKWG6",
+    "metas": [
+      "meta_philippines_2IcS"
+    ]
+  },
+  "3dPas1wtJ8W3WOngRvi23w": {
+    "lat": 49.158316,
+    "lng": 14.500032,
+    "country": "Czechia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ecRxoNT36Ew4z9d46",
+    "metas": [
+      "meta_czechia_LS8m"
+    ]
+  },
+  "LudS-HKCPiWyOwmnO2IcgQ": {
+    "lat": 50.395621,
+    "lng": 12.838858,
+    "country": "Czechia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/51XyjoqQ3NUSY49j9",
+    "metas": [
+      "meta_czechia_LS8m"
+    ]
+  },
+  "5QoD6OEITzLFDxok6NCDmA": {
+    "lat": 10.12303,
+    "lng": 106.584806,
+    "country": "Vietnam",
+    "region": "B\u1ebfn Tre",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/EGM3APVzRnWeDun1A",
+    "metas": [
+      "meta_vietnam_nrTS"
+    ]
+  },
+  "_jBM7uuF3Sfvcto7q2OR-w": {
+    "lat": 11.319218,
+    "lng": 108.961811,
+    "country": "Vietnam",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/6tocNAdH2VVzMKpv6",
+    "metas": [
+      "meta_vietnam_RLOA"
+    ]
+  },
+  "I2QFQEbk1avnzCWYIWBJsQ": {
+    "lat": 11.508797,
+    "lng": 108.887837,
+    "country": "Vietnam",
+    "region": "Ninh Thu\u1eadn",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/C34Em7GXyZiXqygA6",
+    "metas": [
+      "meta_vietnam_dtNM"
+    ]
+  },
+  "uzDFfgwj6B2tYlb5ybriIA": {
+    "lat": 13.156095,
+    "lng": 108.158665,
+    "country": "Vietnam",
+    "region": "\u0110\u1eafk L\u1eafk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/k7LRFPhiJeH7xBbg8",
+    "metas": [
+      "meta_vietnam_dtNM"
+    ]
+  },
+  "TtHDqMs5T4fHAUSL-bImZA": {
+    "lat": 13.89513,
+    "lng": 108.149525,
+    "country": "Vietnam",
+    "region": "Gia Lai",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/2AhLumL2EKeHUUHv5",
+    "metas": [
+      "meta_vietnam_dtNM"
+    ]
+  },
+  "f5si2_QD-EJiQuNapmK3GQ": {
+    "lat": 17.276856,
+    "lng": 106.809949,
+    "country": "Vietnam",
+    "region": "Qu\u1ea3ng B\u00ecnh",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YruY1bs8FcDnyTqW8",
+    "metas": [
+      "meta_vietnam_dtNM"
+    ]
+  },
+  "sbHCA5A6xVN1YM2HsNtcoQ": {
+    "lat": 13.90797,
+    "lng": 109.241498,
+    "country": "Vietnam",
+    "region": "B\u00ecnh \u0110\u1ecbnh",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/PRERajWrQJeN9j6J7",
+    "metas": [
+      "meta_vietnam_dtNM"
+    ]
+  },
+  "lEiXJt-1zyZkRifJVpQBuQ": {
+    "lat": 9.233058,
+    "lng": 105.79635,
+    "country": "Vietnam",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/pyei1AkN9WrmEcj8A",
+    "metas": [
+      "meta_vietnam_dtNM"
+    ]
+  },
+  "OlURPDp7EV4NPo69bOrhFg": {
+    "lat": 16.636192,
+    "lng": 106.779664,
+    "country": "Vietnam",
+    "region": "Qu\u1ea3ng Tr\u1ecb",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/1Ri5pFNTLLjdhLqy5",
+    "metas": [
+      "meta_vietnam_dtNM"
+    ]
+  },
+  "YSgj3Q91juU9oWPniq9QCQ": {
+    "lat": 20.924109,
+    "lng": 106.448425,
+    "country": "Vietnam",
+    "region": "H\u1ea3i D\u01b0\u01a1ng",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/6ogDGMJHvMutZ46y9",
+    "metas": [
+      "meta_vietnam_L5FZ"
+    ]
+  },
+  "0DXp052_Kv7qON3PVfuLdA": {
+    "lat": 20.7725166,
+    "lng": 106.2893148,
+    "country": "Vietnam",
+    "region": "H\u1ea3i D\u01b0\u01a1ng",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/9Z9mSB9wJCce7LXC7",
+    "metas": [
+      "meta_vietnam_L5FZ"
+    ]
+  },
+  "v0J-w-Vrf4-wCiEqOuik5g": {
+    "lat": 49.738401,
+    "lng": 89.144178,
+    "country": "Russia",
+    "region": "Altai Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/1JRY7ZHRufKjmAV98",
+    "metas": [
+      "meta_russia_K40M"
+    ]
+  },
+  "P97mqrpYwgysZ-j1nNMHiA": {
+    "lat": 50.404542,
+    "lng": 86.969548,
+    "country": "Russia",
+    "region": "Altai Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/gC6RikwHvoLuiSHP9",
+    "metas": [
+      "meta_russia_K40M"
+    ]
+  },
+  "r5JDszhHMI_e95sDcnlVNQ": {
+    "lat": 43.612766,
+    "lng": 41.382436,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/TN5zcmB3CH9TYZ7c9",
+    "metas": [
+      "meta_alm_592"
+    ]
+  },
+  "Fkv92rfMPMHEHte503uP7w": {
+    "lat": 52.602062,
+    "lng": 117.044296,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/j7LjkwySfi1xSiW16",
+    "metas": [
+      "meta_alm_579"
+    ]
+  },
+  "xVGit5JC3izRb5Y4-3q8lA": {
+    "lat": 43.249114,
+    "lng": 43.351089,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/d3Q7auuTrpu8dvHm9",
+    "metas": [
+      "meta_alm_578"
+    ]
+  },
+  "P2RulkO-2-ZPpCy73Gflgw": {
+    "lat": 43.261921,
+    "lng": 42.491013,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Xxn4UepoiBft7gew5",
+    "metas": [
+      "meta_alm_578"
+    ]
+  },
+  "zSyAWB7J9wEztCYZQuP_Yw": {
+    "lat": 54.488334,
+    "lng": 21.970958,
+    "country": "Russia",
+    "region": "Kaliningrad",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/PqurNwTg8xHSyz9N8",
+    "metas": [
+      "meta_russia_lb3J"
+    ]
+  },
+  "n_un1xcEUMVQNWS4N6tQSg": {
+    "lat": 47.263126,
+    "lng": 44.557008,
+    "country": "Russia",
+    "region": "Republic of Kalmykia",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/TVtYD88MLPxdY7bR9",
+    "metas": [
+      "meta_russia_TE6r"
+    ]
+  },
+  "Qi9uJoSC7GCQC-ZRNhQd5Q": {
+    "lat": 65.148271,
+    "lng": 33.838069,
+    "country": "Russia",
+    "region": "Karelia",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/RuuJJeMJyXccLWXN7",
+    "metas": [
+      "meta_russia_ABdR"
+    ]
+  },
+  "QaUcMW60-DKBexiawJzIjg": {
+    "lat": 66.295925,
+    "lng": 36.553232,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/vUF6ZJcyswZBRpEB7",
+    "metas": [
+      "meta_alm_543"
+    ]
+  },
+  "qtHLnrvNadNuS42O4o5cvw": {
+    "lat": 67.204136,
+    "lng": 56.442042,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/LseZUJRfH7m2F7oa9",
+    "metas": [
+      "meta_alm_574"
+    ]
+  },
+  "kW-LElxNka3qLznKe_6HIw": {
+    "lat": 69.248316,
+    "lng": 32.18235,
+    "country": "Russia",
+    "region": "Murmansk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/w5D8pUBcA5EU3L7JA",
+    "metas": [
+      "meta_russia_LBZi"
+    ]
+  },
+  "OkBfhnc0-e0XZrBvZi20Og": {
+    "lat": 69.441251,
+    "lng": 31.952589,
+    "country": "Russia",
+    "region": "Murmansk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/t4zPKGFizaZgNGqW6",
+    "metas": [
+      "meta_russia_LBZi"
+    ]
+  },
+  "AROh1uXdJ_yITsYSAUxg7A": {
+    "lat": 69.101799,
+    "lng": 32.467786,
+    "country": "Russia",
+    "region": "Murmansk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/c8c4oWi2ohvth2op7",
+    "metas": [
+      "meta_russia_LBZi"
+    ]
+  },
+  "Zp7zRw6QLqUo9K2WrZKJzw": {
+    "lat": 69.380257,
+    "lng": 32.107674,
+    "country": "Russia",
+    "region": "Murmansk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Un41pBkeLnrWpMUq6",
+    "metas": [
+      "meta_russia_LBZi"
+    ]
+  },
+  "lCK2d5f96OMiLAJEJNKhGw": {
+    "lat": 51.666934,
+    "lng": 101.216583,
+    "country": "Russia",
+    "region": "Republic of Buryatia",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Daq7iyG8NsCJkcCf9",
+    "metas": [
+      "meta_russia_aHVz"
+    ]
+  },
+  "KOo97F95fbLiL9GQtoxVzg": {
+    "lat": 67.483759,
+    "lng": 63.994874,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/jMob83Mxru84FBCP6",
+    "metas": [
+      "meta_russia_leH6"
+    ]
+  },
+  "7axjyhJNWhJFOD073lnXhw": {
+    "lat": 67.502739,
+    "lng": 64.089807,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/CsxDQVbsSHGDunGh7",
+    "metas": [
+      "meta_russia_leH6"
+    ]
+  },
+  "zk6ricLMZDoI7Ftns8UV8A": {
+    "lat": 67.501509,
+    "lng": 64.037143,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/BNvGVnYSZWzMp84f8",
+    "metas": [
+      "meta_russia_leH6"
+    ]
+  },
+  "5qMgl9o_cye3gbmArm1Plw": {
+    "lat": 52.539068,
+    "lng": 90.075743,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YMaXRuZvpwzsEjpm8",
+    "metas": [
+      "meta_alm_458"
+    ]
+  },
+  "nLh7yMwtH5ZqMjB-vblJcw": {
+    "lat": 52.039224,
+    "lng": 81.810967,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Mg2sbVBaHA1uLDyc7",
+    "metas": [
+      "meta_alm_440"
+    ]
+  },
+  "6g7F6PqOg7D9LaCzv8V9zQ": {
+    "lat": 51.772415,
+    "lng": 81.327816,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/E5piKXkcGkjQTqhz9",
+    "metas": [
+      "meta_alm_440"
+    ]
+  },
+  "BOgj1iJ5E6FlM9NGnkrJpg": {
+    "lat": 51.70065,
+    "lng": 81.826083,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/MbRBepDuou5Q8zM27",
+    "metas": [
+      "meta_alm_440"
+    ]
+  },
+  "0BKE09X9gYsUPokxbcWA6A": {
+    "lat": 51.678699,
+    "lng": 81.406619,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Spbwc7cghnTwXPiB9",
+    "metas": [
+      "meta_alm_440"
+    ]
+  },
+  "RD1GZzsvpxWlYSdD7NArLQ": {
+    "lat": 53.70599,
+    "lng": 56.231718,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/cWs9kFWJvFJTVDhCA",
+    "metas": [
+      "meta_alm_422"
+    ]
+  },
+  "CH-dmB9fI5rVVZf0PfhTvQ": {
+    "lat": 53.57299,
+    "lng": 56.068399,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/y8JZ23LfnPfJApRu7",
+    "metas": [
+      "meta_alm_422"
+    ]
+  },
+  "Uv4GSrJzBen0KfGGSeFbmw": {
+    "lat": 50.6809792,
+    "lng": 37.7049134,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Znz8xpvMQDbCuiQE9",
+    "metas": [
+      "meta_alm_434"
+    ]
+  },
+  "HUH2upWKzmQYaubmSxo8gA": {
+    "lat": 51.217702,
+    "lng": 37.09743,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/2mUyFhW3yG5kjrRXA",
+    "metas": [
+      "meta_alm_434"
+    ]
+  },
+  "N6iHT4dL1t0vyWmkp_mLEQ": {
+    "lat": 50.8281797,
+    "lng": 37.6548835,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/xVFfAvXsSv4Xb5scA",
+    "metas": [
+      "meta_alm_434"
+    ]
+  },
+  "g5pWuqCBjz9pw1qFc7IpJA": {
+    "lat": 53.046537,
+    "lng": 33.039163,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ADQMU7bFcNrcnbeK9",
+    "metas": [
+      "meta_alm_435"
+    ]
+  },
+  "igsGHTp3QTzeMnd54e8uyA": {
+    "lat": 52.798157,
+    "lng": 31.92635,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/CcKHUE6aWWUHmWYM7",
+    "metas": [
+      "meta_alm_435"
+    ]
+  },
+  "r19ORfsHc0qqfnHS5pb6-A": {
+    "lat": 53.140272,
+    "lng": 32.749237,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/EgnxtbNki6EyRgzd7",
+    "metas": [
+      "meta_alm_435"
+    ]
+  },
+  "mFJPYZq5IG1LBYksUB0fMw": {
+    "lat": 54.870381,
+    "lng": 58.247055,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/FMFiYuyCD4SrtKAq8",
+    "metas": [
+      "meta_alm_421"
+    ]
+  },
+  "iZF3hZhe8f52WY-HVFvc7g": {
+    "lat": 54.867552,
+    "lng": 58.502653,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/1s8QDGBnG2cav4DZ8",
+    "metas": [
+      "meta_alm_421"
+    ]
+  },
+  "vmr0MNVj8O115WJgOSm_nA": {
+    "lat": 54.864709,
+    "lng": 58.709085,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/U1pvpfsFqqhDuL4KA",
+    "metas": [
+      "meta_alm_421"
+    ]
+  },
+  "KwrrrhqiFvhyLw194P-eCw": {
+    "lat": 48.457852,
+    "lng": 43.480283,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ycHvUzrnRji7tXwGA",
+    "metas": [
+      "meta_alm_431"
+    ]
+  },
+  "fJUL8b86s4g1qCcnaB1eBA": {
+    "lat": 48.142155,
+    "lng": 43.144832,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/3Sgxp1XokqKegYUW6",
+    "metas": [
+      "meta_alm_431"
+    ]
+  },
+  "sXHpNq2haG54Cd3V7NzVxQ": {
+    "lat": 51.956975,
+    "lng": 85.943095,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Htrz25sh5i1ERRiYA",
+    "metas": [
+      "meta_alm_437"
+    ]
+  },
+  "1BLOZXv9bJlVrzjVjLEEcQ": {
+    "lat": 51.452451,
+    "lng": 85.986132,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/qUBDgaTxXA5A4tKw8",
+    "metas": [
+      "meta_alm_437"
+    ]
+  },
+  "Z7c-5-tvtY5137hbLq3A_g": {
+    "lat": 58.127386,
+    "lng": 49.932652,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/J4SGTZrKBbpLfbda7",
+    "metas": [
+      "meta_alm_438"
+    ]
+  },
+  "1RCfmCcU0q0wzY6sDjO82g": {
+    "lat": 57.090181,
+    "lng": 50.078546,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/MqeeA6k8iQFw5mgz5",
+    "metas": [
+      "meta_alm_438"
+    ]
+  },
+  "uMVCcqev9Objyhpbqjt7fQ": {
+    "lat": 67.055333,
+    "lng": 31.467585,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/qkr6TPHuZYoURyoH8",
+    "metas": [
+      "meta_alm_426"
+    ]
+  },
+  "Cs9Ya5IYyCWsGs6D_z_iqA": {
+    "lat": 67.027912,
+    "lng": 30.773569,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/gKy3nU75g4kFgFyz9",
+    "metas": [
+      "meta_alm_426"
+    ]
+  },
+  "wJ-J7odWoHr5My4kou8pBw": {
+    "lat": 66.930658,
+    "lng": 30.003815,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/PdNSU4aQWpcQ47VC6",
+    "metas": [
+      "meta_alm_426"
+    ]
+  },
+  "HUOf9R-rr87pyubVSTZ_Uw": {
+    "lat": 66.728055,
+    "lng": 66.073635,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/dQNezPwuHgwvhijd9",
+    "metas": [
+      "meta_alm_429"
+    ]
+  },
+  "Pftd5Jb8XCL5-QE20vXOQQ": {
+    "lat": 66.655517,
+    "lng": 66.358017,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/63s4X5n9vJDn2B7b8",
+    "metas": [
+      "meta_alm_429"
+    ]
+  },
+  "Kfl7XDFwTFwwx-Pih0gX1g": {
+    "lat": 58.622089,
+    "lng": 38.614863,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/q1nHb6dn8dNw8g8S9",
+    "metas": [
+      "meta_alm_412"
+    ]
+  },
+  "euyuH2gQm7hT6fw2y1SH3Q": {
+    "lat": 58.637475,
+    "lng": 38.597414,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/umvAYcUpjkC98uxq9",
+    "metas": [
+      "meta_alm_412"
+    ]
+  },
+  "Fh2ULGd4aWlu_jqP9MuVRw": {
+    "lat": 58.741182,
+    "lng": 38.43199,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/QY5EeE2hPe3qX7Nr6",
+    "metas": [
+      "meta_alm_412"
+    ]
+  },
+  "BhMr9RNE34QCCUHRbyEHDw": {
+    "lat": 57.871673,
+    "lng": 56.156836,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Lsbo3m31Rh8YDdWs9",
+    "metas": [
+      "meta_alm_432"
+    ]
+  },
+  "M9evPHNJzph0XZPIVoe30Q": {
+    "lat": 57.87038,
+    "lng": 55.956767,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/snH1wDQm9kRRFPSY6",
+    "metas": [
+      "meta_alm_432"
+    ]
+  },
+  "KcC0qLYgc5QBMnbqG1nnLA": {
+    "lat": 47.067649,
+    "lng": 39.377337,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/KfHrAUuLg3418tkF6",
+    "metas": [
+      "meta_alm_414"
+    ]
+  },
+  "fssoghozGYWSS18vonBCEA": {
+    "lat": 47.369131,
+    "lng": 39.689281,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/qRe2SvEF1sxxtTjWA",
+    "metas": [
+      "meta_alm_414"
+    ]
+  },
+  "B8QnoeEsijgGhcxhJnajsg": {
+    "lat": 47.734642,
+    "lng": 40.469537,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/NcsJwNo1FrYUzfzu9",
+    "metas": [
+      "meta_alm_414"
+    ]
+  },
+  "0MehvUES8mO2Pxn8cTefWA": {
+    "lat": 50.615749,
+    "lng": 116.325953,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/FrtBQG8shLR41VhY6",
+    "metas": [
+      "meta_alm_419"
+    ]
+  },
+  "YGuQ9FFoX5_38m3pwNNA4A": {
+    "lat": 50.056104,
+    "lng": 116.703448,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/T9kpU1x9gEMK8LtAA",
+    "metas": [
+      "meta_alm_419"
+    ]
+  },
+  "amVL9XvdveqhN3KSNIFhPQ": {
+    "lat": 53.602408,
+    "lng": 37.379128,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/21KPnGR16zWdQHW2A",
+    "metas": [
+      "meta_alm_459"
+    ]
+  },
+  "HJQGChQwFM69LNyS-b9_Ww": {
+    "lat": 53.357665,
+    "lng": 38.005494,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/nZqeMntQzHg6565J7",
+    "metas": [
+      "meta_alm_459"
+    ]
+  },
+  "k0KLF9B4DZUl1vMHcJVPRg": {
+    "lat": 52.895958,
+    "lng": 78.715521,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/iQNh1XefDCNBS2M97",
+    "metas": [
+      "meta_alm_430"
+    ]
+  },
+  "S3BioS_7FtOczM-GmithgA": {
+    "lat": 52.879337,
+    "lng": 78.724895,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/bbNJmrZ6R27mXugN7",
+    "metas": [
+      "meta_alm_430"
+    ]
+  },
+  "U9Uw7P6PBUQEa6Ov-OOq5Q": {
+    "lat": 53.093291,
+    "lng": 78.542796,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/4bjTH5VvAW8g3LQS7",
+    "metas": [
+      "meta_alm_430"
+    ]
+  },
+  "nM3nNjzaKYyKrfwtUJ6g6A": {
+    "lat": 57.178931,
+    "lng": 38.893608,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8RKLRMiWga1gV1eL9",
+    "metas": [
+      "meta_alm_433"
+    ]
+  },
+  "FIbNDYiTIy_1D7gKweduvw": {
+    "lat": 57.072228,
+    "lng": 39.251288,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/yoXfnYJW1YCMtgfk7",
+    "metas": [
+      "meta_alm_433"
+    ]
+  },
+  "HofDcYX7J7m-QgYpJkQHHg": {
+    "lat": 56.917773,
+    "lng": 38.290321,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/szL5kqEKvMeUKikK9",
+    "metas": [
+      "meta_alm_433"
+    ]
+  },
+  "EynfB72vfE7-fAfcI7UwfA": {
+    "lat": 36.068192,
+    "lng": 140.178662,
+    "country": "Japan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ur2zyfQPhttDQzRz7",
+    "metas": [
+      "meta_alm_360"
+    ]
+  },
+  "xkvCh24LKJ6aGtxuZXXKCQ": {
+    "lat": 32.967705,
+    "lng": 130.778289,
+    "country": "Japan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Uhumhxe1Gv3QmkHq8",
+    "metas": [
+      "meta_alm_613259"
+    ]
+  },
+  "7HGZKjqf5VYoIKouroMsbA": {
+    "lat": -7.43364,
+    "lng": 111.63858,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/iEsweCbqbLWheB9e9",
+    "metas": [
+      "meta_alm_790380"
+    ]
+  },
+  "XYSSWBmxkcCZO2bjtBINyg": {
+    "lat": -7.5830742,
+    "lng": 111.7476665,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/JQLtB7uTadHWwFzp9",
+    "metas": [
+      "meta_alm_790380"
+    ]
+  },
+  "lzds-atFzI7Lo-f9h__6QQ": {
+    "lat": -5.8428152,
+    "lng": 112.6764056,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/JSZwncVunpABM3cc7",
+    "metas": [
+      "meta_alm_790395"
+    ]
+  },
+  "rer9zGcQjjOxBtK516Ideg": {
+    "lat": -6.9043397,
+    "lng": 111.0343193,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/EHA4jiRx2sLCSJG89",
+    "metas": [
+      "meta_alm_790386"
+    ]
+  },
+  "jg7wlEgNg_HGL2JV93g3gw": {
+    "lat": -7.867715,
+    "lng": 111.9622227,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/4rC1WEaHawumcAUe9",
+    "metas": [
+      "meta_alm_790369"
+    ]
+  },
+  "JWN4k4Y4fPVNKwQ2OYRt_Q": {
+    "lat": -8.2093599,
+    "lng": 114.3484023,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/cG17n5fBxuEPmnkg8",
+    "metas": [
+      "meta_alm_790369"
+    ]
+  },
+  "UQCdOe0jPwa8cm2MQJjRHQ": {
+    "lat": -7.736697,
+    "lng": 113.920832,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/cji3XEU9w9J8SFi48",
+    "metas": [
+      "meta_alm_790369"
+    ]
+  },
+  "x7t4ZKwqBrsA1AvGri_iuw": {
+    "lat": -7.964546,
+    "lng": 113.016628,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/6j5cwA6CPFV2TanW9",
+    "metas": [
+      "meta_alm_790388"
+    ]
+  },
+  "sHqkn_tumGkwVGqSq1yw-Q": {
+    "lat": -7.059262,
+    "lng": 113.295022,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/uHTYDALpcuUMvkmh6",
+    "metas": [
+      "meta_alm_790392"
+    ]
+  },
+  "ketAwjEDaPJqGBbLZQX00g": {
+    "lat": -7.132971,
+    "lng": 113.423305,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/noTm1dCkdtBZX6f7A",
+    "metas": [
+      "meta_alm_790391"
+    ]
+  },
+  "fLqKuz2Ad9dS3N6PlKdDiw": {
+    "lat": -7.17325,
+    "lng": 113.429366,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/5mSHC36gh6Qoach28",
+    "metas": [
+      "meta_alm_790368"
+    ]
+  },
+  "jezak_UkH5mkHPQrNOPrWA": {
+    "lat": -7.152915,
+    "lng": 111.5379043,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/scC4pavVZBEBiyva6",
+    "metas": [
+      "meta_alm_790371"
+    ]
+  },
+  "cvkvNYRCEwH_hKErxT5aDQ": {
+    "lat": -7.1807937,
+    "lng": 111.5880745,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ep91bW9GzVtu4Va17",
+    "metas": [
+      "meta_alm_790371"
+    ]
+  },
+  "VEpKmqlEh9GgaBRUdrSFpg": {
+    "lat": -7.579357,
+    "lng": 110.58407,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/gzWMRKNpNee34WTG7",
+    "metas": [
+      "meta_alm_790383"
+    ]
+  },
+  "IUdljSw7oNHEf2PB1VO-5g": {
+    "lat": 0.0064771,
+    "lng": 109.3060321,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/4HHmTtajxbUYtT6m7",
+    "metas": [
+      "meta_alm_790357"
+    ]
+  },
+  "jXG8TUwFTpdQ35ktFEIpOA": {
+    "lat": 0.0202631,
+    "lng": 109.27938,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/MTtvszMDVxoaasTw6",
+    "metas": [
+      "meta_alm_790357"
+    ]
+  },
+  "__1dUEYE3_AmIGHjqO_P-g": {
+    "lat": 0.0635685,
+    "lng": 109.200436,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/roAt4M6y3h22dy3W7",
+    "metas": [
+      "meta_alm_790357"
+    ]
+  },
+  "Vgyr6DfsWCZXZ6UXw7pG0g": {
+    "lat": 3.5161001,
+    "lng": 116.5141553,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Ye764HRuGpHFyEtL8",
+    "metas": [
+      "meta_alm_790342"
+    ]
+  },
+  "EFQc7j2FAb3UDw6nUATb_Q": {
+    "lat": 3.5162212,
+    "lng": 116.5142317,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Mt1FM559GegMoVua8",
+    "metas": [
+      "meta_alm_790342"
+    ]
+  },
+  "2ufkI5xHtDVr_-hji3ZvPg": {
+    "lat": -2.6226005,
+    "lng": 115.4202574,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/eRdriKsM4o6DSX489",
+    "metas": [
+      "meta_alm_790343"
+    ]
+  },
+  "a1ZylpYpFqOJedX0LYT4Bw": {
+    "lat": -10.7608787,
+    "lng": 123.0408797,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/HNdNeaKHxdoz7FXw8",
+    "metas": [
+      "meta_alm_790421"
+    ]
+  },
+  "mYRKDZXTAtHpGocxhnE2EQ": {
+    "lat": -8.56073,
+    "lng": 118.5475914,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Zx3f3B4AxrbZUBJx9",
+    "metas": [
+      "meta_alm_790418"
+    ]
+  },
+  "QI0wOtQETO_YpQh3uyeQ1g": {
+    "lat": -10.7743843,
+    "lng": 123.0694884,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/DuP6wkUj4X51ZH3a9",
+    "metas": [
+      "meta_alm_790960"
+    ]
+  },
+  "Lw-u9USQfWzXeMFWjvzhzg": {
+    "lat": -9.7047444,
+    "lng": 119.8847178,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/3KeXoFdCchBBYg788",
+    "metas": [
+      "meta_alm_790960"
+    ]
+  },
+  "eoXBG6O1VibPc_RWW3pgNw": {
+    "lat": -6.4893581,
+    "lng": 120.4813836,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/BFYVVn2DdxgwFiVZ6",
+    "metas": [
+      "meta_alm_790327"
+    ]
+  },
+  "AOwpJG6hKLw5LmENT-xpsg": {
+    "lat": -6.4913144,
+    "lng": 120.4813131,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/sQDqT1BNFqmRiKz6A",
+    "metas": [
+      "meta_alm_790327"
+    ]
+  },
+  "m6RADcQYriJyxIHdpzByOw": {
+    "lat": -5.2716284,
+    "lng": 120.1527919,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ctxwz2LZ1DrFps3DA",
+    "metas": [
+      "meta_alm_790317"
+    ]
+  },
+  "3Sgt1U2Qnbpaeo-T_MjnTA": {
+    "lat": -2.9487921,
+    "lng": 119.3698488,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/7fvXhwbfFCPMqg1R8",
+    "metas": [
+      "meta_alm_790318"
+    ]
+  },
+  "A5y9kiSRx41xkeJM1h3j4A": {
+    "lat": 1.3701191,
+    "lng": 124.7156981,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/7MTeT2SfS2LvVUZu6",
+    "metas": [
+      "meta_alm_790337"
+    ]
+  },
+  "SZRcfwriD5FBBIRVQoIJpw": {
+    "lat": -5.4701772,
+    "lng": 122.7521008,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ERDJMLoBsY4G3LQC7",
+    "metas": [
+      "meta_alm_790338"
+    ]
+  },
+  "WC4z1WoRmTwFXRW8hiP7qA": {
+    "lat": -5.3537008,
+    "lng": 122.603832,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Z9wSNN6omReReTuF6",
+    "metas": [
+      "meta_alm_790338"
+    ]
+  },
+  "njfmfIuXr7VFjOpEvZ6ooA": {
+    "lat": -5.2873046,
+    "lng": 122.2849665,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/9pSfj8VCQ62sSe8c9",
+    "metas": [
+      "meta_alm_790331"
+    ]
+  },
+  "gJDSs7q-PtQjRaUcCNyG6w": {
+    "lat": -5.3899507,
+    "lng": 122.2757111,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/qNqR6xxCMfgcGaaC7",
+    "metas": [
+      "meta_alm_790330"
+    ]
+  },
+  "kTLtUcTA8xUgaUh9Fa-MCw": {
+    "lat": 0.1231076,
+    "lng": 127.7017363,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/R1r41gZqTb8y5qRu6",
+    "metas": [
+      "meta_alm_790334"
+    ]
+  },
+  "Xr3JzvxQAr4U7KkC5rlcdQ": {
+    "lat": -6.4899335,
+    "lng": 120.4815673,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/UoWom27dTCcNohHV6",
+    "metas": [
+      "meta_alm_790328"
+    ]
+  },
+  "_WtHhJ2enIXPWdskcV_Pzw": {
+    "lat": -6.1478691,
+    "lng": 120.452496,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/XiATuCE4GG2zjgBn7",
+    "metas": [
+      "meta_alm_790329"
+    ]
+  },
+  "jsjNM1M3gGKUVi0RNBZVsw": {
+    "lat": -6.1537662,
+    "lng": 120.4531653,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/f72rPH6sAfaezVd69",
+    "metas": [
+      "meta_alm_790329"
+    ]
+  },
+  "PqqNcp0NE_oa6rYl6n8dmQ": {
+    "lat": 0.60775,
+    "lng": 97.7205929,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/zBR8XVzw7873S4f76",
+    "metas": [
+      "meta_alm_790195"
+    ]
+  },
+  "a0qZxGUx4kc37AJX-YwsXg": {
+    "lat": 1.031361,
+    "lng": 104.096214,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/pMvm5isHKhYSEFu28",
+    "metas": [
+      "meta_alm_790196"
+    ]
+  },
+  "6PnRN5dCl8Z-JtdeVTaZig": {
+    "lat": 0.9329139,
+    "lng": 104.4924413,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/CPUup8cSP66KUVx47",
+    "metas": [
+      "meta_alm_790217"
+    ]
+  },
+  "td1_T4ydsVZ_URcPC0gtoA": {
+    "lat": 2.9374303,
+    "lng": 98.4677151,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ib4ezVG9UK6AGZ3s9",
+    "metas": [
+      "meta_alm_790222"
+    ]
+  },
+  "ruBwj2fVle10qsXsZKSnVg": {
+    "lat": 3.1193315,
+    "lng": 98.466761,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/3yLfiuf3AQZAXDQ1A",
+    "metas": [
+      "meta_alm_790222"
+    ]
+  },
+  "N1AlcBQSeK9g0DL7BF7_tA": {
+    "lat": -5.2983946,
+    "lng": 105.6252911,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/LWk7X1t6xDzNYq3j8",
+    "metas": [
+      "meta_alm_790202"
+    ]
+  },
+  "1vYKBRzCp2wVfGB7vGGlJA": {
+    "lat": -4.6436524,
+    "lng": 103.3202047,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/PPbnJw5Y1ajv1LLG6",
+    "metas": [
+      "meta_alm_790203"
+    ]
+  },
+  "H8A9BFAPcLFos78xBpumoQ": {
+    "lat": -3.4372226,
+    "lng": 101.997215,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/7tRaD12LE2myNAZt6",
+    "metas": [
+      "meta_alm_790203"
+    ]
+  },
+  "w-F5-OGErTE1NHbWjRln0w": {
+    "lat": 1.3678293,
+    "lng": 102.1289993,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/rLzkZioJCDqB4juq9",
+    "metas": [
+      "meta_alm_790204"
+    ]
+  },
+  "7Su2OaRoYd4vypxoZhn2MQ": {
+    "lat": -0.3138458,
+    "lng": 103.1729334,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/5e4m7qSbpLkGmVSu9",
+    "metas": [
+      "meta_alm_790204"
+    ]
+  },
+  "rVbhdqOEw9i4XmqfndKTEA": {
+    "lat": -3.6142103,
+    "lng": 102.2289138,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/x6EVt2pcGBzT5wj8A",
+    "metas": [
+      "meta_alm_790214"
+    ]
+  },
+  "4S-Ksn5lUiJ3AnN8hxYrVA": {
+    "lat": -3.5404951,
+    "lng": 102.2661127,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ocSyATB1UcPCDncz7",
+    "metas": [
+      "meta_alm_790214"
+    ]
+  },
+  "PuA1RjN_GWa5Ln2JZqAeng": {
+    "lat": -4.447455,
+    "lng": 102.9169062,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/vifXJRRwNwCMawr59",
+    "metas": [
+      "meta_alm_790215"
+    ]
+  },
+  "ltQEy3OkxB111JabURWMTg": {
+    "lat": 0.5653097,
+    "lng": 97.8156364,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/aPKmj34KTM54ruXi6",
+    "metas": [
+      "meta_alm_790191"
+    ]
+  },
+  "Zn8fvdxqOm9RJtx9dv5xzA": {
+    "lat": 0.6043863,
+    "lng": 97.8544364,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/2JopRdshxAADAyE96",
+    "metas": [
+      "meta_alm_790220"
+    ]
+  },
+  "KGdDL0n8qd-4514TL-MKHw": {
+    "lat": -2.1012474,
+    "lng": 105.9163702,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/XVe5ZNqNiwjtGeLD6",
+    "metas": [
+      "meta_alm_790346"
+    ]
+  },
+  "lk-Y8_Dn8rDzc60X4hYBuw": {
+    "lat": 2.5534434,
+    "lng": 98.7268126,
+    "country": "Indonesia",
+    "region": "North Sumatra",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YvCr5Ni8BrP5Lt8L9",
+    "metas": [
+      "meta_indonesia_Lrxl"
+    ]
+  },
+  "O4MiQXm5Ej3bvFx5xF4Qgg": {
+    "lat": 0.5422653,
+    "lng": 99.89186,
+    "country": "Indonesia",
+    "region": "North Sumatra",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/WQPMyeNvYMxW8ayU8",
+    "metas": [
+      "meta_indonesia_Lrxl"
+    ]
+  },
+  "32_ygY1YPsm-pg7nAh6T1w": {
+    "lat": 1.2790411,
+    "lng": 99.0500488,
+    "country": "Indonesia",
+    "region": "North Sumatra",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/UnKjbXn9yzAiwBnb8",
+    "metas": [
+      "meta_indonesia_Lrxl"
+    ]
+  },
+  "x2GsWq3EgqHFbSVUNPNxtg": {
+    "lat": -4.1799502,
+    "lng": 105.4150992,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/NTpXhgUQ8161JMNo9",
+    "metas": [
+      "meta_alm_790223"
+    ]
+  },
+  "3JLXUbpi9iSzA25ntl-b4w": {
+    "lat": -4.4774064,
+    "lng": 105.0821736,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/t8M1SgCGs5maemVW6",
+    "metas": [
+      "meta_alm_790223"
+    ]
+  },
+  "RJ0AX62pWIHwwOP3G2VwKg": {
+    "lat": -5.025769,
+    "lng": 104.4230696,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Kunud5Qenx7sBJfF6",
+    "metas": [
+      "meta_alm_790223"
+    ]
+  },
+  "2kobTmrODta_rQfc6y877A": {
+    "lat": -5.2961605,
+    "lng": 105.1925879,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YvN3XtEZYs4DJoGq7",
+    "metas": [
+      "meta_alm_790223"
+    ]
+  },
+  "t2XykAsuJD544YElqnU9PA": {
+    "lat": -5.3683576,
+    "lng": 105.5040866,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/D8cSAzkHHfdVgod36",
+    "metas": [
+      "meta_alm_790223"
+    ]
+  },
+  "aG6YTAvvJTS0iiLPrap3yw": {
+    "lat": 47.3789218,
+    "lng": 7.2111459,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/BYJKdHKnm59R6x9e6",
+    "metas": [
+      "meta_alm_791259"
+    ]
+  },
+  "BODxUeFqHl4CSKn8Vvl7aw": {
+    "lat": 47.0229287,
+    "lng": 7.3231983,
+    "country": "Switzerland",
+    "region": "Bern",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/2BUQK675ExVeZdeG7",
+    "metas": [
+      "meta_switzerland_6CVU"
+    ]
+  },
+  "T3mGnS4edgVYjYzCor5d-w": {
+    "lat": 46.3358952,
+    "lng": 9.5181103,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/mRrE8hZm7js33wWr8",
+    "metas": [
+      "meta_alm_791822"
+    ]
+  },
+  "F-lO3n3eycnXHnetxCe2aw": {
+    "lat": 46.9048974,
+    "lng": 8.0082939,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/5dtkjC5FTNhALMTh6",
+    "metas": [
+      "meta_alm_791754"
+    ]
+  },
+  "llpJjhT52Pm0Q4Rq1XHeBw": {
+    "lat": 46.7760096,
+    "lng": 9.2317609,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/6HTAzs5io69svYkr5",
+    "metas": [
+      "meta_alm_791825"
+    ]
+  },
+  "deFjD_GlJcmtXTkruJ_i5A": {
+    "lat": 46.3702906,
+    "lng": 9.6637221,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8P4xDiYgYQRttPMA9",
+    "metas": [
+      "meta_alm_791825"
+    ]
+  },
+  "HxxCKlReQKi9356IB3fsLA": {
+    "lat": 47.2511879,
+    "lng": 7.0853583,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/nGLADuHmRAwnvsxr6",
+    "metas": [
+      "meta_alm_791752"
+    ]
+  },
+  "fQo2zxNNr6II-Gpb7GJKmg": {
+    "lat": 46.6395894,
+    "lng": 6.9675867,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/E5ypn2MSaXp9cdJo9",
+    "metas": [
+      "meta_alm_791751"
+    ]
+  },
+  "1HX3bgaPHze4VJSvM6hlsw": {
+    "lat": 46.7357577,
+    "lng": 6.9952391,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/boRWmH7dTt387sjq5",
+    "metas": [
+      "meta_alm_791751"
+    ]
+  },
+  "InugEjq0J0kdoqunLH7IBA": {
+    "lat": 46.7630192,
+    "lng": 6.9232656,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/NEn9HrzuHYbkrYez9",
+    "metas": [
+      "meta_alm_791751"
+    ]
+  },
+  "8Xsl2tb_bdtFJuilM33c4A": {
+    "lat": 47.1526516,
+    "lng": 8.4523595,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/MNhY4PJAJeJYn1J18",
+    "metas": [
+      "meta_alm_791759"
+    ]
+  },
+  "1GsXn-3gtFG3HTs5BCbsKg": {
+    "lat": 47.0812161,
+    "lng": 8.1748832,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/X8k8Gb1YWXpm74Go9",
+    "metas": [
+      "meta_alm_791750"
+    ]
+  },
+  "Z4nTGH4f5Q4kHqUVx0ckpw": {
+    "lat": 47.2132757,
+    "lng": 8.027127,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/FqW4QaQoKH2sfSeC6",
+    "metas": [
+      "meta_alm_791750"
+    ]
+  },
+  "991uEy7glcaqkH6uHBgy3w": {
+    "lat": 47.0789745,
+    "lng": 8.3031577,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/28xqLAqZxGrFBjXW8",
+    "metas": [
+      "meta_alm_791750"
+    ]
+  },
+  "W0MczeQvj07HtywAGY6NOA": {
+    "lat": 47.6643929,
+    "lng": 8.7661719,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/wVBzrgn4gbmRuCq7A",
+    "metas": [
+      "meta_alm_791760"
+    ]
+  },
+  "5X81mrEVnxESJ3nkwxJTKg": {
+    "lat": 46.9199423,
+    "lng": 6.5879144,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/KDa6Lffw65xwQ6LN9",
+    "metas": [
+      "meta_alm_791262"
+    ]
+  },
+  "PC3eTJsVVGq9CuaZ97eiHw": {
+    "lat": 47.1250667,
+    "lng": 8.4617984,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/NPXUnxGonW6kDSf56",
+    "metas": [
+      "meta_alm_791598"
+    ]
+  },
+  "gwQsQlp-lrp8OyTglAhmNA": {
+    "lat": 47.0612951,
+    "lng": 8.0736815,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/mfJbQ5vYgxPDnFrX8",
+    "metas": [
+      "meta_alm_791598"
+    ]
+  },
+  "ODRILn-PUFDqWIwmphNQqw": {
+    "lat": 46.788976,
+    "lng": 6.7413092,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Yi3b9BJ7d4BWfV8f8",
+    "metas": [
+      "meta_alm_791261"
+    ]
+  },
+  "aO2VXumd6u1hElKAMOv-hw": {
+    "lat": 46.2253585,
+    "lng": 8.8546906,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/V2e2jxNDBuzBxaUc8",
+    "metas": [
+      "meta_alm_791740"
+    ]
+  },
+  "2vx9lCEvRNsG5j2MNOdyeQ": {
+    "lat": 47.0832318,
+    "lng": 8.1249395,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/khaYH57DA7DVYnR76",
+    "metas": [
+      "meta_alm_791368"
+    ]
+  },
+  "slSnhWd821uwSj1lVgeUZw": {
+    "lat": 46.9839407,
+    "lng": 8.0240197,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/PMid5Hx2fTgHAWwN8",
+    "metas": [
+      "meta_alm_791594"
+    ]
+  },
+  "Gpa_-VdAWSIj4jrSPwZbhA": {
+    "lat": 46.8349728,
+    "lng": 7.8740666,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/UfkUYuVVVojP55yK8",
+    "metas": [
+      "meta_alm_791594"
+    ]
+  },
+  "J5G50iqydpK8vxksHtS8tg": {
+    "lat": 47.4748483,
+    "lng": 9.0022744,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/GbnVTAux2cpcz93m8",
+    "metas": [
+      "meta_alm_791594"
+    ]
+  },
+  "TwyWBrFiTm-fFuelW0Kykg": {
+    "lat": 47.324315,
+    "lng": 9.4359035,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ByjdPGCUZsqdC5hN8",
+    "metas": [
+      "meta_alm_791594"
+    ]
+  },
+  "UPjmBZl-WodxovsTPm31Zg": {
+    "lat": 46.476342,
+    "lng": 7.3189488,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/zc67sJXnAbDJrFbh6",
+    "metas": [
+      "meta_alm_791746"
+    ]
+  },
+  "Uy58Ge4XSAnLwX4N63chMA": {
+    "lat": 46.6289654,
+    "lng": 7.3904285,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/E8U2WXhFsfi64hMQ6",
+    "metas": [
+      "meta_alm_791746"
+    ]
+  },
+  "3--Q1mrAu0epI_SLPF5VAA": {
+    "lat": 46.636732,
+    "lng": 7.8311414,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/uYtXujoATaREf6eD8",
+    "metas": [
+      "meta_alm_791746"
+    ]
+  },
+  "C-5nSPbjCHQsQH0FKgEoKw": {
+    "lat": 46.5126256,
+    "lng": 7.302176,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/xmCvraSpurahtBbF9",
+    "metas": [
+      "meta_alm_791746"
+    ]
+  },
+  "GbFWj-QlASclASk2ybVd9A": {
+    "lat": 46.6203629,
+    "lng": 8.0007516,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/eaPaCZYShJmRdH8T6",
+    "metas": [
+      "meta_alm_791746"
+    ]
+  },
+  "o1fgEq6UCmI_L9qLC6w3kQ": {
+    "lat": 46.6282113,
+    "lng": 7.388836,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/eQDd8ositr6eC9cE9",
+    "metas": [
+      "meta_alm_791746"
+    ]
+  },
+  "amYgmLm5VUIFzna242rSOg": {
+    "lat": 46.6297617,
+    "lng": 7.3923899,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/FPxWu5mdQRKvU7dY8",
+    "metas": [
+      "meta_alm_791746"
+    ]
+  },
+  "wnla5h2W-YJ6u3r4jQPd4A": {
+    "lat": 47.1366429,
+    "lng": 7.9250667,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/JKbVVSKc3bcUey5H8",
+    "metas": [
+      "meta_alm_791367"
+    ]
+  },
+  "9crONAPKaR6s2NgPITsEbg": {
+    "lat": 47.3358242,
+    "lng": 9.405725,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/RKj93qWVVTW7HDkz7",
+    "metas": [
+      "meta_alm_791599"
+    ]
+  },
+  "T6eRDc_QKqE7O_Mcsdk7-g": {
+    "lat": 47.3323255,
+    "lng": 9.4067212,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/dEKBHp2Fc93SEGmw7",
+    "metas": [
+      "meta_alm_791599"
+    ]
+  },
+  "dEuMUsefnMxuwY47Zq7LVg": {
+    "lat": 46.6026114,
+    "lng": 10.4239788,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/UHqixiXHmX7SM4tX7",
+    "metas": [
+      "meta_alm_791743"
+    ]
+  },
+  "1bjU3Zsyw4yb4grP9MbBNg": {
+    "lat": 47.14987,
+    "lng": 8.3283526,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/AnDykPUbAE7TgX8t5",
+    "metas": [
+      "meta_alm_791745"
+    ]
+  },
+  "4oRa91oweX-q9o-VZ3JTkA": {
+    "lat": 47.2693157,
+    "lng": 9.5085207,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Sq3Jjyg5hhoGsGuw5",
+    "metas": [
+      "meta_alm_791590"
+    ]
+  },
+  "EMAkU-VzP5LPPtSeqhCGEw": {
+    "lat": 46.0991291,
+    "lng": 7.5147703,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/5DBAqrKnuSPaiY8Y8",
+    "metas": [
+      "meta_alm_791744"
+    ]
+  },
+  "R7yBYC7jmKPWcq2AxW7fSg": {
+    "lat": 46.0816099,
+    "lng": 7.5102669,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/QwDP9Frcb5rUxsRs9",
+    "metas": [
+      "meta_alm_791744"
+    ]
+  },
+  "VQa3Ee-x9PwPuwTezrymjA": {
+    "lat": 46.1848261,
+    "lng": 7.2950342,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/34GnnJzp3jRuWnbX9",
+    "metas": [
+      "meta_alm_791744"
+    ]
+  },
+  "HpUXcpKp-HzFBNY-Hk6xjQ": {
+    "lat": 46.1508533,
+    "lng": 7.4541116,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ZCXZrrABvWf39Jqh9",
+    "metas": [
+      "meta_alm_791744"
+    ]
+  },
+  "msF1Exw_f54L3a6MWBclCw": {
+    "lat": 47.6364061,
+    "lng": 9.2057523,
+    "country": "Switzerland",
+    "region": "Thurgau",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/gL4pRY3WQBWwipm27",
+    "metas": [
+      "meta_switzerland_YE3t"
+    ]
+  },
+  "utRkXCrrYi4AXQTlvuh0mQ": {
+    "lat": 47.5364652,
+    "lng": 9.2683667,
+    "country": "Switzerland",
+    "region": "Thurgau",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/72u6PVFE83RFD96b7",
+    "metas": [
+      "meta_switzerland_YE3t"
+    ]
+  },
+  "KLuvtpU4HZwG4UwRrXTo7Q": {
+    "lat": 47.4976818,
+    "lng": 8.4544348,
+    "country": "Switzerland",
+    "region": "Z\u00fcrich",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/iDgp8yMJB4B9igNi6",
+    "metas": [
+      "meta_switzerland_YE3t"
+    ]
+  },
+  "hcJUAVXT7ygzKyUQEX2dKQ": {
+    "lat": 47.1708335,
+    "lng": 7.7205265,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8zsnZVDmdX68mnw19",
+    "metas": [
+      "meta_alm_791737"
+    ]
+  },
+  "HAewQx195fckcmDNtsAs3g": {
+    "lat": 47.0018566,
+    "lng": 7.3959183,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/tEgAUDBT6zFvS2aL6",
+    "metas": [
+      "meta_alm_791737"
+    ]
+  },
+  "F6kkJbpncrdFhMgMu4LTlw": {
+    "lat": 47.2340584,
+    "lng": 7.762833,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/RqSMswfVpV3X6GyWA",
+    "metas": [
+      "meta_alm_791737"
+    ]
+  },
+  "adeToEF1FAHMZnlmQoV3Cw": {
+    "lat": 47.3601183,
+    "lng": 9.2007284,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/WoKx58HfupXdyjp67",
+    "metas": [
+      "meta_alm_791593"
+    ]
+  },
+  "a87wbhbXN2uGui-q5aDNmA": {
+    "lat": 46.68239,
+    "lng": 9.5653373,
+    "country": "Switzerland",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/trhM8udcnhgzzGmv5",
+    "metas": [
+      "meta_alm_791593"
+    ]
+  },
+  "_8DfGvVQu3VO38YHGQZdVw": {
+    "lat": 1.0097007,
+    "lng": 104.6493212,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/d5JitBQJYiYFDvnq7",
+    "metas": [
+      "meta_alm_789996"
+    ]
+  },
+  "zGVPIa67fQgEtyn0BXW0tQ": {
+    "lat": 0.895728,
+    "lng": 104.602994,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/9zBFpsstoj6gomPSA",
+    "metas": [
+      "meta_alm_789996"
+    ]
+  },
+  "8r0RG5Y8nX-oO6Bdumajvg": {
+    "lat": 1.7437871,
+    "lng": 101.6861729,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/vmeMtcDKH8akTtBN6",
+    "metas": [
+      "meta_alm_798752"
+    ]
+  },
+  "pAriwUrtBfNEIa65vmg0MA": {
+    "lat": 1.1471684,
+    "lng": 101.3492215,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/cHV1BHCiBJTs8q1Y6",
+    "metas": [
+      "meta_alm_790053"
+    ]
+  },
+  "v8alOBn1qgDjH9vCs3nxvg": {
+    "lat": 0.764988,
+    "lng": 101.4493396,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YmwjvGsFG8pYWjqQ8",
+    "metas": [
+      "meta_alm_790053"
+    ]
+  },
+  "gy4eV9U0pTEsoHF14lX7Tw": {
+    "lat": 4.4713439,
+    "lng": 97.9715442,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/xzvr3igq8NpXqjzK8",
+    "metas": [
+      "meta_alm_789985"
+    ]
+  },
+  "PrvjWygUbUsztZjh6cMjVw": {
+    "lat": 3.304873,
+    "lng": 97.9362162,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/zLcUYBcGwvTf1MZQ8",
+    "metas": [
+      "meta_alm_789987"
+    ]
+  },
+  "nmp9jALMK36Sn2rIaKxa8Q": {
+    "lat": -0.2259428,
+    "lng": 99.8303468,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/yvs1na4BYQpLn8n28",
+    "metas": [
+      "meta_alm_790007"
+    ]
+  },
+  "YxKniLs_yHlTjQg3GxXsoA": {
+    "lat": -1.7081421,
+    "lng": 101.338377,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/MGGa6AuWmWtTBu3WA",
+    "metas": [
+      "meta_alm_790012"
+    ]
+  },
+  "OTKiohqKNoiMFnEBuNC72g": {
+    "lat": 2.431775,
+    "lng": 97.9880291,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/6CY3qUsCjDLvtMeQ8",
+    "metas": [
+      "meta_alm_790057"
+    ]
+  },
+  "CL_Ck9pQgWPfIMpMsrjcKA": {
+    "lat": -1.2893767,
+    "lng": 100.9194888,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/6hdcLb6RUoDXYRHA6",
+    "metas": [
+      "meta_alm_790063"
+    ]
+  },
+  "gb8ENR5_X0hBztjhq5m6PA": {
+    "lat": -10.62498,
+    "lng": 123.1930727,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/gCmtK7aMZ9EkaZrr7",
+    "metas": [
+      "meta_alm_790741"
+    ]
+  },
+  "q2VpCmKybSP5ytsGGfGfwg": {
+    "lat": 1.4748761,
+    "lng": 102.1177451,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Tf3utGSb1LM7iYoWA",
+    "metas": [
+      "meta_alm_790737"
+    ]
+  },
+  "C-8LVaINPp0ce-YlBulADA": {
+    "lat": -3.5014111,
+    "lng": 119.0154583,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/zhGVaQuBVazUWZwi9",
+    "metas": [
+      "meta_alm_790732"
+    ]
+  },
+  "fnZdGDHmoB2Mb7W4H1u3Ew": {
+    "lat": -3.2340772,
+    "lng": 118.8561554,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/zzUFWBd2LCTdeZVWA",
+    "metas": [
+      "meta_alm_790732"
+    ]
+  },
+  "M5c_S70k02czhyD9lWLvMw": {
+    "lat": -10.7773106,
+    "lng": 122.9083979,
+    "country": "Indonesia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/KZ4qG7PznjS1Cw1RA",
+    "metas": [
+      "meta_alm_725647"
+    ]
+  },
+  "KwmOTwYS5BNMhXVZfZZBOQ": {
+    "lat": 42.8797481,
+    "lng": 23.4669985,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/SicE6eGt7hpYKaj9A",
+    "metas": [
+      "meta_alm_808283"
+    ]
+  },
+  "NR1cKGw8GJCQXozuKS6Rkw": {
+    "lat": 43.5224693,
+    "lng": 24.2143681,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YdH3ByZ5tyQ2V52w9",
+    "metas": [
+      "meta_alm_808297"
+    ]
+  },
+  "wL8xfpM3N9se-jmQWsSrxA": {
+    "lat": 42.2412164,
+    "lng": 23.1666377,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/pH2FuVKtRQh625GS7",
+    "metas": [
+      "meta_alm_808275"
+    ]
+  },
+  "thOjUVushlHLAeaKI9uCLA": {
+    "lat": 43.6282191,
+    "lng": 22.6727021,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/wWvdxfEsQBATQGkf7",
+    "metas": [
+      "meta_alm_808275"
+    ]
+  },
+  "AOgZsbEkvdEYgIwm9xDwdw": {
+    "lat": 43.1325382,
+    "lng": 27.2171069,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/fR99W73jmhS5zfyZ9",
+    "metas": [
+      "meta_alm_808273"
+    ]
+  },
+  "NezAsCh0_XU9UofElDWAXQ": {
+    "lat": 41.7454405,
+    "lng": 24.3898839,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ra2PBKF9zQtG5AMG9",
+    "metas": [
+      "meta_alm_808274"
+    ]
+  },
+  "QzyU1E5pF2xNPn70NAa6aw": {
+    "lat": 42.4241501,
+    "lng": 22.9691022,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/VQm8YbS42cLfWjw89",
+    "metas": [
+      "meta_alm_808298"
+    ]
+  },
+  "AMdv0pXA-QI0DaA8Qa75vQ": {
+    "lat": 43.262754,
+    "lng": 26.921453,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/z8Fw9eRXGKRYVMV99",
+    "metas": [
+      "meta_alm_808320"
+    ]
+  },
+  "ekzVbnCA7e4Qi8HxH6KTCQ": {
+    "lat": 42.678085,
+    "lng": 26.3136793,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/C4pYKBqUBjGjHkSt5",
+    "metas": [
+      "meta_alm_808247"
+    ]
+  },
+  "ooUCV5kl_skC4kETLG6i5Q": {
+    "lat": 42.4500369,
+    "lng": 26.6465109,
+    "country": "Bulgaria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/DnGPtTcbRsJXFAZE6",
+    "metas": [
+      "meta_alm_808321"
+    ]
+  },
+  "EayCfqekvTQ8LqGBJ-RuBA": {
+    "lat": 37.4730712,
+    "lng": 41.3384537,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/mxyZ7vqdujxDFMrx6",
+    "metas": [
+      "meta_alm_499881"
+    ]
+  },
+  "2jatQNMFPcHkT9GI01HTLg": {
+    "lat": 41.6378745,
+    "lng": 32.3416332,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/C3NTbP3SsdVLw6du9",
+    "metas": [
+      "meta_alm_499952"
+    ]
+  },
+  "GwQPCp91neBmlQ3EUud3Dg": {
+    "lat": 41.0203124,
+    "lng": 40.5165785,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Q2YTvt1ogwHTrYgt7",
+    "metas": [
+      "meta_alm_499951"
+    ]
+  },
+  "_QrkOcNSyLgYelh-BaL1BA": {
+    "lat": 36.8339046,
+    "lng": 36.2108978,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/26P1NAxPP5Mb86PE7",
+    "metas": [
+      "meta_alm_499951"
+    ]
+  },
+  "4vnvLAutFrTv-ExLfUDHpA": {
+    "lat": 37.8199779,
+    "lng": 34.9622091,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Qctkv73tvXFApbof8",
+    "metas": [
+      "meta_alm_499872"
+    ]
+  },
+  "AHyqHzzS2wOIbDvPTpESgA": {
+    "lat": 38.4995208,
+    "lng": 29.3909619,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/eUoVEdiAGeCsSxu99",
+    "metas": [
+      "meta_alm_499860"
+    ]
+  },
+  "ey_s8Vbi2HWS3wzaVU4SHg": {
+    "lat": 36.6838099,
+    "lng": 27.4411555,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/yEunJxnaiWDwa8Mm7",
+    "metas": [
+      "meta_alm_499828"
+    ]
+  },
+  "Jq2JUvyLMT5Abi_0NOXpKQ": {
+    "lat": 40.9036732,
+    "lng": 37.4251047,
+    "country": "Turkey",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YZv4iRtGP3nsGAD3A",
+    "metas": [
+      "meta_alm_499822"
+    ]
+  },
+  "-85wUG7KlAn3N1DwsSNj1w": {
+    "lat": 22.6081683,
+    "lng": 89.8496101,
+    "country": "Bangladesh",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/TA2Gy9QaZ6wJt71XA",
+    "metas": [
+      "meta_alm_793356"
+    ]
+  },
+  "rEN1yzLSs-SPUNyUDayzTg": {
+    "lat": 23.477596,
+    "lng": 90.029016,
+    "country": "Bangladesh",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/8HYjQeipAK7Kb33W6",
+    "metas": [
+      "meta_alm_793357"
+    ]
+  },
+  "fzETCPd_l_l20Q8TlqzYqw": {
+    "lat": 24.924825,
+    "lng": 89.826011,
+    "country": "Bangladesh",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/KE6DrCp476Sz4YyK6",
+    "metas": [
+      "meta_alm_793358"
+    ]
+  },
+  "KHSMqGVnKeP-I8yuSan6bQ": {
+    "lat": 21.698007,
+    "lng": 92.381971,
+    "country": "Bangladesh",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/fqzzvAV5yWea5q486",
+    "metas": [
+      "meta_alm_793361"
+    ]
+  },
+  "Lmw0yhsyiHUGBxZEfZNFog": {
+    "lat": 25.2821542,
+    "lng": 89.0136704,
+    "country": "Bangladesh",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Xga6VaDvqVZtBd3b9",
+    "metas": [
+      "meta_alm_793363"
+    ]
+  },
+  "YrsPELYq2YxCumcxEsFLkw": {
+    "lat": 27.4362987,
+    "lng": 89.4263244,
+    "country": "Bhutan",
+    "region": "Paro",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/AF6J6HzpfoVPC74Q7",
+    "metas": [
+      "meta_bhutan_RG1f"
+    ]
+  },
+  "tR4Y-zvwTglkasE7qAlTTg": {
+    "lat": 54.7880272,
+    "lng": -7.3533256,
+    "country": "United Kingdom",
+    "region": "Strabane",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/VAqqBHrHG6hQ9XEW7",
+    "metas": [
+      "meta_united_kingdom_36tt"
+    ]
+  },
+  "RusJTKfxDDmFE8fcROnEYA": {
+    "lat": 53.9969731,
+    "lng": 10.6057348,
+    "country": "Germany",
+    "region": "Schleswig-Holstein",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@53.9969731,10.6057348,3a,17.5y,213.58h,90.33t/data=!3m7!1e1!3m5!1sRusJTKfxDDmFE8fcROnEYA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-0.32993999999999346%26panoid%3DRusJTKfxDDmFE8fcROnEYA%26yaw%3D213.57817!7i16384!8i8192?entry=ttu&#x26;g_ep=EgoyMDI1MDQxNi4xIKXMDSoJLDEwMjExNjQwSAFQAw%3D%3D",
+    "metas": [
+      "meta_germany_Yoh4"
+    ]
+  },
+  "ONWnGhtl2llamoZmWabjxg": {
+    "lat": 49.1552364,
+    "lng": 7.2395117,
+    "country": "Germany",
+    "region": "Saarland",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@49.1552364,7.2395117,3a,15y,64.73h,83.08t/data=!3m7!1e1!3m5!1sONWnGhtl2llamoZmWabjxg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D6.923727472310929%26panoid%3DONWnGhtl2llamoZmWabjxg%26yaw%3D64.73101555602892!7i16384!8i8192?entry=ttu&#x26;g_ep=EgoyMDI1MDQyMC4wIKXMDSoJLDEwMjExNjQwSAFQAw%3D%3D",
+    "metas": [
+      "meta_germany_FDU2"
+    ]
+  },
+  "noGAq3u2T5fdoaUrVdn5Fg": {
+    "lat": 42.1289,
+    "lng": 72.803822,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/6ykqFWDntTbrPQnX6",
+    "metas": [
+      "meta_kyrgyzstan_qgtB"
+    ]
+  },
+  "ouRVODP4xNKhixYmRYgLdw": {
+    "lat": 42.069643,
+    "lng": 72.812964,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/ZYdKwBNtUvT3WQH8A",
+    "metas": [
+      "meta_kyrgyzstan_qgtB"
+    ]
+  },
+  "v6ZkqRc1kEr1cpqc8viYEA": {
+    "lat": 42.0087,
+    "lng": 72.860164,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/bRKCMi9bDmj5YCQV6",
+    "metas": [
+      "meta_kyrgyzstan_qgtB"
+    ]
+  },
+  "IpZrUaos_lPIXhklxriiPA": {
+    "lat": 42.5610596,
+    "lng": 73.8660309,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/oscB5ajzy2rpkMi26",
+    "metas": [
+      "meta_kyrgyzstan_iTQ9"
+    ]
+  },
+  "WcdNFGLztSeKjEdroBAAJA": {
+    "lat": 42.416351,
+    "lng": 73.795812,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/4nGewnwYYuPECDwa8",
+    "metas": [
+      "meta_kyrgyzstan_iTQ9"
+    ]
+  },
+  "h0jyokR1cG9kBa6ZTv5OGQ": {
+    "lat": 42.811172,
+    "lng": 73.882766,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/8kUk6rSVFqKD7CoEA",
+    "metas": [
+      "meta_kyrgyzstan_bX73"
+    ]
+  },
+  "fEnGfkCHT2I0yKcNbd9Gdw": {
+    "lat": 42.626795,
+    "lng": 78.361763,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/KRut2ZyU5NqN4kSh9",
+    "metas": [
+      "meta_kyrgyzstan_sLJC"
+    ]
+  },
+  "ffcmE4piIBv23calQl1QHg": {
+    "lat": 42.157708,
+    "lng": 77.512277,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/xN3btAAdfLjmejwv8",
+    "metas": [
+      "meta_kyrgyzstan_67Zr"
+    ]
+  },
+  "6iHn6KYyJ6A9HuobhUtrzA": {
+    "lat": 42.443517,
+    "lng": 78.179422,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/eas6MS21Stbsv2xSA",
+    "metas": [
+      "meta_kyrgyzstan_8Juf"
+    ]
+  },
+  "YTQ2VvDbN8x98lN0sLw_2Q": {
+    "lat": 42.327564,
+    "lng": 77.953981,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/CADnPrwmSH4cDRNz5",
+    "metas": [
+      "meta_kyrgyzstan_8Juf"
+    ]
+  },
+  "LTYbUtOCPhORqMSXLgl-cQ": {
+    "lat": 42.458844,
+    "lng": 78.207258,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/pWreLeU7anq1h2kZ7",
+    "metas": [
+      "meta_kyrgyzstan_8Juf"
+    ]
+  },
+  "_g43tNH_JZ14j9fSIrncTg": {
+    "lat": 41.4371677,
+    "lng": 72.2096491,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/hQSCTe6kcXQtUDDu5",
+    "metas": [
+      "meta_kyrgyzstan_Ql12"
+    ]
+  },
+  "RRet5QctN8yaoLRahjoS3w": {
+    "lat": 41.6308683,
+    "lng": 72.0703855,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/iXFKZndngWFX8zp37",
+    "metas": [
+      "meta_kyrgyzstan_Ql12"
+    ]
+  },
+  "wlxGaRhlqEssiqfbgV4rDg": {
+    "lat": 41.517891,
+    "lng": 72.217587,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/KP2sH81R7BDqb2wx5",
+    "metas": [
+      "meta_kyrgyzstan_Ux5q"
+    ]
+  },
+  "ummt_08NFAMGykDmnrzyjA": {
+    "lat": 41.091028,
+    "lng": 75.578547,
+    "country": "Kyrgyzstan",
+    "region": "Naryn",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/DNxLPk2rgUd5Babu9",
+    "metas": [
+      "meta_kyrgyzstan_IwHC"
+    ]
+  },
+  "weyGLLKx2jltelbzoGWE1A": {
+    "lat": 41.105602,
+    "lng": 75.613093,
+    "country": "Kyrgyzstan",
+    "region": "Naryn",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/GAaBPtEVnyF3xJAa8",
+    "metas": [
+      "meta_kyrgyzstan_IwHC"
+    ]
+  },
+  "-3OMTnM-vu7B_o8bbw9tpA": {
+    "lat": 42.005509,
+    "lng": 75.702144,
+    "country": "Kyrgyzstan",
+    "region": "Naryn",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/QHRbRNePyag8rCWZ7",
+    "metas": [
+      "meta_kyrgyzstan_Kmab"
+    ]
+  },
+  "jSKzLWQD5CFhv9oCgUdqfg": {
+    "lat": 41.942672,
+    "lng": 75.747392,
+    "country": "Kyrgyzstan",
+    "region": "Naryn",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/EXF4khfG7pRPC3hY6",
+    "metas": [
+      "meta_kyrgyzstan_Kmab"
+    ]
+  },
+  "F_9-ojRQ6HmkCsltahK4Jg": {
+    "lat": 41.467907,
+    "lng": 75.988755,
+    "country": "Kyrgyzstan",
+    "region": "Naryn",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/E8fD9vJwmhoBrUfNA",
+    "metas": [
+      "meta_kyrgyzstan_oQxZ"
+    ]
+  },
+  "h8mQ_6TOPClYg63ORPNVRw": {
+    "lat": 42.368928,
+    "lng": 76.077843,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/ywDaNU4WiGsZyf6y8",
+    "metas": [
+      "meta_kyrgyzstan_mPeu"
+    ]
+  },
+  "CpYAVUpI1Rziy0Wz-zVs_A": {
+    "lat": 42.37722,
+    "lng": 76.090345,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/LP3YHHgYadZiUXew7",
+    "metas": [
+      "meta_kyrgyzstan_mPeu"
+    ]
+  },
+  "glrs_gKeJBWZEmKKbbOCIQ": {
+    "lat": 41.319117,
+    "lng": 72.96216,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/kGtjN6oAmAbvkUze9",
+    "metas": [
+      "meta_kyrgyzstan_u5jL"
+    ]
+  },
+  "X6IzgnVJGJJanJ-h46aMxg": {
+    "lat": 41.2274285,
+    "lng": 72.9505688,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/fYZUkPu26QE6tfCQ9",
+    "metas": [
+      "meta_kyrgyzstan_cLzH"
+    ]
+  },
+  "mz5rAArrsKCX4gExEFqb0A": {
+    "lat": 41.399935,
+    "lng": 74.074174,
+    "country": "Kyrgyzstan",
+    "region": "Jalal-Abad",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/4ho1Xxywx3kqwBb67",
+    "metas": [
+      "meta_kyrgyzstan_9Vb2"
+    ]
+  },
+  "7OddWJbCEHWe-ccTSS_6PQ": {
+    "lat": 41.450095,
+    "lng": 74.839065,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/1thfQDp4CWjf8LFd6",
+    "metas": [
+      "meta_kyrgyzstan_Dx0D"
+    ]
+  },
+  "I6jDMbFhRfwAXGNfV_Kntg": {
+    "lat": 41.4501487,
+    "lng": 74.8387,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/u6heFqZina6ESBMY9",
+    "metas": [
+      "meta_kyrgyzstan_Dx0D"
+    ]
+  },
+  "fkTujXcKAOpKC3EtfhN0tg": {
+    "lat": 41.4307504,
+    "lng": 75.7604242,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/9Y3iX6nRoktrER856",
+    "metas": [
+      "meta_kyrgyzstan_CYYV"
+    ]
+  },
+  "WdTF0aIuCDZ0t75RHmOWwQ": {
+    "lat": 43.051374,
+    "lng": 74.455359,
+    "country": "Kyrgyzstan",
+    "region": "Chuy",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/3NtVfKr8wvp3ibU48",
+    "metas": [
+      "meta_kyrgyzstan_mt5a"
+    ]
+  },
+  "gXdy0s0d7nYPHCB9uXJrcQ": {
+    "lat": 42.37941,
+    "lng": 75.852592,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/EYX6oJnUFHhxN89P8",
+    "metas": [
+      "meta_kyrgyzstan_v0fX"
+    ]
+  },
+  "7LGOZHJ1Tx8HoLdqRrNNMA": {
+    "lat": 42.8331837,
+    "lng": 77.4143633,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/pZwfKiBY6M1mW3nM6",
+    "metas": [
+      "meta_kyrgyzstan_AFqz"
+    ]
+  },
+  "6b0i2TDmxGtiXldJv7Xcqw": {
+    "lat": 40.8337169,
+    "lng": 75.2974292,
+    "country": "Kyrgyzstan",
+    "region": "Naryn",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/MGfdJiqNwaptFGzMA",
+    "metas": [
+      "meta_kyrgyzstan_e8Ex"
+    ]
+  },
+  "0kaOd-NK6r90wLFrFEHsuQ": {
+    "lat": 42.376827,
+    "lng": 78.223255,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/n5nMitgC1Zx3N7H69",
+    "metas": [
+      "meta_kyrgyzstan_D7Jq"
+    ]
+  },
+  "mi1bqafyVVna13e5BF41uA": {
+    "lat": 42.338028,
+    "lng": 78.235254,
+    "country": "Kyrgyzstan",
+    "region": "Issyk-Kul",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/b1a7ct7RJ3iedLDPA",
+    "metas": [
+      "meta_kyrgyzstan_D7Jq"
+    ]
+  },
+  "WLYZ0LV5EoLbne278Xmtyw": {
+    "lat": 42.678432,
+    "lng": 74.654657,
+    "country": "Kyrgyzstan",
+    "region": "Chuy",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/v18zEDkdyTZVXwjc8",
+    "metas": [
+      "meta_kyrgyzstan_9QxP"
+    ]
+  },
+  "R4zLMyZsOOInPCNHgx9Quw": {
+    "lat": 42.662561,
+    "lng": 74.650046,
+    "country": "Kyrgyzstan",
+    "region": "Chuy",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/fWt1rsU4FZ8wA5Z47",
+    "metas": [
+      "meta_kyrgyzstan_9QxP"
+    ]
+  },
+  "akq_c9vGpUBEFhioNo8qnQ": {
+    "lat": 52.105354,
+    "lng": 87.093034,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/rTGLV9KFEaUtt8Ty5",
+    "metas": [
+      "meta_alm_550"
+    ]
+  },
+  "axRywpMWfy7YNXaOuVe-1A": {
+    "lat": 56.383544,
+    "lng": 102.265392,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Po1zNiCB4WvHGx469",
+    "metas": [
+      "meta_alm_604"
+    ]
+  },
+  "ozMQJ15ROiF0l4eQKI0tgA": {
+    "lat": 43.446698,
+    "lng": 46.825969,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/mXAzQF6D1vg9JNSt7",
+    "metas": [
+      "meta_alm_559"
+    ]
+  },
+  "2JKXUZdHKjEGQfA3YWN0dQ": {
+    "lat": 43.505693,
+    "lng": 46.709841,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/rXPvqkuGRn9MFU6i6",
+    "metas": [
+      "meta_alm_559"
+    ]
+  },
+  "wAqX6ZTe06dMrzxB65--lA": {
+    "lat": 53.580859,
+    "lng": 102.515292,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/u7QrPTzxbXWBWbXY7",
+    "metas": [
+      "meta_alm_589"
+    ]
+  },
+  "4nBZNFQ-A9wHyyhH5qJOnw": {
+    "lat": 53.005353,
+    "lng": 158.230948,
+    "country": "Russia",
+    "region": "Kamchatka Krai",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/WgqhoNYz6Q1BLgh49",
+    "metas": [
+      "meta_russia_K6A7"
+    ]
+  },
+  "POj1flubX_GkDCQfl9gyMA": {
+    "lat": 55.12732,
+    "lng": 158.970457,
+    "country": "Russia",
+    "region": "Kamchatka Krai",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/8LxFH3bwCzRcCdAr8",
+    "metas": [
+      "meta_russia_K6A7"
+    ]
+  },
+  "N-8uJyuvQR5X3OPdGjuaIw": {
+    "lat": 54.5224,
+    "lng": 90.817465,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/YrMrx3FeksXne5Xz6",
+    "metas": [
+      "meta_alm_599"
+    ]
+  },
+  "DRMwsytdhJzlQcmYgjT0OQ": {
+    "lat": 55.352148,
+    "lng": 63.503431,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/rom1CC5PUo2bVSkb9",
+    "metas": [
+      "meta_alm_570"
+    ]
+  },
+  "nuUcH-SU9zELD8nO_2TWRw": {
+    "lat": 57.237239,
+    "lng": 93.154009,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/uYLGgazAqCA77JgA6",
+    "metas": [
+      "meta_alm_564"
+    ]
+  },
+  "HmV9Hlbg-au34cpo-aRJbw": {
+    "lat": 55.749615,
+    "lng": 37.583576,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Bp5a7LNEtWgRMUBc7",
+    "metas": [
+      "meta_russia_tmTL"
+    ]
+  },
+  "3Il-TE-V5hS4V467T2ohBA": {
+    "lat": 51.21077,
+    "lng": 54.995258,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/wDG3hMqzNBPHTsXC9",
+    "metas": [
+      "meta_alm_577"
+    ]
+  },
+  "099PRovA0m7iQePNGPK7fg": {
+    "lat": 60.398167,
+    "lng": 127.565054,
+    "country": "Russia",
+    "region": "Sakha Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/VeuXjR2qer6X9bNZ8",
+    "metas": [
+      "meta_russia_YXiH"
+    ]
+  },
+  "Kc71A297tr8uqaW0epws1Q": {
+    "lat": 52.462467,
+    "lng": 143.107352,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/aPp6KhtfnKGgnmvbA",
+    "metas": [
+      "meta_russia_wOuI"
+    ]
+  },
+  "IlvEsYsEBZSLWzHJlOZTAg": {
+    "lat": 59.928757,
+    "lng": 30.315184,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/3Xyrd34oLSzcLrLm7",
+    "metas": [
+      "meta_russia_wFmP"
+    ]
+  },
+  "ouCd2ekvgPkLBxiKkUKCqQ": {
+    "lat": 60.858203,
+    "lng": 61.26186,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/KQnHZJb8mfBN1fmp6",
+    "metas": [
+      "meta_alm_584"
+    ]
+  },
+  "kUFJxQX97UthVFazLytwGQ": {
+    "lat": 51.035074,
+    "lng": 95.121235,
+    "country": "Russia",
+    "region": "Tuva Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/GDbBtNgohJxLKQDt8",
+    "metas": [
+      "meta_russia_SZCQ"
+    ]
+  },
+  "zX0Nnh-AXmd76HzaSTv6dw": {
+    "lat": 51.599276,
+    "lng": 94.171814,
+    "country": "Russia",
+    "region": "Tuva Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/te5VpDH6EsAyBp2x8",
+    "metas": [
+      "meta_russia_SZCQ"
+    ]
+  },
+  "8_uyCDk-IFAF9A3uf4bu8w": {
+    "lat": 51.559145,
+    "lng": 93.131988,
+    "country": "Russia",
+    "region": "Tuva Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/XqgXdgWBPkxqqdvF6",
+    "metas": [
+      "meta_russia_SZCQ"
+    ]
+  },
+  "DIpCMO0D6X5PUWx5ilkiuw": {
+    "lat": 52.193877,
+    "lng": 93.790038,
+    "country": "Russia",
+    "region": "Tuva Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/HRaSphN5KJkB7yh19",
+    "metas": [
+      "meta_russia_SZCQ"
+    ]
+  },
+  "qn18w04SJ1DmgayQNbhq6g": {
+    "lat": 51.428836,
+    "lng": 92.579792,
+    "country": "Russia",
+    "region": "Tuva Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/6jNYoGqL2zQdPrXR7",
+    "metas": [
+      "meta_russia_SZCQ"
+    ]
+  },
+  "rpOnDL2hHhZCWkYuPV6OSg": {
+    "lat": 55.423209,
+    "lng": 40.784473,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/TLnj4km2Je9hArbj8",
+    "metas": [
+      "meta_alm_597"
+    ]
+  },
+  "7uAPtA8V--f5N3jEyDZoug": {
+    "lat": 53.247736,
+    "lng": 60.433345,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/NvGcMiKw2J1UV6YF7",
+    "metas": [
+      "meta_alm_585"
+    ]
+  },
+  "43FC4eLorxrOTNRXOxfhfw": {
+    "lat": 44.28184,
+    "lng": 42.085982,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/4pVnXcw712Fvunto7",
+    "metas": [
+      "meta_alm_423"
+    ]
+  },
+  "PeKfkOWGKHt5535dTdcV1Q": {
+    "lat": 58.430404,
+    "lng": 83.487566,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/b2AcgsvMnpxvKoAu6",
+    "metas": [
+      "meta_alm_425"
+    ]
+  },
+  "1Tvz1HUTapfje1ypOfUq7Q": {
+    "lat": 58.392837,
+    "lng": 83.151712,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/gFuqCdnwZehokYNg8",
+    "metas": [
+      "meta_alm_425"
+    ]
+  },
+  "ycHI4keEhVNXyUNYps1U_A": {
+    "lat": 58.298811,
+    "lng": 45.366972,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/eHXFGHQdEKnB4aLg7",
+    "metas": [
+      "meta_alm_420"
+    ]
+  },
+  "FeghbNswYfcDS_CoFtZ6uw": {
+    "lat": 58.202978,
+    "lng": 45.412618,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/mvVhf2ydDkCDi6AZ7",
+    "metas": [
+      "meta_alm_420"
+    ]
+  },
+  "vOgntxplliZWkSmV1WyKcw": {
+    "lat": 58.343872,
+    "lng": 44.881309,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/sxFzLWe8DcB4crpV6",
+    "metas": [
+      "meta_alm_420"
+    ]
+  },
+  "eViunnXVbQCvtrQIJnGayA": {
+    "lat": 59.710212,
+    "lng": 32.055349,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/GKZeQvVpqQU8iVDy9",
+    "metas": [
+      "meta_alm_427"
+    ]
+  },
+  "y3PVE6Zy8K1kV2118DbLMw": {
+    "lat": 56.312675,
+    "lng": 47.814363,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/SUfivad4skkdUvhb8",
+    "metas": [
+      "meta_alm_441"
+    ]
+  },
+  "wNBHD7zdFFJIqQ87lf2URg": {
+    "lat": 56.344642,
+    "lng": 47.819303,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/NFpiqMKZzFduZyWa9",
+    "metas": [
+      "meta_alm_441"
+    ]
+  },
+  "8dzHOqkKU6sKbEqyb5uFGA": {
+    "lat": 54.170648,
+    "lng": 80.042053,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/NnQ11jGJMvjt8cg5A",
+    "metas": [
+      "meta_alm_415"
+    ]
+  },
+  "JGno_Hh06HPcWzg4KRBr9Q": {
+    "lat": 49.991171,
+    "lng": 137.07662,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/3s6AsGzUzVFnDB8r9",
+    "metas": [
+      "meta_alm_424"
+    ]
+  },
+  "VCym2cS18hhe22L71eSJSA": {
+    "lat": 55.530701,
+    "lng": 33.437987,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/jE8byv7AsDzEjPJJ6",
+    "metas": [
+      "meta_alm_439"
+    ]
+  },
+  "ywZMSCMYi2cKVLWyr06Xcg": {
+    "lat": 55.640242,
+    "lng": 32.660195,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/tVPm5jsXs2HVnyBa7",
+    "metas": [
+      "meta_alm_439"
+    ]
+  },
+  "Ve51fk00ejL-WHtju4Xl_A": {
+    "lat": 55.231595,
+    "lng": 32.387568,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/qPbkxszYZkRNib4k9",
+    "metas": [
+      "meta_alm_439"
+    ]
+  },
+  "ZR1gWzbgwgfa70mJJk2QWA": {
+    "lat": 55.321749,
+    "lng": 32.904909,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ANRhzz12JFN3pC65A",
+    "metas": [
+      "meta_alm_439"
+    ]
+  },
+  "HSBDE219jo5WJLaKCZx0xQ": {
+    "lat": 55.199379,
+    "lng": 33.887696,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/dH5cpe7Fj5nsomzm8",
+    "metas": [
+      "meta_alm_416"
+    ]
+  },
+  "nTC3HuhkH_P_1v6YN6Z2JQ": {
+    "lat": 58.955497,
+    "lng": 36.937581,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/7UT9Kh3GMqPGaSvR7",
+    "metas": [
+      "meta_alm_413"
+    ]
+  },
+  "txfOK2R58rXQn_sNcz3t8g": {
+    "lat": 42.0835307,
+    "lng": 42.7914442,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/51Fh8UXw4A3U9Bpe6",
+    "metas": [
+      "meta_alm_790981"
+    ]
+  },
+  "PrbzTZnK2mZZuKxQ5kN7-A": {
+    "lat": 42.288189,
+    "lng": 42.7235642,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/mAuwoXXeCcEgyYuZ9",
+    "metas": [
+      "meta_alm_790982"
+    ]
+  },
+  "ssy9UR8IoIEYWmfUoSqyow": {
+    "lat": 42.2907126,
+    "lng": 42.6241958,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/9qPnvJZg9rFXzwdG8",
+    "metas": [
+      "meta_alm_790982"
+    ]
+  },
+  "tIaLlh5jjWZPajugYl_c2Q": {
+    "lat": 42.1839718,
+    "lng": 42.9906996,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/YVGenGrGrArs5WYx7",
+    "metas": [
+      "meta_alm_790982"
+    ]
+  },
+  "wsl_fsIvf5ojo58AvGOo0Q": {
+    "lat": 42.248775,
+    "lng": 43.325932,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/oJNtenHwNt9VYrTo6",
+    "metas": [
+      "meta_alm_790938"
+    ]
+  },
+  "QEOwtwtUSCWH2v0NGY41VA": {
+    "lat": 42.2910281,
+    "lng": 43.3473713,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/sRFQAoxHp2RNKRYw9",
+    "metas": [
+      "meta_alm_790938"
+    ]
+  },
+  "sVApkEMsm-3BAlORovxTgw": {
+    "lat": 42.2908697,
+    "lng": 43.2884872,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/eQcecMUD4kWaquBC7",
+    "metas": [
+      "meta_alm_790938"
+    ]
+  },
+  "6M86M_mqLzmEU-RhEmfcJA": {
+    "lat": 42.270302,
+    "lng": 41.8820337,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Sayyx7swdofvP24QA",
+    "metas": [
+      "meta_alm_790950"
+    ]
+  },
+  "7ANIHMpfik1OW71o2rtdpg": {
+    "lat": 41.4442566,
+    "lng": 44.943113,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/LPTApHmwJDhv6kNBA",
+    "metas": [
+      "meta_alm_790946"
+    ]
+  },
+  "uDK9MWl2ADuQ0-NgqsmGvQ": {
+    "lat": 41.3655455,
+    "lng": 45.0178609,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/V8ukwzwsJuxd3prw8",
+    "metas": [
+      "meta_alm_790946"
+    ]
+  },
+  "uJOuS0roCdIvra8M7TWDlg": {
+    "lat": 41.5486694,
+    "lng": 41.6285083,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ehXjBpCnNcX4S16Q7",
+    "metas": [
+      "meta_alm_790936"
+    ]
+  },
+  "__UvIa8LnSckAIEweeVrTQ": {
+    "lat": 41.5483264,
+    "lng": 41.6286327,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/WpYf9ZkCPq5tmMYF9",
+    "metas": [
+      "meta_alm_790936"
+    ]
+  },
+  "28r8Uepkc0mYzm7KAow26w": {
+    "lat": 41.9017572,
+    "lng": 42.7471585,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/usGkZeepUsn2tkja9",
+    "metas": [
+      "meta_alm_790936"
+    ]
+  },
+  "yPo09CknNhP6uX1n1jB3dg": {
+    "lat": 41.5721327,
+    "lng": 41.7140158,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/JDc6oWXo3qnTC14Z7",
+    "metas": [
+      "meta_alm_790936"
+    ]
+  },
+  "TpXlAHtOuGSMu544f5V2WQ": {
+    "lat": 41.5864553,
+    "lng": 41.6923344,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/KLD5SbV46zArJy3BA",
+    "metas": [
+      "meta_alm_790936"
+    ]
+  },
+  "YAnO99maImK8hQnOOE9UqA": {
+    "lat": 41.6153027,
+    "lng": 41.7192256,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/wrvUCoruG1j1Bbt36",
+    "metas": [
+      "meta_alm_790936"
+    ]
+  },
+  "NVTMSUDHhCXOvNQW8UgWjQ": {
+    "lat": 42.376419,
+    "lng": 44.678291,
+    "country": "Georgia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Sf4rbGGmC8PrB83y7",
+    "metas": [
+      "meta_alm_790949"
+    ]
+  },
+  "NHnIfCS6AwVzBvs4QJUDxA": {
+    "lat": -51.879408,
+    "lng": -69.467778,
+    "country": "Argentina",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/MyXvdwfGXgMepaqL6",
+    "metas": [
+      "meta_alm_528084"
+    ]
+  },
+  "j-aHEHabpR2aeBDwuueYRQ": {
+    "lat": -51.620478,
+    "lng": -69.454922,
+    "country": "Argentina",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/99eUNSkgiQwM5VDV7",
+    "metas": [
+      "meta_alm_528084"
+    ]
+  },
+  "PgY_XvYmKw3nqKjylLyuGg": {
+    "lat": -50.69518,
+    "lng": -69.430892,
+    "country": "Argentina",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ugcWYFfx1SHtJF2p8",
+    "metas": [
+      "meta_alm_528084"
+    ]
+  },
+  "112E2cuJe29rlcRDa7zuOw": {
+    "lat": -46.8550598,
+    "lng": -67.3082854,
+    "country": "Argentina",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/cwFu2Qw22dtUvBVc9",
+    "metas": [
+      "meta_alm_528084"
+    ]
+  },
+  "QGPxP9OBi4w-2L0gNK-sQQ": {
+    "lat": -46.238776,
+    "lng": -67.612928,
+    "country": "Argentina",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/58UUFUv2gbuB6EH37",
+    "metas": [
+      "meta_alm_528084"
+    ]
+  },
+  "DcqoanEG1AV4R2xKTbe0kQ": {
+    "lat": -48.454513,
+    "lng": -71.846409,
+    "country": "Argentina",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/1JLWjcoQRPn2UNy67",
+    "metas": [
+      "meta_alm_528076"
+    ]
+  },
+  "_8i-ZITZMxduaUFv_-FJpQ": {
+    "lat": 48.2081821,
+    "lng": 16.3325663,
+    "country": "Austria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@48.2081821,16.3325663,3a,75y,324.1h,77.26t/data=!3m7!1e1!3m5!1s_8i-ZITZMxduaUFv_-FJpQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D12.74041282060007%26panoid%3D_8i-ZITZMxduaUFv_-FJpQ%26yaw%3D324.0996097884054!7i16384!8i8192?entry=ttu&#x26;g_ep=EgoyMDI1MDQyOS4wIKXMDSoASAFQAw%3D%3D",
+    "metas": [
+      "meta_austria_AH8p"
+    ]
+  },
+  "KCq73_JFBCjUGnXvN3tVmQ": {
+    "lat": 47.2733985,
+    "lng": 11.4050673,
+    "country": "Austria",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@47.2733985,11.4050673,3a,75y,271.27h,75.84t/data=!3m8!1e1!3m6!1sKCq73_JFBCjUGnXvN3tVmQ!2e0!5s20210101T000000!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D14.162756602442187%26panoid%3DKCq73_JFBCjUGnXvN3tVmQ%26yaw%3D271.27024825309286!7i16384!8i8192?entry=ttu&#x26;g_ep=EgoyMDI1MDQyOS4wIKXMDSoASAFQAw%3D%3D",
+    "metas": [
+      "meta_austria_AH8p"
+    ]
+  },
+  "TDJ_tFCAlBIH4nUIgmkiMw": {
+    "lat": 47.1389084,
+    "lng": 10.2855156,
+    "country": "Austria",
+    "region": "Tyrol",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@47.1389084,10.2855156,3a,75y,66.33h,92.53t/data=!3m8!1e1!3m6!1sTDJ_tFCAlBIH4nUIgmkiMw!2e0!5s20200901T000000!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-2.530000000000001%26panoid%3DTDJ_tFCAlBIH4nUIgmkiMw%26yaw%3D66.33!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI1MDQyOS4wIKXMDSoASAFQAw%3D%3D",
+    "metas": [
+      "meta_austria_ctpi"
+    ]
+  },
+  "4BNd1Kh3NPXUDkcY02lvQA": {
+    "lat": 47.3714348,
+    "lng": 12.6948638,
+    "country": "Austria",
+    "region": "Salzburg",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/xT2CxvJt4fdoTPXq5",
+    "metas": [
+      "meta_austria_Wz4z"
+    ]
+  },
+  "sNlEXVIP_0tHqheca3BZPw": {
+    "lat": 53.449275,
+    "lng": 9.970171,
+    "country": "Germany",
+    "region": "Hamburg",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=sNlEXVIP_0tHqheca3BZPw&viewpoint=53.449275,9.970171&heading=268.9620226716969&pitch=-1.3648369529043407&fov=17.531374769215006&shorturl=1#extra%5Btags%5D=SignBack&extra%5Btags%5D=T&extra%5Btags%5D=Flat+capital+I&extra%5BloadMode%5D=latLng",
+    "metas": [
+      "meta_germany_Yoh4"
+    ]
+  },
+  "bVU-eeFmDLCaV7ZIAz2ocA": {
+    "lat": 50.584233,
+    "lng": 12.421672,
+    "country": "Germany",
+    "region": "Saxony",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=bVU-eeFmDLCaV7ZIAz2ocA&viewpoint=50.584233,12.421672&heading=93.74301381705851&pitch=5.275431067575241&fov=17.531374769215006&shorturl=1#extra%5Btags%5D=No+fold&extra%5BloadMode%5D=latLng",
+    "metas": [
+      "meta_germany_FDU2"
+    ]
+  },
+  "d-LAPamOzLoWLxKi4UJsng": {
+    "lat": 43.1393143,
+    "lng": 19.1183936,
+    "country": "Montenegro",
+    "region": "\u017dabljak",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/ityFp93bD3WQweCq5",
+    "metas": [
+      "meta_montenegro_BFX1"
+    ]
+  },
+  "UZDX2q-CoHTIFwx1v_4p2A": {
+    "lat": 43.155199,
+    "lng": 19.1236342,
+    "country": "Montenegro",
+    "region": "\u017dabljak",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/1dyUEW1YaCgDS1SU9",
+    "metas": [
+      "meta_montenegro_BFX1"
+    ]
+  },
+  "xFDhRKz9qQdEMnlXNJwBMg": {
+    "lat": 48.5158873,
+    "lng": 7.6465355,
+    "country": "France",
+    "region": "Grand Est",
+    "city": "Geispolsheim",
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/2ikk6vN44u15Nm4Z9",
+    "metas": [
+      "meta_france_BzxF"
+    ],
+    "subregion": "Bas-Rhin",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "67152",
+      "date": "2026-12-22"
+    }
+  },
+  "NUxUiZBz0VQZCB7Qe5kLow": {
+    "lat": 50.858977,
+    "lng": 2.1579313,
+    "country": "France",
+    "region": "Hauts-de-France",
+    "city": "Ruminghem",
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/UTAbKDeHNCkR1C5s6",
+    "metas": [
+      "meta_france_aoTH"
+    ],
+    "subregion": "Pas-de-Calais",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "62730",
+      "date": "2026-12-22"
+    }
+  },
+  "7oRP8AXakidlVfdG4PaOnQ": {
+    "lat": 44.1541584,
+    "lng": -0.8965948,
+    "country": "France",
+    "region": "Nouvelle-Aquitaine",
+    "city": "Solf\u00e9rino",
+    "road": "D 402",
+    "nominatimCountry": "France",
+    "sourceUrl": "https://maps.app.goo.gl/3LfhvStm2nXgReoi9",
+    "metas": [
+      "meta_france_Xe70"
+    ],
+    "subregion": "Landes",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "40303",
+      "date": "2026-12-22"
+    },
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:28.085Z"
+  },
+  "MELLv60RDR_s3MIufhVQ7Q": {
+    "lat": 42.5296861,
+    "lng": 3.075553,
+    "country": "France",
+    "region": "Occitanie",
+    "city": "Collioure",
+    "road": "Route d'Argel\u00e8s-sur-Mer",
+    "nominatimCountry": "France",
+    "sourceUrl": "https://maps.app.goo.gl/R7RQwwCtWmgsBfsF6",
+    "metas": [
+      "meta_france_A0j5"
+    ],
+    "subregion": "Pyr\u00e9n\u00e9es-Orientales",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "66053",
+      "date": "2026-12-22"
+    },
+    "addressSource": "Nominatim",
+    "geocodedAt": "2026-12-22T15:10:29.996Z"
+  },
+  "ej4LhDk5jDScntQ5O04tBQ": {
+    "lat": 44.5221415,
+    "lng": 3.5021446,
+    "country": "France",
+    "region": "Occitanie",
+    "city": "Mende",
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/49MpXxgQhqM4iPs47",
+    "metas": [
+      "meta_france_k4sk"
+    ],
+    "subregion": "Loz\u00e8re",
+    "boundaryCheck": {
+      "source": "Etalab 2026",
+      "code": "48095",
+      "date": "2026-12-22"
+    }
+  },
+  "hfMsI14o5zE-YvDjHijOxg": {
+    "lat": -21.9542892,
+    "lng": 43.2628987,
+    "country": "Madagascar",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/mCzaxcrGMSpibp3M8",
+    "metas": [
+      "meta_madagascar_MGm7"
+    ]
+  },
+  "QR4WivGckMydCDGxYmxMcQ": {
+    "lat": -13.551823,
+    "lng": 48.458781,
+    "country": "Madagascar",
+    "region": "Diana",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/Sye6TC51DoNiFNgc9",
+    "metas": [
+      "meta_madagascar_Zrpg"
+    ]
+  },
+  "fTTTG0KdLqnu8fo0fDL7EQ": {
+    "lat": 42.823733,
+    "lng": 75.546138,
+    "country": "Kyrgyzstan",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/Q3uwC5qMdDACzx5d7",
+    "metas": [
+      "meta_kyrgyzstan_gMAS",
+      "meta_kyrgyzstan_ALSa"
+    ]
+  },
+  "UZZHP_uexwSwnWE5KbWPFg": {
+    "lat": 42.768199,
+    "lng": 75.80608,
+    "country": "Kyrgyzstan",
+    "region": "Chuy",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/skcoJg2pJaxbkJHVA",
+    "metas": [
+      "meta_kyrgyzstan_gMAS"
+    ]
+  },
+  "qdP2Y_rEloMCyIyrpiQR8A": {
+    "lat": 50.834692,
+    "lng": 51.121542,
+    "country": "Kazakhstan",
+    "region": "West Kazakhstan",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/DHtpdgVCE8mgRaVg6",
+    "metas": [
+      "meta_kazakhstan_local_zgokz"
+    ]
+  },
+  "PQPAluqjBdmpOH4zkwCp2w": {
+    "lat": 43.5206287,
+    "lng": 46.8253527,
+    "country": "Russia",
+    "region": "Republic of Dagestan",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/P26tJd6Lf73upk4G8",
+    "metas": [
+      "meta_russia_sPRH"
+    ]
+  },
+  "wZh3q0GkdOqJ3FlGT1HkhA": {
+    "lat": 67.031215,
+    "lng": 33.420436,
+    "country": "Russia",
+    "region": "Murmansk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/DAzDmZGACHvHs9QXA",
+    "metas": [
+      "meta_alm_543"
+    ]
+  },
+  "F6WMwZ6DrKkWtJ_zvIzlhw": {
+    "lat": 66.866382,
+    "lng": 33.976237,
+    "country": "Russia",
+    "region": "Murmansk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/d7DBefngP95wasUv9",
+    "metas": [
+      "meta_alm_543"
+    ]
+  },
+  "yteZnvL91FK8A7zs5vJ6aw": {
+    "lat": 67.081869,
+    "lng": 33.072945,
+    "country": "Russia",
+    "region": "Murmansk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/g3XvCRdPsB98u7gE6",
+    "metas": [
+      "meta_alm_543"
+    ]
+  },
+  "iuN5WQacQs-WF_pnolo4Gg": {
+    "lat": 54.623554,
+    "lng": 20.939561,
+    "country": "Russia",
+    "region": "Kaliningrad",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/4zKGQhy8XM8BxFDy7",
+    "metas": [
+      "meta_russia_suQF"
+    ]
+  },
+  "XO2IYp_2hr4o6Ce32RHa5w": {
+    "lat": 54.587335,
+    "lng": 21.269053,
+    "country": "Russia",
+    "region": "Kaliningrad",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/9XvZtKVpPFnkgTeU8",
+    "metas": [
+      "meta_russia_4Mgv"
+    ]
+  },
+  "G2w85dV1WuhZPZdk_ZODfg": {
+    "lat": 44.627714,
+    "lng": 46.605351,
+    "country": "Russia",
+    "region": "Republic of Dagestan",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/AggdagPpfNmfWeAz6",
+    "metas": [
+      "meta_russia_TE6r"
+    ]
+  },
+  "MzOPjNfWSJhFOSayes7m2Q": {
+    "lat": 62.070506,
+    "lng": 132.871989,
+    "country": "Russia",
+    "region": "Sakha Republic",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://goo.gl/maps/vnVD7TAi9x9v43eGA",
+    "metas": [
+      "meta_russia_FB0Q"
+    ]
+  },
+  "g-yGhaeuTrkbj-D6m50WWw": {
+    "lat": 54.710851,
+    "lng": 73.084013,
+    "country": "Russia",
+    "region": "Omsk",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/n5mczeDdHPunDfzo8",
+    "metas": [
+      "meta_russia_91yN"
+    ]
+  },
+  "3bRTA89wsO_UI99MFinKXg": {
+    "lat": 51.096437,
+    "lng": 106.62174,
+    "country": "Russia",
+    "region": "Republic of Buryatia",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/igt6peGtMdrMsVC76",
+    "metas": [
+      "meta_russia_UwoE"
+    ]
+  },
+  "CDTuNk2DQoGnxZDPNIAR7A": {
+    "lat": 50.81139,
+    "lng": 105.932829,
+    "country": "Russia",
+    "region": "Republic of Buryatia",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/XspwvyAVNB1q8qfs8",
+    "metas": [
+      "meta_russia_UwoE"
+    ]
+  },
+  "Emd5QKQhGU1UP3OIjxHQLQ": {
+    "lat": 61.299718,
+    "lng": 151.938711,
+    "country": "Russia",
+    "region": "Magadan",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/jhyXS7XAMh7EqVBGA",
+    "metas": [
+      "meta_russia_KNFH"
+    ]
+  },
+  "YnRC-lZdkmUMTDwd_YVgqA": {
+    "lat": 63.23828,
+    "lng": 146.791573,
+    "country": "Russia",
+    "region": "Magadan",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/H9BRfFF2C3Yu52QZ9",
+    "metas": [
+      "meta_russia_KNFH"
+    ]
+  },
+  "DUeq-ocU43mCLWDWDosHpQ": {
+    "lat": 66.348501,
+    "lng": 35.96794,
+    "country": "Russia",
+    "region": null,
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/ktuZtsd1vFMZGnsx8",
+    "metas": [
+      "meta_alm_543"
+    ]
+  },
+  "Le1vrxnhI0mch50voQr9Zw": {
+    "lat": 55.60029,
+    "lng": 70.297818,
+    "country": "Russia",
+    "region": "Tyumen",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/5HoexFJJRNH8xWb19",
+    "metas": [
+      "meta_alm_428"
+    ]
+  },
+  "jO_2dMGiq7TPU0XC_-U7cA": {
+    "lat": 55.520241,
+    "lng": 70.293426,
+    "country": "Russia",
+    "region": "Tyumen",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/QKRHKsosjNxgVLoN6",
+    "metas": [
+      "meta_alm_428"
+    ]
+  },
+  "N-LqdGXZzqO--kGryUorDg": {
+    "lat": 1.2726914,
+    "lng": 109.9319995,
+    "country": "Indonesia",
+    "region": "West Kalimantan",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/yK7Ev4m7FQw4rtRN9",
+    "metas": [
+      "meta_alm_790435"
+    ]
+  },
+  "dSQjiO0xOdaEK8-OLDIOvA": {
+    "lat": -2.4074105,
+    "lng": 115.2359525,
+    "country": "Indonesia",
+    "region": "South Kalimantan",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/1WMuxdWQVk16mNfr8",
+    "metas": [
+      "meta_alm_790435"
+    ]
+  },
+  "_FhslSQeJv2sBvm7cKihpA": {
+    "lat": 39.995467,
+    "lng": 44.190447,
+    "country": "Turkey",
+    "region": "I\u011fd\u0131r",
+    "city": null,
+    "road": null,
+    "nominatimCountry": null,
+    "sourceUrl": "https://maps.app.goo.gl/dAFZAMJ8WHziumd69",
+    "metas": [
+      "meta_alm_499976"
+    ]
+  }
+}

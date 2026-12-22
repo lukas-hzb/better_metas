@@ -1,4 +1,6 @@
 const https = require('https');
+const fs = require('node:fs');
+const { normalizeCountry, reverseLookupUrl, nominatimAddress, resolveAddress } = require('../geoguessr-meta.user.js');
 const path = require('path');
 const { getArg, getLowerCaseArg, parseIntArg } = require('./cli_utils');
 const { readJson, writeJsonAscii } = require('./json_utils');
@@ -131,39 +133,43 @@ function extractMapsLocation(url) {
 }
 
 async function reverseGeocode(lat, lng) {
-    const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=en`;
+    const url = reverseLookupUrl(lat, lng);
+    const dir = path.join(__dirname, '../.bettermetas/lookup-cache');
+    const params = new URL(url).searchParams;
+    const file = path.join(dir, params.get('lat') + ',' + params.get('lon') + '.json');
+    if (fs.existsSync(file)) {
+        const {mtime} = fs.statSync(file);
+        if (Date.now() - mtime.getTime() < 7 * 86400000) {
+            return {...readJson(file), observedAt: mtime.toISOString()};
+        }
+    }
+    let data;
     try {
-        return JSON.parse(await fetchText(url, {
-            'User-Agent': 'BetterMetasLocationExtractor/1.0 (local project script)',
+        data = JSON.parse(await fetchText(url, {
+            'User-Agent': 'BetterMetasLocationExtractor/1.0 (https://github.com/lukas-hzb/better_metas)',
         }));
     } catch (err) {
+        if (/HTTP (429|503)/.test(err.message)) throw err;
         return null;
     }
+    if (!data?.address?.country) return null;
+    fs.mkdirSync(dir, {recursive: true});
+    writeJsonAscii(file, data);
+    return {...data, observedAt: new Date().toISOString()};
+}
+
+function sameCountry(country, task, {lat, lng}) {
+    return !country || normalizeCountry(country, lat, lng) === normalizeCountry(task.country, lat, lng);
 }
 
 function formatLocation(task, parsed, nomData) {
-    let road = null;
-    let region = null;
-    let city = null;
-    let nominatimCountry = null;
-
-    if (nomData?.address) {
-        const a = nomData.address;
-        const roadName = a.road || a.pedestrian || a.highway || a.street || null;
-        road = roadName && roadName.includes(';') ? roadName.split(';').map((s) => s.trim()) : roadName;
-        region = a.state || a.region || a.province || a.county || a.district || null;
-        city = a.city || a.town || a.village || a.hamlet || a.municipality || null;
-        nominatimCountry = a.country || null;
-    }
-
+    const { lat, lng } = parsed;
+    const nom = nomData?.address ? nominatimAddress(nomData.address) : {};
+    if (!sameCountry(nom.country, task, parsed)) return null;
+    const address = resolveAddress({}, nom, lat, lng);
     return {
-        lat: parsed.lat,
-        lng: parsed.lng,
-        country: task.country,
-        region,
-        city,
-        road,
-        nominatimCountry,
+        ...address, lat, lng, country: task.country,
+        ...(nom.country ? { addressSource: 'Nominatim', geocodedAt: nomData.observedAt || new Date().toISOString() } : {})
     };
 }
 
@@ -242,6 +248,11 @@ async function main() {
         task.record.panoid = parsed.panoid;
 
         const existing = locationsData[parsed.panoid];
+        if (!sameCountry(existing?.country, task, parsed)) {
+            task.record.status = 'stored_country_conflict';
+            failed++;
+            continue;
+        }
         if (existing && typeof existing.lat === 'number' && Number.isFinite(existing.lat)
             && typeof existing.lng === 'number' && Number.isFinite(existing.lng)) {
             mergeLocation(locationsData, parsed.panoid, task, {
@@ -263,7 +274,13 @@ async function main() {
         lastNomRequestTime = Date.now();
 
         const nomData = args.skipGeocoding ? null : await reverseGeocode(parsed.lat, parsed.lng);
-        mergeLocation(locationsData, parsed.panoid, task, formatLocation(task, parsed, nomData));
+        const location = formatLocation(task, parsed, nomData);
+        if (!location) {
+            task.record.status = 'geocoder_country_conflict';
+            failed++;
+            continue;
+        }
+        mergeLocation(locationsData, parsed.panoid, task, location);
         resolved += 1;
 
         if (!args.dryRun && resolved % 25 === 0) {
@@ -277,7 +294,7 @@ async function main() {
 
     console.log(`New locations (${args.skipGeocoding ? 'coordinates only' : 'geocoding attempted'}): ${resolved}`);
     console.log(`Linked from cache: ${linkedCached}`);
-    console.log(`Failed to parse: ${failed}`);
+    console.log(`Unresolved or conflicting: ${failed}`);
 
     if (args.report) writeJsonAscii(args.report, audit);
     if (args.urlCache) writeJsonAscii(args.urlCache, urlCache);

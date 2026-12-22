@@ -2,11 +2,17 @@
 
 Bug reports, focused feature proposals, and sourced meta corrections are welcome. Because BetterMetas is proprietary source-available software, obtain prior written authorization from the maintainer before creating a public fork or submitting a code pull request.
 
-## Documentation and Commands
+## Development and Data
 
-Keep [README.md](README.md) focused on installing and using the userscript. Local setup, testing, troubleshooting, and repository commands belong in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Scraping, enrichment, data review, and maintainer operations belong in [docs/DATA_MAINTENANCE.md](docs/DATA_MAINTENANCE.md).
+Use Node.js 24. Run `npm test` and `npm run check:data` before publishing. Run `node scripts/update_stats.js` after changing the number of cards or panoramas. For details on missing geographic anchors, run `npm run audit:scopes -- --report=scope-report.json`.
 
-Extend the relevant guide instead of duplicating command sequences in the README or this file. Credentials and personal operational notes must remain outside the repository.
+Each source has a pair of files in `data/`.
+
+- `plonkit_metas.json` and `plonkit_locations.json` contain guide cards and guide panoramas. Preview imports with `npm run scrape:dry-run` and `npm run locations:plonkit:dry-run -- --skip-geocoding`.
+- `alm_metas.json` contains independent `meta_alm_` cards and a separate `examples` list per country. Each example group references an existing guide card by `metaId` and can select an ALM image. Keep the original guide image in the guide file. Store panoramas from ALM in `alm_locations.json` even when they illustrate a guide card. Preview a map with `npm run learnable:review -- --map=MAP_ID`.
+- `user_metas.json` and `user_locations.json` contain community cards and links. Links may refer to cards from any source.
+
+Keep stable IDs across refreshes. Verify country, region, subregion and road before changing a scope. Keep unconfirmed addresses empty.
 
 ## Report a Bug or Propose a Feature
 
@@ -27,13 +33,13 @@ For a correction to an existing clue or removal of an incorrect link, open an or
 
 Only provide text and images you have permission to contribute. Link to third-party sources instead of assuming their content can be redistributed. Do not include credentials or private account information in the generated JSON, screenshots, or issue text.
 
-The existing issue workflow can apply supported submissions directly to `main` without human approval. Opening or editing an automatically generated submission may trigger processing; do not use live issues to test payloads or assume that a closed issue proves a manual review occurred.
+Submissions require a maintainer with write access to review the issue and apply the `approved-meta` label. The workflow checks the reviewed JSON before writing to `main`. Editing the issue alone does not trigger an import.
 
 ## Submit an Authorized Change
 
 1. Obtain written authorization for the proposed contribution and any public fork.
 2. Create a focused branch from the latest `main`.
-3. Follow [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup and checks.
+3. Run the checks in [Development and Data](#development-and-data).
 4. Keep code changes separate from bulk data refreshes, and describe how you tested the change.
 5. Use concise English [Conventional Commits](https://www.conventionalcommits.org/), for example `docs: clarify userscript installation`.
 6. Open a pull request explaining the problem, the change, and any remaining limitations.
@@ -45,9 +51,8 @@ Do not commit credentials, browser-profile exports, logs, or personal operationa
 - HUD visibility depends on GeoGuessr's result-page structure; a site update or an unrecognized game mode can prevent detection.
 - Geographic matching is heuristic. A predicted clue is not proof that it applies, and guide data or reverse-geocoded addresses may be incomplete or outdated.
 - The browser caches data, so repository changes may not appear immediately. The settings screenshots also show some older control labels.
-- Community issue processing has no mandatory review gate, does not handle unlink submissions, and can mishandle zero-valued coordinates. These require implementation changes; this documentation does not imply they are fixed.
-- Maintainer credentials are currently stored in page-accessible storage. See the [token precautions](docs/DATA_MAINTENANCE.md#maintainer-tokens-and-direct-writes).
-- Run the [automated tests](docs/DEVELOPMENT.md#edit-and-check-the-userscript) locally. The repository workflows handle contributions and database counts. They do not run the test suite.
+- Review any credentials used with older versions. See the [token precautions](SECURITY.md).
+- GitHub Actions also runs the tests and database checks on pushes and pull requests.
 
 ## Contribution Terms
 

@@ -1,189 +1,47 @@
-name: Add Location from Issue
-
+name: Apply reviewed BetterMetas submission
 on:
   issues:
-    types: [opened, edited]
+    types: [labeled]
 
 permissions:
   contents: write
   issues: write
 
 jobs:
-  add-location:
+  apply:
+    if: github.event.label.name == 'approved-meta' && startsWith(github.event.issue.title, '[Meta Submission]') && github.event.issue.state == 'open'
     runs-on: ubuntu-latest
-    if: contains(github.event.issue.title, '[Meta Submission]')
+    env:
+      ISSUE: ${{ github.event.issue.number }}
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
+      - name: Require a reviewer with repository write access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq .permission)
+          case "$permission" in admin|write|maintain) ;; *) exit 1 ;; esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
-
-      - name: Setup Node
-        uses: actions/setup-node@v3
-
-      - name: Parse Issue and Update Data
-        uses: actions/github-script@v6
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          script: |
-            const fs = require('fs');
-            const issueBody = context.payload.issue.body;
-            
-            // Try extracting JSON from code block
-            let jsonMatch = issueBody.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
-            
-            // Fallback: find first { ... } block
-            if (!jsonMatch) {
-                console.log("No code block found, trying raw JSON search...");
-                const firstBrace = issueBody.indexOf('{');
-                const lastBrace = issueBody.lastIndexOf('}');
-                if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-                    jsonMatch = [null, issueBody.substring(firstBrace, lastBrace + 1)];
-                }
-            }
-
-            if (!jsonMatch) {
-              console.log("No JSON found in body.");
-              core.setFailed("No JSON block found in issue body.");
-              return;
-            }
-            
-            let submission;
-            try {
-              submission = JSON.parse(jsonMatch[1]);
-            } catch (e) {
-              console.error("Invalid JSON:", e);
-              core.setFailed("Invalid JSON format.");
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: "Error: Invalid JSON format."
-              });
-              return;
-            }
-            
-            // Validate submission format
-            if (!submission.action || !submission.panoid) {
-                core.setFailed("Invalid submission format. Expected: {action, panoid, ...}");
-                return;
-            }
-
-            const LOCATIONS_FILE = 'data/user_locations.json';
-            const METAS_FILE = 'data/user_metas.json';
-
-            // Load existing files
-            let locations = {};
-            let metas = [];
-            
-            if (fs.existsSync(LOCATIONS_FILE)) {
-              locations = JSON.parse(fs.readFileSync(LOCATIONS_FILE, 'utf8'));
-            }
-            if (fs.existsSync(METAS_FILE)) {
-              metas = JSON.parse(fs.readFileSync(METAS_FILE, 'utf8'));
-            }
-            
-            const panoid = submission.panoid;
-
-            // Extract location data with fallback to meta object (for add_meta action)
-            const inputLat = submission.lat || (submission.meta ? submission.meta.lat : null);
-            const inputLng = submission.lng || (submission.meta ? submission.meta.lng : null);
-            const inputCountry = submission.country || (submission.meta ? submission.meta.country : null);
-            const inputRegion = submission.region || (submission.meta ? submission.meta.region : null);
-            const inputRoad = submission.road || (submission.meta ? submission.meta.road : null);
-
-            // Ensure location entry exists with metadata and correct structure
-            if (!locations[panoid] || Array.isArray(locations[panoid])) {
-                const oldMetas = Array.isArray(locations[panoid]) ? locations[panoid] : [];
-                locations[panoid] = {
-                    metas: oldMetas,
-                    lat: inputLat,
-                    lng: inputLng,
-                    country: inputCountry,
-                    region: inputRegion,
-                    road: inputRoad
-                };
-            } else {
-                // Update metadata if provided and currently missing or updated
-                if (inputLat) locations[panoid].lat = inputLat;
-                if (inputLng) locations[panoid].lng = inputLng;
-                if (inputCountry) locations[panoid].country = inputCountry;
-                if (inputRegion) locations[panoid].region = inputRegion;
-                if (inputRoad) locations[panoid].road = inputRoad;
-            }
-
-            if (submission.action === "add_meta") {
-                // Add new meta to user_metas.json
-                const newMeta = submission.meta;
-                if (!newMeta || !newMeta.id) {
-                    core.setFailed("add_meta: Missing meta object or meta.id");
-                    return;
-                }
-                if (!metas.find(m => m.id === newMeta.id)) {
-                    metas.push(newMeta);
-                }
-                // Link panoid to new meta
-                if (!locations[panoid].metas.includes(newMeta.id)) {
-                    locations[panoid].metas.push(newMeta.id);
-                }
-            } else if (submission.action === "link_meta" || submission.action === "link_metas") {
-                // Link existing meta(s) to panoid
-                const metaIds = submission.action === "link_metas" ? (submission.metaIds || []) : [submission.metaId];
-                if (metaIds.length === 0 || (submission.action === "link_meta" && !submission.metaId)) {
-                    core.setFailed(`${submission.action}: Missing metaId(s)`);
-                    return;
-                }
-                metaIds.forEach(id => {
-                    if (id && !locations[panoid].metas.includes(id)) {
-                        locations[panoid].metas.push(id);
-                    }
-                });
-            } else {
-                core.setFailed(`Unknown action: ${submission.action}`);
-                return;
-            }
-            
-            // Save both files
-            fs.writeFileSync(METAS_FILE, JSON.stringify(metas, null, 2));
-            fs.writeFileSync(LOCATIONS_FILE, JSON.stringify(locations, null, 2));
-            console.log(`Successfully processed ${submission.action} for ${panoid}`);
-            return "SUCCESS";
-
-      - name: Commit and Push
+          node-version: '24'
+      - name: Validate the approved snapshot and update data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/update_stats.js
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" > "$RUNNER_TEMP/issue.json"
+          node scripts/apply_submission.js "$RUNNER_TEMP/issue.json"
+          node scripts/validate_data.js
+      - name: Publish reviewed changes
+        run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           git add data/user_locations.json data/user_metas.json data/stats.json
-          git commit -m "feat(data): add meta from issue #${{ github.event.issue.number }}" || echo "No changes to commit"
-          git pull --rebase origin main
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "feat(data): apply reviewed submission #$ISSUE"
           git push origin HEAD:main
-
-      - name: Close Issue
-        uses: actions/github-script@v6
-        with:
-          script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: "Success: Meta added to database!"
-            });
-            
-            await github.rest.issues.update({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              state: 'closed',
-              state_reason: 'completed'
-            });
-            
-            try {
-              await github.rest.issues.lock({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                lock_reason: 'resolved'
-              });
-            } catch (e) {
-              console.log("Could not lock issue, but it is closed.");
-            }
+      - name: Close the applied issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close "$ISSUE" --comment "Reviewed and applied to BetterMetas."

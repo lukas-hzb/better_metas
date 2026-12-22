@@ -48,16 +48,12 @@ test('a single-country map can omit the country prefix', () => {
     assert.equal(clue.title, 'tee');
 });
 
-test('Plonk It refresh retains curated example links and independent road clues', () => {
-    const { mergeScrapedData } = require('../scraper');
-    const chile = require('../data/plonkit_metas.json').find(group => group.country === 'Chile');
-    const linked = chile.metas.find(m => m.learnable && m.plonkitId);
-    const road = chile.metas.find(m => m.id.startsWith('meta_alm_'));
-    const { learnable, ...upstream } = linked;
-    const merged = mergeScrapedData([{ ...chile, metas: [linked, road] }], [{ ...chile, metas: [upstream] }]);
-    const [updated, retained] = merged.data[0].metas;
-    assert.deepEqual(updated.learnable, learnable);
-    assert.deepEqual(retained, road);
+test('ALM examples and independent cards join the guides by stable ID', () => {
+    const {system} = require('./validate_data').loadData();
+    const chile = system.filter(m => m.country === 'Chile');
+    assert.ok(chile.some(m => m.learnable && m.plonkitId));
+    assert.ok(chile.some(m => m.id.startsWith('meta_alm_')));
+    assert.ok(!require('../data/plonkit_metas.json').some(g => g.metas.some(m => m.learnable || m.id.startsWith('meta_alm_'))));
 });
 
 test('public map links retain their comparison labels for manual review', () => {
@@ -87,9 +83,9 @@ test('reused example images flag candidates without asserting an ID match', () =
 });
 
 test('public panorama sources have valid coordinates and point to cards in their country', () => {
-    const metas = require('../data/plonkit_metas.json').flatMap(group => group.metas);
+    const {system: metas, locations} = require('./validate_data').loadData();
     const countries = new Map(metas.map(m => [m.id, m.country]));
-    for (const [pano, entry] of Object.entries(require('../data/plonkit_locations.json'))) {
+    for (const [pano, entry] of Object.entries(locations)) {
         if (!entry.sourceUrl) continue;
         assert.match(pano, /^[\w-]{22}$/);
         assert.ok(Number.isFinite(entry.lat) && Math.abs(entry.lat) <= 90);

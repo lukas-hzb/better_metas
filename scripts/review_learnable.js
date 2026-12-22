@@ -63,8 +63,7 @@ async function main(argv) {
         maps.push({ url, clues: parseMap(html, country) });
     }
     const clues = combineMaps(maps);
-    const existing = require('../data/plonkit_metas.json').flatMap(country => country.metas)
-        .concat(require('../data/user_metas.json'));
+    const existing = require('./validate_data').loadData().system.concat(require('../data/user_metas.json'));
     fs.mkdirSync(DIR, { recursive: true });
     const file = path.join(DIR, ids.join('-') + '.json');
     const rows = shortlist(clues, existing).map(({ clue, candidates }) => ({
