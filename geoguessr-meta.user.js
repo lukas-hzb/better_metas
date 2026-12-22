@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.12.1
+// @version      0.12.2
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -2486,6 +2486,9 @@
             margin-bottom: var(--modal-section-gap);
         }
 
+        #gg-manage-token:enabled { cursor: pointer; }
+        #gg-manage-token:enabled:hover { background: var(--modal-control-bg-active); }
+
         #gg-settings-modal .gg-settings-pat-group {
             --gg-context-rgb: 56, 189, 248;
             --gg-context-accent: var(--gg-context-pat);
@@ -2932,9 +2935,35 @@
         return Boolean(getSettingsTokenValue());
     }
 
+    function canManageToken() {
+        return typeof GM_getValue === 'function' && typeof GM_setValue === 'function' &&
+            typeof GM_deleteValue === 'function';
+    }
+
     function updateTokenStatus() {
-        const status = document.getElementById('gg-token-status');
-        if (status) status.textContent = hasSavedGitHubToken() ? 'Token saved' : 'No token saved';
+        const button = document.getElementById('gg-manage-token');
+        if (!button) return;
+        button.disabled = !canManageToken();
+        button.textContent = button.disabled ? 'Token storage unavailable'
+            : hasSavedGitHubToken() ? 'Token saved · Change or remove…' : 'Enter GitHub token…';
+    }
+
+    function manageGitHubToken() {
+        if (!canManageToken()) return;
+        const saved = hasSavedGitHubToken();
+        const message = saved
+            ? 'Enter a replacement GitHub token, leave empty to remove it, or cancel to keep it.'
+            : 'Enter a GitHub token for BetterMetas.';
+        const input = window.prompt(message + ' Your input is visible. OK saves immediately.', '');
+        if (input === null) return;
+        const value = input.trim();
+        if (value) GM_setValue(GITHUB_TOKEN_STORAGE_KEY, value);
+        else if (saved) GM_deleteValue(GITHUB_TOKEN_STORAGE_KEY);
+        else return;
+        updateTokenStatus();
+        updateAdminButtonVisibility();
+        if (currentPanoid) refreshDisplay();
+        if (value && mutationQueue.length && !queueRunning) void processMutationQueue();
     }
 
     function configureTokenStorage() {
@@ -2946,17 +2975,7 @@
             if (hasSavedGitHubToken()) localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
         }
         if (typeof GM_registerMenuCommand !== 'function') return;
-        GM_registerMenuCommand('BetterMetas: Manage GitHub token', () => {
-            const input = window.prompt('Enter a GitHub token, leave empty to remove it, or cancel to keep it. The input is visible.', '');
-            if (input === null) return;
-            const value = input.trim();
-            if (value) GM_setValue(GITHUB_TOKEN_STORAGE_KEY, value);
-            else GM_deleteValue(GITHUB_TOKEN_STORAGE_KEY);
-            updateTokenStatus();
-            updateAdminButtonVisibility();
-            if (currentPanoid) refreshDisplay();
-            if (value && mutationQueue.length && !queueRunning) void processMutationQueue();
-        });
+        GM_registerMenuCommand('BetterMetas: Manage GitHub token', manageGitHubToken);
     }
 
     function updateAdminButtonVisibility() {
@@ -3606,7 +3625,7 @@
                 const token = job.token || getSettingsTokenValue();
                 if (!token) {
                     updateStatus('Sync paused');
-                    void showToolAlert('Sync Paused', 'Save a GitHub token in the userscript manager to resume your queued changes.');
+                    void showToolAlert('Sync Paused', 'Save a GitHub token under Settings → GitHub access to resume your queued changes.');
                     return;
                 }
                 const batch = nextMutationBatch(token);
@@ -4153,7 +4172,7 @@
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.1';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.2';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
@@ -4280,8 +4299,7 @@
 
                 <div class="gg-form-group gg-settings-pat-group">
                     <div class="gg-form-label">GitHub access</div>
-                    <div class="gg-form-hint" id="gg-token-status"></div>
-                    <div class="gg-form-hint">Use “BetterMetas: Manage GitHub token” in your userscript manager.</div>
+                    <button type="button" class="gg-form-input" id="gg-manage-token" aria-haspopup="dialog"></button>
                 </div>
 
                 <hr class="gg-modal-divider">
@@ -4330,6 +4348,7 @@
                 <button class="gg-btn-secondary" id="gg-close-settings">Cancel</button>
             </div>
         `;
+        settingsModal.querySelector('#gg-manage-token').addEventListener('click', manageGitHubToken);
         mountUiNode(settingsModal);
 
         // Stop propagation for Settings inputs
@@ -4608,7 +4627,7 @@
         document.getElementById('gg-meta-admin-btn').addEventListener('click', async () => {
             if (!hasSavedGitHubToken()) {
                 updateAdminButtonVisibility();
-                await showToolAlert('No Token Saved', 'Save a GitHub token in the userscript manager to manage metas.');
+                await showToolAlert('No Token Saved', 'Save a GitHub token under Settings → GitHub access to manage metas.');
                 return;
             }
 
@@ -5836,7 +5855,7 @@
     function openMetaEditorFromTitle(metaId) {
         if (!hasSavedGitHubToken()) {
             updateAdminButtonVisibility();
-            return showToolAlert('No Token Saved', 'Save a GitHub token in the userscript manager to edit metas.');
+            return showToolAlert('No Token Saved', 'Save a GitHub token under Settings → GitHub access to edit metas.');
         }
 
         const meta = getMetaById(metaId);

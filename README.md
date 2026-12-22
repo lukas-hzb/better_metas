@@ -58,7 +58,7 @@ BetterMetas is intended for learning from completed rounds. Follow [GeoGuessr's 
 - BetterMetas runs only on `https://www.geoguessr.com/*` and reads the current game state to identify locations.
 - Script updates and meta data come from GitHub. Result coordinates may be sent to Google Maps and Nominatim for reverse geocoding. The userscript caches recent Nominatim responses locally for up to seven days. Clue images load from the hosts recorded in the data.
 - Preferences and cached data are stored in the browser profile. Submitted GitHub issues make their panorama IDs, location details, and meta content public.
-- Optional maintainer tokens enable direct repository writes. Manage them from the userscript manager menu. Settings shows the saved status only. Read the [token precautions](SECURITY.md) before using this feature.
+- Optional maintainer tokens enable direct repository writes. Open **Settings → GitHub access** or use the userscript manager menu. The browser prompt shows what you type and saves immediately on **OK**. Submit an empty field to remove a saved token or cancel to keep it. Read the [token precautions](SECURITY.md) before using this feature.
 
 ## Tech Stack
 

@@ -1434,6 +1434,40 @@ test('credentials migrate once to manager storage and never populate page inputs
     assert.doesNotMatch(source, /id="gg-gh-token"/);
 });
 
+test('GitHub access opens an empty prompt without requiring the manager menu', () => {
+    const ctx = loadHud({}, 'Object.assign(window, {manageGitHubToken, updateTokenStatus});');
+    const button = {}, admin = { style: {} }, gm = {};
+    ctx.document.getElementById = id => ({ 'gg-manage-token': button, 'gg-meta-admin-btn': admin })[id];
+    ctx.window.updateTokenStatus();
+    assert.equal(button.disabled, true);
+    ctx.GM_getValue = (key, fallback) => gm[key] ?? fallback;
+    ctx.GM_setValue = (key, value) => { gm[key] = value; };
+    ctx.GM_deleteValue = key => delete gm[key];
+    ctx.window.updateTokenStatus();
+    assert.equal(button.disabled, false);
+    assert.match(button.textContent, /Enter GitHub token/);
+    const enter = value => {
+        ctx.window.prompt = (message, initial) => {
+            assert.equal(initial, '');
+            assert.doesNotMatch(message, /fixture/);
+            return value;
+        };
+        ctx.window.manageGitHubToken();
+        assert.doesNotMatch(button.textContent, /fixture/);
+    };
+    enter(' fixture-one ');
+    assert.equal(admin.style.display, 'flex');
+    assert.match(button.textContent, /Token saved/);
+    enter(null);
+    assert.equal(gm.gg_gh_token, 'fixture-one');
+    enter('fixture-two');
+    assert.equal(gm.gg_gh_token, 'fixture-two');
+    enter('');
+    assert.equal(gm.gg_gh_token, undefined);
+    assert.equal(admin.style.display, 'none');
+    assert.match(button.textContent, /Enter GitHub token/);
+});
+
 test('Nominatim caches coordinates, spaces requests and respects server backoff', async () => {
     const ctx = loadHud({}, 'window.lookup = lookupNominatim;');
     let now = 10000;
