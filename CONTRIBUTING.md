@@ -50,7 +50,7 @@ Do not commit credentials, browser-profile exports, logs, or personal operationa
 
 - HUD visibility depends on GeoGuessr's result-page structure; a site update or an unrecognized game mode can prevent detection.
 - Geographic matching is heuristic. A predicted clue is not proof that it applies, and guide data or reverse-geocoded addresses may be incomplete or outdated.
-- The browser caches data, so repository changes may not appear immediately. The settings screenshots also show some older control labels.
+- The browser caches data, so repository changes may not appear immediately.
 - Review any credentials used with older versions. See the [token precautions](SECURITY.md).
 - GitHub Actions also runs the tests and database checks on pushes and pull requests.
 

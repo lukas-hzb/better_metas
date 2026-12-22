@@ -7,7 +7,7 @@ const panoid = 'a'.repeat(22);
 const base = {system:[{id:'card',title:'Title',description:'Clue',country:'France',scope:'region',region:'Bretagne'}],
     users:[],locations:{},links:{[panoid]:['card']}};
 const meta = {id:'meta_new',country:'France',title:'Clue',description:'Details',scope:'region',
-    region:'Bretagne',subregion:'Finistère',city:'Brest',tags:[],lat:0,lng:0,subregions:[{region:'Bretagne',name:'Finistère'}]};
+    region:'Bretagne',subregion:'Finistère',city:'Brest',lat:0,lng:0,subregions:[{region:'Bretagne',name:'Finistère'}]};
 const submission = {action:'add_meta',panoid,meta};
 
 test('reviewed submissions preserve zero coordinates, legacy links and explicit pairs', () => {
@@ -20,6 +20,8 @@ test('reviewed submissions preserve zero coordinates, legacy links and explicit 
     assert.equal(result.users[0].scope,'region');
     assert.deepEqual(result.users[0].subregions,meta.subregions);
     assert.deepEqual(result.stats,{metas:2,locations:1});
+    const legacy = applySubmission(base,{...submission,meta:{...meta,tags:['road']}});
+    assert.deepEqual(legacy,result);
     assert.throws(() => parseSubmission(json+json));
     assert.throws(() => applySubmission(result,submission));
     assert.deepEqual(base.links[panoid],['card']);

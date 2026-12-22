@@ -627,9 +627,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1756887825787-UGc.avif",
         "scope": "region",
-        "tags": [
-          "poles"
-        ],
         "region": "Kh\u00e1nh H\u00f2a",
         "learnable": [
           {
@@ -649,9 +646,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1756887008050-r8a.avif",
         "scope": "countrywide",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "68b7ff05f53f81ad9c215845",
@@ -670,9 +664,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1756887165801-j9D.avif",
         "scope": "countrywide",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "68b7ff05f53f81ad9c215845",
@@ -1645,9 +1636,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9806/1788082432174-FAn.avif",
         "scope": "10km",
-        "tags": [
-          "cars"
-        ],
         "learnable": [
           {
             "mapId": "6a92eb0eb37f17a9b59bd082",
@@ -1666,9 +1654,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9806/1788083209220-fvB.avif",
         "scope": "10km",
-        "tags": [
-          "cars"
-        ],
         "learnable": [
           {
             "mapId": "6a92eb0eb37f17a9b59bd082",
@@ -1687,9 +1672,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9806/1788089376495-LhE.avif",
         "scope": "10km",
-        "tags": [
-          "cars"
-        ],
         "learnable": [
           {
             "mapId": "6a92eb0eb37f17a9b59bd082",
@@ -1708,9 +1690,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9806/1788089412924-d0h.avif",
         "scope": "10km",
-        "tags": [
-          "cars"
-        ],
         "learnable": [
           {
             "mapId": "6a92eb0eb37f17a9b59bd082",
@@ -1729,9 +1708,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9806/1788089490200-BGK.avif",
         "scope": "10km",
-        "tags": [
-          "cars"
-        ],
         "learnable": [
           {
             "mapId": "6a92eb0eb37f17a9b59bd082",
@@ -1942,9 +1918,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/571/BIFTyFMTrqoQngBvfyNZ4gH8WJTLtqMClGWE.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67c4a232522c482a8f7e9f3b",
@@ -2072,9 +2045,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1759668589591-9ya.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Prayagraj",
         "learnable": [
           {
@@ -2094,9 +2064,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1759668715426-EuX.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Madhya Pradesh",
         "learnable": [
           {
@@ -2116,9 +2083,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1759668670134-hxQ.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Uttar Pradesh",
         "learnable": [
           {
@@ -2138,9 +2102,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/937/1755556144902-afK.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Chennai",
         "learnable": [
           {
@@ -2160,9 +2121,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/937/1754918160391-6Nz.avif",
         "scope": "region",
-        "tags": [
-          "road"
-        ],
         "region": "Kerala",
         "learnable": [
           {
@@ -2182,9 +2140,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/937/1754918197059-5sU.avif",
         "scope": "region",
-        "tags": [
-          "road"
-        ],
         "region": "Kerala",
         "learnable": [
           {
@@ -2504,9 +2459,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787299494862-1kf.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2525,9 +2477,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787297637098-gPr.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2546,9 +2495,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787299652465-hls.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2567,9 +2513,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787297795934-f1J.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2588,9 +2531,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787298507730-rn6.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2609,9 +2549,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787298310284-aTB.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2630,9 +2567,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787298331390-W57.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2651,9 +2585,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787298370349-Mfg.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2672,9 +2603,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787298444912-iq6.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2693,9 +2621,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787299023629-E4v.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2714,9 +2639,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787300362280-5Zw.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2735,9 +2657,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787300398551-sd2.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2756,9 +2675,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787300440702-lOl.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2777,9 +2693,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787308231457-2Hu.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2798,9 +2711,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787306093227-GWl.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2819,9 +2729,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787572436578-miH.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2840,9 +2747,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787303467714-3YW.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2861,9 +2765,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787303246049-mJ4.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2882,9 +2783,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787302260129-K1o.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2903,9 +2801,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787302219957-2Rf.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2924,9 +2819,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787302185862-EPc.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2945,9 +2837,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787302305469-fXi.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2966,9 +2855,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787304539501-8ho.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -2987,9 +2873,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787302492201-GBT.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3008,9 +2891,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787302981185-mef.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3029,9 +2909,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787302349283-kfV.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3050,9 +2927,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787296488862-nwt.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3071,9 +2945,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787296068238-3nd.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3092,9 +2963,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787296014317-4Pk.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3113,9 +2981,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787295891848-7VS.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3134,9 +2999,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787295855643-LQg.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3155,9 +3017,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787296866726-igA.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3176,9 +3035,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787295497276-MFE.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3197,9 +3053,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787295420866-dMJ.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3218,9 +3071,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787295349509-XzH.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3239,9 +3089,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787295328313-3pi.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3260,9 +3107,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787295294216-3gB.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3281,9 +3125,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787296809112-l2e.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3302,9 +3143,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787294856940-v2X.avif",
         "scope": "10km",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "6a882f2012018cf2cfad9396",
@@ -3323,9 +3161,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787160112340-QQZ.avif",
         "scope": "10km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3344,9 +3179,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1788707376910-N3m.avif",
         "scope": "10km",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3365,9 +3197,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787162382128-pkb.avif",
         "scope": "10km",
-        "tags": [
-          "structures"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3386,9 +3215,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787163883738-CSc.avif",
         "scope": "10km",
-        "tags": [
-          "cars"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3407,9 +3233,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787164920367-eZQ.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3428,9 +3251,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787160939716-jk1.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3449,9 +3269,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787161498791-9Kj.avif",
         "scope": "10km",
-        "tags": [
-          "plants"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3470,9 +3287,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787164376836-BcB.avif",
         "scope": "10km",
-        "tags": [
-          "plants"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3491,9 +3305,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9640/1787164588683-2fw.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a85adf9b97b40e5013d280c",
@@ -3512,9 +3323,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9684/1787466626301-hFZ.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8a8d9612231bd88f9111d5",
@@ -3533,9 +3341,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9684/1787466366322-Qx3.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8a8d9612231bd88f9111d5",
@@ -3554,9 +3359,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9684/1787466531802-DUF.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8a8d9612231bd88f9111d5",
@@ -3575,9 +3377,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/6885/1772839307197-FuT.avif",
         "scope": "10km",
-        "tags": [
-          "plants"
-        ],
         "learnable": [
           {
             "mapId": "69ab5706ad6530a5797acc21",
@@ -3596,9 +3395,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/54mbcN3BkrJuSiYzlmlmq3wBUD5plsCo37G1.avif",
         "scope": "countrywide",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "66fda2e27e08dc03b5bb3d6e",
@@ -3617,9 +3413,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9653/1787376387679-8RM.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Bengkulu",
           "Kalimantan Barat",
@@ -3754,9 +3547,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/914/7Qu0UPVipXLhJWMAL59SIJN0Ej2RrOk10p4C.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67e9d357fe7b4d840ed563cf",
@@ -3827,9 +3617,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/ppVNAFfBeDQ9bRdr4J1ABg4FxtO139VsdJbi.avif",
         "scope": "100km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "67168e876b79c3cb4f964543",
@@ -3848,9 +3635,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1772354068052-40W.avif",
         "scope": "100km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "67168e876b79c3cb4f964543",
@@ -4357,9 +4141,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1105/Z02ZZh9satGYRkdd0prA4xhIsuNbyX1XAPWU.avif",
         "scope": "city",
-        "tags": [
-          "signs"
-        ],
         "city": [
           "Kostanay",
           "Kostanai",
@@ -4388,9 +4169,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1105/JqdWs9RbqnjqaIWTQ3HBuEAMlcQn3AxfAJqr.avif",
         "scope": "city",
-        "tags": [
-          "signs"
-        ],
         "city": [
           "Karaganda",
           "Karagandy",
@@ -5477,9 +5255,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/571/n9DRARtOsbiF60JeTeTVXIPkL5FslWgB8taL.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67c4a232522c482a8f7e9f3b",
@@ -5759,9 +5534,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753952356454-VAr.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6857bcf673045641271a96df",
@@ -5780,9 +5552,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753952980408-LGd.avif",
         "scope": "10km",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "6857bcf673045641271a96df",
@@ -5801,9 +5570,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753952989514-Fbr.avif",
         "scope": "10km",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "6857bcf673045641271a96df",
@@ -5822,9 +5588,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753951741835-svt.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6857bcf673045641271a96df",
@@ -5843,9 +5606,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753960878557-96I.avif",
         "scope": "10km",
-        "tags": [
-          "soil"
-        ],
         "learnable": [
           {
             "mapId": "6857bcf673045641271a96df",
@@ -5864,9 +5624,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753961108917-8yl.avif",
         "scope": "10km",
-        "tags": [
-          "plants"
-        ],
         "learnable": [
           {
             "mapId": "6857bcf673045641271a96df",
@@ -5885,9 +5642,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753961247856-Bmw.avif",
         "scope": "10km",
-        "tags": [
-          "plants"
-        ],
         "learnable": [
           {
             "mapId": "6857bcf673045641271a96df",
@@ -5906,9 +5660,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/90/dOxFAFbt314SyO8eX6Atb1eRsuqqxKYinMCX.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67655173ff4ef64687b7ac08",
@@ -5928,9 +5679,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2994/1753952717230-CEz.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "I\u011fd\u0131r",
         "learnable": [
           {
@@ -6388,9 +6136,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792246238306-FNM.avif",
         "scope": "10km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6409,9 +6154,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792520961571-TBD.avif",
         "scope": "10km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6430,9 +6172,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792520736223-dCR.avif",
         "scope": "10km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6451,9 +6190,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792520790450-xvQ.avif",
         "scope": "10km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6472,9 +6208,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792520887443-7Na.avif",
         "scope": "10km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6493,9 +6226,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792529225470-F2a.avif",
         "scope": "10km",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6514,9 +6244,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792254337248-lSM.avif",
         "scope": "10km",
-        "tags": [
-          "structures"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6535,9 +6262,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792254393555-vNo.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -6556,9 +6280,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10450/1792254483951-3vM.avif",
         "scope": "10km",
-        "tags": [
-          "structures"
-        ],
         "learnable": [
           {
             "mapId": "6ad3764ba04fe602ce05cb61",
@@ -7232,9 +6953,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/VOgWnMeryfQfx7HWwls49MyF7koPgvZms0Sy.avif",
         "scope": "city",
-        "tags": [
-          "cars"
-        ],
         "city": "Lappeenranta",
         "learnable": [
           {
@@ -7254,9 +6972,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/jY1WQ4OeSLdEkiNHFV78S8TxHDEKdTrBI9Dq.avif",
         "scope": "city",
-        "tags": [
-          "cars"
-        ],
         "city": "Lahti",
         "learnable": [
           {
@@ -7276,9 +6991,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/OU3duJCLWJPhqM6Nxgq0r57n2R8IOVQu4Pct.avif",
         "scope": "city",
-        "tags": [
-          "cars"
-        ],
         "city": "Kuopio",
         "learnable": [
           {
@@ -7667,9 +7379,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1014/H9fKHKDG0QoCpvvpINHtirHXIET1dYP05eh4.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": [
           "North Rhine-Westphalia",
           "Nordrhein-Westfalen"
@@ -8193,9 +7902,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/y6fO2XwoPI2Z4zXtTe5cVefJ5ghywTGszshi.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67b8db19c812bf41d49b730e",
@@ -8279,9 +7985,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/989/1752395866166-C3t.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Bologna",
         "learnable": [
           {
@@ -8301,9 +8004,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/989/1752390810139-3AK.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Foggia",
         "learnable": [
           {
@@ -8323,9 +8023,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/989/1752390647022-U5m.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Sardinia",
           "Sardegna"
@@ -8348,9 +8045,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/989/1752390766771-oJH.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Sardinia",
           "Sardegna"
@@ -8373,9 +8067,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/989/1752391537468-Cdq.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": "Basilicata",
         "learnable": [
           {
@@ -8788,9 +8479,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/1759646674102-1pR.avif",
         "scope": "countrywide",
-        "tags": [
-          "poles"
-        ],
         "learnable": [
           {
             "mapId": "66fda2e27e08dc03b5bb3d6e",
@@ -9297,9 +8985,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/90/cXBzUgSIpaAmxKeyRXprxi1ZDFpDthp6EmXV.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67655173ff4ef64687b7ac08",
@@ -9319,9 +9004,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/4287/1758477297774-N20.avif",
         "scope": "city",
-        "tags": [
-          "signs"
-        ],
         "city": "Diemen",
         "learnable": [
           {
@@ -9516,9 +9198,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/aeuI45Ad12GgRnVBvo55LQwzHSBPAaZzyDz6.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Agder",
         "learnable": [
           {
@@ -9538,9 +9217,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/yeRJvrRvBAXVzPDPGhnac585YCov8yFrsb7Q.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Tr\u00f8ndelag",
         "learnable": [
           {
@@ -9560,9 +9236,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/fijBSoRYS573BaFauj1iBVpeghkir7MQDPKp.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Buskerud",
         "learnable": [
           {
@@ -9582,9 +9255,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/ssiyrV9Gdnx2xl0xA3D8tEsmqHvNmRHgi8VJ.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Telemark",
         "learnable": [
           {
@@ -9604,9 +9274,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/H6QOcfLI7Tq4lxhAFiWFHnbVVNHKilMSQWUP.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "M\u00f8re og Romsdal",
         "learnable": [
           {
@@ -9626,9 +9293,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/5xTqikl2j1haNFEvpQMmloezrU0k6tEbZYXR.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Innlandet",
         "learnable": [
           {
@@ -9648,9 +9312,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/B9gFlZxH0ZTmVQPQioiafP5UYe50LERTNjeb.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Vestfold",
         "learnable": [
           {
@@ -9670,9 +9331,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/vY4cEFnNJimrDNbEmpBKgHCEH5ZPtr13276J.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Rogaland",
         "learnable": [
           {
@@ -9692,9 +9350,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/6zTspkJoLanOA4uuA6Jt0TTs4GlRzIunypXW.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Nordland",
         "learnable": [
           {
@@ -9714,9 +9369,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/oi0SYudRd1KdGWp3ydDcqb5y5nCspP311F3s.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": [
           "Oslo",
           "Akershus"
@@ -9739,9 +9391,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/rTCGuSJNqc8ha4vYhzHWXSDJJ8rZVUGvSni8.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Vestland",
         "learnable": [
           {
@@ -9761,9 +9410,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/GYyLu5vJ3rZ1RLLg42sakn3rQ9tDljH1dTyn.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Finnmark",
         "learnable": [
           {
@@ -9783,9 +9429,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/103/vPvhiCBjB8pf4AMELD36WZfIcimtibTU1ksu.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Troms",
         "learnable": [
           {
@@ -10255,9 +9898,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/90/BSNh4Vscuty1CQh5fq8ZAF4g0jtBrGekajCi.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67655173ff4ef64687b7ac08",
@@ -10341,10 +9981,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/wqTudVosKwgLR2FejKej3hD442xdWOhDoZwk.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10363,10 +9999,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/r5k9vmLisy6KvWnitQ6Mtja4gk2xh9Q0rfg8.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10385,10 +10017,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/JEcMN2wUtsbFDKPMJgqTQp7UVgHZSQCHejnF.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10407,10 +10035,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/UgHEuhaSMKUhk0PqJ83eh9B1LjNlDaUSe0jF.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10429,10 +10053,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/4ntL3pJ0t8mPYapOdch6a2vAyB9FUZ0JNpzX.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10451,10 +10071,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/VTFneRWNx3VgEHf4dmimtjwvkVTwFIHp3WnQ.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10473,10 +10089,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/Rcv2Vbs5CALQm6U6cGL12Bfigd9vWyZMkirh.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10495,10 +10107,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/Ap0upKS3tBqVmhMB9mB5HJCCu00Zdb7JBbok.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10517,10 +10125,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/TVkqtFTikByFJg6XYYRyD8x2He2MFECNtwQL.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10539,10 +10143,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/E7iQJcSClNA1KHLxtvlF9WrKGSTVqOPonujC.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10561,10 +10161,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9nY3tfTHDutfixNcgsV8NV8ZxrufarZxcj3l.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10583,10 +10179,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/SUdcNTVQKSL7j92RsUWfj4PYvXuG405Ahd5l.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10605,10 +10197,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/lMOrkgYnuFOh70T586Sap91wvwEYXYriSnwn.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10627,10 +10215,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/MlODFzu7cwl38znZeZnNAWOwu0iIKDRvNOWv.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10649,10 +10233,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/tRtgemTUqPo50BNTkMV2WWZONbuDbOYiHZmX.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10671,10 +10251,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/JkDIF5PocIkqS2hhD0vAXq2cSNWiCWRChQTD.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10693,10 +10269,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/oQzxEocfJsGmOzUlYLBuRdMXnbH8QC3EX88k.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10715,10 +10287,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/OvOrfBslNBJeO41vetSSHolMxtTijd06UWR4.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10737,10 +10305,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/dEVSn9zJ7agwbyT6wYOfcJNNQGt5JGSN6Kbi.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10759,10 +10323,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/FB1m4DoDZobP47TcW4oNn0RCucLoUu1znqoq.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10781,10 +10341,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/cpcezZyi9CgTJObVYWODPeWV668hkL0uBky4.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10803,10 +10359,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/B70vtdt03GuKYmZmWPHlMxQAN6ZhX0J3pIZY.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10825,10 +10377,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/QoijjUrdALNnGS6FhHqAWMz5ZWxdXnLHkEQP.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -10847,9 +10395,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/bq2xlydO2HZb69Jz2lx6AfybeqJImWzH4g6c.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10868,9 +10413,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/x6hPybxf2VQDN1FIxRbKLEGocwosCy69VLjX.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10889,9 +10431,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/gihVkY747o4OtVAi1kadvNLvLPC4rMYeum27.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10910,9 +10449,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/gKU5l9kNrxFSb20fHvzKUBJG80K0o3GGgcmy.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10931,9 +10467,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/5FyYpD9FRyjkd8bgJx8JIoA3db8GePZg8fPW.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10952,9 +10485,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/fZJ9krFPz7I3hoGEOCDrMTC1kzz2MA0UVpzG.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10973,9 +10503,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/4m5KNt8iwP63KZdxBK8LuXBve7VglnjN2aQH.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -10994,9 +10521,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/btTZS9XyNYjn97CaQwiYMCOXwvHHhnqJQeUN.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -11015,9 +10539,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/qF0pV43UOBhGG3jYoR3mFNZ5GzVebmk5l7Xi.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -11036,9 +10557,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/YnLt0e6z1627LBxYsCuAeXZKWx92DlKMVu3v.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -11057,9 +10575,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/MXUK9QBzdeeFVoUngp9DNcA6WQuiNuHS3YqI.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6447040b0517cbd5807a5145",
@@ -11078,9 +10593,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/ricCXOi6obR5yoqtURjMs9E4ET5xL72hr07A.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11099,9 +10611,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/fgdHRMmXuNV76nckInOkYJKnZhH3zarhT0Bf.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11120,9 +10629,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/oJbfwmTDrZgnDApAOFf0iPDbsCz1tebV8JJG.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11141,9 +10647,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/RudQHxRsDnWhwcWd3WzXaqYRzosYxc91QGNt.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11162,9 +10665,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/5TEh22MXn44aSwU2nfGsvw2gpnyGj0o4AUSj.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11183,9 +10683,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/hgfedWvmp6YZAgAHqucqgspILyzalUsO6ypO.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11204,9 +10701,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/R1cYhGEe6TKYI1kuyMSoBH4YnDFjYk080EHZ.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11225,9 +10719,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/Um2pqsgHyWX5TgghFjC24EqKivp93xuhW0e8.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11246,9 +10737,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/hykBae9UF4amCb1smXtiVRhMszNqd1nuqboA.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11267,9 +10755,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/TyQ6LU891NYZNgaqpx9FVTC46Pd0yCqXUITb.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11288,10 +10773,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/CJLkokxiauouB0RnwoJH5nzcYqEA1UeNuC5v.avif",
         "scope": "10km",
-        "tags": [
-          "landscape",
-          "camera"
-        ],
         "learnable": [
           {
             "mapId": "66ab2cd85d18e95700fa096c",
@@ -11690,9 +11171,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/90/7SvjflOa9kpGhYSxrsiFTnf83nlUtZdyhxzY.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67655173ff4ef64687b7ac08",
@@ -11748,9 +11226,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/hjkqv8axB1afv4mUrIydoF9JYinpQlo17Bp6.avif",
         "scope": "city",
-        "tags": [
-          "signs"
-        ],
         "city": "Bratislava",
         "learnable": [
           {
@@ -12952,9 +12427,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787734070191-EPN.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -12973,9 +12445,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787855283839-svO.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -12994,9 +12463,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787844210209-jry.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13015,9 +12481,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787855234535-uYS.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13036,9 +12499,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787843991999-8kx.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13057,9 +12517,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787850307364-eHi.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13078,9 +12535,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787852669875-KfL.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13099,9 +12553,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787844106154-fyH.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13120,9 +12571,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787852813591-DVF.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13141,9 +12589,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787734163895-Gmy.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13162,9 +12607,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787772884918-oCr.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13183,9 +12625,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787734018697-HJk.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13204,9 +12643,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787824688949-c2t.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13225,9 +12661,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787739752261-ESz.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13246,9 +12679,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787772929543-X3A.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13267,9 +12697,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787825647867-nDU.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13288,9 +12715,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787739215417-fWC.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13309,9 +12733,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787773049924-1eF.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13330,9 +12751,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787825448361-PyL.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13351,9 +12769,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787825778314-LVE.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13372,9 +12787,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787772843423-bRk.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13393,9 +12805,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787825678041-C0c.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13414,9 +12823,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787824411878-aoo.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13435,9 +12841,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9751/1787772969329-Vie.avif",
         "scope": "10km",
-        "tags": [
-          "architecture"
-        ],
         "learnable": [
           {
             "mapId": "6a8ea5ad831ad9a14d5ee259",
@@ -13647,9 +13050,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/hda8EgFBQbC1LokSt8BM7iXPL9osr0y6wfls.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Northern Ireland",
         "learnable": [
           {
@@ -13669,9 +13069,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/pPH3bFtjP7HrcCucNdZHezMrM9fRL6p8Hq6r.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Cheshire East",
         "learnable": [
           {
@@ -13691,9 +13088,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/e01NOAvwfpykmK4v2ncAi9H9h1tdVW6JbeGe.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Cheshire West and Chester",
         "learnable": [
           {
@@ -13719,9 +13113,6 @@
             "name": "Cornwall"
           }
         ],
-        "tags": [
-          "signs"
-        ],
         "region": "Cornwall",
         "learnable": [
           {
@@ -13741,9 +13132,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/6qwfm4YDTmwbtunMGlHkWCVZBjuZ4DdELktp.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Derbyshire",
         "learnable": [
           {
@@ -13763,9 +13151,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/1xn6cFPGGTZMUAXUVhgVpWkMvYSqGRGrch10.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "East Riding of Yorkshire",
         "learnable": [
           {
@@ -13785,9 +13170,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/ineZOtPLXw3MKWtAMwnBaKyvOXQ7gs3MDINm.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Essex",
         "learnable": [
           {
@@ -13807,9 +13189,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/lPbUJ6sVoNfjc4QNCO9n4G9EyjQNpifcwyk3.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Gloucestershire",
         "learnable": [
           {
@@ -13829,9 +13208,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/3b6cEUcuPZVwJrafPtjysNENupVMPID4tOuG.avif",
         "scope": "city",
-        "tags": [
-          "signs"
-        ],
         "city": "London",
         "learnable": [
           {
@@ -13851,9 +13227,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/PiVfGe2hyWH9LwccuUf0AFr5kj7dRj4aJPzM.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Greater Manchester",
         "learnable": [
           {
@@ -13873,9 +13246,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/824vJKB3xr4seUIhAarOJM27MR8Q6zuXHW4K.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Herefordshire",
         "learnable": [
           {
@@ -13895,9 +13265,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/cuOrrkeQXbNdcTfZeEIhYT0aA13lvfCFN9nn.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Hertfordshire",
         "learnable": [
           {
@@ -13917,9 +13284,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/5Mlt3Ao5Uxc9VDbXgjvMwe38URHiYtirrNhy.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Isle of Wight",
         "learnable": [
           {
@@ -13945,9 +13309,6 @@
             "name": "Lincolnshire"
           }
         ],
-        "tags": [
-          "signs"
-        ],
         "region": "Lincolnshire",
         "learnable": [
           {
@@ -13967,9 +13328,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/3nGIlHJttL0wy6VSeJEAn9fby9oMAVhQJr4R.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Merseyside",
         "learnable": [
           {
@@ -13995,9 +13353,6 @@
             "name": "Northumberland"
           }
         ],
-        "tags": [
-          "signs"
-        ],
         "region": "Northumberland",
         "learnable": [
           {
@@ -14017,9 +13372,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/KdhagOvi4Iq32TXWb4GUnuWygxtoYzAUbO9f.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Somerset",
         "learnable": [
           {
@@ -14039,9 +13391,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/KgQoBkO0E44PhQ6zaDZlxcN8mZMfoZbaRuqm.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "South Yorkshire",
         "learnable": [
           {
@@ -14061,9 +13410,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/Tk7VxrvmUuHDCzuruikzm0AfXnbyvW7CH7Iv.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Staffordshire",
         "learnable": [
           {
@@ -14083,9 +13429,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/YxI2LGe3HWaDmVks5EXhi7aYer5EVVYbsd5G.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Tyne and Wear",
         "learnable": [
           {
@@ -14105,9 +13448,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/FqMqVMb8HlqhXmkdXgGH9aWrRh3sYofbaFCH.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "West Midlands",
         "learnable": [
           {
@@ -14127,9 +13467,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/QLun8HGvP01o5pnTlzRHuoNQzj0bUt99kBNw.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "West Yorkshire",
         "learnable": [
           {
@@ -14149,9 +13486,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/497/msyIRbb69QHiwc7a46uhPVuGdLVqQCeC8e71.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Worcestershire",
         "learnable": [
           {
@@ -14275,9 +13609,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/PA6URuNhxsYf70paR5K2aXhar6BDGfvuWCQk.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Quebec",
         "learnable": [
           {
@@ -16067,9 +15398,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10081/1796053077998-lR8.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Alabama",
         "learnable": [
           {
@@ -16089,9 +15417,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10081/1795723000081-dPn.avif",
         "scope": "region",
-        "tags": [
-          "poles"
-        ],
         "region": "Alabama",
         "learnable": [
           {
@@ -16111,9 +15436,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10081/1796053235776-9xp.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "California",
         "learnable": [
           {
@@ -16133,9 +15455,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10081/1796053304582-SLe.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "California",
         "learnable": [
           {
@@ -16155,9 +15474,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10081/1796053469678-Uch.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Louisiana",
         "learnable": [
           {
@@ -16177,9 +15493,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10081/1796053566594-l5R.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": "Maine",
         "learnable": [
           {
@@ -16199,9 +15512,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/10081/1796053766143-SOE.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "Nevada",
         "learnable": [
           {
@@ -16221,9 +15531,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2457/1781972145917-Ec0.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Maine",
         "learnable": [
           {
@@ -16243,9 +15550,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2457/1781972344305-mCM.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Minnesota",
         "learnable": [
           {
@@ -16265,9 +15569,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2457/1781972487913-cOW.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Missouri",
         "learnable": [
           {
@@ -16287,9 +15588,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2457/1781973469056-fHp.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Pennsylvania",
         "learnable": [
           {
@@ -16309,9 +15607,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2457/1781967180942-rSM.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Texas",
         "learnable": [
           {
@@ -16331,9 +15626,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2457/1781973617237-6aG.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Vermont",
         "learnable": [
           {
@@ -17256,9 +16548,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/v5fGbMixtAvGyCzf8gcVrEPWoqK01n9ZsqZI.avif",
         "scope": "region",
-        "tags": [
-          "road"
-        ],
         "region": "Australian Capital Territory",
         "learnable": [
           {
@@ -17278,9 +16567,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1/XUnwTZMLL0VaSattQImvS3Et6lKwCZMHyVG4.avif",
         "scope": "road",
-        "tags": [
-          "poles"
-        ],
         "road": "A6",
         "learnable": [
           {
@@ -17300,9 +16586,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/ZkxnK83BhekZUGFIUvLOjbELgtQnQWjHK8Sl.avif",
         "scope": "city",
-        "tags": [
-          "plants"
-        ],
         "city": "Roma",
         "learnable": [
           {
@@ -17322,9 +16605,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/571/e1tXAWsz4CJcLhqofSdglEYh6nECaC7CDk64.avif",
         "scope": "region",
-        "tags": [
-          "signs"
-        ],
         "region": "New South Wales",
         "learnable": [
           {
@@ -17908,9 +17188,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/3615/1755257345703-bd6.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Neuqu\u00e9n",
           "R\u00edo Negro",
@@ -17936,9 +17213,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/3615/1755868962248-dzE.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Cerro Polic\u00eda",
         "learnable": [
           {
@@ -17958,9 +17232,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/3615/1755870147374-BPe.avif",
         "scope": "region",
-        "tags": [
-          "soil"
-        ],
         "region": "Neuqu\u00e9n",
         "learnable": [
           {
@@ -17980,9 +17251,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/3615/1755518402936-QM0.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Piedra Parada",
         "learnable": [
           {
@@ -18002,9 +17270,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/3615/1759388498207-fbe.avif",
         "scope": "road",
-        "tags": [
-          "road"
-        ],
         "road": [
           "RN3",
           "Ruta Nacional 3",
@@ -18029,9 +17294,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/3615/1757395749870-uys.avif",
         "scope": "10km",
-        "tags": [
-          "road"
-        ],
         "learnable": [
           {
             "mapId": "689f1afe032a68f96bee549b",
@@ -18050,9 +17312,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/3615/1755870782608-brz.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Villa Dique Florentino Ameghino",
         "learnable": [
           {
@@ -18433,9 +17692,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/89/WyD1zbAxaGC2vlMXsxV2560Ka2YxsVnGktDg.avif",
         "scope": "road",
-        "tags": [
-          "road"
-        ],
         "road": "BR-101",
         "learnable": [
           {
@@ -18455,9 +17711,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/89/TDmYAbBXeh1iONBxOQucpDZuQ7xkii1jf88F.avif",
         "scope": "road",
-        "tags": [
-          "road"
-        ],
         "road": "BR-174",
         "learnable": [
           {
@@ -18477,9 +17730,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/89/12438MJ9mka4WOUpm6HjPvZlblBMh1KD8wKQ.avif",
         "scope": "road",
-        "tags": [
-          "road"
-        ],
         "road": "BR-230",
         "learnable": [
           {
@@ -18505,9 +17755,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/89/rwYjJoZcXUVCO4hhwDZzqk3EWyY1VBwP5qHE.avif",
         "scope": "road",
-        "tags": [
-          "road"
-        ],
         "road": "MA-006",
         "learnable": [
           {
@@ -18527,9 +17774,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/89/tS5L7DdJ9hzJjXcxT9WtN7ataxlGjOAloiMi.avif",
         "scope": "road",
-        "tags": [
-          "landscape"
-        ],
         "road": "PA-154",
         "learnable": [
           {
@@ -19603,10 +18847,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/yk9NvTlsN8FGdcn4q6HTGoK8Y3Mqk6QH3RCI.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "B-440",
         "learnable": [
           {
@@ -19626,10 +18866,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/AbSUnYVG46NXKPOdPFHW51qm6mYZ8lkle1IR.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "B-430",
         "learnable": [
           {
@@ -19649,10 +18885,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/LXhmrikt9c0RX66OMj6niha83ApPLYrNC609.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "W-887",
         "learnable": [
           {
@@ -19672,10 +18904,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/MiJ0GF3Qybn6XRmiovSWi9nPCMafapOrEZKq.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "X-753",
         "learnable": [
           {
@@ -19695,10 +18923,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2/1750091224274-oeP.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "V-69",
         "learnable": [
           {
@@ -19718,9 +18942,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/96MltpS1AZyV3TRCVS81F3wkL3FOIb0iKg5d.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Chait\u00e9n",
         "learnable": [
           {
@@ -19740,9 +18961,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/Ik06da88u66fhKhJa66uvgkDdUPrtEN6BwGb.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Coquimbo",
         "learnable": [
           {
@@ -19762,9 +18980,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2/GQTPFi597CTdGFZI0bAGJrAQwMZxALUeRmQq.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "La Serena",
         "learnable": [
           {
@@ -19790,9 +19005,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/EzRWbk2aLRJxm0LYKn5IJYwefsZXosyfsvTC.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Vi\u00f1a del Mar",
         "learnable": [
           {
@@ -19812,10 +19024,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2/uzc0RbfAv9FaHriLnEq1urmMpGUYN5oyJ4gs.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "N-31",
         "learnable": [
           {
@@ -19835,10 +19043,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2/KhR9dtrXPbOU61SDIKxYhfmXba2rvu2IwFBU.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "N-55",
         "learnable": [
           {
@@ -19864,10 +19068,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/2/2TlmaL3iulxFATz7ECMjhJmQIBlzgb0FeUSj.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "Q-45",
         "learnable": [
           {
@@ -19893,10 +19093,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/4JX4c98PovzIZHcVMXhpkqGBxzIGoQh10Zir.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "R-95-S",
         "learnable": [
           {
@@ -19916,10 +19112,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/quqXFC5iJD5lr60uL0ffFVN39hjtwcy1xzD2.avif",
         "scope": "road",
-        "tags": [
-          "road",
-          "landscape"
-        ],
         "road": "X-25",
         "learnable": [
           {
@@ -20170,9 +19362,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/739/1749940526210-SAK.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Cundinamarca",
         "learnable": [
           {
@@ -20353,9 +19542,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/739/1749508057984-PNF.avif",
         "scope": "region",
-        "tags": [
-          "bollards"
-        ],
         "region": "Tacna",
         "learnable": [
           {
@@ -20381,9 +19567,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1085/uavu43TLrntRYztj3Et6Pd0U3dT71VxcZGDd.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Oxapampa",
         "learnable": [
           {
@@ -20403,9 +19586,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1085/yI8jNHWc7vSSczekoRihO1lwzqk24FPdVrNW.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Tarapoto",
         "learnable": [
           {
@@ -20425,9 +19605,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1085/xfgKB9IoQuxoFg2AG1OBVh9qwanhgOfoAWfD.avif",
         "scope": "road",
-        "tags": [
-          "bollards"
-        ],
         "road": [
           "PE-30C",
           "30C",
@@ -20451,9 +19628,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1085/LAzdIYsbZzgizt3r17HP5Y4Z1GqUgx7W4NDw.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Arequipa",
         "learnable": [
           {
@@ -20479,9 +19653,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1085/D2g7JIYThXzAze6pvRPmYx4h04mOpUra8QLi.avif",
         "scope": "city",
-        "tags": [
-          "bollards"
-        ],
         "city": [
           "Nazca",
           "Nasca"
@@ -20504,9 +19675,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1085/1762436646476-sYA.avif",
         "scope": "city",
-        "tags": [
-          "cars"
-        ],
         "city": "Ica",
         "learnable": [
           {
@@ -20526,9 +19694,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/1085/Rlyv3tqhBqvwagw0FsAnS4grwsnW0oBklzJ0.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Ilo",
         "learnable": [
           {
@@ -20965,9 +20130,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/90/1762584621122-l85.avif",
         "scope": "countrywide",
-        "tags": [
-          "signs"
-        ],
         "learnable": [
           {
             "mapId": "67655173ff4ef64687b7ac08",
@@ -20997,9 +20159,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787583909517-Uu9.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -21024,9 +20183,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787631158040-mBs.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Kakheti",
         "learnable": [
           {
@@ -21046,9 +20202,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787593688109-4qp.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Kvemo Kartli",
         "learnable": [
           {
@@ -21068,9 +20221,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787600270417-BwT.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Samtskhe-Javakheti",
         "learnable": [
           {
@@ -21090,9 +20240,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787600320822-HH7.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Kvemo Kartli",
         "learnable": [
           {
@@ -21112,9 +20259,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787593834935-9U0.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -21139,9 +20283,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787593880305-A0O.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Zugdidi",
         "learnable": [
           {
@@ -21161,9 +20302,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598482268-bvL.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Imereti",
           "Guria"
@@ -21186,9 +20324,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787600499590-7gq.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Zugdidi",
         "learnable": [
           {
@@ -21208,9 +20343,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598949620-Klr.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Kvemo Kartli",
         "learnable": [
           {
@@ -21230,9 +20362,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598968377-4hB.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Imereti",
         "learnable": [
           {
@@ -21252,9 +20381,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598540222-ztw.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Imereti",
         "learnable": [
           {
@@ -21274,9 +20400,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787583877798-gSA.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Kakheti",
         "learnable": [
           {
@@ -21296,9 +20419,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787593538878-7qN.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Kvemo Kartli",
           "Samtskhe-Javakheti"
@@ -21321,9 +20441,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787583778638-fHv.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -21348,9 +20465,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598800367-aVs.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Kvemo Kartli",
           "Kakheti"
@@ -21373,9 +20487,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787583730593-XU2.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -21399,9 +20510,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787600198324-uqH.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Adjara",
         "learnable": [
           {
@@ -21421,9 +20529,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598864391-VlF.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Samegrelo-Zemo Svaneti",
           "Racha-Lechkhumi and Kvemo Svaneti"
@@ -21446,9 +20551,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787593742947-SjC.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Mughanlo",
         "learnable": [
           {
@@ -21468,9 +20570,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598598381-M11.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Kvemo Kartli",
           "Kakheti"
@@ -21493,9 +20592,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787593650507-tke.avif",
         "scope": "city",
-        "tags": [
-          "architecture"
-        ],
         "city": "Mughanlo",
         "learnable": [
           {
@@ -21515,9 +20611,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787593481810-jSL.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": "Imereti",
         "learnable": [
           {
@@ -21537,9 +20630,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598747919-2aO.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -21564,9 +20654,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787598698780-95i.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -21591,9 +20678,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787564691063-NtF.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": "Kakheti",
         "learnable": [
           {
@@ -21613,9 +20697,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565230131-lt4.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a8c238f956542f6201b307d",
@@ -21634,9 +20715,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565816912-zmM.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Dedoplistskaro",
         "learnable": [
           {
@@ -21656,9 +20734,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787564899672-Hgu.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a8c238f956542f6201b307d",
@@ -21677,9 +20752,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787631277444-PdM.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a8c238f956542f6201b307d",
@@ -21698,9 +20770,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565310268-rVv.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": "Shida Kartli",
         "learnable": [
           {
@@ -21720,9 +20789,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565547329-SRO.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": [
           "Rustavi",
           "Gardabani"
@@ -21745,9 +20811,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787566822607-8bn.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": "Shida Kartli",
         "learnable": [
           {
@@ -21767,9 +20830,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565894775-6GY.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": "Kakheti",
         "learnable": [
           {
@@ -21789,9 +20849,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565613095-DS6.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Shulaveri",
         "learnable": [
           {
@@ -21811,9 +20868,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565688965-mvD.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": [
           "Kvemo Kartli",
           "Kakheti"
@@ -21836,9 +20890,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787564992373-wQe.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": [
           "Samegrelo-Zemo Svaneti",
           "Racha-Lechkhumi and Kvemo Svaneti"
@@ -21861,9 +20912,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787564803722-qbc.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a8c238f956542f6201b307d",
@@ -21882,9 +20930,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565091449-fxc.avif",
         "scope": "10km",
-        "tags": [
-          "landscape"
-        ],
         "learnable": [
           {
             "mapId": "6a8c238f956542f6201b307d",
@@ -21903,9 +20948,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787566071494-d8D.avif",
         "scope": "city",
-        "tags": [
-          "landscape"
-        ],
         "city": "Tsalka",
         "learnable": [
           {
@@ -21925,9 +20967,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787565383261-B6Q.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": "Samtskhe-Javakheti",
         "learnable": [
           {
@@ -21947,9 +20986,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787568717197-IM4.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -21973,9 +21009,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787568983575-elo.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -22000,9 +21033,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787568795778-Lf3.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Adjara",
           "Guria",
@@ -22026,9 +21056,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9704/1787568865919-43I.avif",
         "scope": "city",
-        "tags": [
-          "plants"
-        ],
         "city": "Tbilisi",
         "learnable": [
           {
@@ -22060,9 +21087,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784375356463-mLl.avif",
         "scope": "region",
-        "tags": [
-          "poles"
-        ],
         "region": [
           "Presidente Hayes",
           "\u00d1eembuc\u00fa",
@@ -22086,9 +21110,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784372512275-pzS.avif",
         "scope": "region",
-        "tags": [
-          "landscape"
-        ],
         "region": "Amambay",
         "learnable": [
           {
@@ -22108,9 +21129,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784371678967-kBE.avif",
         "scope": "city",
-        "tags": [
-          "language"
-        ],
         "city": "Asunci\u00f3n",
         "learnable": [
           {
@@ -22130,9 +21148,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784372495192-Dct.avif",
         "scope": "city",
-        "tags": [
-          "language"
-        ],
         "city": "Ciudad del Este",
         "learnable": [
           {
@@ -22152,9 +21167,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784373408587-aEf.avif",
         "scope": "city",
-        "tags": [
-          "language"
-        ],
         "city": "Encarnaci\u00f3n",
         "learnable": [
           {
@@ -22174,9 +21186,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784319172238-BK0.avif",
         "scope": "city",
-        "tags": [
-          "poles"
-        ],
         "city": [
           "Aregu\u00e1",
           "Caraya\u00f3"
@@ -22205,9 +21214,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784372646797-LEx.avif",
         "scope": "region",
-        "tags": [
-          "poles"
-        ],
         "region": [
           "Boquer\u00f3n",
           "Presidente Hayes"
@@ -22230,9 +21236,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784325086195-HXC.avif",
         "scope": "city",
-        "tags": [
-          "cars"
-        ],
         "city": "Concepci\u00f3n",
         "learnable": [
           {
@@ -22252,9 +21255,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784505292895-flW.avif",
         "scope": "region",
-        "tags": [
-          "architecture"
-        ],
         "region": [
           "Cordillera",
           "Caaguaz\u00fa",
@@ -22278,9 +21278,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784372684382-U4X.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Itap\u00faa",
           "Alto Paran\u00e1"
@@ -22303,9 +21300,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784323056839-AnU.avif",
         "scope": "city",
-        "tags": [
-          "poles"
-        ],
         "city": "Encarnaci\u00f3n",
         "learnable": [
           {
@@ -22331,9 +21325,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784322988335-0iG.avif",
         "scope": "city",
-        "tags": [
-          "poles"
-        ],
         "city": "Hernandarias",
         "learnable": [
           {
@@ -22353,9 +21344,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784319215387-r1L.avif",
         "scope": "city",
-        "tags": [
-          "cars"
-        ],
         "city": "Luque",
         "learnable": [
           {
@@ -22375,9 +21363,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784325268907-KFb.avif",
         "scope": "city",
-        "tags": [
-          "cars"
-        ],
         "city": "Mar\u00eda Auxiliadora",
         "learnable": [
           {
@@ -22397,9 +21382,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784506935765-msf.avif",
         "scope": "region",
-        "tags": [
-          "plants"
-        ],
         "region": [
           "Alto Paran\u00e1",
           "Itap\u00faa",
@@ -22423,9 +21405,6 @@
         "note": "",
         "imageUrl": "https://learnablemeta.com/images/9281/1784319223460-UIp.avif",
         "scope": "region",
-        "tags": [
-          "cars"
-        ],
         "region": [
           "Central",
           "Asunci\u00f3n"

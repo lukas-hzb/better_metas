@@ -42,6 +42,7 @@ function validateData({system, users, locations, links, stats, systemSources = [
     const errors = report.errors;
     const validCountry = c => normalizeCountry(c) !== 'Unknown';
     for (const card of cards) {
+        if (Object.hasOwn(card, 'tags')) errors.push(`${card.id}: obsolete tags field`);
         if (![card.id,card.title,card.description].every(text) || !validCountry(card.country))
             errors.push(`${card.id}: incomplete meta`);
         if (card.imageUrl && !/^https?:\/\//i.test(card.imageUrl)) errors.push(`${card.id}: invalid image URL`);

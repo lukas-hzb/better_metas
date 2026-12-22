@@ -14,29 +14,6 @@ const {
 const PLONKIT_METAS_PATH = path.join(__dirname, 'data/plonkit_metas.json');
 const TODAY_ISO_DATE = new Date().toISOString().slice(0, 10);
 
-const TAG_MAP = {
-    'architecture': 'architecture',
-    'bollard': 'bollards',
-    'bollards': 'bollards',
-    'camera': 'camera',
-    'chevron': 'signs',
-    'chevron/sign': 'signs',
-    'coverage': 'camera',
-    'guardrail': 'road',
-    'landscape': 'landscape',
-    'language': 'language',
-    'license plates': 'plates',
-    'licence plates': 'plates',
-    'plate': 'plates',
-    'plates': 'plates',
-    'pole': 'poles',
-    'poles': 'poles',
-    'road': 'road',
-    'roadline': 'road',
-    'sign': 'signs',
-    'signs': 'signs',
-};
-
 function usage() {
     console.log(`Usage: node scraper.js [--test] [--dry-run] [--country=slug-or-name] [--limit=N]
 
@@ -115,16 +92,7 @@ function fallbackScopeForSection(section) {
     return 'countrywide';
 }
 
-function convertTags(tags) {
-    const converted = new Set();
-    for (const rawTag of tags || []) {
-        const mapped = TAG_MAP[String(rawTag).toLowerCase()];
-        if (mapped) converted.add(mapped);
-    }
-    return [...converted];
-}
-
-function orderMetaFields(meta) {
+function orderMetaFields({tags, ...meta}) {
     const ordered = {};
     for (const key of [
         'id',
@@ -136,7 +104,6 @@ function orderMetaFields(meta) {
         'note',
         'imageUrl',
         'scope',
-        'tags',
         'addedAt',
     ]) {
         if (Object.prototype.hasOwnProperty.call(meta, key)) ordered[key] = meta[key];
@@ -182,7 +149,6 @@ function flattenGuideItems(countryData) {
                 note: text.note,
                 imageUrl,
                 scope: fallbackScopeForSection(section),
-                tags: convertTags(item.tags),
                 addedAt: TODAY_ISO_DATE,
             }));
         }
@@ -298,7 +264,6 @@ function mergeMeta(existingMeta, scrapedMeta) {
 
     if (!merged.title && scrapedMeta.title) merged.title = scrapedMeta.title;
     if (!merged.scope) merged.scope = scrapedMeta.scope;
-    if (!Array.isArray(merged.tags)) merged.tags = scrapedMeta.tags;
 
     return orderMetaFields(merged);
 }
@@ -467,7 +432,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-    convertTags,
     flattenGuideItems,
     mergeScrapedData,
 };

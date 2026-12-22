@@ -14,7 +14,10 @@ function parseSubmission(body) {
 }
 
 function applySubmission(data, submission) {
-    const {panoid, action, meta} = submission;
+    const {panoid, action} = submission;
+    // Older issue templates included this retired field.
+    const meta = submission.meta && {...submission.meta};
+    if (meta) delete meta.tags;
     requireValid(validPano(panoid), 'Invalid panorama ID');
     requireValid(['add_meta','link_meta','link_metas'].includes(action), 'Unsupported action');
     const adding = action === 'add_meta';
@@ -26,11 +29,10 @@ function applySubmission(data, submission) {
     const users = data.users.slice();
     const fields = ['lat','lng','country','nominatimCountry','region','subregion','city','road'];
     if (adding) {
-        const allowed = new Set([...fields,'id','section','title','description','imageUrl','scope','tags','note','addedAt','subregions']);
+        const allowed = new Set([...fields,'id','section','title','description','imageUrl','scope','note','addedAt','subregions']);
         requireValid(Object.keys(meta).every(k => allowed.has(k)), 'Unexpected meta field');
         requireValid(text(meta.id) && /^meta_[\w-]+$/.test(meta.id) && !cards.has(meta.id), 'Invalid or duplicate meta ID');
-        requireValid(text(meta.title) && text(meta.description) && (!meta.note || text(meta.note)) &&
-            Array.isArray(meta.tags) && meta.tags.every(text), 'Invalid meta content');
+        requireValid(text(meta.title) && text(meta.description) && (!meta.note || text(meta.note)), 'Invalid meta content');
         if (meta.imageUrl) {
             const url = new URL(meta.imageUrl);
             requireValid(url.protocol === 'https:' && !url.username && !url.password, 'Invalid image URL');

@@ -31,14 +31,13 @@ test('region lookup excludes holes, other countries and uncertain borders', () =
     assert.equal(check(5.001), null);
 });
 
-test('road tags are independent of road scopes and bounded roads need anchors', () => {
-    const base = { country: 'Namibia', tags: ['road'] };
+test('bounded roads need anchors', () => {
+    const base = { country: 'Namibia' };
     const cards = [
         { ...base, id: 'markings', scope: 'countrywide' },
         { ...base, id: 'section', scope: 'road', road: 'B1', roadRadiusKm: 10 }
     ];
     const result = audit(cards);
-    assert.deepEqual(result.roadTags, { countrywide: 1, road: 1 });
     assert.match(result.errors[0], /section/);
     const point = { lat: -28, lng: 18, metas: ['section'] };
     assert.deepEqual(audit(cards, { point }).errors, []);

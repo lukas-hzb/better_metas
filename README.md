@@ -15,7 +15,7 @@ BetterMetas shows clues from Plonk It, Learnable Meta, and community contributio
 
 ## Features
 
-- **Result-screen HUD** — Displays relevant hints, tags, and images while reviewing a completed round.
+- **Result-screen HUD** — Displays relevant hints and images while reviewing a completed round.
 - **Geographic matching** — Suggests metas by country, region, subregion, city, road, or distance alongside direct panorama links.
 - **Plonk It integration** — Includes structured entries derived from the detailed Plonk It guides.
 - **Location context** — Uses available panorama coordinates and address information to match clues to the location.
@@ -24,13 +24,13 @@ BetterMetas shows clues from Plonk It, Learnable Meta, and community contributio
 
 ### Screenshots
 
-| Result-screen HUD | Predicted Metas |
+| Result-screen HUD | Manage Metas |
 | :---------------: | :-------------: |
-| <img src="images/hud_preview.png" alt="BetterMetas showing a snow-coverage clue on a GeoGuessr round-result screen" width="500" /> | <img src="images/hud_preview_2.png" alt="BetterMetas suggesting landscape and streetlight clues for a location in Brazil" width="500" /> |
+| <img src="images/hud_preview.png" alt="Linked cobblestone pavement clue in Oaxaca" width="500" /> | <img src="images/admin_preview.png" alt="Meta management with geographic scopes and duplicate review" width="500" /> |
 
 | Add and Link Metas | Settings |
 | :---------------: | :------: |
-| <img src="images/add_meta_dialog.png" alt="BetterMetas dialog for searching, previewing, and linking metas to a location" width="500" /> | <img src="images/settings_menu.png" alt="BetterMetas settings with scope filters and optional maintainer controls" width="500" /> |
+| <img src="images/add_meta_dialog.png" alt="BetterMetas dialog for finding and linking Mexican clues to a location" width="500" /> | <img src="images/settings_menu.png" alt="BetterMetas settings with scope filters and optional maintainer controls" width="500" /> |
 
 ## Installation
 

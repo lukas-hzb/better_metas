@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.11.2
+// @version      0.12.0
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -286,7 +286,7 @@
     const DUELS_ENABLED_KEY = 'gg_duels_hud_enabled';
     const PENDING_LOCAL_CHANGES_STORAGE_KEY = 'gg_pending_local_changes';
     const DATA_CACHE_STORAGE_KEY = 'gg_data_cache';
-    const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:7`;
+    const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:8`;
     const ACTIVE_SCOPES_STORAGE_KEY = 'gg_active_scopes';
     const SUBREGION_FILTER_KEY = 'gg_subregion_filter_configured';
     const QUEUE_TAB_KEY = 'gg_mutation_tab';
@@ -329,7 +329,6 @@
      * @property {string} description
      * @property {string} [country]
      * @property {string} [scope]
-     * @property {string[]} [tags]
      * @property {number} [lat]
      * @property {number} [lng]
      */
@@ -522,18 +521,14 @@
         return Array.isArray(value)
             ? value
                 .filter(meta => meta && typeof meta.id === 'string' && meta.id.trim())
-                .map(meta => ({
-                    ...meta,
-                    scope: normalizeScope(meta.scope),
-                    tags: normalizeTags(meta.tags)
-                }))
+                .map(({tags, ...meta}) => ({...meta, scope: normalizeScope(meta.scope)}))
             : [];
     }
 
     function normalizeSystemMetas(value) {
         if (!Array.isArray(value)) return [];
         return value.flatMap(entry => {
-            if (entry && entry.id) return [entry];
+            if (entry && entry.id) return normalizeMetaList([entry]);
             if (Array.isArray(entry)) return normalizeMetaList(entry);
             if (entry && Array.isArray(entry.metas)) return normalizeMetaList(entry.metas);
             return [];
@@ -610,8 +605,7 @@
                 ...(Array.isArray(meta.subregions) ? meta.subregions.flatMap(a => [a?.region, a?.name]) : []),
                 ...(Array.isArray(meta.learnable) ? meta.learnable.flatMap(example => [example?.title, example?.detail]) : []),
                 meta.note,
-                meta.scope,
-                ...(meta.tags || [])
+                meta.scope
             ].filter(Boolean).join(' ').toLowerCase());
         });
         return metaSearchTextById;
@@ -689,6 +683,9 @@
         try {
             const cached = JSON.parse(readStoredValue(DATA_CACHE_STORAGE_KEY) || 'null');
             if (!cached || typeof cached !== 'object') return null;
+            if (cached.version === `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:7`) {
+                migrateReviewDecisions(cached);
+            }
             if (cached.version !== DATA_CACHE_VERSION) {
                 clearStoredValue(DATA_CACHE_STORAGE_KEY);
                 return null;
@@ -768,7 +765,6 @@
     const ALL_SCOPES = ['countrywide', 'region', 'subregion', 'city', 'road', '1000km', '100km', '10km', '1km', 'unique'];
     const LINKED_META_SCOPE_ORDER = ['unique', '1km', '10km', 'road', 'city', '100km', 'subregion', 'region', '1000km', 'countrywide'];
     const LINKED_META_SCOPE_RANK = new Map(LINKED_META_SCOPE_ORDER.map((scope, index) => [scope, index]));
-    const TAG_PRESETS = ['plants', 'landscape', 'bollards', 'poles', 'signs', 'plates', 'cars', 'soil', 'structures', 'road', 'camera', 'language', 'architecture'];
     let activeScopes = loadActiveScopes();
     let editingLayout = null;
     let displayedLayout = null;
@@ -826,30 +822,11 @@
             .map(({ meta }) => meta);
     }
 
-    function normalizeTags(value) {
-        const tags = Array.isArray(value)
-            ? value
-            : String(value || '').split(',');
-        const seen = new Set();
-        return tags
-            .map(tag => String(tag || '').trim().toLowerCase())
-            .filter(tag => TAG_PRESETS.includes(tag))
-            .filter(tag => {
-                if (seen.has(tag)) return false;
-                seen.add(tag);
-                return true;
-            });
-    }
-
     function renderScopePills(scopes, selectedScopes = null) {
         return scopes.map(scope => {
-            const selectedClass = selectedScopes && selectedScopes.has(scope) ? ' gg-tag-selected' : '';
-            return `<span class="gg-tag-pill gg-scope-pill${selectedClass}" data-value="${escapeHtml(scope)}">${escapeHtml(getScopeLabel(scope))}</span>`;
+            const selectedClass = selectedScopes && selectedScopes.has(scope) ? ' gg-selected' : '';
+            return `<span class="gg-option-pill gg-scope-pill${selectedClass}" data-value="${escapeHtml(scope)}">${escapeHtml(getScopeLabel(scope))}</span>`;
         }).join('');
-    }
-
-    function renderTagPills(tags) {
-        return tags.map(tag => `<span class="gg-tag-pill">${escapeHtml(tag)}</span>`).join('');
     }
 
     function escapeHtml(value) {
@@ -1070,12 +1047,6 @@
             rootMargin: `${HUD_IMAGE_PRELOAD_MARGIN_PX}px 0px`
         });
         images.forEach(image => hudImageObserver.observe(image));
-    }
-
-    function renderStaticTags(tags) {
-        return (Array.isArray(tags) ? tags : [])
-            .map(tag => `<span class="gg-tag-static">${escapeHtml(tag)}</span>`)
-            .join('');
     }
 
     function getEventElementTarget(event) {
@@ -1445,22 +1416,15 @@
             width: 0;
             height: 0;
         }
-        .gg-tag-pill {
+        .gg-option-pill {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.2);
-            color: #fff;
             padding: 2px 8px;
             border-radius: 12px;
             font-size: 0.75rem;
-            margin-right: 4px;
-            margin-bottom: 4px;
             font-weight: 600;
             line-height: 1;
-        }
-
-        .gg-tag-pill {
             cursor: pointer;
             background: rgba(255, 255, 255, 0.055);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1468,22 +1432,22 @@
             transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
         }
 
-        .gg-mode-option:hover .gg-tag-pill,
-        .gg-tag-pill:hover {
+        .gg-mode-option:hover .gg-option-pill,
+        .gg-option-pill:hover {
             background: rgba(255, 255, 255, 0.1);
             border-color: rgba(255, 255, 255, 0.24);
             color: rgba(255, 255, 255, 0.82);
         }
 
-        .gg-mode-option input:checked + .gg-tag-pill,
-        .gg-tag-pill.gg-tag-selected {
-            background: var(--gg-tag-grey-active);
+        .gg-mode-option input:checked + .gg-option-pill,
+        .gg-option-pill.gg-selected {
+            background: var(--gg-option-active);
             color: #fff;
             border-color: rgba(255, 255, 255, 0.48);
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 4px rgba(0,0,0,0.24);
         }
 
-        .gg-tag-pill.gg-tag-selected:hover {
+        .gg-option-pill.gg-selected:hover {
             background: rgba(255, 255, 255, 0.24);
             color: #fff;
         }
@@ -1500,33 +1464,16 @@
             color: rgba(255, 255, 255, 0.82);
         }
 
-        .gg-scope-pill.gg-tag-selected {
+        .gg-scope-pill.gg-selected {
             background: rgba(96, 165, 250, 0.24);
             border-color: rgba(147, 197, 253, 0.62);
             color: #e8f3ff;
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 4px rgba(0,0,0,0.24);
         }
 
-        .gg-scope-pill.gg-tag-selected:hover {
+        .gg-scope-pill.gg-selected:hover {
             background: rgba(96, 165, 250, 0.3);
             color: #fff;
-        }
-
-        .gg-tag-static {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--gg-tag-grey);
-            color: #fff;
-            padding: 1px 6px;
-            border-radius: 12px;
-            font-size: 0.65rem;
-            margin-right: 6px;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            cursor: default;
-            white-space: nowrap;
-            line-height: 1;
         }
 
         .gg-meta-badge {
@@ -1553,18 +1500,6 @@
             background: rgba(255,255,255,0.15);
             border-color: rgba(255,255,255,0.2);
             color: rgba(255,255,255,0.7);
-        }
-
-        .gg-meta-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 4px;
-            margin-left: 1px;
-        }
-
-        .gg-meta-tags .gg-tag-static {
-            margin-right: 0;
         }
 
         .gg-country-badge {
@@ -1629,7 +1564,6 @@
         #gg-meta-hud .gg-meta-description {
             font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 8px;
             line-height: 1.4;
             font-weight: 400 !important;
             font-family: inherit;
@@ -1702,8 +1636,7 @@
             --gg-edit-gradient: linear-gradient(180deg, #f4c542 0%, #d9a91f 100%);
             --gg-danger-red: #ef4444;
             --gg-danger-red-soft: rgba(239, 68, 68, 0.14);
-            --gg-tag-grey: rgba(255, 255, 255, 0.18);
-            --gg-tag-grey-active: rgba(255, 255, 255, 0.19);
+            --gg-option-active: rgba(255, 255, 255, 0.19);
             --gg-country-orange: #fb923c;
             --gg-context-neutral: #a89de0;
             --gg-context-normal: #97e851;
@@ -2019,10 +1952,6 @@
             text-align: center;
         }
 
-        .gg-pill-grid .gg-tag-pill {
-            margin: 0;
-        }
-
         /* Buttons - GeoGuessr Green Style */
         .gg-btn-primary,
         .gg-btn-link-meta:not(.gg-btn-transfer-meta) {
@@ -2201,11 +2130,11 @@
             cursor: pointer;
         }
 
-        .gg-mode-option .gg-tag-pill {
+        .gg-mode-option .gg-option-pill {
             padding: 5px 12px;
         }
 
-        .gg-mode-option input:focus-visible + .gg-tag-pill {
+        .gg-mode-option input:focus-visible + .gg-option-pill {
             outline: 2px solid var(--gg-context-accent);
             outline-offset: 2px;
         }
@@ -2329,31 +2258,18 @@
             overflow: hidden;
             text-overflow: ellipsis;
             padding: 0 4px;
-            flex-shrink: 0;
-        }
-
-        .gg-meta-list-tags {
-            display: flex;
-            align-items: baseline;
-            gap: 4px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            height: 100%;
-            flex: 1;
-            font-size: 0.65rem;
-            color: rgba(255,255,255,0.4);
-            margin-top: 2px;
-        }
-
-        .gg-meta-list-tags .gg-tag-static {
-            margin-right: 0;
-        }
-
-        .gg-meta-list-tags .gg-scope-static {
-            margin-right: 4px;
+            min-width: 0;
         }
 
         .gg-scope-static {
+            flex: none;
+            padding: 1px 6px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            border: 1px solid;
+            white-space: nowrap;
+            line-height: 1;
             background: rgba(96, 165, 250, 0.24);
             border-color: rgba(147, 197, 253, 0.62);
             color: #e8f3ff;
@@ -2430,18 +2346,6 @@
         .gg-admin-meta-item .gg-meta-list-main {
             min-width: 0;
             padding-right: var(--modal-related-gap);
-        }
-
-        .gg-admin-meta-item .gg-meta-list-title {
-            flex: 0 1 auto;
-            min-width: 0;
-        }
-
-        .gg-admin-meta-item .gg-meta-list-tags {
-            flex: 0 1 auto;
-            min-width: 0;
-            max-width: none;
-            overflow: hidden;
         }
 
         .gg-admin-controls {
@@ -2678,7 +2582,7 @@
             transform: scale(var(--gg-button-active-scale));
         }
 
-        .gg-btn-link-meta.gg-tag-selected {
+        .gg-btn-link-meta.gg-selected {
             background: var(--gg-primary-green);
             border-color: var(--gg-primary-border);
         }
@@ -2844,17 +2748,6 @@
 
         #gg-meta-preview-popup .gg-meta-description:last-child {
             margin-bottom: 0;
-        }
-
-        #gg-meta-preview-popup .gg-meta-tags {
-            gap: 4px;
-            margin-left: 0;
-        }
-
-        #gg-meta-preview-popup .gg-meta-tags .gg-tag-static {
-            font-size: 0.6rem;
-            padding: 1px 4px;
-            margin: 0;
         }
 
         /* Triangle Pointer (Right side) - Rotated Square Method */
@@ -3157,20 +3050,8 @@
 
         scopeInput.value = normalizedScope;
         showSubregionField('gg-admin-subregions', normalizedScope);
-        scopeContainer.querySelectorAll('.gg-tag-pill').forEach(pill => {
-            pill.classList.toggle('gg-tag-selected', pill.dataset.value === normalizedScope);
-        });
-    }
-
-    function setAdminTagSelection(tags) {
-        const normalizedTags = normalizeTags(tags);
-        const tagContainer = document.getElementById('gg-admin-tag-presets');
-        const tagInput = document.getElementById('gg-admin-meta-tags');
-        if (!tagContainer || !tagInput) return;
-
-        tagInput.value = normalizedTags.join(', ');
-        tagContainer.querySelectorAll('.gg-tag-pill').forEach(pill => {
-            pill.classList.toggle('gg-tag-selected', normalizedTags.includes(pill.textContent.trim().toLowerCase()));
+        scopeContainer.querySelectorAll('.gg-option-pill').forEach(pill => {
+            pill.classList.toggle('gg-selected', pill.dataset.value === normalizedScope);
         });
     }
 
@@ -3388,8 +3269,7 @@
             description: readValue('gg-admin-meta-desc'),
             note: readValue('gg-admin-meta-note'),
             imageUrl: getSafeImageUrl(readValue('gg-admin-meta-image')) || null,
-            scope: normalizeScope(readValue('gg-admin-meta-scope'), displayScope(existingMeta)),
-            tags: normalizeTags(readValue('gg-admin-meta-tags'))
+            scope: normalizeScope(readValue('gg-admin-meta-scope'), displayScope(existingMeta))
         };
     }
 
@@ -3549,6 +3429,8 @@
         if (!saved) return;
 
         for (const command of saved.commands) {
+            // Resume edits queued by earlier versions without restoring obsolete fields.
+            if (command.meta) delete command.meta.tags;
             const job = { command, restored: true, resolve() {} };
             if (applyQueuedMutation(job)) mutationQueue.push(job);
         }
@@ -4204,7 +4086,7 @@
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.11.2';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.0';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
@@ -4342,11 +4224,11 @@
                     <div class="gg-pill-grid">
                         <label class="gg-mode-option">
                             <input type="radio" name="gg-magnifier" id="gg-magnifier-on">
-                            <span class="gg-tag-pill">On</span>
+                            <span class="gg-option-pill">On</span>
                         </label>
                         <label class="gg-mode-option">
                             <input type="radio" name="gg-magnifier" id="gg-magnifier-off">
-                            <span class="gg-tag-pill">Off</span>
+                            <span class="gg-option-pill">Off</span>
                         </label>
                     </div>
                 </div>
@@ -4357,11 +4239,11 @@
                     <div class="gg-pill-grid">
                         <label class="gg-mode-option">
                             <input type="radio" name="gg-hud-modes" id="gg-maps-only">
-                            <span class="gg-tag-pill">Maps only</span>
+                            <span class="gg-option-pill">Maps only</span>
                         </label>
                         <label class="gg-mode-option">
                             <input type="radio" name="gg-hud-modes" id="gg-enable-duels">
-                            <span class="gg-tag-pill">Maps &amp; Duels</span>
+                            <span class="gg-option-pill">Maps &amp; Duels</span>
                         </label>
                     </div>
                 </div>
@@ -4400,14 +4282,13 @@
             <div id="gg-admin-main-view" class="gg-modal-subview">
                 <div class="gg-modal-header">Manage Metas</div>
                 <div class="gg-form-group gg-admin-controls">
-                    <input type="text" id="gg-admin-search" class="gg-form-input" placeholder="Filter by country, title or tags (e.g. Kenya; snorkel)">
+                    <input type="text" id="gg-admin-search" class="gg-form-input" placeholder="Filter by country, title or description (e.g. Kenya; snorkel)">
                     <div class="gg-admin-sort-control">
                         <label class="gg-form-label" for="gg-admin-sort-options">Sort by</label>
                         <span class="gg-admin-sort-select-wrap">
                             <select id="gg-admin-sort-options" class="gg-form-input gg-admin-sort-select">
                                 <option value="country">Country</option>
                                 <option value="scope">Scope</option>
-                                <option value="tags">Tags</option>
                                 <option value="newest">Recently Added</option>
                             </select>
                         </span>
@@ -4454,13 +4335,6 @@
                         </div>
                     </div>
                     ${renderSubregionField('gg-admin-subregions')}
-                    <div class="gg-form-group">
-                        <label class="gg-form-label">Tags</label>
-                        <input type="text" id="gg-admin-meta-tags" class="gg-form-input gg-hidden-control">
-                        <div id="gg-admin-tag-presets" class="gg-pill-grid">
-                            ${renderTagPills(TAG_PRESETS)}
-                        </div>
-                    </div>
                 </div>
 
                 <hr class="gg-modal-divider">
@@ -4488,7 +4362,7 @@
                 </div>
 
                 <div class="gg-form-group">
-                    <input type="text" id="gg-admin-transfer-search" class="gg-form-input" placeholder="Filter by country, title or tags (e.g. Kenya; snorkel)">
+                    <input type="text" id="gg-admin-transfer-search" class="gg-form-input" placeholder="Filter by country, title or description (e.g. Kenya; snorkel)">
                 </div>
                 <div id="gg-admin-transfer-metas" class="gg-admin-meta-list"></div>
 
@@ -4507,19 +4381,9 @@
 
         adminModal.querySelector('#gg-admin-scope-presets').addEventListener('click', (e) => {
             const target = getEventElementTarget(e);
-            if (!target || !target.classList.contains('gg-tag-pill')) return;
+            if (!target || !target.classList.contains('gg-option-pill')) return;
 
             setAdminScopeSelection(target.dataset.value);
-        });
-
-        adminModal.querySelector('#gg-admin-tag-presets').addEventListener('click', (e) => {
-            const target = getEventElementTarget(e);
-            if (!target || !target.classList.contains('gg-tag-pill')) return;
-
-            target.classList.toggle('gg-tag-selected');
-            const selectedTags = Array.from(adminModal.querySelectorAll('#gg-admin-tag-presets .gg-tag-pill.gg-tag-selected'))
-                .map(pill => pill.textContent.trim());
-            document.getElementById('gg-admin-meta-tags').value = normalizeTags(selectedTags).join(', ');
         });
 
         const adminImageInput = adminModal.querySelector('#gg-admin-meta-image');
@@ -4537,7 +4401,7 @@
                 <div class="gg-modal-header">Add metas to location</div>
                 
                 <div class="gg-form-group">
-                    <input type="text" id="meta-search" class="gg-form-input" placeholder="Filter by country, title or tags (e.g. Kenya; snorkel)">
+                    <input type="text" id="meta-search" class="gg-form-input" placeholder="Filter by country, title or description (e.g. Kenya; snorkel)">
                 </div>
                 <div id="gg-existing-metas"></div>
 
@@ -4594,14 +4458,6 @@
                 </div>
 
                 ${renderSubregionField('meta-subregions')}
-                <div class="gg-form-group">
-                    <label class="gg-form-label">Tags</label>
-                    <!-- Input hidden, using pills only -->
-                    <input type="text" id="meta-tags" class="gg-form-input gg-hidden-control" placeholder="">
-                    <div id="meta-tag-presets" class="gg-pill-grid">
-                        ${renderTagPills(TAG_PRESETS)}
-                    </div>
-                </div>
 
                 <hr class="gg-modal-divider">
 
@@ -4609,44 +4465,27 @@
             </div>
         `;
 
-        // Presets Logic (Multi-select)
-        const presetContainer = modal.querySelector('#meta-tag-presets');
-        
-        const updateHiddenInput = () => {
-            const selected = Array.from(presetContainer.querySelectorAll('.gg-tag-selected'))
-                                  .map(el => el.textContent.trim());
-            document.getElementById('meta-tags').value = normalizeTags(selected).join(', ');
-        };
-
-        presetContainer.addEventListener('click', (e) => {
-            const target = getEventElementTarget(e);
-            if (target && target.classList.contains('gg-tag-pill')) {
-                target.classList.toggle('gg-tag-selected');
-                updateHiddenInput();
-            }
-        });
-
         // Scope Logic (Single-select)
         const scopeContainer = modal.querySelector('#meta-scope-presets');
         
         scopeContainer.addEventListener('click', (e) => {
             const target = getEventElementTarget(e);
-            if (target && target.classList.contains('gg-tag-pill')) {
+            if (target && target.classList.contains('gg-option-pill')) {
                 // Deselect all others
-                Array.from(scopeContainer.querySelectorAll('.gg-tag-pill')).forEach(el => {
-                   if (el !== target) el.classList.remove('gg-tag-selected');
+                Array.from(scopeContainer.querySelectorAll('.gg-option-pill')).forEach(el => {
+                   if (el !== target) el.classList.remove('gg-selected');
                 });
                 
                 // Toggle clicked
-                const wasSelected = target.classList.contains('gg-tag-selected');
+                const wasSelected = target.classList.contains('gg-selected');
                 if (!wasSelected) {
-                    target.classList.add('gg-tag-selected');
+                    target.classList.add('gg-selected');
                 } else {
-                    target.classList.remove('gg-tag-selected');
+                    target.classList.remove('gg-selected');
                 }
 
                 // Update hidden input
-                const selected = scopeContainer.querySelector('.gg-tag-selected');
+                const selected = scopeContainer.querySelector('.gg-selected');
                 const scope = selected?.dataset.value || '';
                 document.getElementById('meta-scope').value = scope;
                 showSubregionField('meta-subregions', scope);
@@ -4717,7 +4556,7 @@
             showMetaModal();
             document.getElementById('meta-subregions').value = '';
             document.getElementById('meta-scope').value = '';
-            scopeContainer.querySelector('.gg-tag-selected')?.classList.remove('gg-tag-selected');
+            scopeContainer.querySelector('.gg-selected')?.classList.remove('gg-selected');
             showSubregionField('meta-subregions', '');
             setUiContext(modal, 'normal');
             document.getElementById('meta-main-view').classList.remove('gg-hidden');
@@ -4749,12 +4588,12 @@
             scopeContainer.innerHTML = renderScopePills(ALL_SCOPES, activeScopes);
 
             // Add listeners
-            scopeContainer.querySelectorAll('.gg-tag-pill').forEach(pill => {
+            scopeContainer.querySelectorAll('.gg-option-pill').forEach(pill => {
                 pill.addEventListener('click', (e) => {
                     const target = getEventElementTarget(e);
                     if (!target) return;
                     // Only toggle UI state, do NOT save yet
-                    target.classList.toggle('gg-tag-selected');
+                    target.classList.toggle('gg-selected');
                 });
             });
 
@@ -4771,7 +4610,7 @@
 
              // Save Scopes from UI state
              const scopeContainer = document.getElementById('gg-settings-scope-filter');
-             const selectedFromUI = Array.from(scopeContainer.querySelectorAll('.gg-tag-pill.gg-tag-selected'))
+             const selectedFromUI = Array.from(scopeContainer.querySelectorAll('.gg-option-pill.gg-selected'))
                                          .map(el => el.dataset.value);
              
              activeScopes = new Set(selectedFromUI);
@@ -5043,11 +4882,6 @@
                     || compareAdminCountry(metaA, metaB);
             }
 
-            if (adminSortMode === 'tags') {
-                return compareAdminText((metaA.tags || []).join(', '), (metaB.tags || []).join(', '))
-                    || compareAdminCountry(metaA, metaB);
-            }
-
             if (adminSortMode === 'newest') {
                 return getAdminMetaCreatedSortValue(metaB, b.index) - getAdminMetaCreatedSortValue(metaA, a.index)
                     || compareAdminCountry(metaA, metaB);
@@ -5136,10 +4970,7 @@
                 <div class="gg-meta-list-main">
                     <span class="gg-country-badge" title="${escapeHtml(meta.country || 'Unknown Country')}">${escapeHtml(getCountryCode(meta.country))}</span>
                     <div class="gg-meta-list-title">${escapeHtml(title)}</div>
-                    <div class="gg-meta-list-tags">
-                        ${options.showScope ? `<span class="gg-tag-static gg-scope-static">${escapeHtml(getScopeLabel(displayScope(meta)))}</span>` : ''}
-                        ${renderStaticTags(meta.tags)}
-                    </div>
+                    ${options.showScope ? `<span class="gg-scope-static">${escapeHtml(getScopeLabel(displayScope(meta)))}</span>` : ''}
                 </div>
                 ${options.actionHtml}
             </div>
@@ -5169,12 +5000,10 @@
                 delete current.previewPopup.dataset.ggPreviewCleanupId;
                 current.previewPopup.dataset.ggPreviewMode = 'meta';
                 current.previewPopup.classList.remove('gg-image-url-preview');
-                const previewTags = renderStaticTags(meta.tags);
                 current.previewPopup.innerHTML = `
                     <div class="gg-meta-item-title">${escapeHtml(current.options.titleFallback ? meta.title || meta.id : meta.title)}</div>
                     ${renderMetaImage(meta.imageUrl)}
                     <div class="gg-meta-description">${escapeHtml(clueDescription(meta))}</div>
-                    ${previewTags ? `<div class="gg-meta-tags">${previewTags}</div>` : ''}
                 `;
 
                 if (!current.modal) return;
@@ -5193,9 +5022,9 @@
 
     // Build candidate buckets only when the review opens. A common title or
     // panorama alone is never enough to suggest merging two clues.
-    function findDuplicatePairs(metas) {
+    function findDuplicatePairs(metas, visitLocations = forEachCombinedLocationEntry) {
         const links = new Map(metas.map(meta => [meta.id, new Set()]));
-        forEachCombinedLocationEntry((panoid, entry) => {
+        visitLocations((panoid, entry) => {
             for (const id of getLocationMetaIds(entry)) links.get(id)?.add(panoid);
         });
         const buckets = new Map();
@@ -5266,7 +5095,6 @@
             ${renderMetaImage(meta.imageUrl)}
             <p>${escapeHtml(clueDescription(meta))}</p>
             ${meta.note ? `<p class="gg-duplicate-note">${escapeHtml(meta.note)}</p>` : ''}
-            <div class="gg-meta-tags">${renderStaticTags(meta.tags)}</div>
             <button type="button" class="gg-btn-link-meta" data-keep="${escapeHtml(meta.id)}" data-remove="${escapeHtml(from.id)}">Keep this · +${added} links</button>
         </section>`;
     }
@@ -5288,6 +5116,32 @@
         return reviewChecksum(JSON.stringify(sorted.map(row => row[0]))) + reviewChecksum(JSON.stringify(sorted));
     }
 
+    function reviewFields(meta) {
+        return [meta.id, meta.title, meta.description, meta.note, meta.imageUrl, meta.scope];
+    }
+
+    // Only migrate a Keep Both decision if the old snapshot reproduces its full
+    // checksum. A match on IDs alone could conceal a later content change.
+    function migrateReviewDecisions(snapshot) {
+        const saved = JSON.parse(readStoredValue(KEPT_PAIRS_KEY, '[]'));
+        if (!Array.isArray(saved) || !saved.length) return;
+        const kept = new Set(saved);
+        const cards = buildUniqueMetas(snapshot.userMetas, snapshot.systemMetas);
+        const pairs = findDuplicatePairs(cards, visit => {
+            for (const map of [snapshot.systemLocationMap, snapshot.userLocationMap]) {
+                for (const [id, row] of Object.entries(map || {})) visit(id, row);
+            }
+        });
+        let changed = false;
+        for (const {metas} of pairs) {
+            const oldVersion = pairVersion(metas.map(meta => [...reviewFields(meta), meta.tags]));
+            if (!kept.delete(oldVersion)) continue;
+            kept.add(pairVersion(metas.map(reviewFields)));
+            changed = true;
+        }
+        if (changed) saveKeptPairs(kept);
+    }
+
     function saveKeptPairs(kept) {
         if (kept.size) writeStoredValue(KEPT_PAIRS_KEY, JSON.stringify([...kept]));
         else clearStoredValue(KEPT_PAIRS_KEY);
@@ -5301,7 +5155,7 @@
             const pruneMissing = completeReviewData && mutationQueue.length === 0;
             let changed = false;
             for (const entry of saved) {
-                const version = entry.startsWith('[[') ? pairVersion(JSON.parse(entry)) : entry;
+                const version = entry.startsWith('[[') ? pairVersion(JSON.parse(entry).map(row => row.slice(0, 6))) : entry;
                 const latest = current.get(version.slice(0, 8));
                 if (latest === version || (!latest && !pruneMissing)) kept.add(version);
                 else changed = true;
@@ -5319,9 +5173,7 @@
             duplicateReview.user !== userLocationMap || duplicateReview.system !== systemLocationMap) {
             const pairs = findDuplicatePairs(metasData);
             for (const pair of pairs) {
-                pair.version = pairVersion(pair.metas.map(meta => [
-                    meta.id, meta.title, meta.description, meta.note, meta.imageUrl, meta.scope, meta.tags
-                ]));
+                pair.version = pairVersion(pair.metas.map(reviewFields));
             }
             duplicateReview = {
                 metas: metasData, user: userLocationMap, system: systemLocationMap,
@@ -5482,7 +5334,6 @@
         setValue('gg-admin-subregions', Array.isArray(meta.subregions)
             ? meta.subregions.map(a => [a?.region, a?.name].join(' / ')).join('\n') : '');
         setAdminScopeSelection(displayScope(meta));
-        setAdminTagSelection(meta.tags);
         updateAdminImagePreview();
         renderAdminLinkedLocations(meta.id);
 
@@ -5557,7 +5408,7 @@
             const isLinked = linkedMetaIds.has(meta.id);
             const actionHtml = isLinked
                         ? '<span class="gg-meta-linked-indicator" title="Already linked to this location">Linked</span>'
-                        : `<button class="gg-btn-link-meta ${isSelected ? 'gg-tag-selected' : ''}" data-meta-id="${escapeHtml(meta.id)}">
+                        : `<button class="gg-btn-link-meta ${isSelected ? 'gg-selected' : ''}" data-meta-id="${escapeHtml(meta.id)}">
                             ${isSelected ? 'Selected' : 'Link'}
                         </button>`;
             return renderMetaListItem(meta, { titleFallback: false, actionHtml });
@@ -5571,7 +5422,7 @@
             if (selectedMetaIds.has(metaId)) selectedMetaIds.delete(metaId);
             else selectedMetaIds.add(metaId);
             updateLinkSelectedBtn();
-            btn.classList.toggle('gg-tag-selected', selectedMetaIds.has(metaId));
+            btn.classList.toggle('gg-selected', selectedMetaIds.has(metaId));
             btn.textContent = selectedMetaIds.has(metaId) ? 'Selected' : 'Link';
         });
     }
@@ -5667,8 +5518,6 @@
     async function generateJSON() {
         const title = document.getElementById('meta-title').value;
         const desc = document.getElementById('meta-desc').value;
-        const tagsStr = document.getElementById('meta-tags').value;
-        const tags = normalizeTags(tagsStr);
         const imageUrl = getSafeImageUrl(document.getElementById('meta-image').value) || null;
         const scope = normalizeScope(document.getElementById('meta-scope').value, null);
         if (!scope) return showToolAlert('Missing Scope', 'Select a scope for this meta.');
@@ -5701,7 +5550,6 @@
             note: "",
             imageUrl: imageUrl,
             scope: scope,
-            tags: tags,
             addedAt: new Date().toISOString().slice(0, 10)
         };
 
@@ -5898,7 +5746,6 @@
                 </div>
                 ${renderMetaImage(m.imageUrl, true)}
                 <div class="gg-meta-description">${escapeHtml(clueDescription(m))}</div>
-                <div class="gg-meta-tags">${renderStaticTags(m.tags)}</div>
             </div>
             `;
         };

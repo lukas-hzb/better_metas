@@ -590,7 +590,7 @@ function loadMutationHud(previous = {}) {
     context.GM_deleteValue = key => { delete gm[key]; };
     context.Date = Date;
     const elements = {};
-    for (const id of ['meta-title', 'meta-desc', 'meta-tags', 'meta-image', 'meta-scope',
+    for (const id of ['meta-title', 'meta-desc', 'meta-image', 'meta-scope',
         'gg-admin-meta-title', 'gg-admin-meta-desc']) {
         elements[id] = { value: id };
     }
@@ -984,11 +984,11 @@ test('ten reassignments write each changed file once and keep only the target co
     const { window, confirm } = loadMutationHud();
     const target = {
         id: 'target', title: 'Keep', description: 'Original clue', note: 'Original note',
-        imageUrl: 'https://example.com/keep.jpg', scope: 'countrywide', tags: ['road']
+        imageUrl: 'https://example.com/keep.jpg', scope: 'countrywide'
     };
     const sources = Array.from({ length: 10 }, (_, i) => ({
         id: 'source' + i, title: 'Discard ' + i, description: 'Discard clue', note: 'Discard note',
-        imageUrl: 'https://example.com/discard.jpg', scope: 'city', tags: ['city']
+        imageUrl: 'https://example.com/discard.jpg', scope: 'city'
     }));
     const metas = [...sources, target];
     window.seedUserMetas(metas);
@@ -1454,4 +1454,49 @@ test('the About dialog prefers the installed userscript version', () => {
     ctx.document.body = {appendChild() {}};
     ctx.window.setupAboutDialog(dialog);
     assert.match(dialog.innerHTML, /Version 1\.2\.3-beta/);
+});
+
+test('retired categories disappear from search and rendering while scope controls stay available', () => {
+    const {window} = loadHud({}, `
+        window.check = input => {
+            metasData = normalizeSystemMetas([input]);
+            rebuildMetaIndexes();
+            const [meta] = metasData;
+            return {
+                meta,
+                found: matchesMetaSearch(meta, ['france','cobble']),
+                obsolete: matchesMetaSearch(meta, ['plants']),
+                row: renderMetaListItem(meta, {showScope:true, actionHtml:''}),
+                controls: renderScopePills(['region'], new Set(['region']))
+            };
+        };
+    `);
+    const result = window.check({id:'m',country:'France',title:'Cobble',scope:'region',tags:['plants']});
+    assert.equal(Object.hasOwn(result.meta, 'tags'), false);
+    assert.ok(result.found);
+    assert.equal(result.obsolete, false);
+    assert.doesNotMatch(result.row, /plants/);
+    assert.match(result.row, /gg-scope-static/);
+    assert.match(result.controls, /gg-selected/);
+    assert.doesNotMatch(source, /meta-tags|tag-presets|value="tags"|gg-tag-pill/);
+});
+
+test('old cached decisions carry over only for the exact reviewed content', () => {
+    const storage = {};
+    const ctx = loadHud(storage, 'Object.assign(window, {pairVersion,reviewFields,loadCachedDataSnapshot,DATA_CACHE_VERSION});');
+    const {window} = ctx;
+    ctx.localStorage.setItem = (key, value) => {storage[key] = value};
+    ctx.localStorage.removeItem = key => {delete storage[key]};
+    const cards = ['a','b'].map(id => ({id, title:id, scope:'region', tags:['plants'], imageUrl:'https://example.com/image.jpg'}));
+    const previous = window.pairVersion(cards.map(m => [...window.reviewFields(m),m.tags]));
+    const current = window.pairVersion(cards.map(window.reviewFields));
+    for (const changed of [false,true]) {
+        const systemMetas = structuredClone(cards);
+        if (changed) systemMetas[0].title = 'Different';
+        storage.gg_kept_meta_pairs = JSON.stringify([previous]);
+        storage.gg_data_cache = JSON.stringify({version:window.DATA_CACHE_VERSION.replace(/:8$/,':7'),systemMetas});
+        assert.equal(window.loadCachedDataSnapshot(),null);
+        assert.equal(storage.gg_data_cache,undefined);
+        assert.deepEqual(JSON.parse(storage.gg_kept_meta_pairs),[changed ? previous : current]);
+    }
 });

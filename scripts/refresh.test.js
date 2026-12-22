@@ -6,7 +6,7 @@ const { extractMapsLocation, mergeLocation, isMapsUrl, textMapsLinks } = require
 const meta = (id, extra = {}) => ({ id, plonkitId: id, description: `Clue ${id}`,
     country: 'Test', section: 'Step 1', note: '',
     title: 'Curated Title', imageUrl: `https://www.plonkit.net/images/test/${id}.png`,
-    scope: 'region', tags: ['road'], addedAt: '2020-01-01', ...extra });
+    scope: 'region', addedAt: '2020-01-01', ...extra });
 const country = metas => ({ country: 'Test', slug: 'test', metas });
 const merge = (old, fresh) => mergeScrapedData([country(old)], [country(fresh)]);
 
@@ -17,7 +17,7 @@ test('changed clues keep IDs, curated fields, custom metadata and absent upstrea
     assert.equal(result.stats.updated, 1);
     assert.deepEqual(result.data[0].metas.map(m => m.id), ['custom-id', 'local']);
     assert.equal(result.data[0].metas[0].description, 'Changed clue');
-    for (const field of ['title', 'scope', 'tags', 'addedAt', 'custom']) assert.deepEqual(result.data[0].metas[0][field], old[field]);
+    for (const field of ['title', 'scope', 'addedAt', 'custom']) assert.deepEqual(result.data[0].metas[0][field], old[field]);
 });
 
 test('reused image paths do not merge unrelated clues', () => {
@@ -46,11 +46,10 @@ test('repeat import is unchanged', () => {
     assert.equal(merge([old], [old]).stats.unchanged, 1);
 });
 
-test('intentional empty tags and missing historical timestamps are preserved', () => {
-    const old = meta('same', { tags: [] });
+test('missing historical timestamps are preserved', () => {
+    const old = meta('same');
     delete old.addedAt;
     const result = merge([old], [meta('same')]);
-    assert.deepEqual(result.data[0].metas[0].tags, []);
     assert.equal('addedAt' in result.data[0].metas[0], false);
     assert.equal(result.stats.unchanged, 1);
 });
@@ -141,4 +140,11 @@ test('import rejects conflicting countries and preserves the observation time of
     const observedAt = '2026-12-20T12:00:00.000Z';
     const result = formatLocation(task,point,{address:{country:'France'},observedAt});
     assert.equal(result.geocodedAt,observedAt);
+});
+
+test('guide refresh drops legacy categories from updated, retained and new cards', () => {
+    const old = id => meta(id,{tags:['road']});
+    const result = merge([old('same'),old('local')],[old('same'),old('new')]);
+    assert.deepEqual(result.data[0].metas.map(m=>m.id), ['same','new','local']);
+    for (const card of result.data[0].metas) assert.equal(Object.hasOwn(card,'tags'),false);
 });
