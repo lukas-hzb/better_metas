@@ -53502,17 +53502,6 @@
         "scope": "region"
       },
       {
-        "id": "meta_united_states_local_b0n97",
-        "country": "United States of America",
-        "section": "Step 2",
-        "title": "California Features",
-        "description": "Some small roads in California lack a middle yellow line; instead only feature solid white lines on each side of the road.",
-        "note": "This can rarely be seen in other states.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/united-states/14cali_euro_road_lines.png",
-        "scope": "region",
-        "region": "California"
-      },
-      {
         "id": "meta_united_states_local_vaw4g",
         "country": "United States of America",
         "section": "Step 2",
