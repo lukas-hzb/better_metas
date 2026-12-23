@@ -46944,17 +46944,6 @@
         "scope": "countrywide"
       },
       {
-        "id": "meta_canada_local_z6mnx",
-        "country": "Canada",
-        "section": "Step 2",
-        "title": "Manitoba Aspen",
-        "description": "Aspen trees are common in the forested parts of Manitoba. They are recognizable by their white, birch-like trunks. In most seasons, they have regular green leaves, but in fall coverage, they turn a characteristic bright yellow colour.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/canada/Manitoba_Aspen_trees.png",
-        "scope": "region",
-        "region": "Manitoba"
-      },
-      {
         "id": "meta_canada_local_xf01f",
         "plonkitId": "wJ1d",
         "country": "Canada",
