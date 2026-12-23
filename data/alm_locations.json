@@ -170,14 +170,17 @@
     "lat": -2.9110219,
     "lng": 37.5157002,
     "country": "Kenya",
-    "region": "Rift Valley",
+    "region": "Kajiado County",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "sourceUrl": "https://goo.gl/maps/aRSZy6jApL8BNXkm7",
     "metas": [
       "meta_kenya_TVBv"
-    ]
+    ],
+    "subregion": "Loitokitok",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "Qx24KovkFfJudnWTEDvytw": {
     "lat": -25.890371,

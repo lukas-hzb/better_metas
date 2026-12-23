@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.12.6
+// @version      0.12.7
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -111,13 +111,85 @@
         return includesCode(left, right) || includesCode(right, left);
     }
 
+    // These are administrative containment relations, not interchangeable names.
+    // Spain: INE cod_ccaa_provincia. Hungary: KSH Regional Atlas (planning regions).
+    function areaHierarchy(groups) {
+        const byChild = new Map();
+        for (const [region, children] of Object.entries(groups)) {
+            for (const child of children) byChild.set(normalizedPlace(child, 'region'), {region, subregion:child});
+        }
+        return byChild;
+    }
+
+    const SPANISH_PROVINCES = areaHierarchy({
+        Andalusia: ['Almería','Cádiz','Córdoba','Granada','Huelva','Jaén','Málaga','Seville','Sevilla'],
+        Aragon: ['Huesca','Teruel','Zaragoza'],
+        'Canary Islands': ['Las Palmas','Santa Cruz de Tenerife'],
+        'Castile and León': ['Ávila','Burgos','León','Palencia','Salamanca','Segovia','Soria','Valladolid','Zamora'],
+        'Castile-La Mancha': ['Albacete','Ciudad Real','Cuenca','Guadalajara','Toledo'],
+        Catalonia: ['Barcelona','Girona','Lleida','Tarragona'],
+        'Valencian Community': ['Alicante','Alacant','Castellón','Castelló','Valencia'],
+        Extremadura: ['Badajoz','Cáceres'],
+        Galicia: ['A Coruña','Lugo','Ourense','Pontevedra'],
+        'Basque Country': ['Álava','Araba','Biscay','Bizkaia','Gipuzkoa']
+    });
+    const HUNGARIAN_COUNTIES = areaHierarchy({
+        'North Great Plain': ['Hajdú-Bihar','Jász-Nagykun-Szolnok','Szabolcs-Szatmár-Bereg'],
+        'South Great Plain': ['Bács-Kiskun','Békés','Csongrád-Csanád','Csongrád'],
+        'North Hungary': ['Borsod-Abaúj-Zemplén','Heves','Nógrád'],
+        'Western Transdanubia': ['Győr-Moson-Sopron','Vas','Zala'],
+        'Central Transdanubia': ['Komárom-Esztergom','Fejér','Veszprém'],
+        'Southern Transdanubia': ['Baranya','Somogy','Tolna']
+    });
+    const SPAIN_NAMES = new Map([
+        ['andalucia','andalusia'], ['catalunya','catalonia'], ['galiza','galicia'],
+        ['comunidad valenciana','valencian community'], ['comunitat valenciana','valencian community'],
+        ['illes balears','balearic islands'], ['canarias','canary islands'], ['navarra','navarre'],
+        ['pais vasco','basque country'], ['euskadi','basque country'],
+        ['autonomous community of the basque country','basque country'],
+        ['castilla y leon','castile and leon'], ['castilla la mancha','castile la mancha'],
+        ['region of murcia','murcia'], ['region de murcia','murcia'],
+        ['sevilla','seville'], ['bizkaia','biscay'], ['araba','alava'], ['alacant','alicante'], ['castello','castellon']
+    ]);
+
+    function nestedArea(country, name) {
+        if (country === 'Spain') return SPANISH_PROVINCES.get(normalizedPlace(name, 'region').replace(/^province of /, ''));
+        if (country === 'Hungary') return HUNGARIAN_COUNTIES.get(normalizedPlace(name, 'region').replace(/ (?:varmegye|megye)$/, ''));
+    }
+
+    // Only lift a known province/county when it occupies a legacy region slot.
+    // Never use a municipality or a comarca as a substitute for its parent.
+    function addressLevels(country, region, subregion) {
+        const child = region && nestedArea(country, region);
+        if (child) return {...child};
+        if (country === 'Spain' || country === 'Hungary') {
+            const lower = subregion && nestedArea(country, subregion);
+            if (lower && !region) return {...lower};
+            if (lower && areaKey(region, country, 'region') !== areaKey(lower.region, country, 'region')) {
+                return {region, subregion:null};
+            }
+            if (country === 'Hungary' && !lower) subregion = null;
+        }
+        return {region, subregion};
+    }
+
     function googleAddress(components) {
         const part = type => components.find(c => c.types.includes(type));
+        const country = part('country')?.long_name;
+        const code = part('country')?.short_name;
+        const first = part('administrative_area_level_1')?.long_name;
+        const second = part('administrative_area_level_2')?.long_name;
+        let levels = addressLevels(country, first, second);
+        if (code === 'TW' || country === 'Taiwan') {
+            // Some Google addresses put the province above the county.
+            levels = {region:/^Taiwan( Province)?$/i.test(first) ? second : first || second};
+        } else if (code === 'IE' || country === 'Ireland') {
+            // Google may put the province above the county.
+            const county = /^(?:Connacht|Leinster|Munster|Ulster)$/i.test(first) ? second : first || second;
+            levels = {region:county?.replace(/^County /i, '')};
+        }
         return {
-            country: part('country')?.long_name,
-            code: part('country')?.short_name,
-            region: part('administrative_area_level_1')?.long_name,
-            subregion: part('administrative_area_level_2')?.long_name,
+            country, code, ...levels,
             city: part('locality')?.long_name || part('postal_town')?.long_name,
             road: part('route')?.long_name
         };
@@ -131,17 +203,46 @@
         const road = a.road || a.pedestrian || a.highway || a.street;
         const isSweden = a.country_code === 'se';
         const municipality = isSweden || a.country_code === 'nl';
+        const districtOnly = ['ie', 'hu'].includes(a.country_code) || ['Ireland', 'Hungary'].includes(a.country);
+        const code = a.country_code?.toUpperCase();
+        let region = a.state || (isSweden && a.county) || a.region || a.province;
+        let subregion = municipality ? a.municipality : a.county || a.department;
+        if (code === 'ES' || a.country === 'Spain') {
+            region = a.state;
+            subregion = a.province || a.state_district;
+        } else if (code === 'HU' || a.country === 'Hungary') {
+            // OSM state can be a macroregion spanning several planning regions.
+            region = a.county || a.region;
+            subregion = null;
+        } else if (code === 'IE' || a.country === 'Ireland') {
+            region = a.county?.replace(/^County /i, '');
+            subregion = null;
+        } else if (code === 'KE' || a.country === 'Kenya') {
+            region = a.state;
+            subregion = a.county;
+        } else if (code === 'TW' || a.country === 'Taiwan') {
+            region = a.county || a.state || (a['ISO3166-2-lvl4'] ? a.city : null);
+            subregion = null;
+        }
         return {
-            country: a.country, code: a.country_code?.toUpperCase(),
-            region: a.state || (isSweden && a.county) || a.region || a.province,
-            subregion: municipality ? a.municipality : a.county || a.department,
-            city: a.city || a.town || a.village || a.hamlet || a.municipality,
+            country: a.country, code, ...addressLevels(a.country, region, subregion),
+            city: a.city || a.town || a.village || a.hamlet || (districtOnly ? undefined : a.municipality),
             road: road?.includes(';') ? road.split(';').map(s => s.trim()).filter(Boolean) : road
         };
     }
 
     function areaKey(name, country, scope) {
         const key = normalizedPlace(name, scope);
+        if (country === 'Spain') {
+            const base = scope === 'subregion' ? key.replace(/^province of | province$/g, '') : key;
+            if (scope === 'region' || scope === 'subregion') return SPAIN_NAMES.get(base) || base;
+        }
+        if (country === 'Hungary') {
+            if (scope === 'region') return key.replace(/^northern /, 'north ').replace(/^southern great plain$/, 'south great plain');
+            if (scope === 'subregion') return key.replace(/ (?:varmegye|megye|county)$/, '').replace(/^csongrad$/, 'csongrad csanad');
+        }
+        if (country === 'Ireland' && scope === 'region') return key.replace(/^(?:county|co\.?) /, '');
+        if (country === 'Brazil' && scope === 'region') return key.replace(/^(?:state of|estado de) /, '');
         if (country === 'Russia' && scope === 'region') {
             if (key === 'st. petersburg') return 'saint petersburg';
             if (key === 'republic of bashkortostan') return 'bashkortostan';
@@ -182,17 +283,27 @@
         const storedCountry = normalizeCountry(saved?.country || saved?.nominatimCountry, lat, lng);
         const country = g !== 'Unknown' ? g : n !== 'Unknown' ? n : storedCountry;
         const prior = country !== 'Unknown' && country === storedCountry ? saved : null;
+        const savedLevels = prior && addressLevels(country, prior.region, prior.subregion);
         const agree = (field, fallback) => {
             const a = google[field], b = nom[field];
             if (a && b && areaKey(a, country, field) !== areaKey(b, country, field)) return null;
             return a || b || fallback || null;
         };
         const region = google.country === 'Åland Islands' || nom.country === 'Åland Islands' ? 'Åland' : agree('region', prior?.region);
-        const parentMatches = !prior?.region || areaKey(prior.region, country, 'region') === areaKey(region, country, 'region');
-        const local = parentMatches ? prior : null;
+        // A live disagreement is not a missing value. Do not recover descendants
+        // from the saved panorama when either service contradicts their parent.
+        const disputedRegion = google.region && nom.region && !region;
+        const parentMatches = !savedLevels?.region || areaKey(savedLevels.region, country, 'region') ===
+            areaKey(addressLevels(country, region).region, country, 'region');
+        const local = !disputedRegion && parentMatches ? prior : null;
         const subregion = agree('subregion', local?.subregion);
-        const sameDistrict = !local?.subregion || areaKey(local.subregion, country, 'subregion') === areaKey(subregion, country, 'subregion');
-        const detail = sameDistrict ? local : null;
+        const disputedDistrict = google.subregion && nom.subregion && !subregion;
+        const sameDistrict = !local || !savedLevels.subregion || areaKey(savedLevels.subregion, country, 'subregion') ===
+            areaKey(addressLevels(country, region, subregion).subregion, country, 'subregion');
+        const detail = !disputedDistrict && sameDistrict ? local : null;
+        const city = agree('city', detail?.city);
+        const disputedCity = google.city && nom.city && !city;
+        const sameCity = !detail?.city || areaKey(detail.city, country, 'city') === areaKey(city, country, 'city');
         const roads = getNormalizedRoadNames(google.road);
         const others = roadNames(nom.road);
         const road = roads.length && others.length
@@ -200,13 +311,13 @@
                 const [key] = getNormalizedRoadNames(name);
                 return roads.some(other => roadMatches(key, other));
             })
-            : nom.road || google.road || detail?.road;
+            : nom.road || google.road || (!disputedCity && sameCity ? detail?.road : null);
         return {
             country: country === 'Unknown' ? null : country,
             nominatimCountry: nom.country || null,
             region,
             subregion: region && subregion && !placeMatches(region, subregion, 'region') ? subregion : null,
-            city: agree('city', detail?.city),
+            city,
             road: road?.length ? road : null
         };
     }
@@ -254,7 +365,7 @@
     // Import tools require this file directly so stored and live addresses use
     // the same normalization, without starting browser hooks in Node.
     if (typeof window === 'undefined' && typeof module !== 'undefined') {
-        module.exports = { flattenSystemMetas, stringifyJsonContent, combineSystemGroups, combineSystemLocations, normalizeCountry, areaKey, nominatimAddress, resolveAddress,
+        module.exports = { flattenSystemMetas, stringifyJsonContent, combineSystemGroups, combineSystemLocations, normalizeCountry, areaKey, addressLevels, fillLocationGaps, googleAddress, nominatimAddress, resolveAddress,
             reverseLookupUrl, getNormalizedRoadNames, roadMatches, NAMED_SCOPES, DISTANCE_KM, STORED_SCOPES };
         return;
     }
@@ -293,7 +404,7 @@
     const PENDING_LOCAL_CHANGES_STORAGE_KEY = 'gg_pending_local_changes';
     const REVISION_KEY = `gg_revision:${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}`;
     const DATA_CACHE_STORAGE_KEY = 'gg_data_cache';
-    const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:8`;
+    const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:9`;
     const ACTIVE_SCOPES_STORAGE_KEY = 'gg_active_scopes';
     const SUBREGION_FILTER_KEY = 'gg_subregion_filter_configured';
     const QUEUE_TAB_KEY = 'gg_mutation_tab';
@@ -438,6 +549,32 @@
         };
     }
 
+    // Existing reviewed fields win. A disagreement stops inheritance at that
+    // level, so a different county cannot supply the city or street.
+    function fillLocationGaps(target, source) {
+        if (!source) return true;
+        const countryOf = row => normalizeCountry(row.country || row.nominatimCountry, row.lat, row.lng);
+        const first = countryOf(target), second = countryOf(source);
+        if (first !== 'Unknown' && second !== 'Unknown' && first !== second) return false;
+        const country = first === 'Unknown' ? second : first;
+        for (const key of ['country','nominatimCountry','lat','lng']) {
+            if (source[key] != null) target[key] ??= source[key];
+        }
+        const current = addressLevels(country, target.region, target.subregion);
+        const incoming = addressLevels(country, source.region, source.subregion);
+        if (source.subregion && (!source.region || !incoming.subregion ||
+            areaKey(source.subregion, country, 'subregion') !== areaKey(incoming.subregion, country, 'subregion'))) return false;
+        for (const key of ['region','subregion','city']) {
+            const a = key === 'city' ? target.city : current[key];
+            const b = key === 'city' ? source.city : incoming[key];
+            if (a && b && areaKey(a, country, key) !== areaKey(b, country, key)) return false;
+            // Compare normalized levels, but never invent a second field on disk.
+            if (!a && source[key] != null) target[key] = source[key];
+        }
+        if (source.road != null) target.road ??= source.road;
+        return true;
+    }
+
     function mergeLocationEntries(systemEntry, userEntry) {
         if (!systemEntry) return normalizeLocationEntry(userEntry);
         if (!userEntry) return normalizeLocationEntry(systemEntry);
@@ -448,13 +585,11 @@
 
         const systemData = Array.isArray(systemEntry) ? { metas: systemEntryMetaIds } : { ...systemEntry };
         const userData = Array.isArray(userEntry) ? { metas: userEntryMetaIds } : { ...userEntry };
-        const merged = { ...systemData, ...userData, metas: mergedMetaIds };
-        if (systemData.subregion && !userData.subregion) delete merged.subregion;
-        if (!userData.country || !systemData.country || systemData.country === userData.country) {
-            for (const key of ['country', 'nominatimCountry', 'region', 'city', 'road', 'lat', 'lng']) {
-                if (systemData[key] != null) merged[key] ??= systemData[key];
+        const merged = { ...userData, metas: mergedMetaIds };
+        if (fillLocationGaps(merged, systemData)) {
+            for (const [key, value] of Object.entries(systemData)) {
+                if (!Object.hasOwn(merged, key) && key !== 'subregion') merged[key] = value;
             }
-            if (placeMatches(merged.region, systemData.region, 'region')) merged.subregion ??= systemData.subregion;
         }
         return normalizeLocationEntry(merged);
     }
@@ -481,16 +616,7 @@
 
     function addMetaIdsToLocationMap(locations, panoid, metaIds, locationSnapshot) {
         const entry = normalizeLocationEntry(locations[panoid]) || { ...locationSnapshot, metas: [] };
-        // Fill gaps on legacy links without replacing reviewed address data.
-        if (locationSnapshot && (!entry.country || !locationSnapshot.country || entry.country === locationSnapshot.country)) {
-            for (const field of ['lat', 'lng', 'country', 'nominatimCountry', 'region', 'city', 'road']) {
-                if (locationSnapshot[field] != null) entry[field] ??= locationSnapshot[field];
-            }
-            if (locationSnapshot.subregion && entry.region && locationSnapshot.region &&
-                areaKey(entry.region, entry.country, 'region') === areaKey(locationSnapshot.region, entry.country, 'region')) {
-                entry.subregion ??= locationSnapshot.subregion;
-            }
-        }
+        fillLocationGaps(entry, locationSnapshot);
         locations[panoid] = entry;
         metaIds.forEach(id => {
             if (!entry.metas.includes(id)) {
@@ -4222,7 +4348,7 @@
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.6';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.7';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
@@ -6058,11 +6184,17 @@
         const curLng = normalizeCoordinate(currentLocationData.lng);
         const curCountry = normalizeCountry(currentLocationData.country, curLat, curLng);
         const curNomCountry = normalizeCountry(currentLocationData.nominatimCountry, curLat, curLng);
-        const curRegion = currentLocationData.country === 'Åland Islands' ? 'Åland' : currentLocationData.region;
+        const country = curCountry === 'Unknown' ? curNomCountry : curCountry;
+        const levels = addressLevels(country, currentLocationData.region, currentLocationData.subregion);
+        const curRegion = currentLocationData.country === 'Åland Islands' ? 'Åland' : levels.region;
         // UK geocoders often return England as the region and the county separately.
-        const counties = [currentLocationData.subregion, currentLocationData.googleCounty, currentLocationData.nominatimCounty].filter(Boolean);
-        const subregion = counties.length && counties.every(name =>
-            areaKey(name, curCountry, 'subregion') === areaKey(counties[0], curCountry, 'subregion')) ? counties[0] : null;
+        let subregion = levels.subregion;
+        if (country === 'United Kingdom') {
+            const counties = [subregion, currentLocationData.googleCounty, currentLocationData.nominatimCounty].filter(Boolean);
+            subregion = counties.every(name => areaKey(name, country, 'subregion') ===
+                areaKey(counties[0], country, 'subregion')) ? counties[0] : null;
+        }
+        const confirmedPair = currentLocationData.region && subregion && !nestedArea(country, currentLocationData.region);
         const curCity = currentLocationData.city;
         
         const curRoads = getNormalizedRoadNames(currentLocationData.road);
@@ -6078,8 +6210,8 @@
             curLng,
             curCountry,
             curNomCountry,
-            curRegion || '',
-            counties,
+            currentLocationData.region || '',
+            subregion || '',
             curCity || '',
             curRoads
         ]);
@@ -6111,14 +6243,25 @@
             if (!matchesCountry(entry.country)) return false;
             if (scope === 'countrywide') return true;
             if (scope === 'subregion' || (scope === 'region' && Object.hasOwn(meta, 'subregions'))) {
-                return Boolean(curRegion && subregion && Array.isArray(meta.subregions) &&
+                // A legacy province alone can identify its parent for a regional
+                // clue, but a refined clue needs both address fields.
+                return Boolean(confirmedPair && Array.isArray(meta.subregions) &&
                     meta.subregions.some(area => area?.region && area.name &&
                         areaKey(area.region, entry.country, 'region') === areaKey(curRegion, entry.country, 'region') &&
                         areaKey(area.name, entry.country, 'subregion') === areaKey(subregion, entry.country, 'subregion')));
             }
             if (scope === 'region') {
-                return (curRegion && [entry.region].flat().some(name => name &&
-                    areaKey(name, entry.country, scope) === areaKey(curRegion, entry.country, scope))) ||
+                return (curRegion && [entry.region].flat().some(name => {
+                    if (!name) return false;
+                    // Legacy province anchors must not expand to the whole community.
+                    const child = nestedArea(entry.country, name);
+                    if (child) return subregion &&
+                        areaKey(child.region, country, 'region') === areaKey(curRegion, country, 'region') &&
+                        areaKey(child.subregion, country, 'subregion') === areaKey(subregion, country, 'subregion');
+                    // Only curated regions may expand a legacy province to its parent.
+                    const target = meta.region ? curRegion : currentLocationData.region;
+                    return target && areaKey(name, entry.country, scope) === areaKey(target, entry.country, scope);
+                })) ||
                     (entry.country === 'United Kingdom' && placeMatches(entry.region, subregion, scope));
             }
             if (scope === 'city') return placeMatches(entry.city, curCity, scope);
@@ -6299,6 +6442,7 @@
     }
     
     const NOM_CACHE_KEY = 'gg_nominatim_en_v1';
+    const NOM_ADDRESS_VERSION = 2;
     const NOM_NEXT_KEY = 'gg_nominatim_next';
     const NOM_MAX_AGE = 7 * 86400000;
     let nextLookup = 0;
@@ -6310,7 +6454,7 @@
             const url = reverseLookupUrl(lat, lng, endpoint || undefined);
             if (!url.startsWith('https://') || signal.aborted) return {};
             const cache = stored ? GM_getValue(NOM_CACHE_KEY, []) : [];
-            const fresh = cache.filter(item => Date.now() - item.time < NOM_MAX_AGE);
+            const fresh = cache.filter(item => item.version === NOM_ADDRESS_VERSION && Date.now() - item.time < NOM_MAX_AGE);
             const hit = fresh.find(item => item.url === url);
             if (hit) return hit.address;
 
@@ -6333,7 +6477,7 @@
             if (!data?.address?.country || signal.aborted) return {};
             const address = nominatimAddress(data.address);
             if (stored) {
-                fresh.push({ url, time: Date.now(), address });
+                fresh.push({ url, time: Date.now(), address, version: NOM_ADDRESS_VERSION });
                 GM_setValue(NOM_CACHE_KEY, fresh.slice(-256));
             }
             return address;
@@ -6346,10 +6490,11 @@
 
     async function geocodePoint(point) {
         const { lat, lng } = point;
+        const panoid = currentPanoid;
         activeNominatimController?.abort();
         const controller = new AbortController();
         activeNominatimController = controller;
-        const google = new Promise((resolve, reject) => {
+        const google = !win.google?.maps?.Geocoder ? Promise.resolve({}) : new Promise((resolve, reject) => {
             sharedGeocoder ||= new win.google.maps.Geocoder();
             sharedGeocoder.geocode({ location: { lat, lng }, language: 'en' }, (results, status) => {
                 if (status === 'OK' && results?.[0]) resolve(results[0].address_components);
@@ -6364,8 +6509,8 @@
         clearTimeout(timer);
         controller.abort();
         if (activeNominatimController === controller) activeNominatimController = null;
-        if (currentLocationData !== point) return;
-        Object.assign(point, resolveAddress(g, n, lat, lng, getCombinedLocationEntry(currentPanoid)), {
+        if (currentLocationData !== point || currentPanoid !== panoid) return;
+        Object.assign(point, resolveAddress(g, n, lat, lng, getCombinedLocationEntry(panoid)), {
             pending: false, retryAfter: g.country && n.country ? Infinity : Date.now() + 10000
         });
         if (currentPanoid) refreshDisplay();

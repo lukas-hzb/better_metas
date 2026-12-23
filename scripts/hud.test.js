@@ -1892,9 +1892,78 @@ test('old cached decisions carry over only for the exact reviewed content', () =
         const systemMetas = structuredClone(cards);
         if (changed) systemMetas[0].title = 'Different';
         storage.gg_kept_meta_pairs = JSON.stringify([previous]);
-        storage.gg_data_cache = JSON.stringify({version:window.DATA_CACHE_VERSION.replace(/:8$/,':7'),systemMetas});
+        storage.gg_data_cache = JSON.stringify({version:window.DATA_CACHE_VERSION.replace(/:\d+$/,':7'),systemMetas});
         assert.equal(window.loadCachedDataSnapshot(),null);
         assert.equal(storage.gg_data_cache,undefined);
         assert.deepEqual(JSON.parse(storage.gg_kept_meta_pairs),[changed ? previous : current]);
+    }
+});
+
+test('only explicit areas may use inferred parents and the cache distinguishes a verified pair', () => {
+    const {window} = loadHud({}, `
+        metasData = [
+            {id:'province',country:'Spain',scope:'region'},
+            {id:'community',country:'Spain',scope:'region'},
+            {id:'named',country:'Spain',scope:'region',region:'Galicia'},
+            {id:'refined',country:'Spain',scope:'region',subregions:[{region:'Galicia',name:'A Coruña'}]}
+        ];
+        systemLocationMap = {
+            one:{metas:['province'],country:'Spain',region:'A Coruña'},
+            two:{metas:['community'],country:'Spain',region:'Galicia'}
+        };
+        rebuildMetaIndexes();
+        window.at = (region, subregion) => {
+            currentLocationData = {country:'Spain',lat:43,lng:-8,region,subregion};
+            return evaluateProximityMetas().map(m=>m.id).sort().join();
+        };
+    `);
+    assert.equal(window.at('A Coruña'), 'named,province');
+    assert.equal(window.at('Galicia','A Coruña'), 'community,named,province,refined');
+    assert.equal(window.at('A Coruña'), 'named,province');
+    assert.equal(window.at('Galicia','Pontevedra'), 'community,named');
+    assert.equal(window.at('Catalonia','A Coruña'), '');
+});
+
+test('Nominatim alone works when the Google Maps geocoder is unavailable', async () => {
+    const ctx = loadHud({}, `
+        refreshDisplay = () => {};
+        window.run = async () => {
+            currentPanoid = 'test';
+            currentLocationData = {lat:47.83972,lng:22.68133,pending:true};
+            await geocodePoint(currentLocationData);
+            return getCurrentLocationSnapshot();
+        };
+    `);
+    Object.assign(ctx, {AbortController, setTimeout, clearTimeout, fetch: async () => ({
+        json: async () => ({address:{country:'Hungary',country_code:'hu',
+            state:'Great Plain and North',county:'Szabolcs-Szatmár-Bereg'}})
+    })});
+    const result = await ctx.window.run();
+    assert.equal(result.region,'North Great Plain');
+    assert.equal(result.subregion,'Szabolcs-Szatmár-Bereg');
+});
+
+test('all stored panorama predictions survive the offline address fallback', () => {
+    const {system,users,locations,links} = require('./validate_data').loadData();
+    const {window} = loadHud({}, `
+        window.setup = (cards,system,user) => {
+            systemLocationMap = system;
+            userLocationMap = user;
+            metasData = cards;
+            rebuildMetaIndexes();
+        };
+        window.compare = id => {
+            const row = getCombinedLocationEntry(id);
+            const {lat,lng} = row;
+            currentLocationData = row;
+            const direct = evaluateProximityMetas().map(m=>m.id).join();
+            currentLocationData = {lat,lng,...resolveAddress({}, {}, lat,lng,row)};
+            lastProximityCacheKey = null;
+            return direct === evaluateProximityMetas().map(m=>m.id).join();
+        };
+    `);
+    window.setup([...system,...users],locations,links);
+    for (const id of new Set([...Object.keys(locations),...Object.keys(links)])) {
+        assert.ok(window.compare(id),id);
     }
 });

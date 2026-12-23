@@ -78,7 +78,9 @@ test('location merge preserves previous links and extra fields including legacy 
 test('location merge preserves curated coordinates and address fields', () => {
     const locations = { a: { metas: ['old'], lat: 0, lng: 0, country: 'Custom', region: 'Custom Region', city: null } };
     mergeLocation(locations, 'a', { metaId: 'new', country: 'Guide' }, { lat: 1, lng: 2, country: 'Guide', region: null, city: 'New City' });
-    assert.deepEqual(locations.a, { metas: ['old', 'new'], lat: 0, lng: 0, country: 'Custom', region: 'Custom Region', city: 'New City' });
+    assert.deepEqual(locations.a, { metas: ['old', 'new'], lat: 0, lng: 0, country: 'Custom', region: 'Custom Region', city: null });
+    mergeLocation(locations, 'a', { metaId: 'new', country: 'Custom' }, {country:'Custom', region:'Custom Region', city:'Same country'});
+    assert.equal(locations.a.city, 'Same country');
 });
 
 test('maps parser accepts zero and rejects invalid coordinates and malformed encoding', () => {

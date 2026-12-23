@@ -29742,7 +29742,13 @@
         "description": "Bilingual signs in Basque, a language isolate, are concentrated In the western half of the Pyr\u00e9n\u00e9es-Atlantiques department, bordering the Basque speaking regions in Spain. Common letters include K, X and Z. On directional signs, it\u2019s written with a thinner font, which is unique within all minority languages in France.\nThe word for street is karrika, in contrast to \u201ckalea\u201d in the Spanish Basque country.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/france/2_basque.png",
-        "scope": "region"
+        "scope": "region",
+        "subregions": [
+          {
+            "region": "Nouvelle-Aquitaine",
+            "name": "Pyr\u00e9n\u00e9es-Atlantiques"
+          }
+        ]
       },
       {
         "id": "meta_france_rDFi",
@@ -31581,7 +31587,13 @@
         "description": "If you see a blue or green street sign shaped like an arrow, attached to a utility pole or street light, you are likely to be in the county of Szabolcs-Szatm\u00e1r-Bereg.",
         "note": "Blue arrow-shaped street signs can also be found in Dunakeszi, north of Budapest. However, those are attached to blue sign posts.",
         "imageUrl": "https://www.plonkit.net/images/hungary/hu_bluegreenarrowstreetsignsonutilitypolesthistitleistoodamnlong.png",
-        "scope": "region"
+        "scope": "region",
+        "subregions": [
+          {
+            "region": "North Great Plain",
+            "name": "Szabolcs-Szatm\u00e1r-Bereg"
+          }
+        ]
       },
       {
         "id": "meta_hungary_Ad5o",
@@ -32267,7 +32279,11 @@
         "description": "In the north of counties Sligo and Leitrim you can find distinctive tabletop mountains.\nNote that the mountains in the image are just an example, many of the mountains in this area have the same sort of shape.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/ireland/Tabletop_mountains.png",
-        "scope": "region"
+        "scope": "region",
+        "region": [
+          "Sligo",
+          "Leitrim"
+        ]
       },
       {
         "id": "meta_ireland_Y78L",
@@ -41503,7 +41519,17 @@
         "description": "The mountain range of Sierra Nevada features snowy peaks through the months of November and May. Sierra Nevada is the only mountain range in south Spain with snow during most of the year.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/spain/Sierra_nevada.png",
-        "scope": "region"
+        "scope": "region",
+        "subregions": [
+          {
+            "region": "Andalusia",
+            "name": "Almer\u00eda"
+          },
+          {
+            "region": "Andalusia",
+            "name": "Granada"
+          }
+        ]
       },
       {
         "id": "meta_spain_2KLU",
@@ -41712,7 +41738,8 @@
         "description": "Galician towns frequently use signs with a green or blue strip at the top featuring the name of the municipality.",
         "note": "\u201cConcello\u201d is the Galician word for municipality, and exclusive to the region.",
         "imageUrl": "https://www.plonkit.net/images/spain/Galicia_concello.png",
-        "scope": "region"
+        "scope": "region",
+        "region": "Galicia"
       },
       {
         "id": "meta_spain_H9Dc",
@@ -41980,7 +42007,33 @@
         "description": "You can sometimes find a special Generation 3 antenna with a distinctive white top, similar to the one found in Gibraltar.\nThis antenna is found in the eastern half of Andalusia and in the provinces of Huesca and Lleida in the northeast of the country.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/spain/White_tip_antenna.png",
-        "scope": "region"
+        "scope": "region",
+        "subregions": [
+          {
+            "region": "Andalusia",
+            "name": "Granada"
+          },
+          {
+            "region": "Andalusia",
+            "name": "Ja\u00e9n"
+          },
+          {
+            "region": "Andalusia",
+            "name": "Almer\u00eda"
+          },
+          {
+            "region": "Andalusia",
+            "name": "M\u00e1laga"
+          },
+          {
+            "region": "Aragon",
+            "name": "Huesca"
+          },
+          {
+            "region": "Catalonia",
+            "name": "Lleida"
+          }
+        ]
       },
       {
         "id": "meta_spain_XXLv",
@@ -42292,7 +42345,17 @@
         "description": "In Do\u00f1ana National Park, southwest of Seville, you will find this rare and unique car meta.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/spain/Spain-Donona-NP-car.png",
-        "scope": "region"
+        "scope": "region",
+        "subregions": [
+          {
+            "region": "Andalusia",
+            "name": "Huelva"
+          },
+          {
+            "region": "Andalusia",
+            "name": "Seville"
+          }
+        ]
       }
     ]
   },
@@ -58198,7 +58261,11 @@
         "description": "Lamps in Minas Gerais and Goias will often feature two parts to them. They can also be found in Rio Grande do Norte, Cear\u00e1, Rio Grande do Sul as well as the Federal District.",
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/brazil/br_twopartlamp.png",
-        "scope": "region"
+        "scope": "region",
+        "region": [
+          "Minas Gerais",
+          "Goi\u00e1s"
+        ]
       },
       {
         "id": "meta_brazil_s2pM",

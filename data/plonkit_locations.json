@@ -18745,7 +18745,10 @@
     "region": "North Hungary",
     "city": null,
     "road": "Szabads\u00e1g \u00fat",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Heves",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "W4d5IPH5I8O5KxzsIDT_KA": {
     "metas": [
@@ -18766,10 +18769,12 @@
     "lat": 47.1888879,
     "lng": 19.9992242,
     "country": "Hungary",
-    "region": "Central Hungary",
+    "region": "Pest",
     "city": null,
     "road": "Cegl\u00e9di \u00fat",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "Io5k5Zu1KZZqqXJO6R8mNg": {
     "metas": [
@@ -18781,7 +18786,10 @@
     "region": "South Great Plain",
     "city": null,
     "road": "55",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "B\u00e1cs-Kiskun",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "EffVk4ARFe5eNFUQSh1YAQ": {
     "metas": [
@@ -18793,7 +18801,10 @@
     "region": "Central Transdanubia",
     "city": null,
     "road": "8303",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Veszpr\u00e9m",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "6bjJ-PLDdSxUgdLJb9Eg5w": {
     "metas": [
@@ -18805,7 +18816,10 @@
     "region": "Central Transdanubia",
     "city": null,
     "road": "Erkel Ferenc utca",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Fej\u00e9r",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "S_vFpItTeHGDkgQQAtq6JQ": {
     "metas": [
@@ -18817,7 +18831,10 @@
     "region": "North Hungary",
     "city": null,
     "road": "Darazs\u00e9 d\u0171l\u0151",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Borsod-Aba\u00faj-Zempl\u00e9n",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "OG1aVQJltpKL7j1HZTfTZw": {
     "metas": [
@@ -18829,7 +18846,10 @@
     "region": "Southern Transdanubia",
     "city": null,
     "road": "6508",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Somogy",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "Hn5-oEdkO7_kSZOByjc8rg": {
     "metas": [
@@ -18838,10 +18858,12 @@
     "lat": 47.0246283,
     "lng": 19.7803672,
     "country": "Hungary",
-    "region": "Central Hungary",
+    "region": "Pest",
     "city": null,
     "road": "Czifra-Kov\u00e1cs Lajos utca",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "qUuV4s6GakDRUHsiAmcOIg": {
     "metas": [
@@ -18853,7 +18875,10 @@
     "region": "North Great Plain",
     "city": null,
     "road": "493",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Szabolcs-Szatm\u00e1r-Bereg",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "x_ia3S3xHwuoPu87XAlhWw": {
     "metas": [
@@ -18865,7 +18890,10 @@
     "region": "Western Transdanubia",
     "city": null,
     "road": "Szent M\u00e1rton utca",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Gy\u0151r-Moson-Sopron",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "4zPIS9TWj1-NOJW9S76xfg": {
     "metas": [
@@ -18877,7 +18905,10 @@
     "region": "North Great Plain",
     "city": null,
     "road": "J\u00f3kai k\u00f6z",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Szabolcs-Szatm\u00e1r-Bereg",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "2Ebx8lUttroaf1Ua7UDqcA": {
     "metas": [
@@ -18889,7 +18920,10 @@
     "region": "North Hungary",
     "city": null,
     "road": "2519",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Borsod-Aba\u00faj-Zempl\u00e9n",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "u8rLhnNYdP8dr0H6RyXHxg": {
     "metas": [
@@ -18901,7 +18935,10 @@
     "region": "North Great Plain",
     "city": null,
     "road": "33",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Hajd\u00fa-Bihar",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "nNJFto4Q5PSJas5S4Y6bQQ": {
     "metas": [
@@ -18913,7 +18950,10 @@
     "region": "North Hungary",
     "city": null,
     "road": "27",
-    "nominatimCountry": "Hungary"
+    "nominatimCountry": "Hungary",
+    "subregion": "Borsod-Aba\u00faj-Zempl\u00e9n",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "Qo-74dhh0MqXIHilqySrxA": {
     "metas": [
@@ -19222,10 +19262,12 @@
     "lat": 53.2882102,
     "lng": -6.618445,
     "country": "Ireland",
-    "region": "The Municipal District of Naas",
+    "region": "Kildare",
     "city": null,
     "road": null,
-    "nominatimCountry": "Ireland"
+    "nominatimCountry": "Ireland",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "dWfZ-SUvn4mEH5JrrjtdGA": {
     "metas": [
@@ -19234,10 +19276,12 @@
     "lat": 53.74482,
     "lng": -7.7535125,
     "country": "Ireland",
-    "region": "Longford Municipal District",
+    "region": "Longford",
     "city": null,
     "road": "Allenagh Roundabout",
-    "nominatimCountry": "Ireland"
+    "nominatimCountry": "Ireland",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "560WisfyCs4UN8hnmjpEFw": {
     "metas": [
@@ -19246,10 +19290,12 @@
     "lat": 52.614334,
     "lng": -9.411615,
     "country": "Ireland",
-    "region": "West Clare Municipal District",
+    "region": "Clare",
     "city": null,
     "road": "N67",
-    "nominatimCountry": "Ireland"
+    "nominatimCountry": "Ireland",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "y6JARIGOE9QBg3LozD2iuQ": {
     "metas": [
@@ -19258,10 +19304,12 @@
     "lat": 53.0439778,
     "lng": -8.9330926,
     "country": "Ireland",
-    "region": "West Clare Municipal District",
+    "region": "Clare",
     "city": null,
     "road": null,
-    "nominatimCountry": "Ireland"
+    "nominatimCountry": "Ireland",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "x-T5ZDnNBLvYnEa0nr1oGw": {
     "metas": [
@@ -23565,7 +23613,10 @@
     "region": "Catalonia",
     "city": null,
     "road": "GI-503",
-    "nominatimCountry": "Spain"
+    "nominatimCountry": "Spain",
+    "subregion": "Girona",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "VgBhwOy3XjztC5bRyJo_og": {
     "metas": [
@@ -23577,7 +23628,10 @@
     "region": "Andalusia",
     "city": null,
     "road": "Autov\u00eda de Sevilla a Almer\u00eda por Granada",
-    "nominatimCountry": "Spain"
+    "nominatimCountry": "Spain",
+    "subregion": "Granada",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "2EQoBvvCLyGDdzXZMQ5VKw": {
     "metas": [
@@ -23589,7 +23643,10 @@
     "region": "Catalonia",
     "city": null,
     "road": "Eix Pirinenc",
-    "nominatimCountry": "Spain"
+    "nominatimCountry": "Spain",
+    "subregion": "Lleida",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "gsx4d-W9lx-sQyLCqtMXow": {
     "metas": [
@@ -23625,7 +23682,10 @@
     "region": "Andalusia",
     "city": null,
     "road": "Carretera de Baza a Hu\u00e9scar por Benamaurel",
-    "nominatimCountry": "Spain"
+    "nominatimCountry": "Spain",
+    "subregion": "Granada",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "UJ_4_6G1QQ1zO4TwOnq19w": {
     "metas": [
@@ -23685,7 +23745,10 @@
     "region": "Andalusia",
     "city": null,
     "road": "Raya Real",
-    "nominatimCountry": "Spain"
+    "nominatimCountry": "Spain",
+    "subregion": "Huelva",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "3EEpJFnVWCo3rEoxo2xJvg": {
     "metas": [
@@ -37189,49 +37252,61 @@
     "lat": -4.112432,
     "lng": 39.624391,
     "country": "Kenya",
-    "region": "Coast",
+    "region": "Kwale",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_kenya_2BIS"
-    ]
+    ],
+    "subregion": "Matuga",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "GIZ0NvS1m60wUrWT4sFcRg": {
     "lat": -1.083241,
     "lng": 35.932006,
     "country": "Kenya",
-    "region": "Rift Valley",
+    "region": "Narok",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_kenya_1b3E"
-    ]
+    ],
+    "subregion": "Narok North",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "U64sZNa_JX6bOhzwsTJc_w": {
     "lat": -0.529803,
     "lng": 34.738588,
     "country": "Kenya",
-    "region": "Nyanza",
+    "region": "Homa Bay County",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_kenya_keVS"
-    ]
+    ],
+    "subregion": "Kasipul",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "9ObEI2qjzFL3VTXtBqcodg": {
     "lat": 0.810584,
     "lng": 34.49221,
     "country": "Kenya",
-    "region": "Western",
+    "region": "Bungoma County",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_kenya_A27G"
-    ]
+    ],
+    "subregion": "Cheptais",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "mYncBI4c-rqHmrGtvi7vlQ": {
     "lat": -3.623238,
@@ -49838,85 +49913,106 @@
     "lat": 47.1765642,
     "lng": 18.80994,
     "country": "Hungary",
-    "region": null,
+    "region": "Central Transdanubia",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_hungary_PvaK"
-    ]
+    ],
+    "subregion": "Fej\u00e9r",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "lyGHewQbh_nmuqTxRy8DxQ": {
     "lat": 47.7241722,
     "lng": 20.3412838,
     "country": "Hungary",
-    "region": null,
+    "region": "North Hungary",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_hungary_Vhaj"
-    ]
+    ],
+    "subregion": "Heves",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "jp680M6m9bFh-AnZqortGA": {
     "lat": 46.445648,
     "lng": 16.8206862,
     "country": "Hungary",
-    "region": null,
+    "region": "Western Transdanubia",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_hungary_eBWy"
-    ]
+    ],
+    "subregion": "Zala",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "srwyQdFFMuFDEpPJqgp8EA": {
     "lat": 46.2611667,
     "lng": 20.1438266,
     "country": "Hungary",
-    "region": null,
+    "region": "South Great Plain",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_hungary_N7yw"
-    ]
+    ],
+    "subregion": "Csongr\u00e1d-Csan\u00e1d",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "th50roHT_cWDrCrh27H6AQ": {
     "lat": 46.2585822,
     "lng": 20.1428534,
     "country": "Hungary",
-    "region": null,
+    "region": "South Great Plain",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_hungary_Tbty"
-    ]
+    ],
+    "subregion": "Csongr\u00e1d-Csan\u00e1d",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "g2pvC6WhHQ60_QF-xaftGA": {
     "lat": 47.7301932,
     "lng": 21.6796284,
     "country": "Hungary",
-    "region": null,
+    "region": "North Great Plain",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_hungary_XwNR"
-    ]
+    ],
+    "subregion": "Szabolcs-Szatm\u00e1r-Bereg",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "7FzdpSfwbCur45pnmzKSVg": {
     "lat": 46.9060321,
     "lng": 17.8944136,
     "country": "Hungary",
-    "region": null,
+    "region": "Central Transdanubia",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_hungary_C5sq"
-    ]
+    ],
+    "subregion": "Veszpr\u00e9m",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "XsG3AvU4oohD3701VPacDA": {
     "lat": 39.183959,
@@ -56664,13 +56760,16 @@
     "lat": 41.224517,
     "lng": 1.728312,
     "country": "Spain",
-    "region": null,
+    "region": "Catalonia",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_spain_lQAo"
-    ]
+    ],
+    "subregion": "Barcelona",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "VtTGrQMjBiSxhgUaq_oc8Q": {
     "lat": 43.382052,
@@ -57048,13 +57147,16 @@
     "lat": 43.095054,
     "lng": -8.916547,
     "country": "Spain",
-    "region": "A Coru\u00f1a",
+    "region": "Galicia",
     "city": null,
     "road": null,
     "nominatimCountry": null,
     "metas": [
       "meta_spain_Sxg8"
-    ]
+    ],
+    "subregion": "A Coru\u00f1a",
+    "areaSource": "Nominatim",
+    "areaCheckedAt": "2026-12-23"
   },
   "Q11GCg4bvPvBEXM7Yw9MVg": {
     "lat": 43.526515,

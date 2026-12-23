@@ -1,6 +1,6 @@
 const https = require('https');
 const fs = require('node:fs');
-const { normalizeCountry, reverseLookupUrl, nominatimAddress, resolveAddress } = require('../geoguessr-meta.user.js');
+const { normalizeCountry, reverseLookupUrl, nominatimAddress, resolveAddress, fillLocationGaps } = require('../geoguessr-meta.user.js');
 const path = require('path');
 const { getArg, getLowerCaseArg, parseIntArg } = require('./cli_utils');
 const { readJson, writeJsonAscii } = require('./json_utils');
@@ -179,12 +179,13 @@ function mergeLocation(locationsData, panoid, task, location) {
     const metas = [...(Array.isArray(previous) ? previous : existing.metas || [])];
     if (!metas.includes(task.metaId)) metas.push(task.metaId);
 
-    locationsData[panoid] = {
-        ...existing,
-        ...Object.fromEntries(Object.entries(location).map(([key, value]) => [key, existing[key] ?? value])),
-        metas,
-        country: existing.country ?? task.country,
-    };
+    const merged = { ...existing, metas };
+    if (fillLocationGaps(merged, location) && location.addressSource && !existing.region && !existing.road && !existing.city) {
+        merged.addressSource = location.addressSource;
+        merged.geocodedAt = location.geocodedAt;
+    }
+    merged.country ??= task.country;
+    locationsData[panoid] = merged;
 }
 
 async function main() {
@@ -255,15 +256,8 @@ async function main() {
         }
         if (existing && typeof existing.lat === 'number' && Number.isFinite(existing.lat)
             && typeof existing.lng === 'number' && Number.isFinite(existing.lng)) {
-            mergeLocation(locationsData, parsed.panoid, task, {
-                lat: existing.lat,
-                lng: existing.lng,
-                country: task.country,
-                region: existing.region ?? null,
-                city: existing.city ?? null,
-                road: existing.road ?? null,
-                nominatimCountry: existing.nominatimCountry ?? null,
-            });
+            // The complete saved row already exists. Only add the link.
+            mergeLocation(locationsData, parsed.panoid, task, {});
             linkedCached += 1;
             continue;
         }

@@ -14,6 +14,17 @@ Each source has a pair of files in `data/`.
 
 Keep stable IDs across refreshes. Verify country, region, subregion and road before changing a scope. Keep unconfirmed addresses empty.
 
+### Geographic matching
+
+The HUD requests English addresses from the Google Maps geocoder on the page and from Nominatim. The guide importer uses Nominatim alone and requires no Google API key. Both paths use the address adapters and `resolveAddress` in `geoguessr-meta.user.js`. Keep provider-specific fields in those adapters.
+
+- A country conflict suppresses geographic predictions. Direct panorama links remain available.
+- Compare each level by its country-specific key. On agreement, keep Google's display spelling for places and the matching Nominatim names for roads. A single available provider can supply a missing value. A disagreement leaves that field empty.
+- A saved panorama can fill missing levels when its parents agree. Never copy a street from a conflicting city. Use `fillLocationGaps` to extend stored rows. Fields marked with `areaSource` and `areaCheckedAt` document the region and subregion check only.
+- An explicit region on a card overrides its example addresses. A legacy province can identify the parent of an explicitly regional card. A refined card requires both address levels. The [Spanish INE](https://www.ine.es/en/daco/daco42/codmun/cod_ccaa_provincia_en.htm) and [Hungarian KSH](https://www.ksh.hu/regionalatlas_regions?lang=hu) provide the province and county groupings.
+
+Run `npm test` to replay the stored panoramas without network requests. Live reverse geocoding is separate. Reuse cached responses and respect the service's rate limits.
+
 ## Report a Bug or Propose a Feature
 
 Search [existing issues](https://github.com/lukas-hzb/better_metas/issues) before opening a new one. For a bug report, include:

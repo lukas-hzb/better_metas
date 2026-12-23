@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const {readJson} = require('./json_utils');
 const {isDeepStrictEqual} = require('node:util');
 const {loadData, validateData, validPano, text, coordinate} = require('./validate_data');
-const {normalizeCountry, areaKey} = require('../geoguessr-meta.user.js');
+const {normalizeCountry, fillLocationGaps} = require('../geoguessr-meta.user.js');
 
 function requireValid(value, message) {
     if (!value) throw new Error(message);
@@ -49,13 +49,10 @@ function applySubmission(data, submission) {
     for (const existing of [row,known]) {
         if (!existing) continue;
         if (existing.country) requireValid(normalizeCountry(existing.country, existing.lat, existing.lng) === country, 'Country mismatch');
-        for (const key of ['region','subregion','city']) {
-            if (existing[key] && input[key]) requireValid(areaKey(existing[key],country,key) === areaKey(input[key],country,key), 'Address conflict');
-        }
         if (existing.lat != null) requireValid(Math.abs(existing.lat-input.lat) <= 0.00001 &&
             Math.abs(existing.lng-input.lng) <= 0.00001, 'Panorama coordinates differ');
+        requireValid(fillLocationGaps(existing === row ? row : {...existing}, input), 'Address conflict');
     }
-    for (const key of fields) if (input[key] != null) row[key] ??= input[key];
     row.metas = [...new Set([...(row.metas || []),...ids])];
     const result = {...data,users,links:{...data.links,[panoid]:row},stats:null};
     const report = validateData(result);
