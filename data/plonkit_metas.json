@@ -28298,16 +28298,6 @@
         "note": "",
         "imageUrl": "https://www.plonkit.net/images/faroe-islands/fo_boat.png",
         "scope": "unique"
-      },
-      {
-        "id": "meta_faroe_islands_local_semom",
-        "country": "Faroe Islands",
-        "section": "Step 1",
-        "title": "Iceland Features",
-        "description": "Directional signs are yellow with a thin white border, identical to the ones in Iceland.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/faroe-islands/fo6.png",
-        "scope": "countrywide"
       }
     ]
   },
