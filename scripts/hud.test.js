@@ -1080,6 +1080,26 @@ test('duplicate detection compares original image paths and counts distinct pano
     assert.doesNotMatch(card, /if kept/);
 });
 
+test('LATEST requires two distinct explicit calendar dates and stays in duplicate review', () => {
+    const ctx = loadHud({}, 'Object.assign(window, { duplicateCard, renderMetaPreview });');
+    ctx.Date = Date;
+    const { window } = ctx;
+    const cards = (a, b) => {
+        const metas = [{ id: 'meta_1700000000000_a', addedAt: a }, { id: 'meta_1800000000000_b', addedAt: b }];
+        return metas.map((_, index) => window.duplicateCard({ metas }, index));
+    };
+    const date = '2026-01-01';
+    const older = '2025-12-31';
+    const badge = /gg-meta-badge gg-meta-badge-predicted" title="Added 2026-01-01">LATEST</;
+    assert.deepEqual(cards(date, older).map(html => badge.test(html)), [true, false]);
+    assert.deepEqual(cards(older, date).map(html => badge.test(html)), [false, true]);
+    for (const other of [date, undefined, null, '', '2025-02-29', '2025-13-01', '2025-1-2', 'invalid']) {
+        assert.doesNotMatch(cards(date, other).join(''), /LATEST/);
+    }
+    assert.doesNotMatch(cards(undefined, undefined).join(''), /LATEST/);
+    assert.doesNotMatch(window.renderMetaPreview({ addedAt: date }, 'Example'), /LATEST/);
+});
+
 test('duplicate text suggestions require evidence beyond a repeated title or shared location', () => {
     const { window } = loadHud({}, `
         systemLocationMap = { shared: ['first', 'unrelated'] };
@@ -1228,6 +1248,164 @@ test('missing duplicate decisions are pruned only with complete data and an idle
     assert.equal(ctx.window.decisions(true, true), 1);
     assert.equal(ctx.window.decisions(true, false), 0);
     assert.deepEqual(storage, {});
+});
+
+function loadRevisionHud(gm = { gg_gh_token: 'fixture' }) {
+    const ctx = loadHud({}, `
+        Object.assign(window, {fetchLocationData, readRevision, storeRevision, updateGitHubJsonFileIfChanged});
+        withGitHubWriteLock = operation => operation();
+        getGitHubJsonFile = async () => ({content: [], sha: 'file'});
+        putGitHubJsonFile = async () => ({commit: {sha: window.written}});
+        githubApiRequest = (url, token) => window.api(url, token);
+        requestRawText = (url, file) => window.raw(url, file);
+        wait = async delay => window.delays.push(delay);
+        showMutationError = (title, error) => window.errors.push([title, error.message]);
+        syncPanoidForUserAction = () => {};
+    `);
+    const {window} = ctx;
+    ctx.document.getElementById = () => null;
+    ctx.localStorage.removeItem = () => {};
+    ctx.GM_getValue = (key, fallback) => gm[key] ?? fallback;
+    ctx.GM_setValue = (key, value) => { gm[key] = value; };
+    ctx.GM_getResourceText = key => key.endsWith('Locations') ? '{}' :
+        '[{"country":"Test","metas":[{"id":"bundled"}]}]';
+    window.errors = [];
+    window.delays = [];
+    window.urls = [];
+    window.files = {
+        'data/plonkit_metas.json': [{country:'Test', metas:[{id:'keep'}]}],
+        'data/alm_metas.json': [{country:'Test', metas:[]}],
+        'data/user_metas.json': [],
+        'data/user_locations.json': {},
+        'data/plonkit_locations.json': {pano:{metas:['keep']}},
+        'data/alm_locations.json': {}
+    };
+    window.raw = (url, file) => {
+        window.urls.push(url);
+        return { status: 200, responseText: JSON.stringify(window.files[file]) };
+    };
+    return window;
+}
+
+test('an expired token only falls back to public reads with the same revision checks', async () => {
+    const app = loadRevisionHud();
+    const tokens = [];
+    app.storeRevision({sha:'a'.repeat(40), pending:['removed']});
+    app.api = (url, token) => {
+        tokens.push(token);
+        if (token) throw Object.assign(new Error('Invalid credentials'), {status:401});
+        return url.includes('/compare/') ? {status:'ahead'} : {object:{sha:'b'.repeat(40)}};
+    };
+    await app.fetchLocationData();
+    assert.deepEqual(tokens, ['fixture', '', '']);
+    assert.ok(app.getMetaById('keep'));
+    assert.equal(app.readRevision().pending.length, 0);
+});
+
+test('missing user files cannot silently confirm a deletion', async () => {
+    const app = loadRevisionHud();
+    const sha = 'a'.repeat(40);
+    app.api = () => ({object:{sha}});
+    app.storeRevision({sha, pending:['old']});
+    const load = app.raw;
+    app.raw = (url, file) => file.endsWith('user_metas.json') ? {status:404} : load(url, file);
+    await app.fetchLocationData();
+    assert.equal(app.errors.length, 1);
+    assert.equal(app.readRevision().pending.length, 1);
+    assert.equal(app.getMetaById('keep'), undefined);
+});
+
+test('a saved commit rejects stale branch heads and pins every file to a verified successor', async () => {
+    const app = loadRevisionHud();
+    const old = 'a'.repeat(40), written = 'b'.repeat(40), newer = 'c'.repeat(40);
+    app.written = written;
+    await app.updateGitHubJsonFileIfChanged('file', 'fixture', x => x, () => ['changed'], 'edit');
+    assert.equal(app.readRevision().sha, written);
+    const heads = [old, newer];
+    app.api = url => {
+        if (url.includes('/git/ref/')) return {object: {sha: heads.shift()}};
+        assert.ok(url.includes('/compare/' + written + '...'));
+        return {status: url.includes(newer) ? 'ahead' : 'behind'};
+    };
+    await app.fetchLocationData();
+    assert.deepEqual(app.delays, [2500]);
+    assert.equal(new Set(app.urls).size, 6);
+    assert.ok(app.urls.every(url => url.includes('/' + newer + '/data/')));
+    assert.equal(app.readRevision().sha, newer);
+    assert.ok(app.getMetaById('keep'));
+    assert.deepEqual(app.errors, []);
+});
+
+test('multiple merges survive reload, stale cards and stale links without accepting partial data', async () => {
+    const {window, gm, write, confirm} = loadMutationHud();
+    const first = window.deleteAdminMeta('target');
+    confirm();
+    await Promise.resolve();
+    window.select('target');
+    const second = window.deleteAdminMeta();
+    confirm();
+    write.resolve();
+    await Promise.all([first, second]);
+
+    const app = loadRevisionHud(gm);
+    assert.deepEqual(Array.from(app.readRevision().pending), ['old', 'target']);
+    assert.equal(app.applyInitialDataSnapshot(), false);
+    const sha = 'd'.repeat(40);
+    let tries = 0;
+    app.api = () => {
+        tries++;
+        app.files['data/user_metas.json'] = tries === 1 ? [{id:'old'}] : [];
+        app.files['data/alm_locations.json'] = tries === 2 ? {pano:{metas:['target']}} : {};
+        return {object:{sha}};
+    };
+    await app.fetchLocationData();
+    assert.equal(tries, 3);
+    assert.deepEqual(app.delays, [2500, 5000]);
+    assert.equal(app.readRevision().pending.length, 0);
+    assert.equal(app.getMetaById('old'), undefined);
+    const reloaded = loadRevisionHud(gm);
+    assert.equal(reloaded.applyInitialDataSnapshot(), true);
+    assert.ok(reloaded.getMetaById('keep'));
+    assert.equal(reloaded.getMetaById('bundled'), undefined);
+});
+
+test('persistent stale responses warn once and manual retry can recover without losing pending checks', async () => {
+    const app = loadRevisionHud();
+    const sha = 'e'.repeat(40);
+    app.api = () => ({object:{sha}});
+    await app.fetchLocationData();
+    app.storeRevision({sha, pending:['old']});
+    app.files['data/plonkit_metas.json'] = [{country:'Test',metas:[{id:'old'}]}];
+    await app.fetchLocationData();
+    assert.equal(app.errors.length, 1);
+    assert.match(app.errors[0][1], /Click the HUD status/);
+    assert.equal(app.readRevision().pending.length, 1);
+    assert.ok(app.getMetaById('keep'));
+    assert.equal(app.getMetaById('old'), undefined);
+    app.files['data/plonkit_metas.json'] = [{country:'Test',metas:[{id:'keep'}]}];
+    await app.fetchLocationData();
+    assert.equal(app.readRevision().pending.length, 0);
+    assert.equal(app.errors.length, 1);
+});
+
+test('another tab advancing the revision during a download invalidates all six responses', async () => {
+    const app = loadRevisionHud();
+    const old = 'a'.repeat(40), next = 'b'.repeat(40);
+    let head = old;
+    app.api = () => ({object:{sha:head}});
+    const load = app.raw;
+    app.raw = (url, file) => {
+        if (head === old) {
+            head = next;
+            app.storeRevision({sha:next, pending:['deleted']});
+        }
+        return load(url, file);
+    };
+    await app.fetchLocationData();
+    assert.deepEqual(app.delays, [2500]);
+    assert.equal(app.readRevision().sha, next);
+    assert.equal(app.urls.length, 12);
+    assert.equal(app.readRevision().pending.length, 0);
 });
 
 test('data loading retains the API fallback for user files and requires system files', async () => {

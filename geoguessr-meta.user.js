@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.12.2
+// @version      0.12.4
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -285,6 +285,7 @@
     const MAGNIFIER_ENABLED_KEY = 'gg_image_magnifier_enabled';
     const DUELS_ENABLED_KEY = 'gg_duels_hud_enabled';
     const PENDING_LOCAL_CHANGES_STORAGE_KEY = 'gg_pending_local_changes';
+    const REVISION_KEY = `gg_revision:${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}`;
     const DATA_CACHE_STORAGE_KEY = 'gg_data_cache';
     const DATA_CACHE_VERSION = `${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}:8`;
     const ACTIVE_SCOPES_STORAGE_KEY = 'gg_active_scopes';
@@ -694,6 +695,9 @@
                 clearStoredValue(DATA_CACHE_STORAGE_KEY);
                 return null;
             }
+            const revision = readRevision();
+            if (revision.pending.length || (revision.sha && cached.revision !== revision.sha) ||
+                (!cached.revision && hasSavedGitHubToken())) return null;
             return normalizeDataSnapshot(cached);
         } catch (err) {
             console.warn('[BetterMetas] Invalid cached data snapshot:', err);
@@ -708,6 +712,7 @@
         try {
             writeStoredValue(DATA_CACHE_STORAGE_KEY, JSON.stringify({
                 version: DATA_CACHE_VERSION,
+                revision: snapshot.revision,
                 timestamp: Date.now(),
                 userLocationMap: snapshot.userLocationMap || {},
                 systemLocationMap: snapshot.systemLocationMap || {},
@@ -734,6 +739,10 @@
 
     function applyInitialDataSnapshot() {
         const cached = loadCachedDataSnapshot();
+        // The script's bundled files can predate merges by months.
+        const revision = readRevision();
+        const allowBundle = !revision.sha && !revision.pending.length && !hasSavedGitHubToken();
+        if (!cached?.systemMetas.length && !allowBundle) return false;
         const initial = cached?.systemMetas.length ? cached : loadBundledDataSnapshot();
         if (!initial?.systemMetas.length) return false;
 
@@ -943,11 +952,13 @@
         return detail && !text.includes(detail) ? [text, detail].filter(Boolean).join(' ') : text;
     }
 
-    function renderMetaPreview(meta, title, comparison = false) {
+    function renderMetaPreview(meta, title, comparedWith = null) {
+        const latest = comparedWith && isLaterAddition(meta.addedAt, comparedWith.addedAt);
+        const badge = latest ? `<span class="gg-meta-badge gg-meta-badge-predicted" title="Added ${meta.addedAt}">LATEST</span>` : '';
         return `
-            <div class="gg-meta-item-title">${escapeHtml(title)}</div>
-            ${renderMetaImage(meta.imageUrl, false, comparison)}
-            <div class="gg-meta-description">${escapeHtml(clueDescription(meta))}${comparison && meta.note
+            <div class="gg-meta-item-title">${escapeHtml(title)}${badge}</div>
+            ${renderMetaImage(meta.imageUrl, false, Boolean(comparedWith))}
+            <div class="gg-meta-description">${escapeHtml(clueDescription(meta))}${comparedWith && meta.note
                 ? `<div class="gg-duplicate-note">${escapeHtml(meta.note)}</div>` : ''}</div>
         `;
     }
@@ -3700,7 +3711,15 @@
             for (const { command } of steps) (command.completed ??= []).push(url);
             persistMutationQueue();
         }
-        updateStatus('Synced!');
+        // Include no-op retries: GitHub may have applied the first request before
+        // its response was lost. Keep the checks across batches and page reloads.
+        const deleted = batch.map(job => job.command).filter(cmd => cmd.type === 'delete');
+        if (deleted.length) {
+            const revision = readRevision();
+            revision.pending = [...new Set([...revision.pending, ...deleted.map(cmd => cmd.metaId)])];
+            storeRevision(revision);
+        }
+        updateStatus(deleted.length ? 'Saved. Checking GitHub…' : 'Synced!');
     }
 
     function planMutation(command, write) {
@@ -4172,7 +4191,7 @@
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.2';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.4';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
@@ -5177,11 +5196,21 @@
         return pairs.sort((a, b) => b.score - a.score || compareAdminCountry(a.metas[0], b.metas[0]));
     }
 
+    // Only explicit calendar dates can establish which member of a pair was added later.
+    function isLaterAddition(date, otherDate) {
+        const valid = value => {
+            if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+            const time = Date.parse(value);
+            return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
+        };
+        return valid(date) && valid(otherDate) && date > otherDate;
+    }
+
     function duplicateCard(pair, index) {
         const meta = pair.metas[index];
         const from = pair.metas[1 - index];
         return `<section>
-            ${renderMetaPreview(meta, meta.title || 'Untitled', true)}
+            ${renderMetaPreview(meta, meta.title || 'Untitled', from)}
             <button type="button" class="gg-btn-primary" data-keep="${escapeHtml(meta.id)}" data-remove="${escapeHtml(from.id)}">Keep This</button>
         </section>`;
     }
@@ -6709,7 +6738,12 @@
                 }
 
                 try {
-                    return await putGitHubJsonFile(apiUrl, token, file.sha, updatedContent, message);
+                    const result = await putGitHubJsonFile(apiUrl, token, file.sha, updatedContent, message);
+                    // Record the commit (not the file blob) while still holding the write lock.
+                    if (isCommitSha(result?.commit?.sha)) {
+                        storeRevision({ ...readRevision(), sha: result.commit.sha });
+                    }
+                    return result;
                 } catch (error) {
                     lastError = error;
                     const attemptLimit = getGitHubWriteAttemptLimit(error);
@@ -6802,32 +6836,105 @@
     };
 
     // --- Data Fetching ---
-    async function fetchLocationData() {
+    function isCommitSha(value) {
+        return typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
+    }
+
+    function readRevision() {
+        const value = readStoredValue(REVISION_KEY);
+        return {
+            sha: isCommitSha(value?.sha) ? value.sha : null,
+            pending: Array.isArray(value?.pending) ? value.pending : []
+        };
+    }
+
+    function storeRevision(revision) {
+        try {
+            GM_setValue(REVISION_KEY, revision);
+        } catch (error) {
+            throw new QueueStorageError(error.message || String(error));
+        }
+    }
+
+    async function resolveSnapshotCommit(token, revision) {
+        const repo = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`;
+        // This repository is public. An expired token must not prevent reads.
+        const read = async url => {
+            try {
+                return await githubApiRequest(url, token);
+            } catch (error) {
+                if (!token || error.status !== 401) throw error;
+                token = '';
+                return githubApiRequest(url, token);
+            }
+        };
+        const ref = await read(addCacheBust(`${repo}/git/ref/heads/${REPO_BRANCH}`));
+        const sha = ref?.object?.sha;
+        if (!isCommitSha(sha)) throw new Error('Missing GitHub branch revision.');
+        if (revision.sha && revision.sha !== sha) {
+            const comparison = await read(`${repo}/compare/${revision.sha}...${sha}?per_page=1`);
+            if (comparison.status !== 'ahead') throw new Error('GitHub returned an older or divergent revision.');
+        }
+        return sha;
+    }
+
+    async function loadPinnedSource(sha, { file, normalize }) {
+        // Immutable URLs keep all six files on one commit. Never substitute a
+        // branch response or an empty user file during write verification.
+        const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${sha}/${file}`;
+        const response = await requestRawText(url, file);
+        if (response.status !== 200) throw new Error(`${file} HTTP ${response.status}`);
+        const data = JSON.parse(response.responseText);
+        const valid = normalize === normalizeLocationMap
+            ? data && typeof data === 'object' && !Array.isArray(data)
+            : Array.isArray(data);
+        if (!valid) {
+            throw new Error(`Invalid data in ${file}`);
+        }
+        return normalize(data);
+    }
+
+    function verifyRemovals(snapshot, pending) {
+        if (!pending.length) return;
+        const removed = new Set(pending);
+        const stale = [snapshot.userMetas, snapshot.systemMetas].some(metas =>
+            metas.some(meta => removed.has(meta.id))) ||
+            [snapshot.userLocationMap, snapshot.systemLocationMap].some(locations =>
+                Object.values(locations).some(row => getLocationMetaIds(row).some(id => removed.has(id))));
+        if (stale) throw new Error('Deleted metas or their old location links are still present.');
+    }
+
+    async function fetchLocationData(attempt = 0) {
         if (mutationQueue.length) return;
         if (!metasData.length) updateStatus('Loading DB...');
         const token = getSettingsTokenValue();
         const loadId = ++dataLoadSequence;
 
+        const revision = readRevision();
+        const pinned = Boolean(token || revision.sha || revision.pending.length);
         try {
-            const [loadedUserLocationMap, loadedSystemLocationMap, loadedUserMetas, plonkit, alm, almLocations] = await Promise.all([
-                loadDataSource(token, DATA_SOURCES.userLocations),
-                loadDataSource(token, DATA_SOURCES.systemLocations),
-                loadDataSource(token, DATA_SOURCES.userMetas),
-                loadDataSource(token, DATA_SOURCES.systemMetas),
-                loadDataSource(token, DATA_SOURCES.almMetas),
-                loadDataSource(token, DATA_SOURCES.almLocations)
-            ]);
+            const sha = pinned ? await resolveSnapshotCommit(token, revision) : null;
+            if (loadId !== dataLoadSequence) return;
+            const load = source => sha ? loadPinnedSource(sha, source) : loadDataSource(token, source);
+            const [loadedUserLocationMap, loadedSystemLocationMap, loadedUserMetas, plonkit, alm, almLocations] =
+                await Promise.all([DATA_SOURCES.userLocations, DATA_SOURCES.systemLocations, DATA_SOURCES.userMetas,
+                    DATA_SOURCES.systemMetas, DATA_SOURCES.almMetas, DATA_SOURCES.almLocations].map(load));
 
             if (loadId !== dataLoadSequence) return;
-
+            if (JSON.stringify(readRevision()) !== JSON.stringify(revision)) {
+                throw new Error('Another tab updated the database during the download.');
+            }
             if (!plonkit.length || !alm.length) throw new Error('Incomplete system database');
             const loadedSystemMetas = normalizeSystemMetas(combineSystemGroups(plonkit, alm));
             const snapshot = {
                 userLocationMap: loadedUserLocationMap,
                 systemLocationMap: combineSystemLocations(loadedSystemLocationMap, almLocations),
                 userMetas: loadedUserMetas,
-                systemMetas: loadedSystemMetas
+                systemMetas: loadedSystemMetas,
+                revision: sha
             };
+            verifyRemovals(snapshot, revision.pending);
+            if (sha) storeRevision({ sha, pending: [] });
             // Only a complete remote snapshot can establish that a pair has disappeared.
             completeReviewData = loadedSystemMetas.length > 0 &&
                 loadedUserMetas !== DATA_SOURCES.userMetas.defaultValue &&
@@ -6846,6 +6953,18 @@
             }
         } catch (err) {
             if (loadId !== dataLoadSequence) return;
+            if (pinned) {
+                if (attempt + 1 < DATA_FETCH_MAX_ATTEMPTS) {
+                    updateStatus('Checking GitHub again…');
+                    await wait(DATA_REFRESH_AFTER_SAVE_MS * (attempt + 1));
+                    if (loadId === dataLoadSequence) return fetchLocationData(attempt + 1);
+                    return;
+                }
+                updateStatus('GitHub refresh failed · Click to retry');
+                void showMutationError('Database Refresh Failed', new Error(
+                    `Could not verify the latest GitHub data. ${err.message} Your current view was kept. Click the HUD status to retry.`));
+                return;
+            }
             useFallback(err && err.message ? err.message : 'Data Load Error');
         }
     }
