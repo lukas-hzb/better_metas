@@ -2926,5 +2926,18 @@
       "meta_taiwan_s6am",
       "meta_taiwan_X7Nc"
     ]
+  },
+  "xIYWf8T2kFlbMUi0HVOU7g": {
+    "lat": -22.92974,
+    "lng": -46.27177,
+    "country": "Brazil",
+    "nominatimCountry": "Brazil",
+    "region": "S\u00e3o Paulo",
+    "subregion": "Joan\u00f3polis",
+    "city": "Joan\u00f3polis",
+    "road": null,
+    "metas": [
+      "meta_brazil_ySa0"
+    ]
   }
 }
