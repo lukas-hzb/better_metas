@@ -56447,17 +56447,6 @@
         "scope": "10km"
       },
       {
-        "id": "meta_argentina_DZIL",
-        "plonkitId": "DZIL",
-        "country": "Argentina",
-        "section": "Step 2",
-        "title": "Corn Fields Be",
-        "description": "Corn fields can be found in most of northern Argentina, however they are most common in C\u00f3rdoba and Santiago del Estero.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/argentina/Corn2.png",
-        "scope": "region"
-      },
-      {
         "id": "meta_argentina_r2iz",
         "plonkitId": "r2iz",
         "country": "Argentina",
