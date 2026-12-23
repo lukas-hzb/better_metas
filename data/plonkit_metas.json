@@ -22208,16 +22208,6 @@
         "scope": "10km"
       },
       {
-        "id": "meta_taiwan_local_vk3z2",
-        "country": "Taiwan",
-        "section": "Step 2",
-        "title": "Phone Codes",
-        "description": "Taiwan telephone numbers are 10 digits, with the first two digits indicating the area code. Area codes range from 02 to 08, increasing as you go south.",
-        "note": "Oftentimes the area code will be written within parentheses. Mobile numbers start with 09.",
-        "imageUrl": "https://www.plonkit.net/images/resize/600/80/taiwan/twareacodes.png",
-        "scope": "countrywide"
-      },
-      {
         "id": "meta_taiwan_local_y4tcl",
         "plonkitId": "tuU2",
         "country": "Taiwan",
