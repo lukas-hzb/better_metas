@@ -1,15 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const dataDir = path.join(__dirname, '..', 'data');
-const read = name => JSON.parse(fs.readFileSync(path.join(dataDir, name), 'utf8'));
+const { readJson } = require('./json_utils');
+const { flattenSystemMetas } = require('../geoguessr-meta.user.js');
 
-// Plonk It stores metas inside country groups; also support flattened exports.
-const systemMetas = read('plonkit_metas.json').concat(read('alm_metas.json')).flatMap(entry => {
-    if (entry && entry.id) return [entry];
-    if (Array.isArray(entry)) return entry;
-    return entry && Array.isArray(entry.metas) ? entry.metas : [];
-});
+const dataDir = path.join(__dirname, '..', 'data');
+const read = name => readJson(path.join(dataDir, name));
+const systemMetas = flattenSystemMetas([...read('plonkit_metas.json'), ...read('alm_metas.json')]);
 const metaIds = new Set([...systemMetas, ...read('user_metas.json')]
     .filter(meta => meta && typeof meta.id === 'string' && meta.id.trim())
     .map(meta => meta.id));

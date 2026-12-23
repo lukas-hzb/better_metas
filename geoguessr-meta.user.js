@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.12.5
+// @version      0.12.6
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -245,11 +245,17 @@
         return locations;
     }
 
+    const NAMED_SCOPES = ['region', 'city', 'road'];
+    const DISTANCE_KM = new Map([['1000km', 1000], ['100km', 100], ['10km', 10], ['1km', 1]]);
+    // Subregions use the region scope on disk, but have a separate UI filter.
+    const ALL_SCOPES = ['countrywide', 'region', 'subregion', 'city', 'road', ...DISTANCE_KM.keys(), 'unique'];
+    const STORED_SCOPES = ALL_SCOPES.filter(scope => scope !== 'subregion');
+
     // Import tools require this file directly so stored and live addresses use
     // the same normalization, without starting browser hooks in Node.
     if (typeof window === 'undefined' && typeof module !== 'undefined') {
-        module.exports = { combineSystemGroups, combineSystemLocations, normalizeCountry, areaKey, nominatimAddress, resolveAddress,
-            reverseLookupUrl, getNormalizedRoadNames, roadMatches };
+        module.exports = { flattenSystemMetas, stringifyJsonContent, combineSystemGroups, combineSystemLocations, normalizeCountry, areaKey, nominatimAddress, resolveAddress,
+            reverseLookupUrl, getNormalizedRoadNames, roadMatches, NAMED_SCOPES, DISTANCE_KM, STORED_SCOPES };
         return;
     }
 
@@ -368,7 +374,9 @@
     /** @type {Meta[]} Loaded meta definitions */
     let metasData = [];
     let metaById = new Map();
-    let metaSearchTextById = null;
+    let metaSearchIndex = null;
+    const sortedAdminMetas = new Map();
+    let locationIndex = null;
     const incrementalListStates = new WeakMap();
     const metaListInteractionStates = new WeakMap();
     let userMetaIds = new Set();
@@ -526,14 +534,18 @@
             : [];
     }
 
-    function normalizeSystemMetas(value) {
+    function flattenSystemMetas(value) {
         if (!Array.isArray(value)) return [];
         return value.flatMap(entry => {
-            if (entry && entry.id) return normalizeMetaList([entry]);
-            if (Array.isArray(entry)) return normalizeMetaList(entry);
-            if (entry && Array.isArray(entry.metas)) return normalizeMetaList(entry.metas);
+            if (entry && entry.id) return [entry];
+            if (Array.isArray(entry)) return entry;
+            if (entry && Array.isArray(entry.metas)) return entry.metas;
             return [];
         });
+    }
+
+    function normalizeSystemMetas(value) {
+        return normalizeMetaList(flattenSystemMetas(value));
     }
 
     function stringifyJsonContent(content) {
@@ -580,9 +592,15 @@
         rebuildMetaIndexes();
     }
 
+    function clearAdminIndexes() {
+        sortedAdminMetas.clear();
+        locationIndex = null;
+        metaSearchIndex = null;
+    }
+
     function rebuildMetaIndexes() {
+        clearAdminIndexes();
         metaById = new Map();
-        metaSearchTextById = null;
         metasData.forEach(meta => {
             metaById.set(meta.id, meta);
         });
@@ -590,12 +608,11 @@
         proximityIndexDirty = true;
     }
 
-    function ensureMetaSearchIndex() {
-        if (metaSearchTextById) return metaSearchTextById;
-
-        metaSearchTextById = new Map();
+    function ensureMetaSearchIndex(admin) {
+        if (metaSearchIndex?.admin === admin) return metaSearchIndex.text;
+        const text = new Map();
         metasData.forEach(meta => {
-            metaSearchTextById.set(meta.id, [
+            const fields = [
                 meta.id,
                 meta.country,
                 meta.title,
@@ -607,9 +624,12 @@
                 ...(Array.isArray(meta.learnable) ? meta.learnable.flatMap(example => [example?.title, example?.detail]) : []),
                 meta.note,
                 meta.scope
-            ].filter(Boolean).join(' ').toLowerCase());
+            ];
+            if (admin) fields.push(meta.id, getAdminMetaSourceLabel(getAdminMetaSource(meta.id)), meta.section, meta.note, meta.scope);
+            text.set(meta.id, fields.filter(Boolean).join(' ').toLowerCase());
         });
-        return metaSearchTextById;
+        metaSearchIndex = { admin, text };
+        return text;
     }
 
     function rebuildProximityIndexes() {
@@ -771,7 +791,6 @@
     let activeDialog = null;
     let backgroundRefreshTimer = null;
     
-    const ALL_SCOPES = ['countrywide', 'region', 'subregion', 'city', 'road', '1000km', '100km', '10km', '1km', 'unique'];
     const LINKED_META_SCOPE_ORDER = ['unique', '1km', '10km', 'road', 'city', '100km', 'subregion', 'region', '1000km', 'countrywide'];
     const LINKED_META_SCOPE_RANK = new Map(LINKED_META_SCOPE_ORDER.map((scope, index) => [scope, index]));
     let activeScopes = loadActiveScopes();
@@ -2861,6 +2880,16 @@
     const uiNodes = [];
     let hudStyle = null;
 
+    function mountModal(node) {
+        // Keep typing inside the tool from triggering game shortcuts.
+        for (const type of ['keydown', 'keypress', 'keyup']) {
+            node.addEventListener(type, event => {
+                if (event.target.matches?.('input, textarea, select')) event.stopPropagation();
+            });
+        }
+        mountUiNode(node);
+    }
+
     function mountUiNode(node) {
         node.addEventListener?.('click', event => {
             if (!event.isTrusted) event.stopImmediatePropagation();
@@ -3025,20 +3054,37 @@
         return 'Unknown';
     }
 
+    function indexMetaLocations(system, user) {
+        const byMeta = new Map();
+        function add(map, source) {
+            for (const [panoid, entry] of Object.entries(map || {})) {
+                for (const id of new Set(getLocationMetaIds(entry))) {
+                    if (!byMeta.has(id)) byMeta.set(id, { panoids: new Set(), user: 0, system: 0 });
+                    const links = byMeta.get(id);
+                    links.panoids.add(panoid);
+                    links[source]++;
+                }
+            }
+        }
+        add(system, 'system');
+        add(user, 'user');
+        return byMeta;
+    }
+
+    function getMetaLocationIndex() {
+        // Local edits, rollback and remote loads replace the affected map.
+        if (locationIndex?.system !== systemLocationMap || locationIndex?.user !== userLocationMap) {
+            locationIndex = {
+                system: systemLocationMap, user: userLocationMap,
+                byMeta: indexMetaLocations(systemLocationMap, userLocationMap)
+            };
+        }
+        return locationIndex.byMeta;
+    }
+
     function getAdminMetaLocationCounts(metaId) {
-        const userPanoids = new Set();
-        const systemPanoids = new Set();
-
-        Object.entries(userLocationMap || {}).forEach(([panoid, entry]) => {
-            if (getLocationMetaIds(entry).includes(metaId)) userPanoids.add(panoid);
-        });
-
-        Object.entries(systemLocationMap || {}).forEach(([panoid, entry]) => {
-            if (getLocationMetaIds(entry).includes(metaId)) systemPanoids.add(panoid);
-        });
-
-        const allPanoids = new Set([...userPanoids, ...systemPanoids]);
-        return { user: userPanoids.size, system: systemPanoids.size, total: allPanoids.size };
+        const links = getMetaLocationIndex().get(metaId);
+        return { user: links?.user ?? 0, system: links?.system ?? 0, total: links?.panoids.size ?? 0 };
     }
 
     function normalizeSystemMetaTree(value) {
@@ -3148,17 +3194,19 @@
         return true;
     }
 
-    function setAdminScopeSelection(scope) {
-        const normalizedScope = normalizeScope(scope);
-        const scopeContainer = document.getElementById('gg-admin-scope-presets');
-        const scopeInput = document.getElementById('gg-admin-meta-scope');
-        if (!scopeContainer || !scopeInput) return;
-
-        scopeInput.value = normalizedScope;
-        showSubregionField('gg-admin-subregions', normalizedScope);
-        scopeContainer.querySelectorAll('.gg-option-pill').forEach(pill => {
-            pill.classList.toggle('gg-selected', pill.dataset.value === normalizedScope);
+    function selectScopePill(container, inputId, subregionsId, scope) {
+        const input = document.getElementById(inputId);
+        if (!container || !input) return;
+        input.value = scope;
+        showSubregionField(subregionsId, scope);
+        container.querySelectorAll('.gg-option-pill').forEach(pill => {
+            pill.classList.toggle('gg-selected', pill.dataset.value === scope);
         });
+    }
+
+    function setAdminScopeSelection(scope) {
+        selectScopePill(document.getElementById('gg-admin-scope-presets'),
+            'gg-admin-meta-scope', 'gg-admin-subregions', normalizeScope(scope));
     }
 
     function updateAdminImagePreview() {
@@ -3240,15 +3288,15 @@
 
     function getAdminMetaLinkedLocations(metaId) {
         const linkedLocations = [];
-        forEachCombinedLocationEntry((panoid, rawEntry) => {
-            const entry = normalizeLocationEntry(rawEntry);
-            if (!entry || !getLocationMetaIds(entry).includes(metaId)) return;
+        for (const panoid of getMetaLocationIndex().get(metaId)?.panoids || []) {
+            const entry = normalizeLocationEntry(getCombinedLocationEntry(panoid));
+            if (!entry) continue;
             linkedLocations.push({
                 panoid,
                 ...entry,
                 displayCountry: entry.country || entry.nominatimCountry || ''
             });
-        });
+        }
         return linkedLocations.sort((a, b) => compareAdminText(formatAdminLocationLabel(a), formatAdminLocationLabel(b)));
     }
 
@@ -3998,7 +4046,7 @@
         setElementDisplay('gg-meta-modal', 'none');
         const list = document.getElementById('gg-existing-metas');
         if (list) resetIncrementalList(list);
-        metaSearchTextById = null;
+        metaSearchIndex = null;
     }
 
     function hideSettingsModal() {
@@ -4021,7 +4069,7 @@
             const list = document.getElementById(id);
             if (list) resetIncrementalList(list);
         });
-        metaSearchTextById = null;
+        clearAdminIndexes();
     }
 
     function hideAllModals({ hideBackdropOverlay = true } = {}) {
@@ -4073,6 +4121,40 @@
             .filter(modal => modal && window.getComputedStyle(modal).display !== 'none');
     }
 
+    // Choices are ordered by focus priority. Optional actions may be absent.
+    function presentDialog(context, html, choices) {
+        const dialog = document.getElementById('gg-dialog-modal');
+        if (!dialog) return Promise.resolve(choices.cancel);
+        const backdrop = document.getElementById('gg-modal-backdrop');
+        const backdropWasVisible = backdrop?.classList.contains('gg-visible');
+        const backgroundModals = getVisibleModalElementsForDialogBlur();
+        setUiContext(dialog, context);
+        dialog.innerHTML = html;
+        showBackdrop();
+        backgroundModals.forEach(modal => modal.classList.add('gg-modal-background-blurred'));
+        dialog.style.display = 'block';
+
+        activeDialog = new Promise(resolve => {
+            const close = result => {
+                activeDialog = null;
+                dialog.style.display = 'none';
+                dialog.innerHTML = '';
+                backgroundModals.forEach(modal => modal.classList.remove('gg-modal-background-blurred'));
+                if (!backdropWasVisible) hideBackdrop();
+                resolve(result);
+            };
+            let focus;
+            for (const [id, result] of Object.entries(choices)) {
+                const button = dialog.querySelector('#gg-dialog-' + id);
+                if (!button) continue;
+                focus ??= button;
+                button.addEventListener('click', () => close(result), { once: true });
+            }
+            requestAnimationFrame(() => focus?.focus());
+        });
+        return activeDialog;
+    }
+
     function showToolDialog({
         title = 'BetterMetas',
         message = '',
@@ -4081,14 +4163,8 @@
         backup = null,
         danger = false
     } = {}) {
-        const dialog = document.getElementById('gg-dialog-modal');
-        const backdrop = document.getElementById('gg-modal-backdrop');
-        if (!dialog) return Promise.resolve(false);
-
-        const backdropWasVisible = Boolean(backdrop && backdrop.classList.contains('gg-visible'));
-        const backgroundModals = getVisibleModalElementsForDialogBlur();
-        setUiContext(dialog, danger ? 'danger' : (cancelText ? 'normal' : 'neutral'));
-        dialog.innerHTML = `
+        const context = danger ? 'danger' : (cancelText ? 'normal' : 'neutral');
+        return presentDialog(context, `
             <div class="gg-modal-header">${escapeHtml(title)}</div>
             <div class="gg-dialog-message">${escapeHtml(message)}</div>
             ${backup ? `<details><summary>Backup JSON</summary><pre class="gg-dialog-message">${escapeHtml(stringifyJsonContent(backup))}</pre></details>` : ''}
@@ -4096,31 +4172,7 @@
                 ${cancelText ? `<button class="gg-btn-secondary" id="gg-dialog-cancel">${escapeHtml(cancelText)}</button>` : ''}
                 <button class="${danger ? 'gg-btn-danger' : 'gg-btn-primary'}" id="gg-dialog-confirm">${escapeHtml(confirmText)}</button>
             </div>
-        `;
-
-        showBackdrop();
-        backgroundModals.forEach(modal => modal.classList.add('gg-modal-background-blurred'));
-        dialog.style.display = 'block';
-
-        activeDialog = new Promise(resolve => {
-            const close = (result) => {
-                activeDialog = null;
-                dialog.style.display = 'none';
-                dialog.innerHTML = '';
-                backgroundModals.forEach(modal => modal.classList.remove('gg-modal-background-blurred'));
-                if (!backdropWasVisible) hideBackdrop();
-                resolve(result);
-            };
-
-            const confirmBtn = dialog.querySelector('#gg-dialog-confirm');
-            const cancelBtn = dialog.querySelector('#gg-dialog-cancel');
-
-            confirmBtn.addEventListener('click', () => close(true), { once: true });
-            if (cancelBtn) cancelBtn.addEventListener('click', () => close(false), { once: true });
-
-            requestAnimationFrame(() => confirmBtn.focus());
-        });
-        return activeDialog;
+        `, { confirm: true, cancel: false });
     }
 
     async function showMutationError(title, error, backup) {
@@ -4147,10 +4199,6 @@
     }
 
     function showMetaTitleActionDialog({ title = '', action = '', canEdit = false } = {}) {
-        const dialog = document.getElementById('gg-dialog-modal');
-        const backdrop = document.getElementById('gg-modal-backdrop');
-        if (!dialog) return Promise.resolve(null);
-
         const actionLabel = action === 'unlink' ? 'Unlink' : 'Link';
         const actionClass = action === 'unlink' ? 'gg-btn-danger' : 'gg-btn-primary';
         const metaTitle = String(title || '').trim();
@@ -4160,11 +4208,8 @@
             : metaTitle;
         const editLabel = truncatedMetaTitle ? `Edit "${truncatedMetaTitle}"` : 'Edit Meta';
         const editTitle = metaTitle ? `Edit "${metaTitle}"` : 'Edit Meta';
-        const backdropWasVisible = Boolean(backdrop && backdrop.classList.contains('gg-visible'));
-        const backgroundModals = getVisibleModalElementsForDialogBlur();
-        setUiContext(dialog, action === 'unlink' ? 'danger' : (action === 'link' ? 'normal' : 'edit'));
-
-        dialog.innerHTML = `
+        const context = action === 'unlink' ? 'danger' : (action === 'link' ? 'normal' : 'edit');
+        return presentDialog(context, `
             <div class="gg-modal-header">Meta Actions</div>
             <div class="gg-dialog-actions gg-meta-action-buttons">
                 ${canEdit ? `<button class="gg-btn-primary gg-btn-edit" id="gg-dialog-edit" title="${escapeHtml(editTitle)}"><span class="gg-dialog-edit-label">${escapeHtml(editLabel)}</span></button>` : ''}
@@ -4172,38 +4217,12 @@
                 ${action ? `<button class="${actionClass}" id="gg-dialog-toggle">${escapeHtml(actionLabel)}</button>` : ''}
                 <button class="gg-btn-secondary" id="gg-dialog-cancel">Cancel</button>
             </div>
-        `;
-
-        showBackdrop();
-        backgroundModals.forEach(modal => modal.classList.add('gg-modal-background-blurred'));
-        dialog.style.display = 'block';
-
-        activeDialog = new Promise(resolve => {
-            const close = (result) => {
-                activeDialog = null;
-                dialog.style.display = 'none';
-                dialog.innerHTML = '';
-                backgroundModals.forEach(modal => modal.classList.remove('gg-modal-background-blurred'));
-                if (!backdropWasVisible) hideBackdrop();
-                resolve(result);
-            };
-
-            const cancelBtn = dialog.querySelector('#gg-dialog-cancel');
-            const editBtn = dialog.querySelector('#gg-dialog-edit');
-            const toggleBtn = dialog.querySelector('#gg-dialog-toggle');
-
-            cancelBtn.addEventListener('click', () => close(null), { once: true });
-            if (editBtn) editBtn.addEventListener('click', () => close('edit'), { once: true });
-            if (toggleBtn) toggleBtn.addEventListener('click', () => close(action), { once: true });
-
-            requestAnimationFrame(() => (toggleBtn || editBtn || cancelBtn).focus());
-        });
-        return activeDialog;
+        `, { toggle: action, edit: 'edit', cancel: null });
     }
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.5';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.6';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
@@ -4380,15 +4399,7 @@
             </div>
         `;
         settingsModal.querySelector('#gg-manage-token').addEventListener('click', manageGitHubToken);
-        mountUiNode(settingsModal);
-
-        // Stop propagation for Settings inputs
-        const settInputs = settingsModal.querySelectorAll('input');
-        settInputs.forEach(input => {
-            input.addEventListener('keydown', (e) => e.stopPropagation());
-            input.addEventListener('keypress', (e) => e.stopPropagation());
-            input.addEventListener('keyup', (e) => e.stopPropagation());
-        });
+        mountModal(settingsModal);
 
         // ADMIN MODAL
         const adminModal = document.createElement('div');
@@ -4501,13 +4512,7 @@
                 <button class="gg-btn-secondary" id="gg-admin-transfer-cancel-btn">Cancel Reassignment</button>
             </div>
         `;
-        mountUiNode(adminModal);
-
-        adminModal.querySelectorAll('input, textarea').forEach(input => {
-            input.addEventListener('keydown', (e) => e.stopPropagation());
-            input.addEventListener('keypress', (e) => e.stopPropagation());
-            input.addEventListener('keyup', (e) => e.stopPropagation());
-        });
+        mountModal(adminModal);
 
         adminModal.querySelector('#gg-admin-scope-presets').addEventListener('click', (e) => {
             const target = getEventElementTarget(e);
@@ -4601,24 +4606,8 @@
         scopeContainer.addEventListener('click', (e) => {
             const target = getEventElementTarget(e);
             if (target && target.classList.contains('gg-option-pill')) {
-                // Deselect all others
-                Array.from(scopeContainer.querySelectorAll('.gg-option-pill')).forEach(el => {
-                   if (el !== target) el.classList.remove('gg-selected');
-                });
-                
-                // Toggle clicked
-                const wasSelected = target.classList.contains('gg-selected');
-                if (!wasSelected) {
-                    target.classList.add('gg-selected');
-                } else {
-                    target.classList.remove('gg-selected');
-                }
-
-                // Update hidden input
-                const selected = scopeContainer.querySelector('.gg-selected');
-                const scope = selected?.dataset.value || '';
-                document.getElementById('meta-scope').value = scope;
-                showSubregionField('meta-subregions', scope);
+                const scope = target.classList.contains('gg-selected') ? '' : target.dataset.value;
+                selectScopePill(scopeContainer, 'meta-scope', 'meta-subregions', scope);
                 const field = document.getElementById('meta-subregions');
                 const { region, subregion } = getCurrentLocationSnapshot();
                 if (scope === 'subregion' && !field.value && region && subregion) {
@@ -4642,15 +4631,7 @@
         modal.querySelector('#meta-details-btn').addEventListener('click', showDetails);
         modal.querySelector('#meta-back-btn').addEventListener('click', hideDetails);
 
-        // Stop propagation for inputs to prevent game shortcuts
-        const inputs = modal.querySelectorAll('input, textarea');
-        inputs.forEach(input => {
-            input.addEventListener('keydown', (e) => e.stopPropagation());
-            input.addEventListener('keypress', (e) => e.stopPropagation());
-            input.addEventListener('keyup', (e) => e.stopPropagation());
-        });
-
-        mountUiNode(modal);
+        mountModal(modal);
 
         // Event Listeners
         updateAdminButtonVisibility();
@@ -4685,9 +4666,7 @@
 
             showMetaModal();
             document.getElementById('meta-subregions').value = '';
-            document.getElementById('meta-scope').value = '';
-            scopeContainer.querySelector('.gg-selected')?.classList.remove('gg-selected');
-            showSubregionField('meta-subregions', '');
+            selectScopePill(scopeContainer, 'meta-scope', 'meta-subregions', '');
             setUiContext(modal, 'normal');
             document.getElementById('meta-main-view').classList.remove('gg-hidden');
             document.getElementById('meta-details-view').classList.add('gg-hidden');
@@ -4916,46 +4895,44 @@
      * Maps country names to 2-letter ISO codes.
      * Handles normalizations and special Plonkit region cases.
      */
+    const COUNTRY_CODES = {
+        'alaska': 'US', 'albania': 'AL', 'american samoa': 'AS', 'andorra': 'AD', 'antarctica': 'AQ',
+        'argentina': 'AR', 'australia': 'AU', 'austria': 'AT', 'azores': 'PT', 'bangladesh': 'BD',
+        'belarus': 'BY', 'belgium': 'BE', 'bermuda': 'BM', 'bhutan': 'BT', 'bolivia': 'BO',
+        'botswana': 'BW', 'brazil': 'BR', 'british indian ocean territory': 'IO', 'bulgaria': 'BG',
+        'cambodia': 'KH', 'canada': 'CA', 'chile': 'CL', 'china': 'CN', 'christmas island': 'CX',
+        'cocos islands': 'CC', 'colombia': 'CO', 'costa rica': 'CR', 'croatia': 'HR', 'curaçao': 'CW',
+        'cyprus': 'CY', 'czechia': 'CZ', 'denmark': 'DK', 'dominican republic': 'DO', 'ecuador': 'EC',
+        'egypt': 'EG', 'estonia': 'EE', 'eswatini': 'SZ', 'falkland islands': 'FK', 'faroe islands': 'FO',
+        'finland': 'FI', 'france': 'FR', 'germany': 'DE', 'ghana': 'GH', 'gibraltar': 'GI',
+        'greece': 'GR', 'greenland': 'GL', 'guam': 'GU', 'guatemala': 'GT', 'hawaii': 'US',
+        'hong kong': 'HK', 'hungary': 'HU', 'iceland': 'IS', 'india': 'IN', 'indonesia': 'ID',
+        'iraq': 'IQ', 'ireland': 'IE', 'isle of man': 'IM', 'israel & the west bank': 'IL', 'italy': 'IT',
+        'japan': 'JP', 'jersey': 'JE', 'jordan': 'JO', 'kazakhstan': 'KZ', 'kenya': 'KE',
+        'kyrgyzstan': 'KG', 'laos': 'LA', 'latvia': 'LV', 'lebanon': 'LB', 'lesotho': 'LS',
+        'liechtenstein': 'LI', 'lithuania': 'LT', 'luxembourg': 'LU', 'macau': 'MO', 'madagascar': 'MG',
+        'madeira': 'PT', 'malaysia': 'MY', 'mali': 'ML', 'malta': 'MT', 'martinique': 'MQ',
+        'mexico': 'MX', 'monaco': 'MC', 'mongolia': 'MN', 'montenegro': 'ME', 'namibia': 'NA',
+        'nepal': 'NP', 'netherlands': 'NL', 'new zealand': 'NZ', 'nigeria': 'NG', 'north macedonia': 'MK',
+        'northern mariana islands': 'MP', 'norway': 'NO', 'oman': 'OM', 'pakistan': 'PK', 'panama': 'PA',
+        'peru': 'PE', 'philippines': 'PH', 'pitcairn islands': 'PN', 'poland': 'PL', 'portugal': 'PT',
+        'puerto rico': 'PR', 'qatar': 'QA', 'reunion': 'RE', 'romania': 'RO', 'russia': 'RU',
+        'rwanda': 'RW', 'saint pierre and miquelon': 'PM', 'san marino': 'SM', 'senegal': 'SN',
+        'serbia': 'RS', 'singapore': 'SG', 'slovakia': 'SK', 'slovenia': 'SI', 'south africa': 'ZA',
+        'south georgia & sandwich islands': 'GS', 'south korea': 'KR', 'spain': 'ES', 'sri lanka': 'LK',
+        'svalbard': 'SJ', 'sweden': 'SE', 'switzerland': 'CH', 'são tomé and príncipe': 'ST',
+        'taiwan': 'TW', 'tanzania': 'TZ', 'thailand': 'TH', 'tunisia': 'TN', 'turkey': 'TR',
+        'us minor outlying islands': 'UM', 'us virgin islands': 'VI', 'usa': 'US', 'uganda': 'UG', 'ukraine': 'UA',
+        'uae': 'AE', 'united arab emirates': 'AE', 'uk': 'GB', 'united kingdom': 'GB', 'united states': 'US', 'united states of america': 'US',
+        'uruguay': 'UY', 'vanuatu': 'VU', 'vietnam': 'VN'
+    };
+
     function getCountryCode(countryName) {
         if (!countryName) return '??';
         const name = countryName.trim().toLowerCase();
-
-        // Plonkit Region Mapping
-        const mapping = {
-            'alaska': 'US', 'albania': 'AL', 'american samoa': 'AS', 'andorra': 'AD', 'antarctica': 'AQ',
-            'argentina': 'AR', 'australia': 'AU', 'austria': 'AT', 'azores': 'PT', 'bangladesh': 'BD',
-            'belarus': 'BY', 'belgium': 'BE', 'bermuda': 'BM', 'bhutan': 'BT', 'bolivia': 'BO',
-            'botswana': 'BW', 'brazil': 'BR', 'british indian ocean territory': 'IO', 'bulgaria': 'BG',
-            'cambodia': 'KH', 'canada': 'CA', 'chile': 'CL', 'china': 'CN', 'christmas island': 'CX',
-            'cocos islands': 'CC', 'colombia': 'CO', 'costa rica': 'CR', 'croatia': 'HR', 'curaçao': 'CW',
-            'cyprus': 'CY', 'czechia': 'CZ', 'denmark': 'DK', 'dominican republic': 'DO', 'ecuador': 'EC',
-            'egypt': 'EG', 'estonia': 'EE', 'eswatini': 'SZ', 'falkland islands': 'FK', 'faroe islands': 'FO',
-            'finland': 'FI', 'france': 'FR', 'germany': 'DE', 'ghana': 'GH', 'gibraltar': 'GI',
-            'greece': 'GR', 'greenland': 'GL', 'guam': 'GU', 'guatemala': 'GT', 'hawaii': 'US',
-            'hong kong': 'HK', 'hungary': 'HU', 'iceland': 'IS', 'india': 'IN', 'indonesia': 'ID',
-            'iraq': 'IQ', 'ireland': 'IE', 'isle of man': 'IM', 'israel & the west bank': 'IL', 'italy': 'IT',
-            'japan': 'JP', 'jersey': 'JE', 'jordan': 'JO', 'kazakhstan': 'KZ', 'kenya': 'KE',
-            'kyrgyzstan': 'KG', 'laos': 'LA', 'latvia': 'LV', 'lebanon': 'LB', 'lesotho': 'LS',
-            'liechtenstein': 'LI', 'lithuania': 'LT', 'luxembourg': 'LU', 'macau': 'MO', 'madagascar': 'MG',
-            'madeira': 'PT', 'malaysia': 'MY', 'mali': 'ML', 'malta': 'MT', 'martinique': 'MQ',
-            'mexico': 'MX', 'monaco': 'MC', 'mongolia': 'MN', 'montenegro': 'ME', 'namibia': 'NA',
-            'nepal': 'NP', 'netherlands': 'NL', 'new zealand': 'NZ', 'nigeria': 'NG', 'north macedonia': 'MK',
-            'northern mariana islands': 'MP', 'norway': 'NO', 'oman': 'OM', 'pakistan': 'PK', 'panama': 'PA',
-            'peru': 'PE', 'philippines': 'PH', 'pitcairn islands': 'PN', 'poland': 'PL', 'portugal': 'PT',
-            'puerto rico': 'PR', 'qatar': 'QA', 'reunion': 'RE', 'romania': 'RO', 'russia': 'RU',
-            'rwanda': 'RW', 'saint pierre and miquelon': 'PM', 'san marino': 'SM', 'senegal': 'SN',
-            'serbia': 'RS', 'singapore': 'SG', 'slovakia': 'SK', 'slovenia': 'SI', 'south africa': 'ZA',
-            'south georgia & sandwich islands': 'GS', 'south korea': 'KR', 'spain': 'ES', 'sri lanka': 'LK',
-            'svalbard': 'SJ', 'sweden': 'SE', 'switzerland': 'CH', 'são tomé and príncipe': 'ST',
-            'taiwan': 'TW', 'tanzania': 'TZ', 'thailand': 'TH', 'tunisia': 'TN', 'turkey': 'TR',
-            'us minor outlying islands': 'UM', 'us virgin islands': 'VI', 'usa': 'US', 'uganda': 'UG', 'ukraine': 'UA',
-            'uae': 'AE', 'united arab emirates': 'AE', 'uk': 'GB', 'united kingdom': 'GB', 'united states': 'US', 'united states of america': 'US',
-            'uruguay': 'UY', 'vanuatu': 'VU', 'vietnam': 'VN'
-        };
-
+        if (Object.hasOwn(COUNTRY_CODES, name)) return COUNTRY_CODES[name];
         const normalizedName = name.replace(/á/g, 'a').replace(/ó/g, 'o').replace(/é/g, 'e').replace(/ç/g, 'c');
-        if (mapping[name]) return mapping[name];
-        if (mapping[normalizedName]) return mapping[normalizedName];
+        if (Object.hasOwn(COUNTRY_CODES, normalizedName)) return COUNTRY_CODES[normalizedName];
 
         // Normalize São Tomé variants
         if (name.includes('sao tome') || name.includes('sdo tome')) return 'ST';
@@ -4984,12 +4961,14 @@
         sortSelect.style.width = `${Math.ceil(context.measureText(selectedOption.text).width + 26)}px`;
     }
 
+    const adminCollator = new Intl.Collator(undefined, { sensitivity: 'base' });
+
     function compareAdminText(a, b) {
-        return String(a || '').localeCompare(String(b || ''), undefined, { sensitivity: 'base' });
+        return adminCollator.compare(String(a || ''), String(b || ''));
     }
 
-    function compareAdminCountry(metaA, metaB) {
-        return compareAdminText(getCountryCode(metaA.country), getCountryCode(metaB.country))
+    function compareAdminCountry(metaA, metaB, codeA = getCountryCode(metaA.country), codeB = getCountryCode(metaB.country)) {
+        return compareAdminText(codeA, codeB)
             || compareAdminText(metaA.country, metaB.country)
             || compareAdminText(metaA.title, metaB.title);
     }
@@ -5002,38 +4981,36 @@
         return originalIndex;
     }
 
-    function sortAdminMetaEntries(entries) {
+    function getSortedAdminMetas() {
+        if (sortedAdminMetas.has(adminSortMode)) return sortedAdminMetas.get(adminSortMode);
         const scopeOrder = new Map(ALL_SCOPES.map((scope, index) => [scope, index]));
-        return entries.sort((a, b) => {
-            const metaA = a.meta;
-            const metaB = b.meta;
-            if (adminSortMode === 'scope') {
-                const scopeA = scopeOrder.get(displayScope(metaA)) ?? Number.MAX_SAFE_INTEGER;
-                const scopeB = scopeOrder.get(displayScope(metaB)) ?? Number.MAX_SAFE_INTEGER;
-                return scopeA - scopeB
-                    || compareAdminCountry(metaA, metaB);
-            }
-
-            if (adminSortMode === 'newest') {
-                return getAdminMetaCreatedSortValue(metaB, b.index) - getAdminMetaCreatedSortValue(metaA, a.index)
-                    || compareAdminCountry(metaA, metaB);
-            }
-
-            return compareAdminCountry(metaA, metaB);
+        const entries = metasData.map((meta, index) => {
+            let rank = 0;
+            if (adminSortMode === 'scope') rank = scopeOrder.get(displayScope(meta)) ?? Number.MAX_SAFE_INTEGER;
+            if (adminSortMode === 'newest') rank = -getAdminMetaCreatedSortValue(meta, index);
+            return { meta, rank, code: getCountryCode(meta.country) };
         });
+        entries.sort((a, b) => a.rank - b.rank || compareAdminCountry(a.meta, b.meta, a.code, b.code));
+        const sorted = entries.map(entry => entry.meta);
+        sortedAdminMetas.set(adminSortMode, sorted);
+        return sorted;
     }
 
     function getMetaSearchTerms(searchTerm) {
         return searchTerm.toLowerCase().split(/[;,]/).map(term => term.trim()).filter(Boolean);
     }
 
-    function matchesMetaSearch(meta, terms, extraValues = []) {
-        if (terms.length === 0) return true;
-        const indexedContent = ensureMetaSearchIndex().get(meta.id) || '';
-        const searchableContent = extraValues.length
-            ? `${indexedContent} ${extraValues.filter(Boolean).join(' ').toLowerCase()}`
-            : indexedContent;
-        return terms.every(term => searchableContent.includes(term));
+    function matchesMetaSearch(meta, terms, admin = false) {
+        if (!terms.length) return true;
+        const text = ensureMetaSearchIndex(admin).get(meta.id) || '';
+        return terms.every(term => text.includes(term));
+    }
+
+    function filterMetaList(searchTerm, { admin = false, exclude = null } = {}) {
+        const terms = getMetaSearchTerms(searchTerm);
+        const metas = admin ? getSortedAdminMetas() : metasData;
+        if (!terms.length && !exclude) return metas;
+        return metas.filter(meta => meta.id !== exclude && matchesMetaSearch(meta, terms, admin));
     }
 
     function resetIncrementalList(container, html = '') {
@@ -5044,6 +5021,10 @@
     }
 
     function renderIncrementalList(container, items, renderItem) {
+        if (!items.length) {
+            resetIncrementalList(container, '<div class="gg-form-hint gg-list-empty-state">No metas found.</div>');
+            return;
+        }
         resetIncrementalList(container);
 
         const state = { items, rendered: 0, observer: null };
@@ -5080,12 +5061,17 @@
         }
     }
 
-    function setMetaListClickHandler(container, handler) {
+    function getMetaListState(container) {
         let state = metaListInteractionStates.get(container);
         if (!state) {
             state = { clickHandler: null, preview: null, clickEventBound: false, previewEventsBound: false };
             metaListInteractionStates.set(container, state);
         }
+        return state;
+    }
+
+    function setMetaListClickHandler(container, handler) {
+        const state = getMetaListState(container);
         if (!state.clickEventBound) {
             state.clickEventBound = true;
             container.addEventListener('click', event => {
@@ -5112,11 +5098,7 @@
     function attachMetaPreview(container, modalId, options = {}) {
         const previewPopup = document.getElementById('gg-meta-preview-popup');
         const modal = document.getElementById(modalId);
-        let state = metaListInteractionStates.get(container);
-        if (!state) {
-            state = { clickHandler: null, preview: null, clickEventBound: false, previewEventsBound: false };
-            metaListInteractionStates.set(container, state);
-        }
+        const state = getMetaListState(container);
         state.preview = { previewPopup, modal, options };
 
         if (!state.previewEventsBound) {
@@ -5151,11 +5133,12 @@
 
     // Build candidate buckets only when the review opens. A common title or
     // panorama alone is never enough to suggest merging two clues.
-    function findDuplicatePairs(metas, visitLocations = forEachCombinedLocationEntry) {
-        const links = new Map(metas.map(meta => [meta.id, new Set()]));
-        visitLocations((panoid, entry) => {
-            for (const id of getLocationMetaIds(entry)) links.get(id)?.add(panoid);
-        });
+    function findDuplicatePairs(metas, links = getMetaLocationIndex()) {
+        // Most entries never share a bucket. Build phrase sets only for actual comparisons.
+        function phrases(item) {
+            return item.phrases ??= new Set(item.words.slice(1).map((word, i) => item.words[i] + ' ' + word));
+        }
+        const noLocations = new Set();
         const buckets = new Map();
         const pairs = [];
         const normalize = text => (text || '').toLowerCase().trim().replace(/\s+/g, ' ');
@@ -5166,7 +5149,7 @@
             const words = text.match(/[\p{L}\p{N}]+/gu) || [];
             const title = normalize(meta.title);
             const country = normalize(meta.country);
-            const locations = links.get(meta.id);
+            const locations = links.get(meta.id)?.panoids || noLocations;
             const item = { meta, image, text, locations };
             const keys = new Set();
             if (image) keys.add('image:' + image);
@@ -5176,7 +5159,7 @@
                 if (words.length >= 8) {
                     keys.add(country + ':start:' + words.slice(0, 4).join(' '));
                     keys.add(country + ':end:' + words.slice(-4).join(' '));
-                    item.phrases = new Set(words.slice(1).map((word, i) => words[i] + ' ' + word));
+                    item.words = words;
                 }
                 for (const pano of locations) keys.add(country + ':pano:' + pano);
             }
@@ -5191,10 +5174,11 @@
                 const sameImage = image && image === other.image;
                 const sameText = text && text === other.text;
                 let similar = false;
-                if (!sameText && item.phrases && other.phrases) {
+                if (!sameText && item.words && other.words) {
+                    const left = phrases(item), right = phrases(other);
                     let common = 0;
-                    for (const phrase of item.phrases) if (other.phrases.has(phrase)) common++;
-                    similar = 2 * common >= 0.8 * (item.phrases.size + other.phrases.size);
+                    for (const phrase of left) if (right.has(phrase)) common++;
+                    similar = 2 * common >= 0.8 * (left.size + right.size);
                 }
                 if (!sameImage && !(sameText && text.length >= 32) && !similar) continue;
                 let shared = 0;
@@ -5255,11 +5239,7 @@
         if (!Array.isArray(saved) || !saved.length) return;
         const kept = new Set(saved);
         const cards = buildUniqueMetas(snapshot.userMetas, snapshot.systemMetas);
-        const pairs = findDuplicatePairs(cards, visit => {
-            for (const map of [snapshot.systemLocationMap, snapshot.userLocationMap]) {
-                for (const [id, row] of Object.entries(map || {})) visit(id, row);
-            }
-        });
+        const pairs = findDuplicatePairs(cards, indexMetaLocations(snapshot.systemLocationMap, snapshot.userLocationMap));
         let changed = false;
         for (const {metas} of pairs) {
             const oldVersion = pairVersion(metas.map(meta => [...reviewFields(meta), meta.tags]));
@@ -5370,35 +5350,15 @@
         if (document.getElementById('gg-admin-duplicates')?.getAttribute('aria-pressed') === 'true') {
             return renderDuplicateReview(container);
         }
-        const terms = getMetaSearchTerms(searchTerm);
-
-        const filtered = metasData.map((meta, index) => ({ meta, index })).filter(entry => {
-            const meta = entry.meta;
-            const source = getAdminMetaSourceLabel(getAdminMetaSource(meta.id));
-            return matchesMetaSearch(meta, terms, [
-                meta.id || '',
-                source,
-                meta.section || '',
-                meta.note || '',
-                meta.scope || '',
-            ]);
-        });
-
-        const sorted = sortAdminMetaEntries(filtered);
-
-        if (sorted.length === 0) {
-            resetIncrementalList(container, '<div class="gg-form-hint gg-list-empty-state">No metas found.</div>');
-            return;
-        }
-
-        renderIncrementalList(container, sorted, ({ meta }) => renderMetaListItem(meta, {
+        const sorted = filterMetaList(searchTerm, { admin: true });
+        renderIncrementalList(container, sorted, meta => renderMetaListItem(meta, {
             itemClass: ' gg-admin-meta-item',
             titleFallback: true,
             showScope: true,
             actionHtml: `<button class="gg-btn-link-meta gg-btn-admin-edit" data-meta-id="${escapeHtml(meta.id)}">Edit</button>`,
         }));
 
-        attachMetaPreview(container, 'gg-meta-admin-modal', { itemSelector: '.gg-admin-meta-item', requireModal: true, titleFallback: true, descriptionFallback: true });
+        attachMetaPreview(container, 'gg-meta-admin-modal', { itemSelector: '.gg-admin-meta-item', requireModal: true, titleFallback: true });
         setMetaListClickHandler(container, event => {
             const btn = event.target.closest('.gg-btn-admin-edit');
             if (!btn) return;
@@ -5485,25 +5445,13 @@
             return;
         }
 
-        const terms = getMetaSearchTerms(searchTerm);
-        const filtered = metasData.filter(meta => {
-            if (!meta || meta.id === sourceMeta.id) return false;
-            return matchesMetaSearch(meta, terms);
-        });
-
-        const uniqueFiltered = filtered;
-
-        if (uniqueFiltered.length === 0) {
-            resetIncrementalList(container, '<div class="gg-form-hint gg-list-empty-state">No metas found.</div>');
-            return;
-        }
-
-        renderIncrementalList(container, uniqueFiltered, meta => renderMetaListItem(meta, {
+        const filtered = filterMetaList(searchTerm, { exclude: sourceMeta.id });
+        renderIncrementalList(container, filtered, meta => renderMetaListItem(meta, {
             titleFallback: true,
             actionHtml: `<button class="gg-btn-link-meta gg-btn-transfer-meta" data-meta-id="${escapeHtml(meta.id)}">Reassign Here</button>`,
         }));
 
-        attachMetaPreview(container, 'gg-meta-admin-modal', { requireModal: true, titleFallback: true, descriptionFallback: true });
+        attachMetaPreview(container, 'gg-meta-admin-modal', { requireModal: true, titleFallback: true });
         setMetaListClickHandler(container, event => {
             const btn = event.target.closest('.gg-btn-transfer-meta');
             if (!btn) return;
@@ -5522,17 +5470,7 @@
         const panoid = currentPanoid || MISSING_PANOID_PLACEHOLDER;
         const linkedMetaIds = new Set(getLocationMetaIds(getCombinedLocationEntry(panoid)));
 
-        const terms = getMetaSearchTerms(searchTerm);
-
-        const filtered = metasData.filter(meta => matchesMetaSearch(meta, terms));
-        const uniqueFiltered = filtered;
-        
-        if (uniqueFiltered.length === 0) {
-            resetIncrementalList(container, '<div class="gg-form-hint gg-list-empty-state">No metas found.</div>');
-            return;
-        }
-
-        renderIncrementalList(container, uniqueFiltered, meta => {
+        renderIncrementalList(container, filterMetaList(searchTerm), meta => {
             const isSelected = selectedMetaIds.has(meta.id);
             const isLinked = linkedMetaIds.has(meta.id);
             const actionHtml = isLinked
@@ -6114,23 +6052,6 @@
         return R * c;
     }
 
-    function getDistanceForScope(scope) {
-        const s = normalizeScope(scope);
-        if (s === '1km') return 1;
-        if (s === '10km') return 10;
-        if (s === '100km') return 100;
-        if (s === '1000km') return 1000;
-        
-        // Named scopes should match by NAME, not generic radius
-        if (s === 'region') return 0;  
-        if (s === 'city') return 0;    
-        if (s === 'road') return 0; // Strict Name Match Only (User request: no radius for road/region)
-        if (s === 'unique') return 0; // 0m tolerance
-        
-        if (s === 'countrywide') return 0; // Strict Country Check Only
-        return 0;
-    }
-
     function evaluateProximityMetas() {
         if (currentLocationData.countryConflict || currentLocationData.pending) return [];
         const curLat = normalizeCoordinate(currentLocationData.lat);
@@ -6179,7 +6100,7 @@
         const matchesScope = (meta, entry) => {
             const scope = normalizeScope(meta.scope, null);
             if (!scope || scope === 'unique') return false;
-            const distance = getDistanceForScope(scope);
+            const distance = DISTANCE_KM.get(scope);
             if (distance > 0) {
                 if (entry.lat === null || entry.lng === null) return false;
                 if (curCountry !== 'Unknown' || curNomCountry !== 'Unknown') {
@@ -6223,7 +6144,7 @@
                 if (matchedMetaIds.has(id)) return;
                 const meta = getMetaById(id);
                 if (!meta || meta.scope === 'countrywide' || meta.scope === 'unique' || Object.hasOwn(meta, 'subregions')) return;
-                if (['region', 'city', 'road'].includes(meta.scope) && meta[meta.scope] &&
+                if (NAMED_SCOPES.includes(meta.scope) && meta[meta.scope] &&
                     !(meta.scope === 'road' && meta.roadRadiusKm != null)) return;
                 if (meta.country && normalizeCountry(meta.country, entry.lat, entry.lng) !== entry.country) return;
                 if (matchesScope(meta, entry)) {

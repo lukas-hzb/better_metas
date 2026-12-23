@@ -561,7 +561,7 @@ function loadMutationHud(previous = {}) {
         refreshDisplay = () => { window.renderedPano = currentPanoid; };
         // Exercise commands persisted by versions that still had the bulk delete button.
         window.queueLegacyClear = () => enqueueMutation({ type: 'clear' }, getSettingsTokenValue());
-        Object.assign(window, { deleteAdminMeta, showToolConfirm, restoreMutationQueue, processMutationQueue, renderAdminMetas });
+        Object.assign(window, { deleteAdminMeta, showToolConfirm, showMetaTitleActionDialog, restoreMutationQueue, processMutationQueue, renderAdminMetas });
         window.links = () => [userLocationMap.panorama, systemLocationMap.another].map(getLocationMetaIds);
     `);
     const { document, window, localStorage } = context;
@@ -719,6 +719,20 @@ test('clearing user data keeps system metas without a success dialog or page rel
     assert.equal(window.getMetaById('old'), undefined);
     assert.equal(window.getMetaById('target').id, 'target');
     assert.equal(storage.gg_pending_local_changes, undefined);
+});
+
+test('meta actions share dialog cleanup and keep the parent modal open', async () => {
+    const {window, dialog, elements, cancel} = loadMutationHud();
+    for (const [button, result] of [['edit','edit'], ['toggle','unlink'], ['cancel',null]]) {
+        const action = window.showMetaTitleActionDialog({title:'Sign', action:'unlink', canEdit:true});
+        assert.equal(dialog.style.display, 'block');
+        if (button === 'cancel') cancel();
+        else elements['#gg-dialog-' + button]();
+        assert.equal(await action, result);
+        assert.equal(dialog.style.display, 'none');
+        assert.equal(elements['gg-meta-admin-modal'].classList.contains('gg-modal-background-blurred'), false);
+        assert.ok(elements['gg-modal-backdrop'].classList.contains('gg-visible'));
+    }
 });
 
 test('cancelling deletion preserves the meta and never starts a write', async () => {
@@ -1055,6 +1069,90 @@ test('ten reassignments write each changed file once and keep only the target co
     assert.equal(puts[1].content.another.metas.join(','), 'target');
     assert.deepEqual(JSON.parse(JSON.stringify(puts[2].content)), [target]);
     assert.deepEqual(window.getMetaById(target.id), target);
+});
+
+test('admin sort and search reuse results until the data changes', () => {
+    const ctx = loadHud({}, `
+        window.seed = cards => {
+            metasData = cards;
+            systemMetaIds = new Set(cards.map(m => m.id));
+            rebuildMetaIndexes();
+        };
+        window.list = (mode, term = '') => {
+            adminSortMode = mode;
+            return filterMetaList(term, {admin:true});
+        };
+        Object.assign(window, {filterMetaList, applyAdminMetaLocally});
+    `);
+    ctx.Date = Date;
+    const {window} = ctx;
+    const card = {id:'a', title:'Zebra', country:'France', scope:'countrywide', addedAt:'2020-05-01'};
+    const other = {id:'b', title:'Avenue', country:'France', scope:'unique', addedAt:'2023-02-01'};
+    window.seed([card, other]);
+    const sorted = window.list('country');
+    assert.deepEqual(Array.from(sorted, m => m.id), ['b','a']);
+    assert.equal(window.list('scope')[0].id, 'a');
+    assert.equal(window.list('newest')[0].id, 'b');
+    assert.equal(window.list('country'), sorted);
+    assert.equal(window.list('country','plonkit;zebra')[0].id, 'a');
+    assert.equal(window.filterMetaList('plonkit').length, 0);
+    assert.equal(window.filterMetaList('', {exclude:'a'})[0].id, 'b');
+    window.applyAdminMetaLocally({...card, title:'Arches', addedAt:'2024-01-01'});
+    assert.equal(window.list('country')[0].id, 'a');
+    assert.equal(window.list('newest')[0].id, 'a');
+    assert.equal(window.list('country','zebra').length, 0);
+    assert.equal(window.list('country','arches').length, 1);
+});
+
+test('closing admin releases all list indexes and reopening builds them on demand', () => {
+    const {window} = loadHud({}, `
+        metasData = [{id:'a', title:'Zebra', country:'France'}];
+        rebuildMetaIndexes();
+        document.getElementById = () => null;
+        window.indexState = () => [sortedAdminMetas.size, !!metaSearchIndex, !!locationIndex];
+        Object.assign(window, {filterMetaList, getMetaLocationIndex, hideAdminModal});
+    `);
+    for (let i = 0; i < 2; i++) {
+        assert.equal(window.filterMetaList('', {admin:true}).length, 1);
+        assert.deepEqual([...window.indexState()], [1, false, false]);
+        assert.equal(window.filterMetaList('zebra', {admin:true}).length, 1);
+        window.getMetaLocationIndex();
+        assert.deepEqual([...window.indexState()], [1, true, true]);
+        window.hideAdminModal();
+        assert.deepEqual([...window.indexState()], [0, false, false]);
+    }
+});
+
+test('one location index covers overlapping sources, link changes, transfers and rollback', () => {
+    const ctx = loadHud({}, `
+        metasData = ['a','b'].map(id => ({id, imageUrl:'https://example.com/image.jpg'}));
+        systemLocationMap = {shared:{metas:['a'], country:'Italy'}, guide:['a']};
+        userLocationMap = {shared:{metas:['a','b'], city:'Rome'}};
+        rebuildMetaIndexes();
+        window.state = () => [
+            ...Object.values(getAdminMetaLocationCounts('a')),
+            getAdminMetaLinkedLocations('a').length,
+            findDuplicatePairs(metasData)[0]?.shared
+        ];
+        Object.assign(window, {applyLocalLocationLinks, applyLocalLocationUnlinks, applyAdminDeleteLocally,
+            createLocalDataSnapshot, restoreLocalDataSnapshot, getAdminMetaLinkedLocations});
+    `);
+    ctx.localStorage.setItem = ctx.localStorage.removeItem = () => {};
+    const {window} = ctx;
+    const snapshot = window.createLocalDataSnapshot();
+    assert.deepEqual([...window.state()], [1,2,2,2,1]);
+    const shared = window.getAdminMetaLinkedLocations('a').find(item => item.panoid === 'shared');
+    assert.equal(shared.country, 'Italy');
+    assert.equal(shared.city, 'Rome');
+    window.applyLocalLocationLinks('extra', ['a','b'], {});
+    assert.deepEqual([...window.state()], [2,2,3,3,2]);
+    window.applyLocalLocationUnlinks('shared', ['a','b']);
+    assert.deepEqual([...window.state()], [1,2,3,3,1]);
+    window.applyAdminDeleteLocally('a','b');
+    assert.equal(window.getAdminMetaLinkedLocations('a').length, 0);
+    assert.equal(window.getAdminMetaLinkedLocations('b').length, 3);
+    window.restoreLocalDataSnapshot(snapshot);
+    assert.deepEqual([...window.state()], [1,2,2,2,1]);
 });
 
 test('duplicate detection compares original image paths and counts distinct panorama links', () => {

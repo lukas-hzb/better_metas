@@ -12,8 +12,10 @@ function details({ id, country, title, description, note, imageUrl, images }) {
 
 function validate(inputs, results) {
     if (!Array.isArray(results) || results.length !== inputs.length) throw new Error('Incomplete review batch.');
+    const byId = new Map(results.map(row => [row?.id, row]));
+    if (byId.size !== results.length) throw new Error('Duplicate review ID. Batch discarded.');
     return inputs.map(({ clue, candidates }) => {
-        const row = results.find(item => item?.id === clue.id);
+        const row = byId.get(clue.id);
         if (!row || !['same', 'distinct', 'uncertain'].includes(row.decision) ||
             typeof row.reason !== 'string' || !row.reason.trim() ||
             (row.decision === 'same' ? !candidates.some(c => c.id === row.match) : row.match !== null)) {
@@ -63,7 +65,8 @@ async function main(argv) {
         maps.push({ url, clues: parseMap(html, country) });
     }
     const clues = combineMaps(maps);
-    const existing = require('./validate_data').loadData().system.concat(require('../data/user_metas.json'));
+    const { system, users } = require('./validate_data').loadData();
+    const existing = system.concat(users);
     fs.mkdirSync(DIR, { recursive: true });
     const file = path.join(DIR, ids.join('-') + '.json');
     const rows = shortlist(clues, existing).map(({ clue, candidates }) => ({

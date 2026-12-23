@@ -213,22 +213,27 @@ function findExistingCountry(lookup, scrapedCountry) {
         || null;
 }
 
-function buildMetaLookup(existingMetas) {
+function buildMetaLookup(existingMetas, upstreamIds) {
     const lookup = {
         byPlonkitId: new Map(),
         byStableId: new Map(),
+        byDescription: new Map(),
     };
 
     for (const meta of existingMetas) {
         if (meta.plonkitId && !lookup.byPlonkitId.has(meta.plonkitId)) lookup.byPlonkitId.set(meta.plonkitId, meta);
         if (!lookup.byStableId.has(meta.id)) lookup.byStableId.set(meta.id, meta);
-
+        if (upstreamIds.has(meta.plonkitId)) continue;
+        const key = normalizeForMatch(meta.description);
+        if (!key) continue;
+        if (!lookup.byDescription.has(key)) lookup.byDescription.set(key, []);
+        lookup.byDescription.get(key).push(meta);
     }
 
     return lookup;
 }
 
-function findExistingMeta(lookup, scrapedMeta, existingMetas, usedExisting) {
+function findExistingMeta(lookup, scrapedMeta, usedExisting) {
     const byPlonkitId = scrapedMeta.plonkitId && lookup.byPlonkitId.get(scrapedMeta.plonkitId);
     if (byPlonkitId) return byPlonkitId;
 
@@ -238,8 +243,7 @@ function findExistingMeta(lookup, scrapedMeta, existingMetas, usedExisting) {
     // Image paths can be reused when guide items move. Only accept an unambiguous
     // textual match when the upstream ID changed; never reuse an already matched row.
     const description = normalizeForMatch(scrapedMeta.description);
-    const matches = existingMetas.filter(meta => !usedExisting.has(meta)
-        && description && normalizeForMatch(meta.description) === description);
+    const matches = (lookup.byDescription.get(description) || []).filter(meta => !usedExisting.has(meta));
     return matches.length === 1 ? matches[0] : null;
 }
 
@@ -270,15 +274,14 @@ function mergeMeta(existingMeta, scrapedMeta) {
 
 function mergeCountry(existingCountry, scrapedCountry, stats) {
     const existingMetas = existingCountry?.metas || [];
-    const existingMetaLookup = buildMetaLookup(existingMetas);
     const usedExisting = new Set();
     const mergedMetas = [];
     const upstreamIds = new Set(scrapedCountry.metas.map(meta => meta.plonkitId).filter(Boolean));
-    const fallbackCandidates = existingMetas.filter(meta => !upstreamIds.has(meta.plonkitId));
+    const existingMetaLookup = buildMetaLookup(existingMetas, upstreamIds);
 
     for (const scrapedMeta of scrapedCountry.metas) {
         if (excludedGuideMetas.has(scrapedMeta.id)) continue;
-        const candidate = findExistingMeta(existingMetaLookup, scrapedMeta, fallbackCandidates, usedExisting);
+        const candidate = findExistingMeta(existingMetaLookup, scrapedMeta, usedExisting);
         const existingMeta = candidate && !usedExisting.has(candidate) ? candidate : null;
         if (existingMeta) {
             usedExisting.add(existingMeta);

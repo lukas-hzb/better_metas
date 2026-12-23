@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const {readJson} = require('./json_utils');
 const {isDeepStrictEqual} = require('node:util');
 const {loadData, validateData, validPano, text, coordinate} = require('./validate_data');
 const {normalizeCountry, areaKey} = require('../geoguessr-meta.user.js');
@@ -64,12 +65,12 @@ function applySubmission(data, submission) {
 }
 
 if (require.main === module) {
-    const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
+    const event = readJson(process.env.GITHUB_EVENT_PATH);
     const issue = event.issue;
     requireValid(event.action === 'labeled' && event.label.name === 'approved-meta' &&
         issue.state === 'open' && !issue.pull_request && issue.title.startsWith('[Meta Submission]'), 'Invalid review event');
     const approved = parseSubmission(issue.body);
-    const latest = JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+    const latest = readJson(process.argv[2]);
     requireValid(latest.number === issue.number && latest.state === 'open' && latest.body === issue.body &&
         latest.labels.some(l => l.name === 'approved-meta'), 'Submission changed since review');
     const data = loadData();

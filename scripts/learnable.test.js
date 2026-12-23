@@ -41,6 +41,13 @@ test('review suggestions must cover the batch and refer only to listed candidate
     assert.throws(() => validate(input, [{ ...row, decision: 'distinct' }]));
 });
 
+test('review suggestions match their IDs regardless of order and reject duplicate rows', () => {
+    const inputs = ['a','b'].map(id => ({clue:{id}, candidates:[]}));
+    const rows = ['b','a'].map(id => ({id, decision:'distinct', match:null, reason:id}));
+    assert.deepEqual(validate(inputs, rows).map(item => item.reason), ['a','b']);
+    assert.throws(() => validate(inputs, [rows[0], rows[0]]), /Duplicate review ID/);
+});
+
 test('a single-country map can omit the country prefix', () => {
     const regional = page.replaceAll('Estonia - ', '');
     const [clue] = parseMap(regional, 'Estonia');

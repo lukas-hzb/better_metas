@@ -2,9 +2,8 @@ const path = require('node:path');
 const { readJson, writeJsonAscii } = require('./json_utils');
 const { getArg } = require('./cli_utils');
 
-const named = ['region', 'city', 'road'];
-const distances = ['1km', '10km', '100km', '1000km'];
-const valid = new Set([...named, ...distances, 'unique', 'countrywide']);
+const { NAMED_SCOPES, DISTANCE_KM, STORED_SCOPES } = require('../geoguessr-meta.user.js');
+const valid = new Set(STORED_SCOPES);
 const hasName = value => [value].flat().some(item => typeof item === 'string' && item.trim());
 const coordinates = point => Number.isFinite(point.lat) && Math.abs(point.lat) <= 90 &&
     Number.isFinite(point.lng) && Math.abs(point.lng) <= 180;
@@ -43,8 +42,8 @@ function audit(metas, ...locationMaps) {
             errors.push(`${id}: a road section needs a road scope, a positive radius, a name and coordinates`);
         }
         if ((scope === 'unique' && !anchors.length) ||
-            (distances.includes(scope) && ![meta, ...anchors].some(coordinates)) ||
-            (!refined && named.includes(scope) && ![meta, ...anchors].some(row => hasName(row[scope])))) {
+            (DISTANCE_KM.has(scope) && ![meta, ...anchors].some(coordinates)) ||
+            (!refined && NAMED_SCOPES.includes(scope) && ![meta, ...anchors].some(row => hasName(row[scope])))) {
             missing.push({ id, country, title, scope, panoramas: anchors.length });
         }
     }
