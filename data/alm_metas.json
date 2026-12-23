@@ -13953,18 +13953,6 @@
             "locationCount": 4
           }
         ]
-      },
-      {
-        "metaId": "meta_canada_local_z6mnx",
-        "learnable": [
-          {
-            "mapId": "683b693d2f73cb18916106b7",
-            "id": "449594",
-            "title": "Aspen Trees",
-            "locationCount": 7
-          }
-        ],
-        "imageUrl": "https://learnablemeta.com/images/1328/1749146875463-miy.avif"
       }
     ]
   },
