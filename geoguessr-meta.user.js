@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterMetas
 // @namespace    http://tampermonkey.net/
-// @version      0.12.4
+// @version      0.12.5
 // @description  Displays crowdsourced metas and hints for Geoguessr locations.
 // @author       Lukas Hzb
 // @updateURL    https://github.com/lukas-hzb/better_metas/raw/refs/heads/main/geoguessr-meta.user.js
@@ -2329,13 +2329,25 @@
             margin-top: var(--modal-related-gap);
         }
 
-        #gg-meta-admin-modal.gg-reviewing-duplicates { --modal-window-width: 760px; }
+        #gg-meta-admin-modal.gg-reviewing-duplicates {
+            --modal-window-width: 760px;
+            overflow: clip;
+        }
+        .gg-reviewing-duplicates #gg-admin-main-view:not(.gg-hidden) {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto auto;
+            /* Reserve the modal padding and both border pixels. */
+            max-height: calc(85vh - 2 * var(--modal-spacing-lg) - 2px);
+        }
         .gg-reviewing-duplicates .gg-admin-controls,
         .gg-reviewing-duplicates #gg-admin-duplicates,
         #gg-meta-admin-modal:not(.gg-reviewing-duplicates) .gg-review-header,
         .gg-reviewing-duplicates .gg-manage-header { display: none; }
         .gg-reviewing-duplicates #gg-admin-meta-list {
             height: min(65vh, 680px);
+            max-height: 100%;
+            min-height: 0;
+            overscroll-behavior: contain;
             padding: 0 14px;
             margin-top: 0;
         }
@@ -4191,7 +4203,7 @@
 
     // --- UI Construction ---
     function setupAboutDialog(trigger) {
-        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.4';
+        const version = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '0.12.5';
         const credits = [
             ['Plonk It', 'https://www.plonkit.net/'],
             ['Learnable Meta & map creators', 'https://learnablemeta.com/maps'],
