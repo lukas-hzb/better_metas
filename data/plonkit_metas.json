@@ -58498,17 +58498,6 @@
         "scope": "region"
       },
       {
-        "id": "meta_brazil_vMha",
-        "plonkitId": "vMha",
-        "country": "Brazil",
-        "section": "Step 3",
-        "title": "Coastal Coverage",
-        "description": "The 364 through Acre is very recognisable due to the rollercoaster-like landscape and road: the road uniquely rides the hills rather than snaking around them. There is usually no traffic, and is covered mostly by Generation 4 blue car.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/brazil/acre364.png",
-        "scope": "10km"
-      },
-      {
         "id": "meta_brazil_B0KY",
         "plonkitId": "B0KY",
         "country": "Brazil",
