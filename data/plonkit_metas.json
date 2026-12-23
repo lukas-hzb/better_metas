@@ -30955,17 +30955,6 @@
         "scope": "countrywide"
       },
       {
-        "id": "meta_greece_Pz7M",
-        "plonkitId": "Pz7M",
-        "country": "Greece",
-        "section": "Step 1",
-        "title": "Dual Script Alphabet",
-        "description": "The Greek language features a unique alphabet not used in any other language. It shares similarities with both the Latin and Cyrillic alphabets, however the lower case letters generally have softer shapes than the Cyrillic letters.",
-        "note": "Cyprus also uses the Greek alphabet.",
-        "imageUrl": "https://www.plonkit.net/images/greece/gr_language.png",
-        "scope": "countrywide"
-      },
-      {
         "id": "meta_greece_iK1n",
         "plonkitId": "iK1n",
         "country": "Greece",
