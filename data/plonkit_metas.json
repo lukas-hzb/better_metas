@@ -36661,17 +36661,6 @@
         "scope": "region"
       },
       {
-        "id": "meta_norway_HfAL",
-        "plonkitId": "HfAL",
-        "country": "Norway",
-        "section": "Step 2",
-        "title": "Species Fern Pteridium",
-        "description": "This species of fern (Pteridium aquilinum, also known as bracken) which typically has a fairly tall stem and many wide leaves branching out, is mostly found in the south of Norway. Beware that other species of ferns can be found further north.",
-        "note": "",
-        "imageUrl": "https://www.plonkit.net/images/norway/no_ferns.png",
-        "scope": "region"
-      },
-      {
         "id": "meta_norway_FTW1",
         "plonkitId": "FTW1",
         "country": "Norway",
