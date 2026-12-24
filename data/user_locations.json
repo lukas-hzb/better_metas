@@ -2939,5 +2939,18 @@
     "metas": [
       "meta_brazil_ySa0"
     ]
+  },
+  "u_eOZsOuENI0B34k0xaGCg": {
+    "lat": 49.35924,
+    "lng": 2.99008,
+    "country": "France",
+    "nominatimCountry": "France",
+    "region": "Hauts-de-France",
+    "subregion": "Oise",
+    "city": "Pierrefonds",
+    "road": "Route du Mont Berny",
+    "metas": [
+      "meta_spain_DSs8"
+    ]
   }
 }
