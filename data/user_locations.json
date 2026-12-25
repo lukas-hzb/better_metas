@@ -2952,5 +2952,18 @@
     "metas": [
       "meta_spain_DSs8"
     ]
+  },
+  "a9aLNkc6_r19gsLeJx87dg": {
+    "lat": 44.06202,
+    "lng": 142.49097,
+    "country": "Japan",
+    "nominatimCountry": "Japan",
+    "region": "Hokkaido",
+    "subregion": "Kamikawa County",
+    "city": "Shibetsu",
+    "road": null,
+    "metas": [
+      "meta_japan_local_lcz3z"
+    ]
   }
 }
