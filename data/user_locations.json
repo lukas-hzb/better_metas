@@ -2978,5 +2978,18 @@
     "metas": [
       "meta_philippines_ZiXa"
     ]
+  },
+  "JZ27E53A3RmtbTWB_usYHw": {
+    "lat": 24.42676,
+    "lng": 118.44206,
+    "country": "Taiwan",
+    "nominatimCountry": "Taiwan",
+    "region": "Kinmen",
+    "subregion": null,
+    "city": "Jinhu Town",
+    "road": null,
+    "metas": [
+      "meta_taiwan_ePib"
+    ]
   }
 }
