@@ -2965,5 +2965,18 @@
     "metas": [
       "meta_japan_local_lcz3z"
     ]
+  },
+  "0VYzs27sa1YZ51mbc_zKJQ": {
+    "lat": 6.96246,
+    "lng": 126.3083,
+    "country": "Philippines",
+    "nominatimCountry": "Philippines",
+    "region": null,
+    "subregion": null,
+    "city": null,
+    "road": null,
+    "metas": [
+      "meta_philippines_ZiXa"
+    ]
   }
 }
